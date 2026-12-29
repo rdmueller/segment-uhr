@@ -1,0 +1,486 @@
+<!doctype html>
+<html lang="de">
+<head>
+    
+    <!-- sourceuri: null -->
+    <meta content="text/html; charset=UTF-8" http-equiv="Content-Type">
+    <!-- Zwei Stylesheets des Themes laden Schriften von cdnjs und jsdelivr nach. Diese Regel verhindert das: nichts von fremden Servern. -->
+    <meta http-equiv="Content-Security-Policy" content="default-src 'self' file: data: 'unsafe-inline'">
+
+    <meta content="width=device-width, initial-scale=1, shrink-to-fit=no" name="viewport">
+    <meta content="jbake" name="generator">
+    <meta content="INDEX, FOLLOW" name="ROBOTS">
+
+    <title>Segment-Uhr und Pointer</title>
+    <meta content="Segment-Uhr und Pointer" property="og:title">
+    <meta content="Eine Uhr, die eine kleine Figur jede Minute umbaut, und ein Bluetooth-Pointer für Vorträge. Simulation, Firmware und Architektur." property="og:description">
+    <meta content="website" property="og:type">
+    <meta content="Segment-Uhr und Pointer" property="og:site_name">
+    <meta content="Segment-Uhr und Pointer" itemprop="name">
+    <meta content="Eine Uhr, die eine kleine Figur jede Minute umbaut, und ein Bluetooth-Pointer für Vorträge. Simulation, Firmware und Architektur." itemprop="description">
+    <meta content="summary" name="twitter:card">
+    <meta content="Segment-Uhr und Pointer" name="twitter:title">
+    <meta content="Eine Uhr, die eine kleine Figur jede Minute umbaut, und ein Bluetooth-Pointer für Vorträge. Simulation, Firmware und Architektur." name="twitter:description">
+
+    <link as="style"
+        href="css/main.min.881fe5f7b53609f55ebfb496c7097c3b30b2e8ceb20a54bc6a48350ded67224f.css"
+        rel="preload">
+    <link href="css/main.min.881fe5f7b53609f55ebfb496c7097c3b30b2e8ceb20a54bc6a48350ded67224f.css"
+        integrity=""
+        rel="stylesheet">
+    <link href="css/asciidoctor.css" rel="stylesheet">
+    <link href="css/prettify.css" rel="stylesheet">
+    <link href="css/theme-v4.css" rel="stylesheet">
+
+    <meta content="Eine Uhr, die eine kleine Figur jede Minute umbaut, und ein Bluetooth-Pointer für Vorträge. Simulation, Firmware und Architektur." name="description">
+
+    <!-- favicon generated with https://www.favicon-generator.org/ -->
+    <link rel="shortcut icon" href="favicon.ico">
+    <link rel="apple-touch-icon" sizes="57x57" href="apple-icon-57x57.png">
+    <link rel="apple-touch-icon" sizes="60x60" href="apple-icon-60x60.png">
+    <link rel="apple-touch-icon" sizes="72x72" href="apple-icon-72x72.png">
+    <link rel="apple-touch-icon" sizes="76x76" href="apple-icon-76x76.png">
+    <link rel="apple-touch-icon" sizes="114x114" href="apple-icon-114x114.png">
+    <link rel="apple-touch-icon" sizes="120x120" href="apple-icon-120x120.png">
+    <link rel="apple-touch-icon" sizes="144x144" href="apple-icon-144x144.png">
+    <link rel="apple-touch-icon" sizes="152x152" href="apple-icon-152x152.png">
+    <link rel="apple-touch-icon" sizes="180x180" href="apple-icon-180x180.png">
+    <link rel="icon" type="image/png" sizes="192x192" href="android-icon-192x192.png">
+    <link rel="icon" type="image/png" sizes="32x32" href="favicon-32x32.png">
+    <link rel="icon" type="image/png" sizes="96x96" href="favicon-96x96.png">
+    <link rel="icon" type="image/png" sizes="16x16" href="favicon-16x16.png">
+    <link rel="manifest" href="manifest.json">
+    <meta name="msapplication-TileColor" content="#ffffff">
+    <meta name="msapplication-TileImage" content="ms-icon-144x144.png">
+    <meta name="theme-color" content="#ffffff">
+
+    <script src="js/jquery-3.5.1.min.js"></script>
+    <style>
+    div.bg-light {
+        background-color: rgba(127, 180, 224, 0.3) !important;
+    }
+
+    /* for blog posts */
+    span.blogtag {
+        border-radius: 10px;
+        background-color: #30638E;
+        color: white;
+        padding: 5px 10px;
+    }
+
+    span.blogblogtag a {
+        color: white;
+        padding: 0
+    }
+
+    span.blogtag span {
+        margin-left: 10px;
+        border-radius: 10px;
+        background-color: white;
+        color: #30638E;
+    }
+
+    div.td-toc {
+        height: calc(100vh - 5rem) !important;
+    }
+
+    div#toctitle {
+        display: none
+    }
+
+    #td-section-nav {
+        max-height: calc(100vh - 4rem);
+        font-size: smaller;
+        line-height: 1.1;
+    }
+
+    .td-page-meta {
+        font-size: smaller;
+        line-height: 1.1;
+    }
+
+    #td-section-nav ul.td-sidebar-nav__section {
+        padding-left: 0;
+    }
+
+    span.navbar-logo {
+        padding-right: 1.5em;
+    }
+
+    .match {
+        font-size: smaller;
+    }
+
+    .admonitionblock td.icon .fa:before {
+        font-size: xxx-large;
+    }
+    </style>
+
+    <style>
+    div.openblock.primary div.content, div.openblock.secondary div.content {
+        border: 1px solid #7a2518;
+        padding: 5px;
+    }
+
+    div.openblock.primary div.content div.content, div.openblock.secondary div.content div.content {
+        border: 0 solid #7a2518;
+        padding: 0;
+    }
+
+    .hidden {
+        display: none;
+    }
+
+    .switch {
+        border-width: 1px 1px 0 1px;
+        border-style: solid;
+        border-color: #7a2518;
+        display: inline-block;
+    }
+
+    .switch--item {
+        padding: 2px 10px;
+        background-color: #ffffff;
+        color: #7a2518;
+        display: inline-block;
+        cursor: pointer;
+    }
+
+    .switch--item:not(:first-child) {
+        border-width: 0 0 0 1px;
+        border-style: solid;
+        border-color: #7a2518;
+    }
+
+    .switch--item.selected {
+        background-color: #7a2519;
+        color: #ffffff;
+    }
+    </style>
+
+    <!-- copy-n-paste.js -->
+    <style>
+        div.listingblock {
+            position: relative;
+        }
+        div.listingblock > span.icon {
+            position: absolute;
+            top: 2px;
+            right: 6px;
+            visibility: hidden;
+            z-index: 2;
+            cursor: pointer;
+        }
+        div.listingblock:hover > span.icon {
+            visibility: visible;
+        }
+        div.listingblock div.content pre {
+            margin: 0;
+        }
+    </style>
+    <style>
+        .td-sidebar-nav__section {
+            padding-left: 9px;
+        }
+        details {
+            margin-left: 10px;
+        }
+        summary {
+            cursor: pointer;
+            padding-left: 10px; /* Erhöhter linker Padding für den Pfeil */
+            list-style: none;
+            position: relative; /* Für absolute Positionierung des Pfeils */
+        }
+        summary::before {
+            content: '>';
+            position: absolute;
+            left: 10px; /* Position des Pfeils */
+            top: 50%;
+            transform: translateY(-50%) translateX(-120%);
+            transition: transform 0.3s;
+        }
+        details[open] > summary::before {
+            transform: translateY(-50%) translateX(-120%) rotate(90deg);
+        }
+    </style>
+
+    <!-- docToolchain v4 theme overlay — self-hosted fonts (no Google CDN) -->
+    <link href="css/fonts.css" rel="stylesheet">
+    <link href="css/doctoolchain-v4.css" rel="stylesheet">
+
+    <style>.td-navbar .td-search-input::placeholder { color: var(--dtc-muted) !important; opacity: 1; }</style>
+
+    <!-- brand customization from docToolchainConfig.groovy (microsite.color* / microsite.font*) -->
+    <!-- dtc:theme-config:start -->
+    
+    
+    <!-- dtc:theme-config:end -->
+    <script>
+        // apply persisted colour scheme before first paint (no flash)
+        (function () {
+            try {
+                var t = localStorage.getItem('dtc-theme');
+                if (!t) {
+                    t = window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
+                }
+                document.documentElement.setAttribute('data-theme', t);
+            } catch (e) {}
+        })();
+    </script>
+</head>
+
+<body onload="prettyPrint()" class="td-section">
+<header>
+
+<nav class="js-navbar-scroll navbar navbar-expand navbar-dark flex-column flex-md-row td-navbar">
+    <a class="navbar-brand" href="index.html">
+        <span class="navbar-logo"><img src="images/doctoolchain-logo-blue.png" alt="Segment-Uhr und Pointer" width="32px" /></span><span
+            class="font-weight-bold">Segment-Uhr und Pointer</span>
+    </a>
+    <div class="td-navbar-nav-scroll ml-md-auto" id="main_navbar">
+        <ul class="navbar-nav mt-2 mt-lg-0">
+    <li class="nav-item mr-4 mb-2 mb-lg-0"><!--img src="images/status.png" alt="status" width="16" height="16" onerror="this.style.display='none'"--></li>
+
+            <li class="nav-item mr-4 mb-2 mb-lg-0">
+                <a class="nav-link " href="handbuch/handbuch.html"><span>Handbuch</span></a>
+            </li>
+
+            <li class="nav-item mr-4 mb-2 mb-lg-0">
+                <a class="nav-link " href="spec/chapters/01_ueberblick.html"><span>Spezifikation</span></a>
+            </li>
+
+            <li class="nav-item mr-4 mb-2 mb-lg-0">
+                <a class="nav-link " href="arc42/chapters/01_introduction_and_goals.html"><span>Architektur (arc42)</span></a>
+            </li>
+
+        </ul>
+    </div>
+    <div class="navbar-nav d-none d-lg-block" >
+    
+        <form action="search.html">
+        <input aria-label="Search this site…" autocomplete="off" class="form-control td-search-input"
+               placeholder=" Search this site…" type="search" name="q">
+        </form>
+    
+    </div>
+    <button type="button" class="dtc-theme-toggle" aria-label="Toggle colour scheme" onclick="dtcToggleTheme()">🌙</button>
+</nav>
+
+</header>
+<div class="container-fluid td-outer">
+    <div class="td-main">
+        <link href="css/start.css" rel="stylesheet">
+<main class="start td-content" role="main">
+
+    <section class="start-kopf">
+        <h1>Eine Uhr, die jede Minute umgebaut wird</h1>
+        <p class="lead">Eine kleine Figur versetzt bei jedem Minutenwechsel die Segmente der Ziffern. Dasselbe Ger&auml;t
+            weckt morgens und wird auf Knopfdruck zum Bluetooth-Pointer f&uuml;r Vortr&auml;ge.</p>
+
+        <div class="start-uhr" id="uhr">
+            <a href="simulation/index.html?szenario=09:59" id="uhr-bild"><img src="images/vorschau-uhr.png" width="640" height="172"
+                alt="Die Uhr zeigt 10:00. Der Zauberer Magister Nibble und drei Klone schweben neben den Ziffern, drei &uuml;brige Segmente fliegen &uuml;ber ihnen zum Lager."></a>
+        </div>
+        <p class="start-knoepfe">
+            <a class="btn btn-primary" id="uhr-start" href="simulation/index.html?szenario=09:59">Simulation starten</a>
+            <a class="btn btn-outline-secondary" href="simulation/index.html">Simulation mit allen Reglern</a>
+            <a class="btn btn-outline-secondary" href="handbuch/handbuch.html">Handbuch</a>
+            <a class="btn btn-outline-secondary" href="praesentation/deck.html">Pr&auml;sentation ansehen</a>
+        </p>
+        <p class="start-hinweis">L&auml;uft im Browser, ohne Ger&auml;t. Wischen auf der Uhr wechselt die Figur, eine Sekunde Halten &ouml;ffnet Uhr und Wecker.</p>
+        <p class="start-hinweis">Die Pr&auml;sentation erkl&auml;rt in elf Minuten, wie die Uhr aufgebaut ist und warum. Sie l&auml;uft auch ohne Ton;
+            die Stimme ist KI-generiert (Ralf ex Machina, ElevenLabs).</p>
+        <p>Entstanden auf dem 40. Chaos Communication Congress (40C3) im Dezember 2026. Die Idee stammt von der
+            <a href="#vorbild">Sulphon Clock</a>.</p>
+    </section>
+
+    <section>
+        <h2>Zwei Figuren, eine Arbeit</h2>
+        <div class="start-paar">
+            <figure>
+                <img src="images/vorschau-zauberer.png" width="640" height="172" loading="lazy" alt="Magister Nibble mit wei&szlig;em Haar und Brille schwebt vor den Ziffern, t&uuml;rkis leuchtende Segmente fliegen.">
+                <figcaption><strong>Magister Nibble</strong> l&auml;sst die Segmente fliegen und klont sich, wenn sich mehrere Ziffern &auml;ndern.</figcaption>
+            </figure>
+            <figure>
+                <img src="images/vorschau-bauarbeiter.png" width="640" height="172" loading="lazy" alt="Polier Byte mit wei&szlig;em Helm und drei Kollegen mit Helmen in Blau, Gr&uuml;n und Orange stehen auf Hebeb&uuml;hnen, Segmente h&auml;ngen am Kran, rechts parkt ein Transporter.">
+                <figcaption><strong>Polier Byte</strong> arbeitet mit Hebeb&uuml;hne und Magnetkran. Ein Transporter bringt seine Kollegen.</figcaption>
+            </figure>
+        </div>
+        <h3>Das Licht folgt der Uhrzeit</h3>
+        <div class="start-licht">
+            <figure><img src="images/licht-0715.png" width="640" height="172" loading="lazy" alt="Uhr um 07:15 vor rotem Himmel mit tief stehender Sonne."><figcaption>07:15 Sonnenaufgang</figcaption></figure>
+            <figure><img src="images/licht-1200.png" width="640" height="172" loading="lazy" alt="Uhr um 12:00 vor blauem Himmel mit hoher Sonne."><figcaption>12:00 Mittag</figcaption></figure>
+            <figure><img src="images/licht-1730.png" width="640" height="172" loading="lazy" alt="Uhr um 17:30 vor braun-goldenem Himmel."><figcaption>17:30 Goldene Stunde</figcaption></figure>
+            <figure><img src="images/licht-2300.png" width="640" height="172" loading="lazy" alt="Uhr um 23:00 mit gedimmten Ziffern, Mond und Sternen."><figcaption>23:00 Nacht</figcaption></figure>
+        </div>
+    </section>
+
+    <section>
+        <h2>Der Wecker</h2>
+        <div class="start-paar">
+            <figure>
+                <img src="images/wecker-bauarbeiter.png" width="640" height="172" loading="lazy" alt="Der Wecker klingelt um 12:34: Die Ziffern blinken gelb, Polier Byte schl&auml;gt auf der Hebeb&uuml;hne mit dem Hammer an eine goldene Glocke.">
+                <figcaption>Es klingelt. Antippen gibt f&uuml;nf Minuten Ruhe, eine Sekunde Halten stellt ihn ab.</figcaption>
+            </figure>
+            <figure>
+                <img src="images/stellen-wecker.png" width="640" height="172" loading="lazy" alt="Men&uuml; am Ger&auml;t: Weckzeit 07:00 mit Minus und Plus, Wecker an, t&auml;glich, OK und Abbrechen.">
+                <figcaption>Uhrzeit und Weckzeit stellt man direkt am Display: einmal, t&auml;glich oder Montag bis Freitag.</figcaption>
+            </figure>
+        </div>
+        <p>Der Ton beginnt leise und wird lauter. Geweckt wird nur, solange das Ger&auml;t eingeschaltet ist.</p>
+    </section>
+
+    <section>
+        <h2>Was das Ger&auml;t kann</h2>
+        <div class="start-paar">
+            <div class="start-karte">
+                <h3>Uhr</h3>
+                <ul>
+                    <li>Umbau um jeden Minutenwechsel, nur mit den 26 Segmenten, die es gibt</li>
+                    <li>Uhrzeit &uuml;ber WLAN, auch nachts von selbst, oder am Display gestellt</li>
+                    <li>Wecker mit Bild und Ton</li>
+                    <li>Das Bild dreht sich mit, wenn das Ger&auml;t auf der anderen langen Kante steht.</li>
+                </ul>
+            </div>
+            <div class="start-karte">
+                <h3>Pointer</h3>
+                <ul>
+                    <li>Bluetooth-Maus ohne Treiber: Daumen auflegen, Ger&auml;t drehen, der Mauszeiger folgt</li>
+                    <li>Tippen klickt, die beiden Tasten bl&auml;ttern.</li>
+                    <li>Neue Rechner koppeln nur mit dem Code vom Display.</li>
+                </ul>
+            </div>
+        </div>
+        <p>BOOT 0,8&nbsp;s halten schaltet zwischen Uhr und Pointer um.</p>
+    </section>
+
+    <section>
+        <h2>Nachbauen</h2>
+        <p>Die Firmware l&auml;uft nur auf dem <strong>Waveshare ESP32-S3-Touch-LCD-3.49 in der Fassung V2</strong>
+            (Display 640&nbsp;x&nbsp;172 Punkte, 16&nbsp;MB Flash, 8&nbsp;MB PSRAM). Auf V1 liegen Licht und Reset an anderen Pins.
+            Der Quellcode der Firmware ist noch nicht &ouml;ffentlich. Gebaut wird er mit PlatformIO:</p>
+<pre><code>cd firmware
+# bauen
+pio run
+# per USB aufspielen
+pio run -t upload</code></pre>
+        <p>Danach die Uhr stellen: einen Finger eine Sekunde ruhig auf das Display legen und &bdquo;Uhr stellen&ldquo; w&auml;hlen. Alles zur
+            Bedienung steht im <a href="handbuch/handbuch.html">Handbuch</a> (zum Ausdrucken zwei Seiten A4), Anschl&uuml;sse, Tests und
+            weitere Schritte in der <a href="arc42/chapters/07_deployment_view.html">Verteilungssicht</a>.</p>
+    </section>
+
+    <section>
+        <h2>Wie es gebaut ist</h2>
+        <p>Die Architektur ist nach arc42 beschrieben, jede wichtige Entscheidung mit Alternativen und Folgen.
+            Was Uhr, Wecker und Pointer tun sollen, sagt die Spezifikation.</p>
+        <ul>
+            <li><a href="spec/chapters/01_ueberblick.html">Spezifikation</a></li>
+            <li><a href="arc42/chapters/01_introduction_and_goals.html">Aufgabe und Ziele</a></li>
+            <li><a href="arc42/chapters/04_solution_strategy.html">L&ouml;sungsstrategie</a></li>
+            <li><a href="arc42/chapters/05_building_block_view.html">Bausteine</a></li>
+            <li><a href="arc42/chapters/09_architecture_decisions.html">Entscheidungen (elf ADRs)</a></li>
+            <li><a href="arc42/chapters/11_technical_risks.html">Risiken und technische Schulden</a></li>
+        </ul>
+    </section>
+
+    <section class="start-karte" id="vorbild">
+        <h2>Idee und Vorbild</h2>
+        <p>Die Idee, dass eine kleine Figur eine Siebensegment-Uhr bei jedem Minutenwechsel umbaut, stammt von der
+            <a href="https://sulphon-clock.vercel.app/"><strong>Sulphon Clock</strong></a>, einem DIY-Projekt von
+            <a href="https://sulphon.vercel.app/">Sulphon</a>: ein ESP32-C3 mit 1,8-Zoll-Display in einem Rahmen aus gel&ouml;teten
+            Messingst&auml;ben. Darin arbeitet Buddy, auf der Projektseite &bdquo;the Builder&ldquo; genannt.</p>
+        <p>Ansehen lohnt sich: im Video <a href="https://youtu.be/HP5z3k2qHfk" lang="en">I Built a Clock With a Tiny Worker Inside</a>
+            oder im <a href="https://www.yankodesign.com/2026/12/09/a-tiny-worker-quietly-rebuilds-the-digits-every-minute/">Bericht bei Yanko Design</a>
+            (beide englisch). Wer das Original nachbauen will, findet auf der Projektseite Anleitung und Quelltext einer Version unter MIT-Lizenz.
+            Eine <a href="https://github.com/subtilitas/SulphonClock">Portierung auf ein weiteres Board</a> liegt auf GitHub, gepflegt von Julian Wingert.</p>
+        <p>Wir haben beides nicht verwendet. Code, Figuren, Bilder und Abl&auml;ufe sind hier selbst gemacht,
+            Bildmaterial ist nicht &uuml;bernommen. Dieses Projekt steht in keiner Verbindung zu Sulphon.</p>
+    </section>
+
+    <section>
+        <h2>Stand</h2>
+        <p>Firmware 0.13.0, Simulation 0.11.0, 29.12.2026. Tests auf dem PC vergleichen beide Bild f&uuml;r Bild.
+            Gemessen am Ger&auml;t: rund 58 Bilder je Sekunde, l&auml;ngstes Bild in der Uhr 36&nbsp;ms. Erprobt sind dort auch
+            beide Figuren, Wischen, Wecker stellen, Ton, Schlummern, Bilddrehung und die Uhrzeit &uuml;ber WLAN. Am Ger&auml;t noch nicht gepr&uuml;ft:</p>
+        <ul>
+            <li>WLAN-Einrichtung, am Display und per Handy</li>
+            <li>Betrieb am Akku und Ausschalten</li>
+            <li>Neues aus 0.13.0: Uhrzeit nachts von selbst, &bdquo;UHR STELLEN&ldquo;, Hinweis beim Ausschalten</li>
+        </ul>
+    </section>
+</main>
+<script src="js/start.js"></script>
+
+    </div>
+
+    
+    <footer class="bg-dark py-5 row d-print-none">
+        <div class="container-fluid mx-sm-5">
+            <div class="row">
+                <div class="col-6 col-sm-4 text-xs-center order-sm-2">
+
+
+                    <ul class="list-inline mb-0">
+                        
+                        
+                        
+                    </ul>
+
+
+                </div>
+                <div class="col-6 col-sm-4 text-right text-xs-center order-sm-3">
+
+
+                    <ul class="list-inline mb-0">
+
+                        
+
+                        
+
+
+                    </ul>
+
+
+                </div>
+                <div class="col-12 col-sm-4 text-center py-2 order-sm-2">
+
+                        [<small class="text-white">Gebaut mit <a href="https://doctoolchain.org">docToolchain</a> und <a href="https://asciidoctor.org">Asciidoctor</a>, Vorlage: <a href="https://arc42.org">arc42</a></small>]
+
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <script src="js/popper.min.js"></script>
+    <script src="js/bootstrap.min.js"></script>
+
+
+    <script src="js/main.min.b5fc1b29d2465835844254bd4d804738eaf24c0cec53009b4c6899989be55a47.js"></script>
+    <script src="js/blocks.js" ></script>
+    <script src="js/prettify.js"></script>
+    <script src="js/copy-n-paste.js"></script>
+    <script src="js/submenucollapse.js"></script>
+
+    <!-- docToolchain v4 — colour-scheme toggle -->
+    <script>
+        function dtcToggleTheme() {
+            var root = document.documentElement;
+            var next = root.getAttribute('data-theme') === 'dark' ? 'light' : 'dark';
+            root.setAttribute('data-theme', next);
+            try { localStorage.setItem('dtc-theme', next); } catch (e) {}
+            document.querySelectorAll('.dtc-theme-toggle').forEach(function (b) {
+                b.textContent = next === 'dark' ? '☀️' : '🌙';
+            });
+        }
+        // sync icon with the theme applied in <head>
+        document.addEventListener('DOMContentLoaded', function () {
+            var dark = document.documentElement.getAttribute('data-theme') === 'dark';
+            document.querySelectorAll('.dtc-theme-toggle').forEach(function (b) {
+                b.textContent = dark ? '☀️' : '🌙';
+            });
+        });
+    </script>
+
+
+</body>
+</html>

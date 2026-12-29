@@ -1,0 +1,1753 @@
+<!doctype html>
+<html lang="de">
+<head>
+    
+    <!-- sourceuri: arc42/chapters/09_architecture_decisions.html -->
+    <meta content="text/html; charset=UTF-8" http-equiv="Content-Type">
+    <!-- Zwei Stylesheets des Themes laden Schriften von cdnjs und jsdelivr nach. Diese Regel verhindert das: nichts von fremden Servern. -->
+    <meta http-equiv="Content-Security-Policy" content="default-src 'self' file: data: 'unsafe-inline'">
+
+    <meta content="width=device-width, initial-scale=1, shrink-to-fit=no" name="viewport">
+    <meta content="jbake" name="generator">
+    <meta content="INDEX, FOLLOW" name="ROBOTS">
+
+    <title>Architekturentscheidungen</title>
+    <meta content="Architekturentscheidungen" property="og:title">
+    <meta content="Eine Uhr, die eine kleine Figur jede Minute umbaut, und ein Bluetooth-Pointer für Vorträge. Simulation, Firmware und Architektur." property="og:description">
+    <meta content="website" property="og:type">
+    <meta content="Segment-Uhr und Pointer" property="og:site_name">
+    <meta content="Segment-Uhr und Pointer" itemprop="name">
+    <meta content="Eine Uhr, die eine kleine Figur jede Minute umbaut, und ein Bluetooth-Pointer für Vorträge. Simulation, Firmware und Architektur." itemprop="description">
+    <meta content="summary" name="twitter:card">
+    <meta content="Architekturentscheidungen" name="twitter:title">
+    <meta content="Eine Uhr, die eine kleine Figur jede Minute umbaut, und ein Bluetooth-Pointer für Vorträge. Simulation, Firmware und Architektur." name="twitter:description">
+
+    <link as="style"
+        href="../../css/main.min.881fe5f7b53609f55ebfb496c7097c3b30b2e8ceb20a54bc6a48350ded67224f.css"
+        rel="preload">
+    <link href="../../css/main.min.881fe5f7b53609f55ebfb496c7097c3b30b2e8ceb20a54bc6a48350ded67224f.css"
+        integrity=""
+        rel="stylesheet">
+    <link href="../../css/asciidoctor.css" rel="stylesheet">
+    <link href="../../css/prettify.css" rel="stylesheet">
+    <link href="../../css/theme-v4.css" rel="stylesheet">
+
+    <meta content="Eine Uhr, die eine kleine Figur jede Minute umbaut, und ein Bluetooth-Pointer für Vorträge. Simulation, Firmware und Architektur." name="description">
+
+    <!-- favicon generated with https://www.favicon-generator.org/ -->
+    <link rel="shortcut icon" href="../../favicon.ico">
+    <link rel="apple-touch-icon" sizes="57x57" href="../../apple-icon-57x57.png">
+    <link rel="apple-touch-icon" sizes="60x60" href="../../apple-icon-60x60.png">
+    <link rel="apple-touch-icon" sizes="72x72" href="../../apple-icon-72x72.png">
+    <link rel="apple-touch-icon" sizes="76x76" href="../../apple-icon-76x76.png">
+    <link rel="apple-touch-icon" sizes="114x114" href="../../apple-icon-114x114.png">
+    <link rel="apple-touch-icon" sizes="120x120" href="../../apple-icon-120x120.png">
+    <link rel="apple-touch-icon" sizes="144x144" href="../../apple-icon-144x144.png">
+    <link rel="apple-touch-icon" sizes="152x152" href="../../apple-icon-152x152.png">
+    <link rel="apple-touch-icon" sizes="180x180" href="../../apple-icon-180x180.png">
+    <link rel="icon" type="image/png" sizes="192x192" href="../../android-icon-192x192.png">
+    <link rel="icon" type="image/png" sizes="32x32" href="../../favicon-32x32.png">
+    <link rel="icon" type="image/png" sizes="96x96" href="../../favicon-96x96.png">
+    <link rel="icon" type="image/png" sizes="16x16" href="../../favicon-16x16.png">
+    <link rel="manifest" href="../../manifest.json">
+    <meta name="msapplication-TileColor" content="#ffffff">
+    <meta name="msapplication-TileImage" content="../../ms-icon-144x144.png">
+    <meta name="theme-color" content="#ffffff">
+
+    <script src="../../js/jquery-3.5.1.min.js"></script>
+    <style>
+    div.bg-light {
+        background-color: rgba(127, 180, 224, 0.3) !important;
+    }
+
+    /* for blog posts */
+    span.blogtag {
+        border-radius: 10px;
+        background-color: #30638E;
+        color: white;
+        padding: 5px 10px;
+    }
+
+    span.blogblogtag a {
+        color: white;
+        padding: 0
+    }
+
+    span.blogtag span {
+        margin-left: 10px;
+        border-radius: 10px;
+        background-color: white;
+        color: #30638E;
+    }
+
+    div.td-toc {
+        height: calc(100vh - 5rem) !important;
+    }
+
+    div#toctitle {
+        display: none
+    }
+
+    #td-section-nav {
+        max-height: calc(100vh - 4rem);
+        font-size: smaller;
+        line-height: 1.1;
+    }
+
+    .td-page-meta {
+        font-size: smaller;
+        line-height: 1.1;
+    }
+
+    #td-section-nav ul.td-sidebar-nav__section {
+        padding-left: 0;
+    }
+
+    span.navbar-logo {
+        padding-right: 1.5em;
+    }
+
+    .match {
+        font-size: smaller;
+    }
+
+    .admonitionblock td.icon .fa:before {
+        font-size: xxx-large;
+    }
+    </style>
+
+    <style>
+    div.openblock.primary div.content, div.openblock.secondary div.content {
+        border: 1px solid #7a2518;
+        padding: 5px;
+    }
+
+    div.openblock.primary div.content div.content, div.openblock.secondary div.content div.content {
+        border: 0 solid #7a2518;
+        padding: 0;
+    }
+
+    .hidden {
+        display: none;
+    }
+
+    .switch {
+        border-width: 1px 1px 0 1px;
+        border-style: solid;
+        border-color: #7a2518;
+        display: inline-block;
+    }
+
+    .switch--item {
+        padding: 2px 10px;
+        background-color: #ffffff;
+        color: #7a2518;
+        display: inline-block;
+        cursor: pointer;
+    }
+
+    .switch--item:not(:first-child) {
+        border-width: 0 0 0 1px;
+        border-style: solid;
+        border-color: #7a2518;
+    }
+
+    .switch--item.selected {
+        background-color: #7a2519;
+        color: #ffffff;
+    }
+    </style>
+
+    <!-- copy-n-paste.js -->
+    <style>
+        div.listingblock {
+            position: relative;
+        }
+        div.listingblock > span.icon {
+            position: absolute;
+            top: 2px;
+            right: 6px;
+            visibility: hidden;
+            z-index: 2;
+            cursor: pointer;
+        }
+        div.listingblock:hover > span.icon {
+            visibility: visible;
+        }
+        div.listingblock div.content pre {
+            margin: 0;
+        }
+    </style>
+    <style>
+        .td-sidebar-nav__section {
+            padding-left: 9px;
+        }
+        details {
+            margin-left: 10px;
+        }
+        summary {
+            cursor: pointer;
+            padding-left: 10px; /* Erhöhter linker Padding für den Pfeil */
+            list-style: none;
+            position: relative; /* Für absolute Positionierung des Pfeils */
+        }
+        summary::before {
+            content: '>';
+            position: absolute;
+            left: 10px; /* Position des Pfeils */
+            top: 50%;
+            transform: translateY(-50%) translateX(-120%);
+            transition: transform 0.3s;
+        }
+        details[open] > summary::before {
+            transform: translateY(-50%) translateX(-120%) rotate(90deg);
+        }
+    </style>
+
+    <!-- docToolchain v4 theme overlay — self-hosted fonts (no Google CDN) -->
+    <link href="../../css/fonts.css" rel="stylesheet">
+    <link href="../../css/doctoolchain-v4.css" rel="stylesheet">
+
+    <style>.td-navbar .td-search-input::placeholder { color: var(--dtc-muted) !important; opacity: 1; }</style>
+
+    <!-- brand customization from docToolchainConfig.groovy (microsite.color* / microsite.font*) -->
+    <!-- dtc:theme-config:start -->
+    
+    
+    <!-- dtc:theme-config:end -->
+    <script>
+        // apply persisted colour scheme before first paint (no flash)
+        (function () {
+            try {
+                var t = localStorage.getItem('dtc-theme');
+                if (!t) {
+                    t = window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
+                }
+                document.documentElement.setAttribute('data-theme', t);
+            } catch (e) {}
+        })();
+    </script>
+</head>
+
+<body onload="prettyPrint()" class="td-section">
+<header>
+	
+<nav class="js-navbar-scroll navbar navbar-expand navbar-dark flex-column flex-md-row td-navbar">
+    <a class="navbar-brand" href="../../index.html">
+        <span class="navbar-logo"><img src="../../images/doctoolchain-logo-blue.png" alt="Segment-Uhr und Pointer" width="32px" /></span><span
+            class="font-weight-bold">Segment-Uhr und Pointer</span>
+    </a>
+    <div class="td-navbar-nav-scroll ml-md-auto" id="main_navbar">
+        <ul class="navbar-nav mt-2 mt-lg-0">
+    <li class="nav-item mr-4 mb-2 mb-lg-0"><!--img src="../../images/status.png" alt="status" width="16" height="16" onerror="this.style.display='none'"--></li>
+
+            <li class="nav-item mr-4 mb-2 mb-lg-0">
+                <a class="nav-link " href="../../handbuch/handbuch.html"><span>Handbuch</span></a>
+            </li>
+
+            <li class="nav-item mr-4 mb-2 mb-lg-0">
+                <a class="nav-link " href="../../spec/chapters/01_ueberblick.html"><span>Spezifikation</span></a>
+            </li>
+
+            <li class="nav-item mr-4 mb-2 mb-lg-0">
+                <a class="nav-link active" href="../../arc42/chapters/01_introduction_and_goals.html"><span>Architektur (arc42)</span></a>
+            </li>
+
+        </ul>
+    </div>
+    <div class="navbar-nav d-none d-lg-block" >
+    
+        <form action="../../search.html">
+        <input aria-label="Search this site…" autocomplete="off" class="form-control td-search-input"
+               placeholder=" Search this site…" type="search" name="q">
+        </form>
+    
+    </div>
+    <button type="button" class="dtc-theme-toggle" aria-label="Toggle colour scheme" onclick="dtcToggleTheme()">🌙</button>
+</nav>
+
+</header>
+<div class="container-fluid td-outer">
+	<div class="td-main">
+		<div class="row flex-xl-nowrap">
+			<div class="col-12 col-md-3 col-xl-2 td-sidebar d-print-none">
+				<div class="td-sidebar__inner" id="td-sidebar-menu" >
+					
+     
+        <form class="td-sidebar__search d-flex align-items-center d-lg-none" action="../../search.html">
+
+            <input aria-label="Search this site…" name="q" autocomplete="off" class="form-control td-search-input"
+                   placeholder=" Search this site…" type="search">
+
+
+            <button aria-controls="td-docs-nav" aria-expanded="false"
+                    aria-label="Toggle section navigation" class="btn btn-link td-sidebar__toggle d-md-none p-0 ml-3 fas fa-bars" data-target="#td-section-nav"
+                    data-toggle="collapse" type="button">
+            </button>
+        </form>
+    
+
+
+        <nav aria-label="Submenu" class="collapse td-sidebar-nav" id="td-section-nav" >
+
+            <ul class="td-sidebar-nav__section">
+                <li class="td-sidebar-nav__section-title">
+                    <span class="align-left pl-0 pr-2 pt-2 active td-sidebar-link td-sidebar-link__section">Architektur (arc42)</span>
+                </li>
+                <li>
+                  <ul>
+                      <li class="collapse show" id="docs">
+                          
+                        <ul class="td-sidebar-nav__section ul-0">
+                            <li class="td-sidebar-nav__section-title td-sidebar-nav__section without-child">
+                                <a class="align-left pl-0 pr-2 pt-2 td-sidebar-link td-sidebar-link__section "
+                                   href="../../arc42/chapters/01_introduction_and_goals.html" title="Einführung und Ziele"><span class="arc42-num">01</span> Einführung und Ziele</a>
+                                
+                            </li>
+                            <li class="td-sidebar-nav__section-title td-sidebar-nav__section without-child">
+                                <a class="align-left pl-0 pr-2 pt-2 td-sidebar-link td-sidebar-link__section "
+                                   href="../../arc42/chapters/02_architecture_constraints.html" title="Randbedingungen"><span class="arc42-num">02</span> Randbedingungen</a>
+                                
+                            </li>
+                            <li class="td-sidebar-nav__section-title td-sidebar-nav__section without-child">
+                                <a class="align-left pl-0 pr-2 pt-2 td-sidebar-link td-sidebar-link__section "
+                                   href="../../arc42/chapters/03_context_and_scope.html" title="Kontextabgrenzung"><span class="arc42-num">03</span> Kontextabgrenzung</a>
+                                
+                            </li>
+                            <li class="td-sidebar-nav__section-title td-sidebar-nav__section without-child">
+                                <a class="align-left pl-0 pr-2 pt-2 td-sidebar-link td-sidebar-link__section "
+                                   href="../../arc42/chapters/04_solution_strategy.html" title="Lösungsstrategie"><span class="arc42-num">04</span> Lösungsstrategie</a>
+                                
+                            </li>
+                            <li class="td-sidebar-nav__section-title td-sidebar-nav__section without-child">
+                                <a class="align-left pl-0 pr-2 pt-2 td-sidebar-link td-sidebar-link__section "
+                                   href="../../arc42/chapters/05_building_block_view.html" title="Bausteinsicht"><span class="arc42-num">05</span> Bausteinsicht</a>
+                                
+                            </li>
+                            <li class="td-sidebar-nav__section-title td-sidebar-nav__section without-child">
+                                <a class="align-left pl-0 pr-2 pt-2 td-sidebar-link td-sidebar-link__section "
+                                   href="../../arc42/chapters/06_runtime_view.html" title="Laufzeitsicht"><span class="arc42-num">06</span> Laufzeitsicht</a>
+                                
+                            </li>
+                            <li class="td-sidebar-nav__section-title td-sidebar-nav__section without-child">
+                                <a class="align-left pl-0 pr-2 pt-2 td-sidebar-link td-sidebar-link__section "
+                                   href="../../arc42/chapters/07_deployment_view.html" title="Verteilungssicht"><span class="arc42-num">07</span> Verteilungssicht</a>
+                                
+                            </li>
+                            <li class="td-sidebar-nav__section-title td-sidebar-nav__section without-child">
+                                <a class="align-left pl-0 pr-2 pt-2 td-sidebar-link td-sidebar-link__section "
+                                   href="../../arc42/chapters/08_concepts.html" title="Querschnittliche Konzepte"><span class="arc42-num">08</span> Querschnittliche Konzepte</a>
+                                
+                            </li>
+                            <li class="td-sidebar-nav__section-title td-sidebar-nav__section without-child">
+                                <a class="align-left pl-0 pr-2 pt-2 td-sidebar-link td-sidebar-link__section active"
+                                   href="../../arc42/chapters/09_architecture_decisions.html" title="Architekturentscheidungen"><span class="arc42-num">09</span> Architekturentscheidungen</a>
+                                
+                            </li>
+                            <li class="td-sidebar-nav__section-title td-sidebar-nav__section without-child">
+                                <a class="align-left pl-0 pr-2 pt-2 td-sidebar-link td-sidebar-link__section "
+                                   href="../../arc42/chapters/10_quality_requirements.html" title="Qualitätsanforderungen"><span class="arc42-num">10</span> Qualitätsanforderungen</a>
+                                
+                            </li>
+                            <li class="td-sidebar-nav__section-title td-sidebar-nav__section without-child">
+                                <a class="align-left pl-0 pr-2 pt-2 td-sidebar-link td-sidebar-link__section "
+                                   href="../../arc42/chapters/11_technical_risks.html" title="Risiken und technische Schulden"><span class="arc42-num">11</span> Risiken und technische Schulden</a>
+                                
+                            </li>
+                            <li class="td-sidebar-nav__section-title td-sidebar-nav__section without-child">
+                                <a class="align-left pl-0 pr-2 pt-2 td-sidebar-link td-sidebar-link__section "
+                                   href="../../arc42/chapters/12_glossary.html" title="Glossar"><span class="arc42-num">12</span> Glossar</a>
+                                
+                            </li>
+                        </ul>
+                      </li>
+                  </ul>
+                <li>
+        </nav>
+
+				</div>
+			</div>
+			<div class="d-none d-xl-block col-xl-2 td-toc d-print-none">
+				<div class="td-page-meta ml-2 pb-1 pt-2 mb-0">
+					
+
+
+        
+
+        <hr />
+
+        <div id="toc" class="toc">
+<div id="toctitle">Table of Contents</div>
+<ul class="sectlevel1">
+<li><a href="#section-design-decisions">Architekturentscheidungen</a>
+<ul class="sectlevel2">
+<li><a href="#adr-001">ADR-001: Simulation zuerst, dann punktgleich portieren</a></li>
+<li><a href="#adr-002">ADR-002: Arduino-Kern über PlatformIO</a></li>
+<li><a href="#adr-003">ADR-003: Uhrlogik und Figuren rechnen mit ganzen Zahlen</a></li>
+<li><a href="#adr-004">ADR-004: Eigener Zeichner aus Rechtecken statt LVGL</a></li>
+<li><a href="#adr-005">ADR-005: Der Himmel liegt fertig im PSRAM</a></li>
+<li><a href="#adr-006">ADR-006: Ein Automat, zwei Figurensätze</a></li>
+<li><a href="#adr-007">ADR-007: Der Pointer ist eine Bluetooth-Maus mit Code-Kopplung</a></li>
+<li><a href="#adr-008">ADR-008: WLAN-Einrichtung am Display und über eine Handyseite</a></li>
+<li><a href="#adr-009">ADR-009: Das Bild der Uhr folgt der Schwerkraft, das des Pointers nicht</a></li>
+<li><a href="#adr-010">ADR-010: Der Tausch wird in kleinen Schritten vorausgeplant</a></li>
+<li><a href="#adr-011">ADR-011: Kontext und Bausteine mit Bausteinsicht modellieren</a></li>
+</ul>
+</li>
+</ul>
+</div>
+
+
+
+
+
+				</div>
+			</div>
+			<main class="col-12 col-md-9 col-xl-8 pl-md-5" role="main">
+				    <nav aria-label="breadcrumb" class="d-none d-md-block d-print-none">
+        <ol class="breadcrumb spb-1">
+            <!--li aria-current="page" class="breadcrumb-item active">
+                <a href="https://example.docsy.dev/docs/">Documentation</a>
+            </li-->
+
+        </ol>
+    </nav>
+
+
+    <div class="td-content">
+        <p>
+            
+<div class="sect1">
+<h2 id="section-design-decisions">Architekturentscheidungen</h2>
+<div class="sectionbody">
+<div class="paragraph">
+<p>Jede Entscheidung ist ein ADR nach Nygard mit einer Pugh-Matrix. Gewertet wird -1, 0 oder +1 gegen eine Referenz, die überall 0 trägt. Ein <code>?</code> heißt: Das kann nur das Team beurteilen. Offene Zellen zählen nicht in die Summe.</p>
+</div>
+<div class="paragraph">
+<p>„Accepted“ steht nur, wo der Auftraggeber den Grund genannt hat. „Accepted (inferred)“ heißt: umgesetzt, Grund und Alternativen aus Code und Historie abgeleitet. Die Alternativen in den Matrizen hat durchweg erst diese Dokumentation zusammengestellt.</p>
+</div>
+<table class="tableblock frame-all grid-all stretch">
+<colgroup>
+<col style="width: 12.5%;">
+<col style="width: 62.5%;">
+<col style="width: 25%;">
+</colgroup>
+<thead>
+<tr>
+<th class="tableblock halign-left valign-top">ADR</th>
+<th class="tableblock halign-left valign-top">Titel</th>
+<th class="tableblock halign-left valign-top">Status</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><a href="#adr-001">ADR-001</a></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Simulation zuerst, dann punktgleich portieren</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Accepted</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><a href="#adr-002">ADR-002</a></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Arduino-Kern über PlatformIO</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Accepted (inferred)</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><a href="#adr-003">ADR-003</a></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Uhrlogik und Figuren rechnen mit ganzen Zahlen</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Accepted (inferred)</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><a href="#adr-004">ADR-004</a></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Eigener Zeichner aus Rechtecken statt LVGL</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Accepted (inferred)</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><a href="#adr-005">ADR-005</a></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Der Himmel liegt fertig im PSRAM</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Accepted (inferred)</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><a href="#adr-006">ADR-006</a></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Ein Automat, zwei Figurensätze</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Accepted</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><a href="#adr-007">ADR-007</a></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Der Pointer ist eine Bluetooth-Maus mit Code-Kopplung</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Accepted (inferred)</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><a href="#adr-008">ADR-008</a></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">WLAN-Einrichtung am Display und über eine Handyseite</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Accepted (inferred)</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><a href="#adr-009">ADR-009</a></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Das Bild der Uhr folgt der Schwerkraft, das des Pointers nicht</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Accepted</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><a href="#adr-010">ADR-010</a></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Der Tausch wird in kleinen Schritten vorausgeplant</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Accepted (inferred)</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><a href="#adr-011">ADR-011</a></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Kontext und Bausteine mit Bausteinsicht modellieren</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Accepted</p></td>
+</tr>
+</tbody>
+</table>
+<div class="sect2">
+<h3 id="adr-001">ADR-001: Simulation zuerst, dann punktgleich portieren</h3>
+<table class="tableblock frame-all grid-all stretch">
+<colgroup>
+<col style="width: 20%;">
+<col style="width: 80%;">
+</colgroup>
+<tbody>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Status</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Accepted</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Datum</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">27.12.2026</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Quelle</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Vorgabe des Auftraggebers (erst Browser, dann Gerät); Commits <code>1e2c39c</code>, <code>d6ca620</code>; <code>firmware/test_host/referenz.js</code></p></td>
+</tr>
+</tbody>
+</table>
+<div class="sect3">
+<h4 id="_kontext">Kontext</h4>
+<div class="paragraph">
+<p>Der Auftraggeber will neue Figuren zuerst im Browser sehen und dann auf dem Gerät. Ein Bild am Gerät zu beurteilen kostet jedes Mal Bauen und Aufspielen. Zugleich soll das Gerät zeigen, was im Browser gefallen hat (<a href="01_introduction_and_goals.html#qz-4">QZ-4</a>).</p>
+</div>
+</div>
+<div class="sect3">
+<h4 id="_bewertung">Bewertung</h4>
+<table class="tableblock frame-all grid-all stretch">
+<colgroup>
+<col style="width: 40%;">
+<col style="width: 20%;">
+<col style="width: 20%;">
+<col style="width: 20%;">
+</colgroup>
+<thead>
+<tr>
+<th class="tableblock halign-left valign-top">Kriterium</th>
+<th class="tableblock halign-left valign-top">A: Simulation in JavaScript, punktgleich portiert</th>
+<th class="tableblock halign-left valign-top">B: nur am Gerät entwickeln (Referenz)</th>
+<th class="tableblock halign-left valign-top">C: C&#43;&#43;-Quelltext als WebAssembly im Browser</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Figuren früh im Browser zeigen</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">+1</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">0</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">+1</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Gleichheit prüfbar (QZ-4)</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">+1</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">0</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">+1</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Nur ein Quelltext zu pflegen</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">-1</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">0</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">0</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Simulation öffnet ohne Bauschritt per Doppelklick</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">+1</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">0</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">-1</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Tempo beim Ausprobieren neuer Figuren</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">?</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">0</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">?</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><strong>Summe</strong></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><strong>+2 (1 offen)</strong></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><strong>0</strong></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><strong>+1 (1 offen)</strong></p></td>
+</tr>
+</tbody>
+</table>
+</div>
+<div class="sect3">
+<h4 id="_entscheidung">Entscheidung</h4>
+<div class="paragraph">
+<p>Die Simulation in JavaScript ist die Vorlage. Die Firmware übernimmt sie Datei für Datei nach C&#43;&#43;. Host-Tests erzeugen Referenzwerte aus der Simulation und vergleichen Dauern, Pläne und Prüfsummen ganzer Bilder.</p>
+</div>
+<div class="paragraph">
+<p>Dass der Vergleich Punkt für Punkt gilt und nicht nur ungefähr, ist aus dem Code abgeleitet. Bestätigt ist nur die Reihenfolge.</p>
+</div>
+</div>
+<div class="sect3">
+<h4 id="_folgen">Folgen</h4>
+<div class="ulist">
+<ul>
+<li>
+<p>Figuren reifen im Browser, ohne dass jemand ein Gerät braucht.</p>
+</li>
+<li>
+<p>Jede Änderung an Ablauf oder Bild entsteht zweimal. Zwischen beiden Commits ist der Bildvergleich rot.</p>
+</li>
+<li>
+<p><a href="11_technical_risks.html#r-006">R-006</a>: Beide Seiten laufen auseinander, wenn die Portierung liegen bleibt.</p>
+</li>
+<li>
+<p>Stellwerte stehen doppelt (<a href="11_technical_risks.html#ts-3">TS-3</a>).</p>
+</li>
+</ul>
+</div>
+</div>
+</div>
+<div class="sect2">
+<h3 id="adr-002">ADR-002: Arduino-Kern über PlatformIO</h3>
+<table class="tableblock frame-all grid-all stretch">
+<colgroup>
+<col style="width: 20%;">
+<col style="width: 80%;">
+</colgroup>
+<tbody>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Status</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Accepted (inferred)</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Datum</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">27.12.2026</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Quelle</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>firmware/platformio.ini</code>, Commit <code>29a2695</code></p></td>
+</tr>
+</tbody>
+</table>
+<div class="sect3">
+<h4 id="_kontext_2">Kontext</h4>
+<div class="paragraph">
+<p>Die Firmware braucht Display, Sensoren, Bluetooth, WLAN, einen Webserver und dauerhafte Einstellungen, und das in vier Tagen. Der Hersteller liefert Beispiele für Arduino.</p>
+</div>
+</div>
+<div class="sect3">
+<h4 id="_bewertung_2">Bewertung</h4>
+<table class="tableblock frame-all grid-all stretch">
+<colgroup>
+<col style="width: 40%;">
+<col style="width: 20%;">
+<col style="width: 20%;">
+<col style="width: 20%;">
+</colgroup>
+<thead>
+<tr>
+<th class="tableblock halign-left valign-top">Kriterium</th>
+<th class="tableblock halign-left valign-top">A: Arduino-Kern über PlatformIO</th>
+<th class="tableblock halign-left valign-top">B: ESP-IDF pur (Referenz)</th>
+<th class="tableblock halign-left valign-top">C: Arduino-IDE</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Fertige Bausteine (<code>WebServer</code>, <code>DNSServer</code>, <code>Preferences</code>)</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">+1</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">0</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">+1</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Version der Plattform festgeschrieben</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">0</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">0</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">-1</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Zugriff auf Bluetooth- und SPI-Treiber des ESP-IDF</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">0</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">0</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">0</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Robustheit von DNS- und Webserver (QZ-3)</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">?</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">0</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">?</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Vorkenntnisse im Team</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">?</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">0</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">?</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><strong>Summe</strong></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><strong>+1 (2 offen)</strong></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><strong>0</strong></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><strong>0 (2 offen)</strong></p></td>
+</tr>
+</tbody>
+</table>
+</div>
+<div class="sect3">
+<h4 id="_entscheidung_2">Entscheidung</h4>
+<div class="paragraph">
+<p>Die Firmware nutzt den Arduino-Kern über PlatformIO mit fester Plattform <code>espressif32@7.1.3</code>. Wo Arduino zu wenig bietet, ruft sie das ESP-IDF direkt: SPI mit DMA für das Display, Bluedroid für Bluetooth.</p>
+</div>
+</div>
+<div class="sect3">
+<h4 id="_folgen_2">Folgen</h4>
+<div class="ulist">
+<ul>
+<li>
+<p>WLAN-Einrichtung und NVS kommen mit wenig eigenem Code aus.</p>
+</li>
+<li>
+<p><a href="11_technical_risks.html#r-010">R-010</a>: DNS- und Webserver aus dem Arduino-Kern prüfen Längen kaum.</p>
+</li>
+<li>
+<p><a href="11_technical_risks.html#r-008">R-008</a>: Eine Sicherheitsprüfung ruft eine interne Funktion des Bluetooth-Stacks. Ein Wechsel der Plattform kann sie brechen.</p>
+</li>
+</ul>
+</div>
+</div>
+</div>
+<div class="sect2">
+<h3 id="adr-003">ADR-003: Uhrlogik und Figuren rechnen mit ganzen Zahlen</h3>
+<table class="tableblock frame-all grid-all stretch">
+<colgroup>
+<col style="width: 20%;">
+<col style="width: 80%;">
+</colgroup>
+<tbody>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Status</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Accepted (inferred)</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Datum</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">27.12.2026</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Quelle</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>firmware/README.md</code>, <code>bahn.h</code>, <code>simulation/js/bahn.js</code>, Commit <code>adb49f4</code></p></td>
+</tr>
+</tbody>
+</table>
+<div class="sect3">
+<h4 id="_kontext_3">Kontext</h4>
+<div class="paragraph">
+<p>JavaScript rechnet mit <code>double</code>. Der ESP32-S3 rechnet <code>double</code> in Software, das kostet Zeit. Der Bildvergleich verlangt außerdem auf beiden Seiten dieselben Punkte (<a href="#adr-001">ADR-001: Simulation zuerst, dann punktgleich portieren</a>). Beide Gründe stehen als Kommentar im Code, eine Abwägung von Alternativen steht dort nicht.</p>
+</div>
+</div>
+<div class="sect3">
+<h4 id="_bewertung_3">Bewertung</h4>
+<table class="tableblock frame-all grid-all stretch">
+<colgroup>
+<col style="width: 40%;">
+<col style="width: 20%;">
+<col style="width: 20%;">
+<col style="width: 20%;">
+</colgroup>
+<thead>
+<tr>
+<th class="tableblock halign-left valign-top">Kriterium</th>
+<th class="tableblock halign-left valign-top">A: ganze Zahlen mit festem Nenner</th>
+<th class="tableblock halign-left valign-top">B: <code>float</code></th>
+<th class="tableblock halign-left valign-top">C: <code>double</code> (Referenz)</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Rechenzeit am Gerät (QZ-2)</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">+1</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">+1</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">0</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Gleiche Punkte in JavaScript und C&#43;&#43; (QZ-4)</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">+1</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">-1</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">0</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Formeln ohne Skalierung lesbar</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">-1</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">0</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">0</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><strong>Summe</strong></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><strong>+1</strong></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><strong>0</strong></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><strong>0</strong></p></td>
+</tr>
+</tbody>
+</table>
+</div>
+<div class="sect3">
+<h4 id="_entscheidung_3">Entscheidung</h4>
+<div class="paragraph">
+<p>Alles, was Simulation und Firmware gemeinsam haben, rechnet mit ganzen Zahlen und festem Nenner. Gleitkomma bleibt erlaubt, wo es kein Gegenstück im Browser gibt: Zeigerbewegung, Lagewahl, Touch-Abgleich.</p>
+</div>
+</div>
+<div class="sect3">
+<h4 id="_folgen_3">Folgen</h4>
+<div class="ulist">
+<ul>
+<li>
+<p>Simulation und Firmware treffen dieselben Punkte.</p>
+</li>
+<li>
+<p>Formeln tragen Faktoren wie 256 oder 1000. Wer sie ändert, muss Rundung und Überlauf bedenken; der Sanitizer in den Host-Tests meldet Überläufe.</p>
+</li>
+<li>
+<p><a href="11_technical_risks.html#r-006">R-006</a>: Rundet eine Seite anders, weichen Bilder ab.</p>
+</li>
+</ul>
+</div>
+</div>
+</div>
+<div class="sect2">
+<h3 id="adr-004">ADR-004: Eigener Zeichner aus Rechtecken statt LVGL</h3>
+<table class="tableblock frame-all grid-all stretch">
+<colgroup>
+<col style="width: 20%;">
+<col style="width: 80%;">
+</colgroup>
+<tbody>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Status</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Accepted (inferred)</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Datum</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">27.12.2026</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Quelle</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>anzeige.cpp</code> („Eigene, verkleinerte Fassung ohne LVGL“), <code>zeichner.h</code> („Nur gefüllte Rechtecke“), Commit <code>d6ca620</code></p></td>
+</tr>
+</tbody>
+</table>
+<div class="sect3">
+<h4 id="_kontext_4">Kontext</h4>
+<div class="paragraph">
+<p>Das Beispiel des Herstellers nutzt die Oberflächenbibliothek LVGL. Die Uhr besteht aber aus Pixelfiguren und Segmenten, und das Bild soll dem im Browser gleichen.</p>
+</div>
+</div>
+<div class="sect3">
+<h4 id="_bewertung_4">Bewertung</h4>
+<table class="tableblock frame-all grid-all stretch">
+<colgroup>
+<col style="width: 40%;">
+<col style="width: 20%;">
+<col style="width: 20%;">
+<col style="width: 20%;">
+</colgroup>
+<thead>
+<tr>
+<th class="tableblock halign-left valign-top">Kriterium</th>
+<th class="tableblock halign-left valign-top">A: eigener Zeichner aus Rechtecken</th>
+<th class="tableblock halign-left valign-top">B: LVGL (Referenz)</th>
+<th class="tableblock halign-left valign-top">C: Adafruit GFX</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Entspricht <code>fillRect</code> im Browser (QZ-4)</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">+1</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">0</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">0</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Läuft ohne Fremdcode in den Host-Tests</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">+1</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">0</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">0</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Fertige Bedienelemente (Tastatur, Listen)</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">-1</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">0</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">-1</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Rechenzeit je Bild (QZ-2)</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">?</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">0</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">?</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><strong>Summe</strong></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><strong>+1 (1 offen)</strong></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><strong>0</strong></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><strong>-1 (1 offen)</strong></p></td>
+</tr>
+</tbody>
+</table>
+</div>
+<div class="sect3">
+<h4 id="_entscheidung_4">Entscheidung</h4>
+<div class="paragraph">
+<p>Der Zeichner kennt nur gefüllte Rechtecke. Schrift, Figuren und schräge Segmente setzt er daraus zusammen. Der Displaytreiber folgt dem Beispiel des Herstellers, aber ohne LVGL.</p>
+</div>
+</div>
+<div class="sect3">
+<h4 id="_folgen_4">Folgen</h4>
+<div class="ulist">
+<ul>
+<li>
+<p>Der Bildvergleich braucht im Browser nur eine einzige Zeichenfunktion nachzubilden.</p>
+</li>
+<li>
+<p>Tastatur, Knöpfe und eine zweite Schrift mit Umlauten mussten selbst entstehen (<code>lib/einrichtung/</code>).</p>
+</li>
+<li>
+<p>Ein eigenes Risiko entsteht nicht: Der Aufwand ist geleistet und mit Tests belegt. Das nimmt das Projekt ausdrücklich hin.</p>
+</li>
+</ul>
+</div>
+</div>
+</div>
+<div class="sect2">
+<h3 id="adr-005">ADR-005: Der Himmel liegt fertig im PSRAM</h3>
+<table class="tableblock frame-all grid-all stretch">
+<colgroup>
+<col style="width: 20%;">
+<col style="width: 80%;">
+</colgroup>
+<tbody>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Status</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Accepted (inferred)</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Datum</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">28.12.2026</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Quelle</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Commit <code>9649f6e</code>, <code>himmel.h</code>, <code>anzeige.cpp</code> (<code>sendeBild</code>)</p></td>
+</tr>
+</tbody>
+</table>
+<div class="sect3">
+<h4 id="_kontext_5">Kontext</h4>
+<div class="paragraph">
+<p>Seit dem Tageslicht hat der Hintergrund einen Farbverlauf, Lichtbahnen, Sonne, Mond und Sterne. Er ändert sich nur einmal je Minute. Ihn für jedes Bild neu zu malen, kostet Zeit, die der Animation fehlt (<a href="01_introduction_and_goals.html#qz-2">QZ-2</a>).</p>
+</div>
+</div>
+<div class="sect3">
+<h4 id="_bewertung_5">Bewertung</h4>
+<table class="tableblock frame-all grid-all stretch">
+<colgroup>
+<col style="width: 40%;">
+<col style="width: 20%;">
+<col style="width: 20%;">
+<col style="width: 20%;">
+</colgroup>
+<thead>
+<tr>
+<th class="tableblock halign-left valign-top">Kriterium</th>
+<th class="tableblock halign-left valign-top">A: einmal je Minute in den PSRAM malen, beim Senden kopieren</th>
+<th class="tableblock halign-left valign-top">B: in jedem Bild neu malen (Referenz)</th>
+<th class="tableblock halign-left valign-top">C: wie A, aber im internen Speicher</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Bildrate (QZ-2)</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">+1</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">0</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">+1</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Interner Speicher bleibt frei für Funk und DMA</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">0</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">0</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">-1</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Einfacher Ablauf ohne Zwischenspeicher</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">-1</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">0</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">-1</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><strong>Summe</strong></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><strong>0</strong></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><strong>0</strong></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><strong>-1</strong></p></td>
+</tr>
+</tbody>
+</table>
+<div class="paragraph">
+<p>A und B liegen gleichauf, denn die Matrix gewichtet nicht. Den Ausschlag gibt die Bildrate, sie ist ein Qualitätsziel.</p>
+</div>
+</div>
+<div class="sect3">
+<h4 id="_entscheidung_5">Entscheidung</h4>
+<div class="paragraph">
+<p>Der Hintergrund wird nur neu gemalt, wenn sich Minute, Grauanteil oder Drehung ändern. Er liegt mit 215 KB im PSRAM. <code>sendeBild</code> kopiert ihn blockweise in das nächste Bild, während das jetzige noch hinausgeht.</p>
+</div>
+</div>
+<div class="sect3">
+<h4 id="_folgen_5">Folgen</h4>
+<div class="ulist">
+<ul>
+<li>
+<p>Am Gerät stieg die Bildrate von 40,9 bis 41,9 (0.7.0) auf 58 bis 60 Bilder je Sekunde (0.8.0). Wie viel davon auf den Zwischenspeicher und wie viel auf das Kopieren beim Senden entfällt, ist nicht getrennt gemessen.</p>
+</li>
+<li>
+<p>Funkelnde Sterne kommen in jedem Bild neu dazu, sonst wäre der Himmel starr.</p>
+</li>
+<li>
+<p><a href="11_technical_risks.html#r-011">R-011</a>: Ohne PSRAM zeigt das Gerät nichts.</p>
+</li>
+</ul>
+</div>
+</div>
+</div>
+<div class="sect2">
+<h3 id="adr-006">ADR-006: Ein Automat, zwei Figurensätze</h3>
+<table class="tableblock frame-all grid-all stretch">
+<colgroup>
+<col style="width: 20%;">
+<col style="width: 80%;">
+</colgroup>
+<tbody>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Status</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Accepted</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Datum</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">28.12.2026</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Quelle</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Vorgabe des Auftraggebers (Bauarbeiter am Boden mit Transporter, gleiche Ablaufsteuerung wie der Zauberer); <code>figurensatz.h</code>, <code>simulation/js/figurensatz.js</code>, Commits <code>93ebfa9</code>, <code>f1584bc</code>, <code>d64c3ab</code></p></td>
+</tr>
+</tbody>
+</table>
+<div class="sect3">
+<h4 id="_kontext_6">Kontext</h4>
+<div class="paragraph">
+<p>Neben dem Zauberer Magister Nibble gibt es den Bauarbeiter Polier Byte. Er fährt am Boden, und seine Kollegen kommen mit einem Transporter aus der Seite. Trotzdem soll er dieselbe Arbeit zur selben Zeit tun wie der Zauberer. Ein Wisch darf die Figur mitten im Umbau tauschen.</p>
+</div>
+</div>
+<div class="sect3">
+<h4 id="_bewertung_6">Bewertung</h4>
+<table class="tableblock frame-all grid-all stretch">
+<colgroup>
+<col style="width: 40%;">
+<col style="width: 20%;">
+<col style="width: 20%;">
+<col style="width: 20%;">
+</colgroup>
+<thead>
+<tr>
+<th class="tableblock halign-left valign-top">Kriterium</th>
+<th class="tableblock halign-left valign-top">A: ein Automat, Tabelle je Figur</th>
+<th class="tableblock halign-left valign-top">B: eigener Automat je Figur (Referenz)</th>
+<th class="tableblock halign-left valign-top">C: ein Automat, Figuren als Klassen</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Wechsel in jeder Phase ohne Bruch (QZ-1)</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">+1</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">0</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">+1</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Nur ein Ablauf zu prüfen</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">+1</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">0</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">+1</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Freiheit der zweiten Figur</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">-1</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">0</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">-1</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">In JavaScript und C&#43;&#43; gleich aufgebaut (QZ-4)</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">+1</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">0</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">?</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><strong>Summe</strong></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><strong>+2</strong></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><strong>0</strong></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><strong>+1 (1 offen)</strong></p></td>
+</tr>
+</tbody>
+</table>
+</div>
+<div class="sect3">
+<h4 id="_entscheidung_6">Entscheidung</h4>
+<div class="paragraph">
+<p>Der Automat kennt die Figur nicht. Eine Tabelle mit Funktionszeigern sammelt je Figur, was anders aussieht. Fahrten am Boden leitet <code>wagen.cpp</code> aus dem Zeitplan des Automaten ab, in jedem Takt und auch dann, wenn der Zauberer im Bild ist.</p>
+</div>
+</div>
+<div class="sect3">
+<h4 id="_folgen_6">Folgen</h4>
+<div class="ulist">
+<ul>
+<li>
+<p>Bahnen, Dauern und Prüfungen gelten für beide Figuren.</p>
+</li>
+<li>
+<p>Der Bauarbeiter muss in Umriss und Zeitplan des Zauberers passen. Dafür gibt es eigene Tests (<code>bau.test.js</code>, <code>wagen.test.js</code>).</p>
+</li>
+<li>
+<p><a href="11_technical_risks.html#r-016">R-016</a>: Jede neue Wirkung muss für beide Figuren gemalt, portiert und gemessen werden.</p>
+</li>
+</ul>
+</div>
+</div>
+</div>
+<div class="sect2">
+<h3 id="adr-007">ADR-007: Der Pointer ist eine Bluetooth-Maus mit Code-Kopplung</h3>
+<table class="tableblock frame-all grid-all stretch">
+<colgroup>
+<col style="width: 20%;">
+<col style="width: 80%;">
+</colgroup>
+<tbody>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Status</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Accepted (inferred)</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Datum</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">27.12.2026</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Quelle</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Commit <code>58b1a97</code>, <code>funk.cpp</code>, <code>kopplung.h</code>, <code>firmware/README.md</code> („Sicherheit des Pointers“)</p></td>
+</tr>
+</tbody>
+</table>
+<div class="sect3">
+<h4 id="_kontext_7">Kontext</h4>
+<div class="paragraph">
+<p>Der Vortragende bewegt sich frei und will an fremden Rechnern nichts installieren. Eine Maus kennt jedes Betriebssystem. Im Saal sitzen aber Fremde in Funkreichweite (<a href="01_introduction_and_goals.html#qz-3">QZ-3</a>). Das Gerät hat ein Display, kann also einen Code zeigen.</p>
+</div>
+</div>
+<div class="sect3">
+<h4 id="_bewertung_7">Bewertung</h4>
+<table class="tableblock frame-all grid-all stretch">
+<colgroup>
+<col style="width: 40%;">
+<col style="width: 20%;">
+<col style="width: 20%;">
+<col style="width: 20%;">
+</colgroup>
+<thead>
+<tr>
+<th class="tableblock halign-left valign-top">Kriterium</th>
+<th class="tableblock halign-left valign-top">A: Bluetooth-Maus, Kopplung mit Code</th>
+<th class="tableblock halign-left valign-top">B: Bluetooth-Maus, Kopplung ohne Code (Referenz)</th>
+<th class="tableblock halign-left valign-top">C: eigener Funk mit USB-Stick am Rechner</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Fremde können sich nicht koppeln (QZ-3)</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">+1</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">0</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">?</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Kein Mittelsmann bei der Kopplung (QZ-3)</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">+1</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">0</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">?</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Rechner braucht kein Zusatzteil</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">0</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">0</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">-1</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Wenig Handgriffe beim ersten Verbinden</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">-1</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">0</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">+1</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><strong>Summe</strong></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><strong>+1</strong></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><strong>0</strong></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><strong>0 (2 offen)</strong></p></td>
+</tr>
+</tbody>
+</table>
+</div>
+<div class="sect3">
+<h4 id="_entscheidung_7">Entscheidung</h4>
+<div class="paragraph">
+<p>Der Pointer meldet sich als HID-Gerät mit Maus und Tastatur. Er koppelt nur mit LE Secure Connections, Bonding und einem sechsstelligen Code auf dem Display. Eingaben sendet er erst über eine geprüfte Verbindung. Bluetooth läuft nur im Pointer.</p>
+</div>
+</div>
+<div class="sect3">
+<h4 id="_folgen_7">Folgen</h4>
+<div class="ulist">
+<ul>
+<li>
+<p>Kein Treiber, keine App. Beim ersten Mal tippt der Nutzer sechs Ziffern ein.</p>
+</li>
+<li>
+<p><a href="11_technical_risks.html#r-008">R-008</a>: Die Prüfung nutzt eine interne Funktion des Bluetooth-Stacks.</p>
+</li>
+<li>
+<p><a href="11_technical_risks.html#r-014">R-014</a>: Die Bluetooth-Adresse ist fest, das Gerät also wiedererkennbar.</p>
+</li>
+<li>
+<p>Funkstörung verhindert dieser Weg nicht. Das nimmt das Projekt ausdrücklich hin (<a href="08_concepts.html#t-003">T-003</a>).</p>
+</li>
+</ul>
+</div>
+</div>
+</div>
+<div class="sect2">
+<h3 id="adr-008">ADR-008: WLAN-Einrichtung am Display und über eine Handyseite</h3>
+<table class="tableblock frame-all grid-all stretch">
+<colgroup>
+<col style="width: 20%;">
+<col style="width: 80%;">
+</colgroup>
+<tbody>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Status</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Accepted (inferred)</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Datum</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">27.12.2026</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Quelle</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Commit <code>f1fe869</code>, <code>ablauf.h</code>, <code>portal.cpp</code>, <code>seite.cpp</code></p></td>
+</tr>
+</tbody>
+</table>
+<div class="sect3">
+<h4 id="_kontext_8">Kontext</h4>
+<div class="paragraph">
+<p>Die Uhr holt die Zeit über WLAN und braucht dafür Netzname und Passwort. Unterwegs wechseln die Netze, einen Rechner mit Konsole hat dort nicht jeder. Das Display ist 172 Punkte hoch, lange Passwörter tippt man darauf mühsam.</p>
+</div>
+</div>
+<div class="sect3">
+<h4 id="_bewertung_8">Bewertung</h4>
+<table class="tableblock frame-all grid-all stretch">
+<colgroup>
+<col style="width: 40%;">
+<col style="width: 20%;">
+<col style="width: 20%;">
+<col style="width: 20%;">
+</colgroup>
+<thead>
+<tr>
+<th class="tableblock halign-left valign-top">Kriterium</th>
+<th class="tableblock halign-left valign-top">A: Handyseite und Bildschirmtastatur</th>
+<th class="tableblock halign-left valign-top">B: nur Bildschirmtastatur (Referenz)</th>
+<th class="tableblock halign-left valign-top">C: Zugang über Konsole oder Quelltext</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Lange Passwörter bequem eingeben</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">+1</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">0</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">+1</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Geht ohne zweites Gerät</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">0</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">0</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">-1</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Geht ohne Fachwissen</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">0</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">0</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">-1</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Zweiter Weg, falls einer versagt</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">+1</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">0</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">0</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Kleine Angriffsfläche (QZ-3)</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">-1</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">0</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">0</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><strong>Summe</strong></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><strong>+1</strong></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><strong>0</strong></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><strong>-1</strong></p></td>
+</tr>
+</tbody>
+</table>
+</div>
+<div class="sect3">
+<h4 id="_entscheidung_8">Entscheidung</h4>
+<div class="paragraph">
+<p>Beide Wege stehen im selben Menü. Für die Handyseite öffnet das Gerät einen eigenen Zugangspunkt mit WPA2, Zufallspasswort und QR-Code. Die Seite kommt ohne JavaScript aus. Gespeichert wird ein Netz, wenn es die Uhrzeit geliefert hat, oder auf ausdrücklichen Wunsch.</p>
+</div>
+</div>
+<div class="sect3">
+<h4 id="_folgen_8">Folgen</h4>
+<div class="ulist">
+<ul>
+<li>
+<p>Wer kein Handy hat oder dessen Browser streikt, tippt am Display.</p>
+</li>
+<li>
+<p>Ein Zugangspunkt mit Webserver ist neue Angriffsfläche. Dagegen stehen <a href="08_concepts.html#m-06">M-06</a> bis <a href="08_concepts.html#m-08">M-08</a>.</p>
+</li>
+<li>
+<p><a href="11_technical_risks.html#r-002">R-002</a>: Am Gerät hat die Einrichtung noch niemand geprüft.</p>
+</li>
+<li>
+<p><a href="11_technical_risks.html#r-007">R-007</a>: Passwörter liegen unverschlüsselt im Flash.</p>
+</li>
+<li>
+<p><a href="11_technical_risks.html#r-010">R-010</a>: Die mitgelieferten Server prüfen Längen kaum.</p>
+</li>
+</ul>
+</div>
+</div>
+</div>
+<div class="sect2">
+<h3 id="adr-009">ADR-009: Das Bild der Uhr folgt der Schwerkraft, das des Pointers nicht</h3>
+<table class="tableblock frame-all grid-all stretch">
+<colgroup>
+<col style="width: 20%;">
+<col style="width: 80%;">
+</colgroup>
+<tbody>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Status</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Accepted</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Datum</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">28.12.2026</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Quelle</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Vorgaben des Auftraggebers (Bild dreht sich nach der Lage; im Pointer keine automatische Drehung); Commit <code>64f13e6</code>, <code>lagewahl.cpp</code></p></td>
+</tr>
+</tbody>
+</table>
+<div class="sect3">
+<h4 id="_kontext_9">Kontext</h4>
+<div class="paragraph">
+<p>Das Gerät steht mal auf der einen, mal auf der anderen langen Kante, je nach Kabel und Platz. Die Uhrzeit soll dann nicht auf dem Kopf stehen (<a href="01_introduction_and_goals.html#qz-1">QZ-1</a>). In der Hand bewegt es sich dagegen ständig, ein springendes Bild würde stören.</p>
+</div>
+</div>
+<div class="sect3">
+<h4 id="_bewertung_9">Bewertung</h4>
+<table class="tableblock frame-all grid-all stretch">
+<colgroup>
+<col style="width: 40%;">
+<col style="width: 20%;">
+<col style="width: 20%;">
+<col style="width: 20%;">
+</colgroup>
+<thead>
+<tr>
+<th class="tableblock halign-left valign-top">Kriterium</th>
+<th class="tableblock halign-left valign-top">A: Uhr automatisch, Pointer von Hand</th>
+<th class="tableblock halign-left valign-top">B: immer von Hand (Referenz)</th>
+<th class="tableblock halign-left valign-top">C: immer automatisch</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Uhrzeit ohne Handgriff richtig herum (QZ-1)</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">+1</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">0</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">+1</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Entspricht beiden Vorgaben des Auftraggebers</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">+1</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">0</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">-1</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Ruhiges Bild beim Zeigen</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">0</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">0</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">-1</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Einfacher Code</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">-1</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">0</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">-1</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Strombedarf des Sensors</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">?</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">0</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">?</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><strong>Summe</strong></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><strong>+1 (1 offen)</strong></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><strong>0</strong></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><strong>-2 (1 offen)</strong></p></td>
+</tr>
+</tbody>
+</table>
+</div>
+<div class="sect3">
+<h4 id="_entscheidung_9">Entscheidung</h4>
+<div class="paragraph">
+<p>In der Uhr bestimmt der Beschleunigungssensor, welche lange Kante unten liegt. Das Bild dreht sich erst, wenn das Gerät eine halbe Sekunde ruhig und deutlich auf der anderen Kante steht. Flach, hochkant und in Bewegung bleibt es, wie es war. Den Pointer dreht nur der Befehl <code>R</code>.</p>
+</div>
+</div>
+<div class="sect3">
+<h4 id="_folgen_9">Folgen</h4>
+<div class="ulist">
+<ul>
+<li>
+<p>Die Drehung gilt auch für Touch und Wischen, sonst kehrte sich deren Richtung um.</p>
+</li>
+<li>
+<p>Eine Drehung während eines Tippers bricht ihn ab.</p>
+</li>
+<li>
+<p><code>AUTO</code>, <code>KANTE</code> und <code>LAGE</code> helfen, wenn die Erkennung nicht passt. Ein eigenes Risiko führt das Projekt dafür nicht, das nimmt es ausdrücklich hin.</p>
+</li>
+</ul>
+</div>
+</div>
+</div>
+<div class="sect2">
+<h3 id="adr-010">ADR-010: Der Tausch wird in kleinen Schritten vorausgeplant</h3>
+<table class="tableblock frame-all grid-all stretch">
+<colgroup>
+<col style="width: 20%;">
+<col style="width: 80%;">
+</colgroup>
+<tbody>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Status</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Accepted (inferred)</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Datum</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">28.12.2026</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Quelle</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Commit <code>feb66e5</code>, <code>tausch.h</code>, <code>dunkeln.cpp</code> (<code>pflegeDunkeln</code>)</p></td>
+</tr>
+</tbody>
+</table>
+<div class="sect3">
+<h4 id="_kontext_10">Kontext</h4>
+<div class="paragraph">
+<p>Schwache Segmente tauscht die Figur nach dem Umbau. Der Flugplan dafür sucht Startzeiten, bei denen sich nichts berührt. In Firmware 0.10.0 lief diese Suche in einem einzigen Bild, das 78 ms dauerte. Bei 58 Bildern je Sekunde sind es sonst rund 17 ms (<a href="01_introduction_and_goals.html#qz-2">QZ-2</a>).</p>
+</div>
+</div>
+<div class="sect3">
+<h4 id="_bewertung_10">Bewertung</h4>
+<table class="tableblock frame-all grid-all stretch">
+<colgroup>
+<col style="width: 40%;">
+<col style="width: 20%;">
+<col style="width: 20%;">
+<col style="width: 20%;">
+</colgroup>
+<thead>
+<tr>
+<th class="tableblock halign-left valign-top">Kriterium</th>
+<th class="tableblock halign-left valign-top">A: Schritte in der Bildschleife</th>
+<th class="tableblock halign-left valign-top">B: ganzer Plan in einem Bild (Referenz)</th>
+<th class="tableblock halign-left valign-top">C: ganzer Plan in eigenem Task</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Längstes Bild (QZ-2)</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">+1</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">0</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">+1</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Keine geteilten Daten zwischen Tasks</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">0</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">0</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">-1</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Einfacher Code</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">-1</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">0</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">-1</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><strong>Summe</strong></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><strong>0</strong></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><strong>0</strong></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><strong>-1</strong></p></td>
+</tr>
+</tbody>
+</table>
+<div class="paragraph">
+<p>A und B liegen gleichauf, denn die Matrix gewichtet nicht. Den Ausschlag gibt das längste Bild, es ist ein Qualitätsziel. Die +1 dort war bei der Entscheidung erwartet; die Messung mit 0.12.0 bestätigt sie.</p>
+</div>
+</div>
+<div class="sect3">
+<h4 id="_entscheidung_10">Entscheidung</h4>
+<div class="paragraph">
+<p>Während Heimflug und Putzen rechnet die Bildschleife am nächsten Tausch, je Bild etwa 2 ms. Der Automat nimmt den fertigen Plan, wenn er zu den Eingaben passt. Sonst rechnet er ihn wie bisher am Stück.</p>
+</div>
+</div>
+<div class="sect3">
+<h4 id="_folgen_10">Folgen</h4>
+<div class="ulist">
+<ul>
+<li>
+<p>Am Ablauf ändert sich nichts. <code>testVorausplanen</code> vergleicht jeden Plan mit einem frisch gerechneten.</p>
+</li>
+<li>
+<p>Der Befehl <code>DUNKEL</code> nennt, wie oft kein Plan bereitlag.</p>
+</li>
+<li>
+<p><a href="11_technical_risks.html#r-001">R-001</a>: Mit 0.12.0 dauerte das längste Bild in der Uhr 32 ms (29.12.2026), die Spitze von 78 ms ist weg. Den Plan für den Umbau selbst rechnet die Firmware weiter in einem Stück.</p>
+</li>
+</ul>
+</div>
+</div>
+</div>
+<div class="sect2">
+<h3 id="adr-011">ADR-011: Kontext und Bausteine mit Bausteinsicht modellieren</h3>
+<table class="tableblock frame-all grid-all stretch">
+<colgroup>
+<col style="width: 20%;">
+<col style="width: 80%;">
+</colgroup>
+<tbody>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Status</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Accepted</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Datum</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">28.12.2026</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Quelle</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Vorgabe des Auftraggebers; <code>src/docs/arc42/architecture.jsonc</code>; <a href="https://github.com/docToolchain/Bausteinsicht">Bausteinsicht</a>, Version 1.1.0</p></td>
+</tr>
+</tbody>
+</table>
+<div class="sect3">
+<h4 id="_kontext_11">Kontext</h4>
+<div class="paragraph">
+<p>Kontext und Bausteinsicht zeigen dasselbe System auf drei Ebenen. Einzeln gepflegte Diagramme widersprechen sich früher oder später. Die Dokumentationsregeln des Auftraggebers verlangen eigentlich C4-Diagramme in PlantUML, diese Entscheidung weicht bewusst davon ab.</p>
+</div>
+<div class="paragraph">
+<p>Bausteinsicht hält das Modell in einer JSONC-Datei, erzeugt daraus draw.io-Diagramme und gleicht beide in beide Richtungen ab.</p>
+</div>
+</div>
+<div class="sect3">
+<h4 id="_bewertung_11">Bewertung</h4>
+<table class="tableblock frame-all grid-all stretch">
+<colgroup>
+<col style="width: 40%;">
+<col style="width: 20%;">
+<col style="width: 20%;">
+<col style="width: 20%;">
+</colgroup>
+<thead>
+<tr>
+<th class="tableblock halign-left valign-top">Kriterium</th>
+<th class="tableblock halign-left valign-top">A: Bausteinsicht</th>
+<th class="tableblock halign-left valign-top">B: C4-PlantUML (Referenz)</th>
+<th class="tableblock halign-left valign-top">C: Structurizr</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Ein Modell für alle Ebenen</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">+1</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">0</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">+1</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Anordnung von Hand, bleibt beim Abgleich erhalten</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">+1</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">0</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">?</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Auftraggeber kann das Werkzeug mitgestalten</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">+1</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">0</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">0</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Bild entsteht beim Bauen der Dokumentation</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">-1</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">0</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">-1</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Lesbar ohne Nacharbeit</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">-1</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">0</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">?</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><strong>Summe</strong></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><strong>+1</strong></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><strong>0</strong></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><strong>0 (2 offen)</strong></p></td>
+</tr>
+</tbody>
+</table>
+</div>
+<div class="sect3">
+<h4 id="_entscheidung_11">Entscheidung</h4>
+<div class="paragraph">
+<p>Kapitel 3 und 5 kommen aus einem Modell, <code>architecture.jsonc</code>. Die Anordnung steht in <code>architecture.drawio</code>, die Bilder liegen als SVG unter <code>src/docs/images/</code>. Abläufe, Verteilung und Qualitätsbaum bleiben PlantUML, denn dort geht es nicht um Bausteine.</p>
+</div>
+</div>
+<div class="sect3">
+<h4 id="_folgen_11">Folgen</h4>
+<div class="ulist">
+<ul>
+<li>
+<p>Nachbarsysteme heißen in Kontext und Ebene 1 zwangsläufig gleich.</p>
+</li>
+<li>
+<p>Nach jeder Änderung am Modell sind Abgleich und Export nötig, siehe <a href="07_deployment_view.html#bauen">Bauen und aufspielen</a>.</p>
+</li>
+<li>
+<p>Die automatische Anordnung legte Linien quer durch Kästen. Die Kästen sind deshalb von Hand gesetzt. <code>sync --relayout</code> würde das verwerfen.</p>
+</li>
+<li>
+<p><a href="11_technical_risks.html#r-017">R-017</a>: Bild und Modell laufen auseinander, wenn jemand den Export vergisst.</p>
+</li>
+</ul>
+</div>
+</div>
+</div>
+</div>
+</div>
+        </p>
+
+        <!-- Rückmeldung abgeschaltet: Ohne öffentliches Repository führten die Links des Themes ins Leere. -->
+
+
+        <br>
+
+        <!--div class="text-muted mt-5 pt-3 border-top">Last modified July 3, 2019: <a
+                href="https://github.com/google/docsy-example/commit/d6aa89c8b24089d7e6741030864eff209465e896">Added
+            links to user guide repo (d6aa89c)</a>
+        </div-->
+    </div>
+
+
+			</main>
+
+		</div>
+	</div>
+
+
+	
+    <footer class="bg-dark py-5 row d-print-none">
+        <div class="container-fluid mx-sm-5">
+            <div class="row">
+                <div class="col-6 col-sm-4 text-xs-center order-sm-2">
+
+
+                    <ul class="list-inline mb-0">
+                        
+                        
+                        
+                    </ul>
+
+
+                </div>
+                <div class="col-6 col-sm-4 text-right text-xs-center order-sm-3">
+
+
+                    <ul class="list-inline mb-0">
+
+                        
+
+                        
+
+
+                    </ul>
+
+
+                </div>
+                <div class="col-12 col-sm-4 text-center py-2 order-sm-2">
+
+                        [<small class="text-white">Gebaut mit <a href="https://doctoolchain.org">docToolchain</a> und <a href="https://asciidoctor.org">Asciidoctor</a>, Vorlage: <a href="https://arc42.org">arc42</a></small>]
+
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <script src="../../js/popper.min.js"></script>
+    <script src="../../js/bootstrap.min.js"></script>
+
+
+    <script src="../../js/main.min.b5fc1b29d2465835844254bd4d804738eaf24c0cec53009b4c6899989be55a47.js"></script>
+    <script src="../../js/blocks.js" ></script>
+    <script src="../../js/prettify.js"></script>
+    <script src="../../js/copy-n-paste.js"></script>
+    <script src="../../js/submenucollapse.js"></script>
+
+    <!-- docToolchain v4 — colour-scheme toggle -->
+    <script>
+        function dtcToggleTheme() {
+            var root = document.documentElement;
+            var next = root.getAttribute('data-theme') === 'dark' ? 'light' : 'dark';
+            root.setAttribute('data-theme', next);
+            try { localStorage.setItem('dtc-theme', next); } catch (e) {}
+            document.querySelectorAll('.dtc-theme-toggle').forEach(function (b) {
+                b.textContent = next === 'dark' ? '☀️' : '🌙';
+            });
+        }
+        // sync icon with the theme applied in <head>
+        document.addEventListener('DOMContentLoaded', function () {
+            var dark = document.documentElement.getAttribute('data-theme') === 'dark';
+            document.querySelectorAll('.dtc-theme-toggle').forEach(function (b) {
+                b.textContent = dark ? '☀️' : '🌙';
+            });
+        });
+    </script>
+
+
+</body>
+</html>

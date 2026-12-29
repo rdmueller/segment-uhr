@@ -1,0 +1,1264 @@
+<!doctype html>
+<html lang="de">
+<head>
+    
+    <!-- sourceuri: spec/chapters/04_regeln_uhr.html -->
+    <meta content="text/html; charset=UTF-8" http-equiv="Content-Type">
+    <!-- Zwei Stylesheets des Themes laden Schriften von cdnjs und jsdelivr nach. Diese Regel verhindert das: nichts von fremden Servern. -->
+    <meta http-equiv="Content-Security-Policy" content="default-src 'self' file: data: 'unsafe-inline'">
+
+    <meta content="width=device-width, initial-scale=1, shrink-to-fit=no" name="viewport">
+    <meta content="jbake" name="generator">
+    <meta content="INDEX, FOLLOW" name="ROBOTS">
+
+    <title>Regeln: Uhr und Wecker</title>
+    <meta content="Regeln: Uhr und Wecker" property="og:title">
+    <meta content="Eine Uhr, die eine kleine Figur jede Minute umbaut, und ein Bluetooth-Pointer für Vorträge. Simulation, Firmware und Architektur." property="og:description">
+    <meta content="website" property="og:type">
+    <meta content="Segment-Uhr und Pointer" property="og:site_name">
+    <meta content="Segment-Uhr und Pointer" itemprop="name">
+    <meta content="Eine Uhr, die eine kleine Figur jede Minute umbaut, und ein Bluetooth-Pointer für Vorträge. Simulation, Firmware und Architektur." itemprop="description">
+    <meta content="summary" name="twitter:card">
+    <meta content="Regeln: Uhr und Wecker" name="twitter:title">
+    <meta content="Eine Uhr, die eine kleine Figur jede Minute umbaut, und ein Bluetooth-Pointer für Vorträge. Simulation, Firmware und Architektur." name="twitter:description">
+
+    <link as="style"
+        href="../../css/main.min.881fe5f7b53609f55ebfb496c7097c3b30b2e8ceb20a54bc6a48350ded67224f.css"
+        rel="preload">
+    <link href="../../css/main.min.881fe5f7b53609f55ebfb496c7097c3b30b2e8ceb20a54bc6a48350ded67224f.css"
+        integrity=""
+        rel="stylesheet">
+    <link href="../../css/asciidoctor.css" rel="stylesheet">
+    <link href="../../css/prettify.css" rel="stylesheet">
+    <link href="../../css/theme-v4.css" rel="stylesheet">
+
+    <meta content="Eine Uhr, die eine kleine Figur jede Minute umbaut, und ein Bluetooth-Pointer für Vorträge. Simulation, Firmware und Architektur." name="description">
+
+    <!-- favicon generated with https://www.favicon-generator.org/ -->
+    <link rel="shortcut icon" href="../../favicon.ico">
+    <link rel="apple-touch-icon" sizes="57x57" href="../../apple-icon-57x57.png">
+    <link rel="apple-touch-icon" sizes="60x60" href="../../apple-icon-60x60.png">
+    <link rel="apple-touch-icon" sizes="72x72" href="../../apple-icon-72x72.png">
+    <link rel="apple-touch-icon" sizes="76x76" href="../../apple-icon-76x76.png">
+    <link rel="apple-touch-icon" sizes="114x114" href="../../apple-icon-114x114.png">
+    <link rel="apple-touch-icon" sizes="120x120" href="../../apple-icon-120x120.png">
+    <link rel="apple-touch-icon" sizes="144x144" href="../../apple-icon-144x144.png">
+    <link rel="apple-touch-icon" sizes="152x152" href="../../apple-icon-152x152.png">
+    <link rel="apple-touch-icon" sizes="180x180" href="../../apple-icon-180x180.png">
+    <link rel="icon" type="image/png" sizes="192x192" href="../../android-icon-192x192.png">
+    <link rel="icon" type="image/png" sizes="32x32" href="../../favicon-32x32.png">
+    <link rel="icon" type="image/png" sizes="96x96" href="../../favicon-96x96.png">
+    <link rel="icon" type="image/png" sizes="16x16" href="../../favicon-16x16.png">
+    <link rel="manifest" href="../../manifest.json">
+    <meta name="msapplication-TileColor" content="#ffffff">
+    <meta name="msapplication-TileImage" content="../../ms-icon-144x144.png">
+    <meta name="theme-color" content="#ffffff">
+
+    <script src="../../js/jquery-3.5.1.min.js"></script>
+    <style>
+    div.bg-light {
+        background-color: rgba(127, 180, 224, 0.3) !important;
+    }
+
+    /* for blog posts */
+    span.blogtag {
+        border-radius: 10px;
+        background-color: #30638E;
+        color: white;
+        padding: 5px 10px;
+    }
+
+    span.blogblogtag a {
+        color: white;
+        padding: 0
+    }
+
+    span.blogtag span {
+        margin-left: 10px;
+        border-radius: 10px;
+        background-color: white;
+        color: #30638E;
+    }
+
+    div.td-toc {
+        height: calc(100vh - 5rem) !important;
+    }
+
+    div#toctitle {
+        display: none
+    }
+
+    #td-section-nav {
+        max-height: calc(100vh - 4rem);
+        font-size: smaller;
+        line-height: 1.1;
+    }
+
+    .td-page-meta {
+        font-size: smaller;
+        line-height: 1.1;
+    }
+
+    #td-section-nav ul.td-sidebar-nav__section {
+        padding-left: 0;
+    }
+
+    span.navbar-logo {
+        padding-right: 1.5em;
+    }
+
+    .match {
+        font-size: smaller;
+    }
+
+    .admonitionblock td.icon .fa:before {
+        font-size: xxx-large;
+    }
+    </style>
+
+    <style>
+    div.openblock.primary div.content, div.openblock.secondary div.content {
+        border: 1px solid #7a2518;
+        padding: 5px;
+    }
+
+    div.openblock.primary div.content div.content, div.openblock.secondary div.content div.content {
+        border: 0 solid #7a2518;
+        padding: 0;
+    }
+
+    .hidden {
+        display: none;
+    }
+
+    .switch {
+        border-width: 1px 1px 0 1px;
+        border-style: solid;
+        border-color: #7a2518;
+        display: inline-block;
+    }
+
+    .switch--item {
+        padding: 2px 10px;
+        background-color: #ffffff;
+        color: #7a2518;
+        display: inline-block;
+        cursor: pointer;
+    }
+
+    .switch--item:not(:first-child) {
+        border-width: 0 0 0 1px;
+        border-style: solid;
+        border-color: #7a2518;
+    }
+
+    .switch--item.selected {
+        background-color: #7a2519;
+        color: #ffffff;
+    }
+    </style>
+
+    <!-- copy-n-paste.js -->
+    <style>
+        div.listingblock {
+            position: relative;
+        }
+        div.listingblock > span.icon {
+            position: absolute;
+            top: 2px;
+            right: 6px;
+            visibility: hidden;
+            z-index: 2;
+            cursor: pointer;
+        }
+        div.listingblock:hover > span.icon {
+            visibility: visible;
+        }
+        div.listingblock div.content pre {
+            margin: 0;
+        }
+    </style>
+    <style>
+        .td-sidebar-nav__section {
+            padding-left: 9px;
+        }
+        details {
+            margin-left: 10px;
+        }
+        summary {
+            cursor: pointer;
+            padding-left: 10px; /* Erhöhter linker Padding für den Pfeil */
+            list-style: none;
+            position: relative; /* Für absolute Positionierung des Pfeils */
+        }
+        summary::before {
+            content: '>';
+            position: absolute;
+            left: 10px; /* Position des Pfeils */
+            top: 50%;
+            transform: translateY(-50%) translateX(-120%);
+            transition: transform 0.3s;
+        }
+        details[open] > summary::before {
+            transform: translateY(-50%) translateX(-120%) rotate(90deg);
+        }
+    </style>
+
+    <!-- docToolchain v4 theme overlay — self-hosted fonts (no Google CDN) -->
+    <link href="../../css/fonts.css" rel="stylesheet">
+    <link href="../../css/doctoolchain-v4.css" rel="stylesheet">
+
+    <style>.td-navbar .td-search-input::placeholder { color: var(--dtc-muted) !important; opacity: 1; }</style>
+
+    <!-- brand customization from docToolchainConfig.groovy (microsite.color* / microsite.font*) -->
+    <!-- dtc:theme-config:start -->
+    
+    
+    <!-- dtc:theme-config:end -->
+    <script>
+        // apply persisted colour scheme before first paint (no flash)
+        (function () {
+            try {
+                var t = localStorage.getItem('dtc-theme');
+                if (!t) {
+                    t = window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
+                }
+                document.documentElement.setAttribute('data-theme', t);
+            } catch (e) {}
+        })();
+    </script>
+</head>
+
+<body onload="prettyPrint()" class="td-section">
+<header>
+	
+<nav class="js-navbar-scroll navbar navbar-expand navbar-dark flex-column flex-md-row td-navbar">
+    <a class="navbar-brand" href="../../index.html">
+        <span class="navbar-logo"><img src="../../images/doctoolchain-logo-blue.png" alt="Segment-Uhr und Pointer" width="32px" /></span><span
+            class="font-weight-bold">Segment-Uhr und Pointer</span>
+    </a>
+    <div class="td-navbar-nav-scroll ml-md-auto" id="main_navbar">
+        <ul class="navbar-nav mt-2 mt-lg-0">
+    <li class="nav-item mr-4 mb-2 mb-lg-0"><!--img src="../../images/status.png" alt="status" width="16" height="16" onerror="this.style.display='none'"--></li>
+
+            <li class="nav-item mr-4 mb-2 mb-lg-0">
+                <a class="nav-link " href="../../handbuch/handbuch.html"><span>Handbuch</span></a>
+            </li>
+
+            <li class="nav-item mr-4 mb-2 mb-lg-0">
+                <a class="nav-link active" href="../../spec/chapters/01_ueberblick.html"><span>Spezifikation</span></a>
+            </li>
+
+            <li class="nav-item mr-4 mb-2 mb-lg-0">
+                <a class="nav-link " href="../../arc42/chapters/01_introduction_and_goals.html"><span>Architektur (arc42)</span></a>
+            </li>
+
+        </ul>
+    </div>
+    <div class="navbar-nav d-none d-lg-block" >
+    
+        <form action="../../search.html">
+        <input aria-label="Search this site…" autocomplete="off" class="form-control td-search-input"
+               placeholder=" Search this site…" type="search" name="q">
+        </form>
+    
+    </div>
+    <button type="button" class="dtc-theme-toggle" aria-label="Toggle colour scheme" onclick="dtcToggleTheme()">🌙</button>
+</nav>
+
+</header>
+<div class="container-fluid td-outer">
+	<div class="td-main">
+		<div class="row flex-xl-nowrap">
+			<div class="col-12 col-md-3 col-xl-2 td-sidebar d-print-none">
+				<div class="td-sidebar__inner" id="td-sidebar-menu" >
+					
+     
+        <form class="td-sidebar__search d-flex align-items-center d-lg-none" action="../../search.html">
+
+            <input aria-label="Search this site…" name="q" autocomplete="off" class="form-control td-search-input"
+                   placeholder=" Search this site…" type="search">
+
+
+            <button aria-controls="td-docs-nav" aria-expanded="false"
+                    aria-label="Toggle section navigation" class="btn btn-link td-sidebar__toggle d-md-none p-0 ml-3 fas fa-bars" data-target="#td-section-nav"
+                    data-toggle="collapse" type="button">
+            </button>
+        </form>
+    
+
+
+        <nav aria-label="Submenu" class="collapse td-sidebar-nav" id="td-section-nav" >
+
+            <ul class="td-sidebar-nav__section">
+                <li class="td-sidebar-nav__section-title">
+                    <span class="align-left pl-0 pr-2 pt-2 active td-sidebar-link td-sidebar-link__section">Spezifikation</span>
+                </li>
+                <li>
+                  <ul>
+                      <li class="collapse show" id="docs">
+                          
+                        <ul class="td-sidebar-nav__section ul-0">
+                            <li class="td-sidebar-nav__section-title td-sidebar-nav__section without-child">
+                                <a class="align-left pl-0 pr-2 pt-2 td-sidebar-link td-sidebar-link__section "
+                                   href="../../spec/chapters/01_ueberblick.html" title="Überblick"><span class="arc42-num">01</span> Überblick</a>
+                                
+                            </li>
+                            <li class="td-sidebar-nav__section-title td-sidebar-nav__section without-child">
+                                <a class="align-left pl-0 pr-2 pt-2 td-sidebar-link td-sidebar-link__section "
+                                   href="../../spec/chapters/02_anwendungsfaelle_uhr.html" title="Anwendungsfälle: Uhr"><span class="arc42-num">02</span> Anwendungsfälle: Uhr</a>
+                                
+                            </li>
+                            <li class="td-sidebar-nav__section-title td-sidebar-nav__section without-child">
+                                <a class="align-left pl-0 pr-2 pt-2 td-sidebar-link td-sidebar-link__section "
+                                   href="../../spec/chapters/03_anwendungsfaelle_geraet.html" title="Anwendungsfälle: Pointer, Gerät"><span class="arc42-num">03</span> Anwendungsfälle: Pointer, Gerät</a>
+                                
+                            </li>
+                            <li class="td-sidebar-nav__section-title td-sidebar-nav__section without-child">
+                                <a class="align-left pl-0 pr-2 pt-2 td-sidebar-link td-sidebar-link__section active"
+                                   href="../../spec/chapters/04_regeln_uhr.html" title="Regeln: Uhr und Wecker"><span class="arc42-num">04</span> Regeln: Uhr und Wecker</a>
+                                
+                            </li>
+                            <li class="td-sidebar-nav__section-title td-sidebar-nav__section without-child">
+                                <a class="align-left pl-0 pr-2 pt-2 td-sidebar-link td-sidebar-link__section "
+                                   href="../../spec/chapters/05_regeln_geraet.html" title="Regeln: Pointer, WLAN, Gerät"><span class="arc42-num">05</span> Regeln: Pointer, WLAN, Gerät</a>
+                                
+                            </li>
+                            <li class="td-sidebar-nav__section-title td-sidebar-nav__section without-child">
+                                <a class="align-left pl-0 pr-2 pt-2 td-sidebar-link td-sidebar-link__section "
+                                   href="../../spec/chapters/06_schnittstellen_bedienung.html" title="Schnittstellen: Bedienung"><span class="arc42-num">06</span> Schnittstellen: Bedienung</a>
+                                
+                            </li>
+                            <li class="td-sidebar-nav__section-title td-sidebar-nav__section without-child">
+                                <a class="align-left pl-0 pr-2 pt-2 td-sidebar-link td-sidebar-link__section "
+                                   href="../../spec/chapters/07_schnittstellen_funk_daten.html" title="Schnittstellen: Funk, Daten"><span class="arc42-num">07</span> Schnittstellen: Funk, Daten</a>
+                                
+                            </li>
+                            <li class="td-sidebar-nav__section-title td-sidebar-nav__section without-child">
+                                <a class="align-left pl-0 pr-2 pt-2 td-sidebar-link td-sidebar-link__section "
+                                   href="../../spec/chapters/08_daten_zustaende.html" title="Daten und Zustände"><span class="arc42-num">08</span> Daten und Zustände</a>
+                                
+                            </li>
+                            <li class="td-sidebar-nav__section-title td-sidebar-nav__section without-child">
+                                <a class="align-left pl-0 pr-2 pt-2 td-sidebar-link td-sidebar-link__section "
+                                   href="../../spec/chapters/09_szenarien_uhr.html" title="Szenarien: Uhr"><span class="arc42-num">09</span> Szenarien: Uhr</a>
+                                
+                            </li>
+                            <li class="td-sidebar-nav__section-title td-sidebar-nav__section without-child">
+                                <a class="align-left pl-0 pr-2 pt-2 td-sidebar-link td-sidebar-link__section "
+                                   href="../../spec/chapters/10_szenarien_wecker_pointer.html" title="Szenarien: Wecker, Pointer"><span class="arc42-num">10</span> Szenarien: Wecker, Pointer</a>
+                                
+                            </li>
+                            <li class="td-sidebar-nav__section-title td-sidebar-nav__section without-child">
+                                <a class="align-left pl-0 pr-2 pt-2 td-sidebar-link td-sidebar-link__section "
+                                   href="../../spec/chapters/11_szenarien_wlan_strom.html" title="Szenarien: WLAN, Strom, Simulation"><span class="arc42-num">11</span> Szenarien: WLAN, Strom, Simulation</a>
+                                
+                            </li>
+                            <li class="td-sidebar-nav__section-title td-sidebar-nav__section without-child">
+                                <a class="align-left pl-0 pr-2 pt-2 td-sidebar-link td-sidebar-link__section "
+                                   href="../../spec/chapters/12_rueckverfolgbarkeit.html" title="Rückverfolgbarkeit"><span class="arc42-num">12</span> Rückverfolgbarkeit</a>
+                                
+                            </li>
+                            <li class="td-sidebar-nav__section-title td-sidebar-nav__section without-child">
+                                <a class="align-left pl-0 pr-2 pt-2 td-sidebar-link td-sidebar-link__section "
+                                   href="../../spec/chapters/13_offene_fragen.html" title="Offene Fragen"><span class="arc42-num">13</span> Offene Fragen</a>
+                                
+                            </li>
+                        </ul>
+                      </li>
+                  </ul>
+                <li>
+        </nav>
+
+				</div>
+			</div>
+			<div class="d-none d-xl-block col-xl-2 td-toc d-print-none">
+				<div class="td-page-meta ml-2 pb-1 pt-2 mb-0">
+					
+
+
+        
+
+        <hr />
+
+        <div id="toc" class="toc">
+<div id="toctitle">Table of Contents</div>
+<ul class="sectlevel1">
+<li><a href="#regeln-uhr">Regeln für Uhr und Wecker</a>
+<ul class="sectlevel2">
+<li><a href="#_uhrzeit_anzeigen">Uhrzeit anzeigen</a></li>
+<li><a href="#_figur_und_lage_des_bildes">Figur und Lage des Bildes</a></li>
+<li><a href="#_uhrzeit_stellen">Uhrzeit stellen</a></li>
+<li><a href="#_wecken">Wecken</a></li>
+</ul>
+</li>
+</ul>
+</div>
+
+
+
+
+
+				</div>
+			</div>
+			<main class="col-12 col-md-9 col-xl-8 pl-md-5" role="main">
+				    <nav aria-label="breadcrumb" class="d-none d-md-block d-print-none">
+        <ol class="breadcrumb spb-1">
+            <!--li aria-current="page" class="breadcrumb-item active">
+                <a href="https://example.docsy.dev/docs/">Documentation</a>
+            </li-->
+
+        </ol>
+    </nav>
+
+
+    <div class="td-content">
+        <p>
+            
+<div class="sect1">
+<h2 id="regeln-uhr">Regeln für Uhr und Wecker</h2>
+<div class="sectionbody">
+<div class="paragraph">
+<p>Alle Regeln bilden eine nummerierte Liste. Die Hunderter ordnen sie nach Themen, Lücken sind Platz für neue. Der zweite Teil steht unter <a href="05_regeln_geraet.html#regeln-geraet">Regeln für Pointer, WLAN und Gerät</a>.</p>
+</div>
+<div class="paragraph">
+<p><strong>Muster nach EARS</strong></p>
+</div>
+<table class="tableblock frame-all grid-all stretch">
+<colgroup>
+<col style="width: 16.6666%;">
+<col style="width: 83.3334%;">
+</colgroup>
+<thead>
+<tr>
+<th class="tableblock halign-left valign-top">Muster</th>
+<th class="tableblock halign-left valign-top">Satzbau</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">immer</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Das Gerät muss … oder darf nicht …</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Ereignis</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Wenn etwas geschieht, muss …</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Zustand</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Solange ein Zustand gilt, muss …</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Fehler</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Falls etwas Unerwünschtes eintritt, dann muss …</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Option</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Wo etwas gewählt oder vorhanden ist, muss …</p></td>
+</tr>
+</tbody>
+</table>
+<div class="paragraph">
+<p>Die Quelle nennt Datei und Zeilen. Dateinamen sind im Repository eindeutig; <code>README.md</code> steht im Wurzelverzeichnis.</p>
+</div>
+<div class="sect2">
+<h3 id="_uhrzeit_anzeigen">Uhrzeit anzeigen</h3>
+<table class="tableblock frame-all grid-all stretch">
+<colgroup>
+<col style="width: 10%;">
+<col style="width: 10%;">
+<col style="width: 45%;">
+<col style="width: 25%;">
+<col style="width: 10%;">
+</colgroup>
+<thead>
+<tr>
+<th class="tableblock halign-left valign-top">Kennung</th>
+<th class="tableblock halign-left valign-top">Muster</th>
+<th class="tableblock halign-left valign-top">Regel</th>
+<th class="tableblock halign-left valign-top">Quelle</th>
+<th class="tableblock halign-left valign-top">Fall</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><a id="br-101"></a>BR-101</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">immer</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Die Uhr muss die Uhrzeit mit vier Siebensegment-Ziffern im 24-Stunden-Format HH:MM zeigen.</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>geometrie.cpp:31-34</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><a href="02_anwendungsfaelle_uhr.html#uc-1">UC-1</a></p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><a id="br-102"></a>BR-102</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Zustand</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Solange die Uhr im Bild und gestellt ist, muss die Tafel die laufende Uhrzeit mit Sekunden zeigen, auch mitten im Umbau. In Demo und Zeitraffer zeigt sie deren Zeit. Ohne gestellte Uhr gilt <a href="04_regeln_uhr.html#br-121">BR-121</a>.</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>zeichner.cpp:84-97</code>, Commit <code>b973a03</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><a href="02_anwendungsfaelle_uhr.html#uc-1">UC-1</a></p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><a id="br-103"></a>BR-103</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Zustand</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Solange eine Ziffer noch nicht die Uhrzeit zeigt, auf die gerade umgebaut wird, muss die Uhr sie gelb zeigen, sonst grün, bei nicht gestellter Uhr grau. Beim Tausch einzelner Segmente wird sie nicht gelb.</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>zeichner.cpp:14-28</code>, Vorgabe vom 29.12.2026</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><a href="02_anwendungsfaelle_uhr.html#uc-1">UC-1</a></p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><a id="br-104"></a>BR-104</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Ereignis</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Wenn die Uhr ohne Zeitsprung in die nächste Minute läuft, muss die Mitte des Umbaus höchstens 400 ms neben dem Minutenwechsel liegen.</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>uhrwerk.cpp:14-25</code>, <code>test_uhr.cpp:235</code>, Commit <code>7b7c1f1</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><a href="02_anwendungsfaelle_uhr.html#uc-1">UC-1</a></p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><a id="br-105"></a>BR-105</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Ereignis</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Wenn die Uhr ohne Zeitsprung in die nächste Minute läuft, muss der Umbau höchstens 26 s dauern.</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>test_uhr.cpp:125</code>, <code>uhrwerk.cpp:9-10</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><a href="02_anwendungsfaelle_uhr.html#uc-1">UC-1</a></p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><a id="br-106"></a>BR-106</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">immer</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Figuren und schwebende Segmente dürfen einander nicht berühren.</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>test_uhr.cpp:36</code>, Commit <code>5b5e284</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><a href="02_anwendungsfaelle_uhr.html#uc-1">UC-1</a></p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><a id="br-107"></a>BR-107</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Ereignis</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Wenn eine Ziffer Segmente übrig hat und einer anderen welche fehlen, muss die Figur sie direkt übergeben. Nur der Rest geht ins Lager oder kommt von dort.</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>planer.h:1-2</code>, Commit <code>aa4ff4c</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><a href="02_anwendungsfaelle_uhr.html#uc-1">UC-1</a></p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><a id="br-108"></a>BR-108</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">immer</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Die Uhr muss mit genau 26 Segmenten auskommen; keines verschwindet, keines kommt dazu.</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>geometrie.h:20-21</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><a href="02_anwendungsfaelle_uhr.html#uc-1">UC-1</a></p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><a id="br-109"></a>BR-109</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Ereignis</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Wenn sich mehrere Ziffern ändern, muss je geänderter Ziffer eine Figur arbeiten.</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>planer.h:34-35</code>, Commit <code>5b5e284</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><a href="02_anwendungsfaelle_uhr.html#uc-1">UC-1</a></p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><a id="br-110"></a>BR-110</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Fehler</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Falls sich die Uhrzeit während eines Umbaus ändert, dann muss die Figur einsetzen, was schwebt oder im Lager vorher an der Reihe ist, und danach neu planen. Nur der Befehl <code>D</code> setzt die Ziffern sofort auf 09:59.</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>automat.cpp:166-182</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><a href="02_anwendungsfaelle_uhr.html#uc-1">UC-1</a>, <a href="02_anwendungsfaelle_uhr.html#uc-6">UC-6</a></p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><a id="br-111"></a>BR-111</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Fehler</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Falls die Anzeige mehr als 120 s hinter der Uhrzeit liegt, dann darf die Uhr höchstens die letzten 120 s nachspielen.</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>uhrwerk.h:5-6</code>, <code>uhrwerk.cpp:29</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><a href="02_anwendungsfaelle_uhr.html#uc-1">UC-1</a></p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><a id="br-112"></a>BR-112</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Ereignis</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Wenn die Figur nach einem Umbau ohne Unterbrechung wieder daheim ist, muss jedes leuchtende Segment mit einer Chance von ab Werk 10 % eine Stufe dunkler werden. Es gibt drei Stufen: 90, 78 und 66 % Helligkeit.</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>automat.cpp:327-330</code>, <code>schwaeche.h:8-14</code>, Commit <code>dd01b97</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><a href="02_anwendungsfaelle_uhr.html#uc-1">UC-1</a></p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><a id="br-113"></a>BR-113</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Ereignis</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Wenn die Segmente gedunkelt sind, muss die Figur schwache Segmente bemerken: Stufe 1 ab Werk mit 75 % Chance, Stufe 2 mit 90 %, Stufe 3 immer.</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>schwaeche.h:11-12</code>, <code>schwaeche.cpp:19-23</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><a href="02_anwendungsfaelle_uhr.html#uc-1">UC-1</a></p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><a id="br-114"></a>BR-114</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Ereignis</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Wenn Segmente bemerkt sind, muss die Figur sie gegen helle aus dem Lager tauschen, höchstens eines je Ziffer auf einmal und nur, wenn sie vor dem nächsten Umbau sicher fertig wird. Bei der Auswahl gehen die dunkelsten vor.</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>automat.cpp:231-240</code>, <code>schwaeche.cpp:26-40</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><a href="02_anwendungsfaelle_uhr.html#uc-1">UC-1</a></p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><a id="br-115"></a>BR-115</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Zustand</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Solange im Lager schwache Segmente liegen, muss die Bürste eines nach dem anderen putzen, je 600 ms eine Stufe heller.</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>schwaeche.h:19-20</code>, <code>schwaeche.cpp:55-64</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><a href="02_anwendungsfaelle_uhr.html#uc-1">UC-1</a></p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><a id="br-116"></a>BR-116</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Fehler</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Falls beim Tausch das Lager leer ist, dann muss die Figur das schwache Segment ins Lager bringen, dort putzen lassen und zurücksetzen.</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>planer.h:40</code>, <code>README.md:113-114</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><a href="02_anwendungsfaelle_uhr.html#uc-1">UC-1</a></p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><a id="br-117"></a>BR-117</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Zustand</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Solange die Uhr gestellt ist und keine Lichtprobe läuft, müssen Himmel, Sonne, Mond, Sterne und der Farbton der Figuren der echten Uhrzeit folgen, auch während der Demo.</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>main.cpp:392-398</code>, Commit <code>9649f6e</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><a href="02_anwendungsfaelle_uhr.html#uc-1">UC-1</a></p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><a id="br-118"></a>BR-118</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Fehler</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Falls die Uhr nicht gestellt ist, dann muss das Licht neutral dunkel bleiben. Nach dem Stellen blendet es in 2 s ein.</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>main.cpp:396</code>, <code>lichtlauf.cpp:6, 24-26</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><a href="02_anwendungsfaelle_uhr.html#uc-1">UC-1</a>, <a href="02_anwendungsfaelle_uhr.html#uc-6">UC-6</a></p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><a id="br-119"></a>BR-119</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">immer</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Ein Segment der Stufe 3 muss sich vom ausgeschalteten Segment mit einem Kontrast von mindestens 2 zu 1 abheben.</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>schwaeche.test.js:239</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><a href="02_anwendungsfaelle_uhr.html#uc-1">UC-1</a></p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><a id="br-120"></a>BR-120</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Zustand</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Solange nichts umzubauen, zu tauschen oder zu putzen ist, muss die Figur Pausengesten zeigen.</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>automat.cpp:253-266, 410-412</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><a href="02_anwendungsfaelle_uhr.html#uc-1">UC-1</a></p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><a id="br-121"></a>BR-121</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Zustand</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Solange die Uhr nicht gestellt ist, muss auf der Tafel „UHR STELLEN“ stehen und darf dort keine Uhrzeit stehen; darunter wechseln „FINGER 1 S HALTEN“ und „NUR EINE DEMO“.</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>zeichner.cpp:11-15, 87-92</code>, Vorgabe vom 29.12.2026</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><a href="02_anwendungsfaelle_uhr.html#uc-1">UC-1</a>, <a href="02_anwendungsfaelle_uhr.html#uc-6">UC-6</a></p></td>
+</tr>
+</tbody>
+</table>
+</div>
+<div class="sect2">
+<h3 id="_figur_und_lage_des_bildes">Figur und Lage des Bildes</h3>
+<table class="tableblock frame-all grid-all stretch">
+<colgroup>
+<col style="width: 10%;">
+<col style="width: 10%;">
+<col style="width: 45%;">
+<col style="width: 25%;">
+<col style="width: 10%;">
+</colgroup>
+<thead>
+<tr>
+<th class="tableblock halign-left valign-top">Kennung</th>
+<th class="tableblock halign-left valign-top">Muster</th>
+<th class="tableblock halign-left valign-top">Regel</th>
+<th class="tableblock halign-left valign-top">Quelle</th>
+<th class="tableblock halign-left valign-top">Fall</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><a id="br-201"></a>BR-201</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Ereignis</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Wenn ein einzelner Finger in höchstens 700 ms mindestens 100 Punkte quer über die Uhr streicht und dabei höchstens ein Drittel dieses Wegs auf oder ab geht, muss die Uhr die Figur wechseln.</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>wischen.h:9-10</code>, <code>wischen.cpp:12-16</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><a href="02_anwendungsfaelle_uhr.html#uc-2">UC-2</a></p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><a id="br-202"></a>BR-202</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Fehler</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Falls ein Strich diese Grenzen verfehlt oder mehrere Finger aufliegen, dann muss die Figur bleiben und die Konsole den Grund nennen.</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>figurwahl.cpp:34-47</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><a href="02_anwendungsfaelle_uhr.html#uc-2">UC-2</a></p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><a id="br-203"></a>BR-203</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Ereignis</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Wenn die Figur wechselt, muss die alte in Wischrichtung hinaus- und die neue in 0,5 s hineingleiten.</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>wechsel.h:11</code>, <code>wechsel.cpp:22-31</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><a href="02_anwendungsfaelle_uhr.html#uc-2">UC-2</a></p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><a id="br-204"></a>BR-204</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">immer</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Der Wechsel der Figur darf den Ablauf der Uhr nicht verändern, egal in welcher Phase.</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>zustand.h:92</code>, Commit <code>e7c025d</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><a href="02_anwendungsfaelle_uhr.html#uc-2">UC-2</a></p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><a id="br-205"></a>BR-205</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Ereignis</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Wenn der Wechsel beendet ist, muss das Gerät die Figur speichern und nach einem Neustart wieder zeigen.</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>figurwahl.cpp:15-23, 58-66</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><a href="02_anwendungsfaelle_uhr.html#uc-2">UC-2</a></p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><a id="br-206"></a>BR-206</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Zustand</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Solange das Bild gedreht ist, muss die Wischrichtung für das gezeigte Bild gelten.</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>wischen.cpp:18-21</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><a href="02_anwendungsfaelle_uhr.html#uc-2">UC-2</a>, <a href="02_anwendungsfaelle_uhr.html#uc-7">UC-7</a></p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><a id="br-207"></a>BR-207</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Fehler</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Falls der Nutzer während eines Wechsels erneut wischt, dann muss die Uhr das danach nachholen. Ein weiteres Wischen hebt es wieder auf.</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>wechsel.cpp:12-20</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><a href="02_anwendungsfaelle_uhr.html#uc-2">UC-2</a></p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><a id="br-208"></a>BR-208</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Zustand</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Solange Pointer, Einstellungen, WLAN-Einrichtung oder ein klingelnder Wecker im Bild sind, darf Wischen auf dem Display die Figur nicht wechseln.</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>zeiger.cpp:167-168</code>, <code>main.cpp:477-478</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><a href="02_anwendungsfaelle_uhr.html#uc-2">UC-2</a></p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><a id="br-211"></a>BR-211</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Zustand</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Solange die Automatik an ist und das Gerät 0,5 s ruhig auf der anderen langen Kante steht, das Display mindestens 30 Grad aus der flachen Lage aufgerichtet, muss die Uhr ihr Bild um 180 Grad drehen.</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>lagewahl.cpp:12-18, 44-62</code>, Commit <code>64f13e6</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><a href="02_anwendungsfaelle_uhr.html#uc-7">UC-7</a></p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><a id="br-212"></a>BR-212</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Zustand</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Solange das Gerät flach liegt, hochkant steht oder bewegt wird, darf die Automatik das Bild nicht drehen.</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>lagewahl.h:5-8</code>, <code>lagewahl.cpp:35-42</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><a href="02_anwendungsfaelle_uhr.html#uc-7">UC-7</a></p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><a id="br-213"></a>BR-213</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Ereignis</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Wenn in der Uhr der Befehl <code>R</code> kommt, muss das Gerät das Bild um 180 Grad drehen, die Lage speichern und die Automatik ausschalten.</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>bildlage.cpp:85-98</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><a href="02_anwendungsfaelle_uhr.html#uc-7">UC-7</a></p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><a id="br-214"></a>BR-214</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Ereignis</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Wenn der Befehl <code>AUTO</code> kommt, muss das Gerät die Automatik einschalten und das speichern.</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>bildlage.cpp:100-105</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><a href="02_anwendungsfaelle_uhr.html#uc-7">UC-7</a></p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><a id="br-215"></a>BR-215</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Ereignis</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Wenn der Befehl <code>KANTE</code> kommt, muss die Automatik oben und unten vertauschen und das speichern.</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>bildlage.cpp:107-112</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><a href="02_anwendungsfaelle_uhr.html#uc-7">UC-7</a></p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><a id="br-216"></a>BR-216</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Zustand</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Solange der Pointer im Bild ist, darf sich sein Bild nur mit <code>R</code> drehen. Seine Lage gilt getrennt von der Uhr und bleibt gespeichert. Das Klingelbild steht auch hier in der Lage der Uhr.</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>bildlage.cpp:54, 73, 85-90</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><a href="03_anwendungsfaelle_geraet.html#uc-3">UC-3</a>, <a href="02_anwendungsfaelle_uhr.html#uc-7">UC-7</a></p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><a id="br-217"></a>BR-217</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Fehler</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Falls der Lagesensor nicht antwortet, dann muss das Bild bleiben, wie es war. Die Konsole meldet das beim Einschalten des Sensors, nicht bei einem Ausfall im Betrieb.</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>bildlage.cpp:27-37, 73-75</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><a href="02_anwendungsfaelle_uhr.html#uc-7">UC-7</a></p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><a id="br-218"></a>BR-218</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Fehler</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Falls das Gerät beim Einschalten flach liegt, dann muss die zuletzt mit <code>R</code> gespeicherte Lage gelten, ab Werk ungedreht.</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>bildlage.cpp:39-52</code>, <code>lagewahl.cpp:29-33</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><a href="02_anwendungsfaelle_uhr.html#uc-7">UC-7</a>, <a href="03_anwendungsfaelle_geraet.html#uc-8">UC-8</a></p></td>
+</tr>
+</tbody>
+</table>
+</div>
+<div class="sect2">
+<h3 id="_uhrzeit_stellen">Uhrzeit stellen</h3>
+<table class="tableblock frame-all grid-all stretch">
+<colgroup>
+<col style="width: 10%;">
+<col style="width: 10%;">
+<col style="width: 45%;">
+<col style="width: 25%;">
+<col style="width: 10%;">
+</colgroup>
+<thead>
+<tr>
+<th class="tableblock halign-left valign-top">Kennung</th>
+<th class="tableblock halign-left valign-top">Muster</th>
+<th class="tableblock halign-left valign-top">Regel</th>
+<th class="tableblock halign-left valign-top">Quelle</th>
+<th class="tableblock halign-left valign-top">Fall</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><a id="br-301"></a>BR-301</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Ereignis</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Wenn der Befehl <code>T HH:MM:SS</code> mit gültiger Zeit kommt, muss das Gerät die Uhr stellen und die Zeit in die RTC schreiben.</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>main.cpp:194-217</code>, <code>befehl.cpp:23-30</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><a href="02_anwendungsfaelle_uhr.html#uc-6">UC-6</a></p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><a id="br-302"></a>BR-302</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Ereignis</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Wenn in der Uhr ein einzelner Finger 1 s ruhig liegt, höchstens 16 Punkte vom Anfang entfernt, muss das Gerät die Einstellungen öffnen.</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>wischen.h:11-12, 24</code>, <code>weckruf.cpp:128-134</code>, Commit <code>c5b6909</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><a href="02_anwendungsfaelle_uhr.html#uc-6">UC-6</a>, <a href="02_anwendungsfaelle_uhr.html#uc-9">UC-9</a></p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><a id="br-303"></a>BR-303</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Ereignis</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Wenn der Nutzer unter „Uhr stellen“ OK wählt, muss die Uhr mit Sekunde 0 der gewählten Minute weiterlaufen und die Zeit in die RTC schreiben. Das Datum bleibt.</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>main.cpp:474-475</code>, <code>stellen.cpp:76-79</code>, <code>platine.cpp:88-95</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><a href="02_anwendungsfaelle_uhr.html#uc-6">UC-6</a></p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><a id="br-304"></a>BR-304</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Zustand</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Solange der Finger auf Plus oder Minus liegt, muss der Wert nach 450 ms weiterzählen: erst alle 160 ms, ab 1,5 s alle 80 ms, ab 3 s alle 40 ms.</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>stellen.cpp:3-4, 123-129</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><a href="02_anwendungsfaelle_uhr.html#uc-6">UC-6</a>, <a href="02_anwendungsfaelle_uhr.html#uc-9">UC-9</a></p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><a id="br-305"></a>BR-305</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">immer</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Stunde und Minute müssen einzeln im Kreis laufen; die Minute ändert die Stunde nicht.</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>stellen.cpp:50-56</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><a href="02_anwendungsfaelle_uhr.html#uc-6">UC-6</a>, <a href="02_anwendungsfaelle_uhr.html#uc-9">UC-9</a></p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><a id="br-306"></a>BR-306</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Fehler</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Falls in den Einstellungen 30 s lang keine Eingabe kommt, dann müssen sie sich ohne Änderung schließen. Ein liegender Finger hält sie offen.</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>stellen.h:12</code>, <code>stellen.cpp:118-122</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><a href="02_anwendungsfaelle_uhr.html#uc-6">UC-6</a>, <a href="02_anwendungsfaelle_uhr.html#uc-9">UC-9</a></p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><a id="br-307"></a>BR-307</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Ereignis</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Wenn der Nutzer „Abbrechen“, „Zurück“ oder BOOT lang wählt, müssen die Einstellungen einen Schritt zurückgehen, ohne etwas zu ändern.</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>stellen.cpp:80-85</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><a href="02_anwendungsfaelle_uhr.html#uc-6">UC-6</a>, <a href="02_anwendungsfaelle_uhr.html#uc-9">UC-9</a></p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><a id="br-308"></a>BR-308</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Ereignis</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Wenn der Nutzer in der Uhr PWR kurz drückt oder <code>W</code> sendet, muss das Gerät die Uhrzeit über WLAN holen.</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>zeiger.cpp:67</code>, <code>main.cpp:218-224, 339-347</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><a href="02_anwendungsfaelle_uhr.html#uc-6">UC-6</a></p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><a id="br-309"></a>BR-309</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Zustand</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Solange die Uhr nicht gestellt ist, muss das Gerät in der Uhr alle 10 min versuchen, die Uhrzeit über WLAN zu holen; der erste Versuch beginnt gleich nach dem Start.</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>main.cpp:338-347</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><a href="02_anwendungsfaelle_uhr.html#uc-6">UC-6</a></p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><a id="br-310"></a>BR-310</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Ereignis</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Wenn das Gerät die Uhrzeit holt, muss es das stärkste sichtbare bekannte Netz nehmen. Ist auch beim zweiten Suchen keines zu sehen, probiert es das erste der Liste, also das zuletzt erfolgreiche oder zuletzt gespeicherte.</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>netzzeit.cpp:105-115</code>, <code>netze.cpp:100-109</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><a href="02_anwendungsfaelle_uhr.html#uc-6">UC-6</a></p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><a id="br-311"></a>BR-311</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">immer</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Als Teilnehmer darf sich das Gerät nur mit Netzen verbinden, die mindestens WPA2 nutzen.</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>netzzeit.cpp:66</code>, <code>netzsuche.cpp:11-14</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><a href="03_anwendungsfaelle_geraet.html#uc-5">UC-5</a>, <a href="02_anwendungsfaelle_uhr.html#uc-6">UC-6</a></p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><a id="br-312"></a>BR-312</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Fehler</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Falls kein Netz gespeichert ist, das Funkmodul nicht startet, die Anmeldung 20 s oder der Zeitserver 15 s lang nicht antwortet oder das Passwort zweimal abgelehnt wird, dann muss das Gerät aufgeben, das WLAN ausschalten, den Grund melden und in der Uhr 4 s lang „KEINE NETZZEIT“ zeigen.</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>netzzeit.cpp:13, 38-44, 137, 147-160</code>, <code>main.cpp:419</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><a href="02_anwendungsfaelle_uhr.html#uc-6">UC-6</a></p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><a id="br-313"></a>BR-313</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Ereignis</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Wenn der Zeitserver antwortet, muss das Gerät die Uhr auf Ortszeit Berlin samt Sommerzeit stellen, Zeit und Datum in die RTC schreiben und das WLAN ausschalten.</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>netzzeit.cpp:14, 143-159</code>, <code>main.cpp:348-352</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><a href="02_anwendungsfaelle_uhr.html#uc-6">UC-6</a></p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><a id="br-314"></a>BR-314</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Zustand</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Solange die Uhr gestellt ist und die RTC die zuletzt gestellte Zeit angenommen hat, muss das Gerät sie einmal je Minute mit der RTC vergleichen und Abweichungen über 1,5 s ausgleichen.</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>echtzeit.cpp:52-69</code>, <code>rtcabgleich.h:15-19</code>, Vorgabe vom 29.12.2026</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><a href="02_anwendungsfaelle_uhr.html#uc-6">UC-6</a></p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><a id="br-315"></a>BR-315</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Fehler</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Falls die RTC beim Start keine gültige Zeit hat, dann muss das Gerät die Demo ab 09:59:35 zeigen.</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>main.cpp:89-102</code>, <code>platine.cpp:81-86</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><a href="02_anwendungsfaelle_uhr.html#uc-1">UC-1</a>, <a href="02_anwendungsfaelle_uhr.html#uc-6">UC-6</a>, <a href="03_anwendungsfaelle_geraet.html#uc-8">UC-8</a></p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><a id="br-316"></a>BR-316</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Ereignis</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Wenn der Befehl <code>D</code> kommt, muss die Demo ab 09:59:35 laufen und nach 85 s zur echten Zeit zurückkehren, falls die Uhr gestellt ist.</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>main.cpp:22-24, 82-87, 316-321</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><a href="02_anwendungsfaelle_uhr.html#uc-1">UC-1</a></p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><a id="br-317"></a>BR-317</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Ereignis</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Wenn der Befehl <code>RAFFER</code> kommt, muss die Uhr achtmal so schnell laufen. Ein zweites <code>RAFFER</code> beendet das; bei gestellter Uhr endet es spätestens nach einer Stunde Uhrzeit.</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>main.cpp:25, 68-80, 317</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><a href="02_anwendungsfaelle_uhr.html#uc-1">UC-1</a></p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><a id="br-318"></a>BR-318</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Fehler</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Falls die RTC die neue Zeit nicht annimmt, dann muss die Uhr die neue Zeit zeigen und behalten, die Konsole muss melden, dass sie nur bis zum Ausschalten gilt, und das Gerät muss jede Minute versuchen, die RTC neu zu stellen, sofern sie beim Start geantwortet hat.</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>echtzeit.cpp:12-14, 30-34, 52-62</code>, <code>rtcabgleich.h:11-16</code>, Vorgabe vom 29.12.2026</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><a href="02_anwendungsfaelle_uhr.html#uc-6">UC-6</a></p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><a id="br-319"></a>BR-319</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Ereignis</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Wenn ein Netz die Uhrzeit geliefert hat, muss es in der Liste nach vorn rücken.</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>netzzeit.cpp:117-121</code>, <code>netze.cpp:82-90</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><a href="02_anwendungsfaelle_uhr.html#uc-6">UC-6</a></p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><a id="br-320"></a>BR-320</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">immer</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">WLAN und Bluetooth dürfen nie zugleich laufen.</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>main.cpp:159-169, 343</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><a href="03_anwendungsfaelle_geraet.html#uc-3">UC-3</a>, <a href="03_anwendungsfaelle_geraet.html#uc-5">UC-5</a>, <a href="02_anwendungsfaelle_uhr.html#uc-6">UC-6</a></p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><a id="br-321"></a>BR-321</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Ereignis</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Wenn die gestellte Uhr nachts die Zeit eines Abrufs erreicht, muss das Gerät die Netzzeit holen: einmal je Nacht, zu einer zufälligen Minute von 03:00 bis 03:44, falls ein Netz gespeichert ist. Wer erst in diesem Fenster einschaltet oder stellt, bekommt frühestens in der nächsten Minute einen Abruf, ab 03:44 erst in der nächsten Nacht.</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>netzplan.h:7-10</code>, <code>netzplan.cpp:3-20</code>, Vorgabe vom 29.12.2026</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><a href="02_anwendungsfaelle_uhr.html#uc-6">UC-6</a></p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><a id="br-322"></a>BR-322</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Zustand</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Solange Pointer, Einstellungen, WLAN-Einrichtung, Demo, Zeitraffer oder ein anderer Abruf laufen, der Wecker klingelt oder schlummert oder die Weckzeit höchstens 10 min entfernt ist, darf kein nächtlicher Abruf beginnen. Ein laufender endet, sobald etwas davon außer der nahen Weckzeit eintritt. Ein aufgeschobener Abruf beginnt später, spätestens um 03:59.</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>main.cpp:326-330</code>, <code>netzplan.cpp:15-16</code>, <code>nachtzeit.cpp:53-57</code>, Vorgabe vom 29.12.2026</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><a href="02_anwendungsfaelle_uhr.html#uc-6">UC-6</a></p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><a id="br-323"></a>BR-323</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Fehler</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Falls der nächtliche Abruf scheitert oder abgebrochen wird, dann muss das Gerät ihn einmal 10 bis 15 min später wiederholen, spätestens um 03:59, und danach bis zur nächsten Nacht warten. Das Display zeigt davon nichts.</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>netzplan.cpp:15-22</code>, <code>nachtzeit.cpp:35-36, 66</code>, <code>main.cpp:415</code>, Vorgabe vom 29.12.2026</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><a href="02_anwendungsfaelle_uhr.html#uc-6">UC-6</a></p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><a id="br-324"></a>BR-324</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">immer</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Der nächtliche Abruf muss neben der Bildschleife laufen, damit sie nicht auf das WLAN wartet. Weicht die Uhr höchstens 2 min ab, darf die Figur nicht neu ansetzen.</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>nachtzeit.cpp:39-44, 71</code>, <code>main.cpp:334</code>, Vorgabe vom 29.12.2026</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><a href="02_anwendungsfaelle_uhr.html#uc-6">UC-6</a></p></td>
+</tr>
+</tbody>
+</table>
+</div>
+<div class="sect2">
+<h3 id="_wecken">Wecken</h3>
+<table class="tableblock frame-all grid-all stretch">
+<colgroup>
+<col style="width: 10%;">
+<col style="width: 10%;">
+<col style="width: 45%;">
+<col style="width: 25%;">
+<col style="width: 10%;">
+</colgroup>
+<thead>
+<tr>
+<th class="tableblock halign-left valign-top">Kennung</th>
+<th class="tableblock halign-left valign-top">Muster</th>
+<th class="tableblock halign-left valign-top">Regel</th>
+<th class="tableblock halign-left valign-top">Quelle</th>
+<th class="tableblock halign-left valign-top">Fall</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><a id="br-401"></a>BR-401</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">immer</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Ab Werk muss der Wecker aus sein, die Weckzeit auf 07:00 und die Wiederholung auf „täglich“ stehen.</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>wecker.h:16-18</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><a href="02_anwendungsfaelle_uhr.html#uc-9">UC-9</a></p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><a id="br-402"></a>BR-402</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">immer</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Das Gerät muss genau einen Wecker führen, der einmal, täglich oder von Montag bis Freitag klingelt, und ihn dauerhaft speichern.</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>wecker.h:8-9</code>, <code>weckruf.cpp:25-42</code>, <code>firmware/README.md:66</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><a href="02_anwendungsfaelle_uhr.html#uc-9">UC-9</a></p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><a id="br-403"></a>BR-403</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Ereignis</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Wenn die echte Uhrzeit die Weckminute erreicht und der Wecker an ist, muss er klingeln.</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>wecker.cpp:34-56</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><a href="02_anwendungsfaelle_uhr.html#uc-9">UC-9</a></p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><a id="br-404"></a>BR-404</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Zustand</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Solange der Wecker klingelt, muss das Klingelbild vor allem anderen stehen, auch vor Demo, Pointer, Einstellungen und WLAN-Einrichtung.</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>main.cpp:400-411</code>, <code>firmware/README.md:77-78</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><a href="03_anwendungsfaelle_geraet.html#uc-3">UC-3</a>, <a href="02_anwendungsfaelle_uhr.html#uc-9">UC-9</a></p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><a id="br-405"></a>BR-405</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Zustand</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Solange die Uhr nicht gestellt ist, darf der Wecker nicht von selbst klingeln.</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>wecker.cpp:47</code>, <code>weckruf.cpp:162</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><a href="02_anwendungsfaelle_uhr.html#uc-9">UC-9</a></p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><a id="br-406"></a>BR-406</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Option</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Wo „Mo bis Fr“ gewählt ist, darf der Wecker am Samstag und Sonntag nicht klingeln.</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>wecker.cpp:48</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><a href="02_anwendungsfaelle_uhr.html#uc-9">UC-9</a></p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><a id="br-407"></a>BR-407</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Fehler</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Falls „Mo bis Fr“ gewählt, das Datum aber unbekannt ist, dann muss der Wecker jeden Tag klingeln und die Konsole den Grund nennen.</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>wecker.cpp:48</code>, <code>weckruf.cpp:111</code>, <code>firmware/README.md:70-71</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><a href="02_anwendungsfaelle_uhr.html#uc-9">UC-9</a></p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><a id="br-408"></a>BR-408</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Zustand</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Solange das Datum unbekannt ist, darf der Knopf für die Wiederholung „Mo bis Fr“ nicht anbieten. Eine schon gespeicherte Wahl bleibt bestehen.</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>stellen.cpp:67, 73-75</code>, <code>weckruf.cpp:131</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><a href="02_anwendungsfaelle_uhr.html#uc-9">UC-9</a></p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><a id="br-409"></a>BR-409</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Ereignis</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Wenn jemand die Uhr von Hand stellt, darf der Wecker weder auf der neuen Minute noch für übersprungene Minuten klingeln.</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>main.cpp:195</code>, <code>wecker.h:28-29</code>, <code>firmware/README.md:72</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><a href="02_anwendungsfaelle_uhr.html#uc-6">UC-6</a>, <a href="02_anwendungsfaelle_uhr.html#uc-9">UC-9</a></p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><a id="br-410"></a>BR-410</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Ereignis</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Wenn die Uhr beim Abgleich höchstens 2 min vorspringt, muss die Weckzeit dazwischen zählen. Weitere Sprünge gelten als gestellt, außer beim nächtlichen Abruf (<a href="04_regeln_uhr.html#br-426">BR-426</a>).</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>wecker.h:11-14</code>, <code>wecker.cpp:34-38</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><a href="02_anwendungsfaelle_uhr.html#uc-9">UC-9</a></p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><a id="br-411"></a>BR-411</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Fehler</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Falls die Uhr kurz zurückläuft, dann darf der Wecker binnen 3 min kein zweites Mal klingeln. Nach der Zeitumstellung gilt <a href="04_regeln_uhr.html#br-426">BR-426</a>.</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>wecker.cpp:49</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><a href="02_anwendungsfaelle_uhr.html#uc-9">UC-9</a></p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><a id="br-412"></a>BR-412</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Fehler</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Falls das Gerät in der Weckminute neu startet, dann muss der Wecker noch klingeln, später nicht mehr. „einmal“ klingelt nur, wenn er noch nicht geklingelt hatte. Ein Schlummern geht beim Neustart verloren.</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>wecker.cpp:35, 54</code>, <code>firmware/README.md:79</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><a href="02_anwendungsfaelle_uhr.html#uc-9">UC-9</a></p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><a id="br-413"></a>BR-413</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Ereignis</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Wenn der Wecker klingelt und der Nutzer kurz tippt oder BOOT drückt, muss er 5 min schlummern und dann wieder klingeln, beliebig oft.</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>weckruf.cpp:79-95</code>, <code>wecker.h:10</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><a href="02_anwendungsfaelle_uhr.html#uc-9">UC-9</a></p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><a id="br-414"></a>BR-414</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Ereignis</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Wenn der Wecker klingelt und der Nutzer einen Finger 1 s auflegt oder PWR kurz drückt, muss das Klingeln ohne Schlummern enden. Die Einstellung bleibt, außer bei „einmal“ (<a href="04_regeln_uhr.html#br-416">BR-416</a>).</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>weckruf.cpp:14, 84-97</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><a href="02_anwendungsfaelle_uhr.html#uc-9">UC-9</a></p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><a id="br-415"></a>BR-415</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Fehler</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Falls niemand reagiert, dann muss der Wecker nach 10 min von selbst verstummen.</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>wecker.h:10</code>, <code>wecker.cpp:42</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><a href="02_anwendungsfaelle_uhr.html#uc-9">UC-9</a></p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><a id="br-416"></a>BR-416</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Option</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Wo „einmal“ gewählt ist, muss sich der Wecker mit dem ersten Klingeln ausschalten und das sofort speichern. Schlummern geht trotzdem weiter.</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>wecker.cpp:54</code>, <code>weckruf.cpp:35-42</code>, Vorgabe vom 29.12.2026</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><a href="02_anwendungsfaelle_uhr.html#uc-9">UC-9</a></p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><a id="br-417"></a>BR-417</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Ereignis</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Wenn der Wecker zu klingeln beginnt, muss der Ton mit 3 % einsetzen und in 45 s stetig und immer schneller auf volle Lautstärke steigen.</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>wecker.cpp:3, 63-66</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><a href="02_anwendungsfaelle_uhr.html#uc-9">UC-9</a></p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><a id="br-418"></a>BR-418</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Fehler</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Falls Codec, Verstärker oder I2S versagen, dann muss das Gerät das Klingelbild trotzdem zeigen und den Fehler auf der Konsole melden.</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>ton.cpp:86-110</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><a href="02_anwendungsfaelle_uhr.html#uc-9">UC-9</a></p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><a id="br-419"></a>BR-419</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Zustand</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Solange der Wecker an ist oder schlummert, muss die Uhr eine kleine Glocke mit der Weckzeit zeigen, beim Schlummern mit der Restzeit.</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>weckruf.cpp:187-195</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><a href="02_anwendungsfaelle_uhr.html#uc-9">UC-9</a></p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><a id="br-420"></a>BR-420</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Ereignis</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Wenn der Nutzer im Menü die Weckzeit ändert, muss das den Wecker einschalten; wirksam wird es mit OK.</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>stellen.cpp:55</code>, <code>weckruf.cpp:151-155</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><a href="02_anwendungsfaelle_uhr.html#uc-9">UC-9</a></p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><a id="br-421"></a>BR-421</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Ereignis</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Wenn das Klingeln beginnt oder endet, darf ein schon aufliegender Finger nichts auslösen, bis er einmal abgehoben hat.</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>weckruf.cpp:99-105</code>, <code>zeiger.cpp:282-287</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><a href="02_anwendungsfaelle_uhr.html#uc-9">UC-9</a></p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><a id="br-422"></a>BR-422</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Zustand</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Solange der Wecker im Pointer klingelt und bis der Daumen danach einmal abgehoben hat, darf der Pointer weder bewegen noch klicken.</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>zeiger.cpp:134-139</code>, <code>firmware/README.md:78</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><a href="03_anwendungsfaelle_geraet.html#uc-3">UC-3</a>, <a href="02_anwendungsfaelle_uhr.html#uc-9">UC-9</a></p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><a id="br-423"></a>BR-423</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Zustand</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Solange der Wecker über offenen Einstellungen oder der WLAN-Einrichtung klingelt, müssen diese offen bleiben und das Eingegebene behalten. Zugangspunkt, Webseite, Suche und Prüfung laufen mit ihren Fristen weiter.</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>weckruf.cpp:138</code>, <code>einrichtung.cpp:124-125</code>, <code>ablauf.cpp:244-248</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><a href="03_anwendungsfaelle_geraet.html#uc-5">UC-5</a>, <a href="02_anwendungsfaelle_uhr.html#uc-9">UC-9</a></p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><a id="br-424"></a>BR-424</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Ereignis</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Wenn der Befehl <code>WECKER TEST</code> kommt, muss der Wecker sofort klingeln, ohne die Einstellung zu ändern. Eine Zahl von 0 bis 100 hält die Lautstärke fest.</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>weckruf.cpp:205-209</code>, <code>wecker.cpp:18-21</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><a href="02_anwendungsfaelle_uhr.html#uc-9">UC-9</a></p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><a id="br-425"></a>BR-425</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Ereignis</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Wenn jemand den Wecker neu stellt oder mit <code>WECKER AUS</code> ausschaltet, müssen Klingeln und Schlummern enden.</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>wecker.cpp:5-11</code>, <code>weckruf.cpp:210-211</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><a href="02_anwendungsfaelle_uhr.html#uc-9">UC-9</a></p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><a id="br-426"></a>BR-426</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Ereignis</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Wenn der nächtliche Abruf die Uhr um höchstens 62 min verstellt, muss jede Weckzeit dieser Nacht genau einmal klingeln: Eine übersprungene klingelt sofort nach dem Abruf, eine, die zweimal kommt, nur beim ersten Mal.</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>wecker.cpp:34-52</code>, <code>wecker.h:13-14</code>, Vorgabe vom 29.12.2026</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><a href="02_anwendungsfaelle_uhr.html#uc-6">UC-6</a>, <a href="02_anwendungsfaelle_uhr.html#uc-9">UC-9</a></p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><a id="br-427"></a>BR-427</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Zustand</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Solange die Uhr nicht gestellt ist, muss im Menü des Weckers „Klingelt erst, wenn die Uhr gestellt ist“ stehen.</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>stellbild.cpp:26</code>, <code>weckruf.cpp:131</code>, Vorgabe vom 29.12.2026</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><a href="02_anwendungsfaelle_uhr.html#uc-9">UC-9</a></p></td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+</div>
+        </p>
+
+        <!-- Rückmeldung abgeschaltet: Ohne öffentliches Repository führten die Links des Themes ins Leere. -->
+
+
+        <br>
+
+        <!--div class="text-muted mt-5 pt-3 border-top">Last modified July 3, 2019: <a
+                href="https://github.com/google/docsy-example/commit/d6aa89c8b24089d7e6741030864eff209465e896">Added
+            links to user guide repo (d6aa89c)</a>
+        </div-->
+    </div>
+
+
+			</main>
+
+		</div>
+	</div>
+
+
+	
+    <footer class="bg-dark py-5 row d-print-none">
+        <div class="container-fluid mx-sm-5">
+            <div class="row">
+                <div class="col-6 col-sm-4 text-xs-center order-sm-2">
+
+
+                    <ul class="list-inline mb-0">
+                        
+                        
+                        
+                    </ul>
+
+
+                </div>
+                <div class="col-6 col-sm-4 text-right text-xs-center order-sm-3">
+
+
+                    <ul class="list-inline mb-0">
+
+                        
+
+                        
+
+
+                    </ul>
+
+
+                </div>
+                <div class="col-12 col-sm-4 text-center py-2 order-sm-2">
+
+                        [<small class="text-white">Gebaut mit <a href="https://doctoolchain.org">docToolchain</a> und <a href="https://asciidoctor.org">Asciidoctor</a>, Vorlage: <a href="https://arc42.org">arc42</a></small>]
+
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <script src="../../js/popper.min.js"></script>
+    <script src="../../js/bootstrap.min.js"></script>
+
+
+    <script src="../../js/main.min.b5fc1b29d2465835844254bd4d804738eaf24c0cec53009b4c6899989be55a47.js"></script>
+    <script src="../../js/blocks.js" ></script>
+    <script src="../../js/prettify.js"></script>
+    <script src="../../js/copy-n-paste.js"></script>
+    <script src="../../js/submenucollapse.js"></script>
+
+    <!-- docToolchain v4 — colour-scheme toggle -->
+    <script>
+        function dtcToggleTheme() {
+            var root = document.documentElement;
+            var next = root.getAttribute('data-theme') === 'dark' ? 'light' : 'dark';
+            root.setAttribute('data-theme', next);
+            try { localStorage.setItem('dtc-theme', next); } catch (e) {}
+            document.querySelectorAll('.dtc-theme-toggle').forEach(function (b) {
+                b.textContent = next === 'dark' ? '☀️' : '🌙';
+            });
+        }
+        // sync icon with the theme applied in <head>
+        document.addEventListener('DOMContentLoaded', function () {
+            var dark = document.documentElement.getAttribute('data-theme') === 'dark';
+            document.querySelectorAll('.dtc-theme-toggle').forEach(function (b) {
+                b.textContent = dark ? '☀️' : '🌙';
+            });
+        });
+    </script>
+
+
+</body>
+</html>

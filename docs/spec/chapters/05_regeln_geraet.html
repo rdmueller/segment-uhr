@@ -1,0 +1,1112 @@
+<!doctype html>
+<html lang="de">
+<head>
+    
+    <!-- sourceuri: spec/chapters/05_regeln_geraet.html -->
+    <meta content="text/html; charset=UTF-8" http-equiv="Content-Type">
+    <!-- Zwei Stylesheets des Themes laden Schriften von cdnjs und jsdelivr nach. Diese Regel verhindert das: nichts von fremden Servern. -->
+    <meta http-equiv="Content-Security-Policy" content="default-src 'self' file: data: 'unsafe-inline'">
+
+    <meta content="width=device-width, initial-scale=1, shrink-to-fit=no" name="viewport">
+    <meta content="jbake" name="generator">
+    <meta content="INDEX, FOLLOW" name="ROBOTS">
+
+    <title>Regeln: Pointer, WLAN, Gerät</title>
+    <meta content="Regeln: Pointer, WLAN, Gerät" property="og:title">
+    <meta content="Eine Uhr, die eine kleine Figur jede Minute umbaut, und ein Bluetooth-Pointer für Vorträge. Simulation, Firmware und Architektur." property="og:description">
+    <meta content="website" property="og:type">
+    <meta content="Segment-Uhr und Pointer" property="og:site_name">
+    <meta content="Segment-Uhr und Pointer" itemprop="name">
+    <meta content="Eine Uhr, die eine kleine Figur jede Minute umbaut, und ein Bluetooth-Pointer für Vorträge. Simulation, Firmware und Architektur." itemprop="description">
+    <meta content="summary" name="twitter:card">
+    <meta content="Regeln: Pointer, WLAN, Gerät" name="twitter:title">
+    <meta content="Eine Uhr, die eine kleine Figur jede Minute umbaut, und ein Bluetooth-Pointer für Vorträge. Simulation, Firmware und Architektur." name="twitter:description">
+
+    <link as="style"
+        href="../../css/main.min.881fe5f7b53609f55ebfb496c7097c3b30b2e8ceb20a54bc6a48350ded67224f.css"
+        rel="preload">
+    <link href="../../css/main.min.881fe5f7b53609f55ebfb496c7097c3b30b2e8ceb20a54bc6a48350ded67224f.css"
+        integrity=""
+        rel="stylesheet">
+    <link href="../../css/asciidoctor.css" rel="stylesheet">
+    <link href="../../css/prettify.css" rel="stylesheet">
+    <link href="../../css/theme-v4.css" rel="stylesheet">
+
+    <meta content="Eine Uhr, die eine kleine Figur jede Minute umbaut, und ein Bluetooth-Pointer für Vorträge. Simulation, Firmware und Architektur." name="description">
+
+    <!-- favicon generated with https://www.favicon-generator.org/ -->
+    <link rel="shortcut icon" href="../../favicon.ico">
+    <link rel="apple-touch-icon" sizes="57x57" href="../../apple-icon-57x57.png">
+    <link rel="apple-touch-icon" sizes="60x60" href="../../apple-icon-60x60.png">
+    <link rel="apple-touch-icon" sizes="72x72" href="../../apple-icon-72x72.png">
+    <link rel="apple-touch-icon" sizes="76x76" href="../../apple-icon-76x76.png">
+    <link rel="apple-touch-icon" sizes="114x114" href="../../apple-icon-114x114.png">
+    <link rel="apple-touch-icon" sizes="120x120" href="../../apple-icon-120x120.png">
+    <link rel="apple-touch-icon" sizes="144x144" href="../../apple-icon-144x144.png">
+    <link rel="apple-touch-icon" sizes="152x152" href="../../apple-icon-152x152.png">
+    <link rel="apple-touch-icon" sizes="180x180" href="../../apple-icon-180x180.png">
+    <link rel="icon" type="image/png" sizes="192x192" href="../../android-icon-192x192.png">
+    <link rel="icon" type="image/png" sizes="32x32" href="../../favicon-32x32.png">
+    <link rel="icon" type="image/png" sizes="96x96" href="../../favicon-96x96.png">
+    <link rel="icon" type="image/png" sizes="16x16" href="../../favicon-16x16.png">
+    <link rel="manifest" href="../../manifest.json">
+    <meta name="msapplication-TileColor" content="#ffffff">
+    <meta name="msapplication-TileImage" content="../../ms-icon-144x144.png">
+    <meta name="theme-color" content="#ffffff">
+
+    <script src="../../js/jquery-3.5.1.min.js"></script>
+    <style>
+    div.bg-light {
+        background-color: rgba(127, 180, 224, 0.3) !important;
+    }
+
+    /* for blog posts */
+    span.blogtag {
+        border-radius: 10px;
+        background-color: #30638E;
+        color: white;
+        padding: 5px 10px;
+    }
+
+    span.blogblogtag a {
+        color: white;
+        padding: 0
+    }
+
+    span.blogtag span {
+        margin-left: 10px;
+        border-radius: 10px;
+        background-color: white;
+        color: #30638E;
+    }
+
+    div.td-toc {
+        height: calc(100vh - 5rem) !important;
+    }
+
+    div#toctitle {
+        display: none
+    }
+
+    #td-section-nav {
+        max-height: calc(100vh - 4rem);
+        font-size: smaller;
+        line-height: 1.1;
+    }
+
+    .td-page-meta {
+        font-size: smaller;
+        line-height: 1.1;
+    }
+
+    #td-section-nav ul.td-sidebar-nav__section {
+        padding-left: 0;
+    }
+
+    span.navbar-logo {
+        padding-right: 1.5em;
+    }
+
+    .match {
+        font-size: smaller;
+    }
+
+    .admonitionblock td.icon .fa:before {
+        font-size: xxx-large;
+    }
+    </style>
+
+    <style>
+    div.openblock.primary div.content, div.openblock.secondary div.content {
+        border: 1px solid #7a2518;
+        padding: 5px;
+    }
+
+    div.openblock.primary div.content div.content, div.openblock.secondary div.content div.content {
+        border: 0 solid #7a2518;
+        padding: 0;
+    }
+
+    .hidden {
+        display: none;
+    }
+
+    .switch {
+        border-width: 1px 1px 0 1px;
+        border-style: solid;
+        border-color: #7a2518;
+        display: inline-block;
+    }
+
+    .switch--item {
+        padding: 2px 10px;
+        background-color: #ffffff;
+        color: #7a2518;
+        display: inline-block;
+        cursor: pointer;
+    }
+
+    .switch--item:not(:first-child) {
+        border-width: 0 0 0 1px;
+        border-style: solid;
+        border-color: #7a2518;
+    }
+
+    .switch--item.selected {
+        background-color: #7a2519;
+        color: #ffffff;
+    }
+    </style>
+
+    <!-- copy-n-paste.js -->
+    <style>
+        div.listingblock {
+            position: relative;
+        }
+        div.listingblock > span.icon {
+            position: absolute;
+            top: 2px;
+            right: 6px;
+            visibility: hidden;
+            z-index: 2;
+            cursor: pointer;
+        }
+        div.listingblock:hover > span.icon {
+            visibility: visible;
+        }
+        div.listingblock div.content pre {
+            margin: 0;
+        }
+    </style>
+    <style>
+        .td-sidebar-nav__section {
+            padding-left: 9px;
+        }
+        details {
+            margin-left: 10px;
+        }
+        summary {
+            cursor: pointer;
+            padding-left: 10px; /* Erhöhter linker Padding für den Pfeil */
+            list-style: none;
+            position: relative; /* Für absolute Positionierung des Pfeils */
+        }
+        summary::before {
+            content: '>';
+            position: absolute;
+            left: 10px; /* Position des Pfeils */
+            top: 50%;
+            transform: translateY(-50%) translateX(-120%);
+            transition: transform 0.3s;
+        }
+        details[open] > summary::before {
+            transform: translateY(-50%) translateX(-120%) rotate(90deg);
+        }
+    </style>
+
+    <!-- docToolchain v4 theme overlay — self-hosted fonts (no Google CDN) -->
+    <link href="../../css/fonts.css" rel="stylesheet">
+    <link href="../../css/doctoolchain-v4.css" rel="stylesheet">
+
+    <style>.td-navbar .td-search-input::placeholder { color: var(--dtc-muted) !important; opacity: 1; }</style>
+
+    <!-- brand customization from docToolchainConfig.groovy (microsite.color* / microsite.font*) -->
+    <!-- dtc:theme-config:start -->
+    
+    
+    <!-- dtc:theme-config:end -->
+    <script>
+        // apply persisted colour scheme before first paint (no flash)
+        (function () {
+            try {
+                var t = localStorage.getItem('dtc-theme');
+                if (!t) {
+                    t = window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
+                }
+                document.documentElement.setAttribute('data-theme', t);
+            } catch (e) {}
+        })();
+    </script>
+</head>
+
+<body onload="prettyPrint()" class="td-section">
+<header>
+	
+<nav class="js-navbar-scroll navbar navbar-expand navbar-dark flex-column flex-md-row td-navbar">
+    <a class="navbar-brand" href="../../index.html">
+        <span class="navbar-logo"><img src="../../images/doctoolchain-logo-blue.png" alt="Segment-Uhr und Pointer" width="32px" /></span><span
+            class="font-weight-bold">Segment-Uhr und Pointer</span>
+    </a>
+    <div class="td-navbar-nav-scroll ml-md-auto" id="main_navbar">
+        <ul class="navbar-nav mt-2 mt-lg-0">
+    <li class="nav-item mr-4 mb-2 mb-lg-0"><!--img src="../../images/status.png" alt="status" width="16" height="16" onerror="this.style.display='none'"--></li>
+
+            <li class="nav-item mr-4 mb-2 mb-lg-0">
+                <a class="nav-link " href="../../handbuch/handbuch.html"><span>Handbuch</span></a>
+            </li>
+
+            <li class="nav-item mr-4 mb-2 mb-lg-0">
+                <a class="nav-link active" href="../../spec/chapters/01_ueberblick.html"><span>Spezifikation</span></a>
+            </li>
+
+            <li class="nav-item mr-4 mb-2 mb-lg-0">
+                <a class="nav-link " href="../../arc42/chapters/01_introduction_and_goals.html"><span>Architektur (arc42)</span></a>
+            </li>
+
+        </ul>
+    </div>
+    <div class="navbar-nav d-none d-lg-block" >
+    
+        <form action="../../search.html">
+        <input aria-label="Search this site…" autocomplete="off" class="form-control td-search-input"
+               placeholder=" Search this site…" type="search" name="q">
+        </form>
+    
+    </div>
+    <button type="button" class="dtc-theme-toggle" aria-label="Toggle colour scheme" onclick="dtcToggleTheme()">🌙</button>
+</nav>
+
+</header>
+<div class="container-fluid td-outer">
+	<div class="td-main">
+		<div class="row flex-xl-nowrap">
+			<div class="col-12 col-md-3 col-xl-2 td-sidebar d-print-none">
+				<div class="td-sidebar__inner" id="td-sidebar-menu" >
+					
+     
+        <form class="td-sidebar__search d-flex align-items-center d-lg-none" action="../../search.html">
+
+            <input aria-label="Search this site…" name="q" autocomplete="off" class="form-control td-search-input"
+                   placeholder=" Search this site…" type="search">
+
+
+            <button aria-controls="td-docs-nav" aria-expanded="false"
+                    aria-label="Toggle section navigation" class="btn btn-link td-sidebar__toggle d-md-none p-0 ml-3 fas fa-bars" data-target="#td-section-nav"
+                    data-toggle="collapse" type="button">
+            </button>
+        </form>
+    
+
+
+        <nav aria-label="Submenu" class="collapse td-sidebar-nav" id="td-section-nav" >
+
+            <ul class="td-sidebar-nav__section">
+                <li class="td-sidebar-nav__section-title">
+                    <span class="align-left pl-0 pr-2 pt-2 active td-sidebar-link td-sidebar-link__section">Spezifikation</span>
+                </li>
+                <li>
+                  <ul>
+                      <li class="collapse show" id="docs">
+                          
+                        <ul class="td-sidebar-nav__section ul-0">
+                            <li class="td-sidebar-nav__section-title td-sidebar-nav__section without-child">
+                                <a class="align-left pl-0 pr-2 pt-2 td-sidebar-link td-sidebar-link__section "
+                                   href="../../spec/chapters/01_ueberblick.html" title="Überblick"><span class="arc42-num">01</span> Überblick</a>
+                                
+                            </li>
+                            <li class="td-sidebar-nav__section-title td-sidebar-nav__section without-child">
+                                <a class="align-left pl-0 pr-2 pt-2 td-sidebar-link td-sidebar-link__section "
+                                   href="../../spec/chapters/02_anwendungsfaelle_uhr.html" title="Anwendungsfälle: Uhr"><span class="arc42-num">02</span> Anwendungsfälle: Uhr</a>
+                                
+                            </li>
+                            <li class="td-sidebar-nav__section-title td-sidebar-nav__section without-child">
+                                <a class="align-left pl-0 pr-2 pt-2 td-sidebar-link td-sidebar-link__section "
+                                   href="../../spec/chapters/03_anwendungsfaelle_geraet.html" title="Anwendungsfälle: Pointer, Gerät"><span class="arc42-num">03</span> Anwendungsfälle: Pointer, Gerät</a>
+                                
+                            </li>
+                            <li class="td-sidebar-nav__section-title td-sidebar-nav__section without-child">
+                                <a class="align-left pl-0 pr-2 pt-2 td-sidebar-link td-sidebar-link__section "
+                                   href="../../spec/chapters/04_regeln_uhr.html" title="Regeln: Uhr und Wecker"><span class="arc42-num">04</span> Regeln: Uhr und Wecker</a>
+                                
+                            </li>
+                            <li class="td-sidebar-nav__section-title td-sidebar-nav__section without-child">
+                                <a class="align-left pl-0 pr-2 pt-2 td-sidebar-link td-sidebar-link__section active"
+                                   href="../../spec/chapters/05_regeln_geraet.html" title="Regeln: Pointer, WLAN, Gerät"><span class="arc42-num">05</span> Regeln: Pointer, WLAN, Gerät</a>
+                                
+                            </li>
+                            <li class="td-sidebar-nav__section-title td-sidebar-nav__section without-child">
+                                <a class="align-left pl-0 pr-2 pt-2 td-sidebar-link td-sidebar-link__section "
+                                   href="../../spec/chapters/06_schnittstellen_bedienung.html" title="Schnittstellen: Bedienung"><span class="arc42-num">06</span> Schnittstellen: Bedienung</a>
+                                
+                            </li>
+                            <li class="td-sidebar-nav__section-title td-sidebar-nav__section without-child">
+                                <a class="align-left pl-0 pr-2 pt-2 td-sidebar-link td-sidebar-link__section "
+                                   href="../../spec/chapters/07_schnittstellen_funk_daten.html" title="Schnittstellen: Funk, Daten"><span class="arc42-num">07</span> Schnittstellen: Funk, Daten</a>
+                                
+                            </li>
+                            <li class="td-sidebar-nav__section-title td-sidebar-nav__section without-child">
+                                <a class="align-left pl-0 pr-2 pt-2 td-sidebar-link td-sidebar-link__section "
+                                   href="../../spec/chapters/08_daten_zustaende.html" title="Daten und Zustände"><span class="arc42-num">08</span> Daten und Zustände</a>
+                                
+                            </li>
+                            <li class="td-sidebar-nav__section-title td-sidebar-nav__section without-child">
+                                <a class="align-left pl-0 pr-2 pt-2 td-sidebar-link td-sidebar-link__section "
+                                   href="../../spec/chapters/09_szenarien_uhr.html" title="Szenarien: Uhr"><span class="arc42-num">09</span> Szenarien: Uhr</a>
+                                
+                            </li>
+                            <li class="td-sidebar-nav__section-title td-sidebar-nav__section without-child">
+                                <a class="align-left pl-0 pr-2 pt-2 td-sidebar-link td-sidebar-link__section "
+                                   href="../../spec/chapters/10_szenarien_wecker_pointer.html" title="Szenarien: Wecker, Pointer"><span class="arc42-num">10</span> Szenarien: Wecker, Pointer</a>
+                                
+                            </li>
+                            <li class="td-sidebar-nav__section-title td-sidebar-nav__section without-child">
+                                <a class="align-left pl-0 pr-2 pt-2 td-sidebar-link td-sidebar-link__section "
+                                   href="../../spec/chapters/11_szenarien_wlan_strom.html" title="Szenarien: WLAN, Strom, Simulation"><span class="arc42-num">11</span> Szenarien: WLAN, Strom, Simulation</a>
+                                
+                            </li>
+                            <li class="td-sidebar-nav__section-title td-sidebar-nav__section without-child">
+                                <a class="align-left pl-0 pr-2 pt-2 td-sidebar-link td-sidebar-link__section "
+                                   href="../../spec/chapters/12_rueckverfolgbarkeit.html" title="Rückverfolgbarkeit"><span class="arc42-num">12</span> Rückverfolgbarkeit</a>
+                                
+                            </li>
+                            <li class="td-sidebar-nav__section-title td-sidebar-nav__section without-child">
+                                <a class="align-left pl-0 pr-2 pt-2 td-sidebar-link td-sidebar-link__section "
+                                   href="../../spec/chapters/13_offene_fragen.html" title="Offene Fragen"><span class="arc42-num">13</span> Offene Fragen</a>
+                                
+                            </li>
+                        </ul>
+                      </li>
+                  </ul>
+                <li>
+        </nav>
+
+				</div>
+			</div>
+			<div class="d-none d-xl-block col-xl-2 td-toc d-print-none">
+				<div class="td-page-meta ml-2 pb-1 pt-2 mb-0">
+					
+
+
+        
+
+        <hr />
+
+        <div id="toc" class="toc">
+<div id="toctitle">Table of Contents</div>
+<ul class="sectlevel1">
+<li><a href="#regeln-geraet">Regeln für Pointer, WLAN und Gerät</a>
+<ul class="sectlevel2">
+<li><a href="#_pointer_und_kopplung">Pointer und Kopplung</a></li>
+<li><a href="#_wlan_einrichten">WLAN einrichten</a></li>
+<li><a href="#_strom_start_bedienung_und_daten">Strom, Start, Bedienung und Daten</a></li>
+<li><a href="#_simulation_im_browser">Simulation im Browser</a></li>
+</ul>
+</li>
+</ul>
+</div>
+
+
+
+
+
+				</div>
+			</div>
+			<main class="col-12 col-md-9 col-xl-8 pl-md-5" role="main">
+				    <nav aria-label="breadcrumb" class="d-none d-md-block d-print-none">
+        <ol class="breadcrumb spb-1">
+            <!--li aria-current="page" class="breadcrumb-item active">
+                <a href="https://example.docsy.dev/docs/">Documentation</a>
+            </li-->
+
+        </ol>
+    </nav>
+
+
+    <div class="td-content">
+        <p>
+            
+<div class="sect1">
+<h2 id="regeln-geraet">Regeln für Pointer, WLAN und Gerät</h2>
+<div class="sectionbody">
+<div class="paragraph">
+<p>Fortsetzung der <a href="04_regeln_uhr.html#regeln-uhr">Regeln für Uhr und Wecker</a>. Muster und Quellen sind dort erklärt.</p>
+</div>
+<div class="sect2">
+<h3 id="_pointer_und_kopplung">Pointer und Kopplung</h3>
+<table class="tableblock frame-all grid-all stretch">
+<colgroup>
+<col style="width: 10%;">
+<col style="width: 10%;">
+<col style="width: 45%;">
+<col style="width: 25%;">
+<col style="width: 10%;">
+</colgroup>
+<thead>
+<tr>
+<th class="tableblock halign-left valign-top">Kennung</th>
+<th class="tableblock halign-left valign-top">Muster</th>
+<th class="tableblock halign-left valign-top">Regel</th>
+<th class="tableblock halign-left valign-top">Quelle</th>
+<th class="tableblock halign-left valign-top">Fall</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><a id="br-501"></a>BR-501</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Zustand</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Solange der Daumen auf dem Display liegt, müssen Schwenken und Heben des Geräts den Mauszeiger bewegen, ab Werk rund 20 Bildpunkte je Grad. Rollen um die lange Achse bewegt nichts.</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>bewegung.cpp:5, 104-129</code>, <code>zeiger.cpp:131-159</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><a href="03_anwendungsfaelle_geraet.html#uc-3">UC-3</a></p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><a id="br-502"></a>BR-502</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Zustand</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Solange kein Daumen aufliegt, muss der Mauszeiger stehen. Nach dem Abheben dürfen bis dahin 60 ms vergehen, bei ungültigen Messwerten 200 ms mehr (<a href="05_regeln_geraet.html#br-713">BR-713</a>).</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>bewegung.cpp:113, 126</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><a href="03_anwendungsfaelle_geraet.html#uc-3">UC-3</a></p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><a id="br-503"></a>BR-503</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Ereignis</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Wenn der Daumen nach höchstens 0,3 s abhebt und das Gerät sich dabei höchstens 1,5 Grad gedreht hat, muss das Gerät genau einen Linksklick senden.</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>bewegung.cpp:15, 77-94</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><a href="03_anwendungsfaelle_geraet.html#uc-3">UC-3</a></p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><a id="br-504"></a>BR-504</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Ereignis</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Wenn der Nutzer im Pointer BOOT kurz drückt, muss das Gerät „Bild ab“ senden, bei PWR kurz „Bild auf“.</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>zeiger.cpp:14, 69-76</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><a href="03_anwendungsfaelle_geraet.html#uc-3">UC-3</a></p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><a id="br-505"></a>BR-505</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Ereignis</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Wenn der Pointer startet, muss er um „KURZ RUHIG HINLEGEN“ bitten, bis er in 0,4 s Ruhe den Nullpunkt des Sensors bestimmt hat. Während der Kopplung und kurz nach Taste oder Klick zeigt er stattdessen deren Meldung.</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>zeiger.cpp:311-317</code>, <code>bewegung.cpp:7-10, 44-61</code>, <code>zeigerbild.cpp:63-66</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><a href="03_anwendungsfaelle_geraet.html#uc-3">UC-3</a></p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><a id="br-506"></a>BR-506</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">immer</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Ein waagrechter Schwenk muss den Zeiger waagrecht bewegen, auch wenn das Gerät um seine lange Achse gekippt ist.</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>bewegung.h:20-23</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><a href="03_anwendungsfaelle_geraet.html#uc-3">UC-3</a></p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><a id="br-507"></a>BR-507</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Fehler</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Falls der Touch-Chip den Daumen beim Zeigen bis zu 60 ms lang verliert, dann darf weder Weg verloren gehen noch ein Klick entstehen.</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>bewegung.cpp:15, 89-93, 126</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><a href="03_anwendungsfaelle_geraet.html#uc-3">UC-3</a></p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><a id="br-508"></a>BR-508</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">immer</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Drehungen unter 0,8 Grad je Sekunde dürfen den Zeiger nicht bewegen.</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>bewegung.cpp:11, 115</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><a href="03_anwendungsfaelle_geraet.html#uc-3">UC-3</a></p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><a id="br-509"></a>BR-509</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">immer</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Das Gerät darf Eingaben erst senden, wenn die Verbindung verschlüsselt ist und ihr Schlüssel aus einer Kopplung mit Code stammt.</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>funk.cpp:286-309, 349-352</code>, <code>kopplung.h:22</code>, <code>firmware/README.md:193</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><a href="03_anwendungsfaelle_geraet.html#uc-3">UC-3</a>, <a href="03_anwendungsfaelle_geraet.html#uc-4">UC-4</a></p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><a id="br-510"></a>BR-510</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Ereignis</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Wenn der Nutzer BOOT 0,8 s hält, muss das Gerät zwischen Uhr und Pointer wechseln, solange kein Menü offen ist und kein Wecker klingelt.</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>zeiger.cpp:59-65</code>, <code>main.cpp:159-169</code>, <code>taste.h:8</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><a href="03_anwendungsfaelle_geraet.html#uc-3">UC-3</a></p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><a id="br-511"></a>BR-511</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Zustand</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Solange der Pointer im Bild ist, muss er Verbindungszustand, Laufzeit seit dem Wechsel und Akkuspannung zeigen.</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>zeigerbild.cpp:29-40, 112-136</code>, <code>main.cpp:423-430</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><a href="03_anwendungsfaelle_geraet.html#uc-3">UC-3</a></p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><a id="br-512"></a>BR-512</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">immer</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Bluetooth darf nur im Pointer laufen.</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>zeiger.cpp:311-325</code>, <code>funk.h:1</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><a href="03_anwendungsfaelle_geraet.html#uc-3">UC-3</a>, <a href="03_anwendungsfaelle_geraet.html#uc-4">UC-4</a></p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><a id="br-513"></a>BR-513</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Ereignis</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Wenn einer der Befehle <code>TEMPO</code>, <code>X</code>, <code>Y</code>, <code>XY</code> oder <code>ACHSE</code> kommt, muss die Einstellung sofort gelten und gespeichert bleiben.</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>main.cpp:183-192</code>, <code>zeiger.cpp:245-257</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><a href="03_anwendungsfaelle_geraet.html#uc-3">UC-3</a></p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><a id="br-521"></a>BR-521</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Zustand</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Solange ein Rechner gekoppelt ist und kein Kopplungsfenster offen steht, darf das Gerät kein neues Gerät zulassen.</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>kopplung.h:5-12</code>, <code>firmware/README.md:191-192</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><a href="03_anwendungsfaelle_geraet.html#uc-4">UC-4</a></p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><a id="br-522"></a>BR-522</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">immer</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Eine Kopplung muss LE Secure Connections, Bonding und einen zufälligen sechsstelligen Code vom Display verlangen.</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>funk.cpp:115-128, 164-168</code>, <code>kopplung.h:27-28</code>, <code>firmware/README.md:189-190</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><a href="03_anwendungsfaelle_geraet.html#uc-4">UC-4</a></p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><a id="br-523"></a>BR-523</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Fehler</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Falls ein fremdes Gerät bei geschlossenem Fenster koppeln will, dann muss der Pointer ablehnen und darf keinen Code zeigen. Solange das Fenster zu ist, sendet er auch seinen Namen nicht mit.</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>funk.cpp:79-94, 156-163</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><a href="03_anwendungsfaelle_geraet.html#uc-4">UC-4</a></p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><a id="br-524"></a>BR-524</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Fehler</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Falls sich ein verbundenes Gerät nicht ausweist, dann muss der Pointer es nach 10 s trennen, bei offenem Kopplungsfenster nach 60 s.</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>funk.cpp:17-18, 310-314</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><a href="03_anwendungsfaelle_geraet.html#uc-4">UC-4</a></p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><a id="br-525"></a>BR-525</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Ereignis</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Wenn eine Kopplung gelingt, muss sich das Kopplungsfenster schließen.</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>funk.cpp:143-147</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><a href="03_anwendungsfaelle_geraet.html#uc-4">UC-4</a></p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><a id="br-526"></a>BR-526</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Fehler</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Falls eine Kopplung mit einem schwächeren Verfahren zustande kommt, dann muss das Gerät sie löschen und die Verbindung trennen.</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>funk.cpp:135-142</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><a href="03_anwendungsfaelle_geraet.html#uc-4">UC-4</a></p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><a id="br-527"></a>BR-527</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Ereignis</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Wenn im Pointer der Befehl <code>KOPPELN</code> kommt, muss das Gerät 2 min lang ein weiteres Gerät zulassen und dafür die laufende Verbindung trennen.</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>kopplung.h:8-10</code>, <code>funk.cpp:294-297, 330-333</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><a href="03_anwendungsfaelle_geraet.html#uc-4">UC-4</a></p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><a id="br-528"></a>BR-528</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Ereignis</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Wenn im Pointer der Befehl <code>LOESCHEN</code> kommt, muss das Gerät alle Kopplungen löschen und die Verbindung trennen.</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>funk.cpp:335-345</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><a href="03_anwendungsfaelle_geraet.html#uc-4">UC-4</a></p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><a id="br-529"></a>BR-529</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Fehler</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Falls Bluetooth nicht startet, dann muss der Pointer „BT-FEHLER“ zeigen.</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>funk.cpp:262-268, 317-319</code>, <code>zeigerbild.cpp:33-36</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><a href="03_anwendungsfaelle_geraet.html#uc-3">UC-3</a></p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><a id="br-530"></a>BR-530</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">immer</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Der Pointer darf höchstens mit einem Rechner zugleich verbunden sein.</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>funk.cpp:79-80, 153-155</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><a href="03_anwendungsfaelle_geraet.html#uc-3">UC-3</a>, <a href="03_anwendungsfaelle_geraet.html#uc-4">UC-4</a></p></td>
+</tr>
+</tbody>
+</table>
+</div>
+<div class="sect2">
+<h3 id="_wlan_einrichten">WLAN einrichten</h3>
+<table class="tableblock frame-all grid-all stretch">
+<colgroup>
+<col style="width: 10%;">
+<col style="width: 10%;">
+<col style="width: 45%;">
+<col style="width: 25%;">
+<col style="width: 10%;">
+</colgroup>
+<thead>
+<tr>
+<th class="tableblock halign-left valign-top">Kennung</th>
+<th class="tableblock halign-left valign-top">Muster</th>
+<th class="tableblock halign-left valign-top">Regel</th>
+<th class="tableblock halign-left valign-top">Quelle</th>
+<th class="tableblock halign-left valign-top">Fall</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><a id="br-601"></a>BR-601</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Ereignis</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Wenn der Nutzer in der Uhr BOOT und PWR zusammen 2 s hält oder <code>WLAN</code> sendet, muss das Gerät die WLAN-Einrichtung öffnen.</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>zeiger.cpp:66</code>, <code>main.cpp:219-221, 353</code>, <code>tastenpaar.h:7</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><a href="03_anwendungsfaelle_geraet.html#uc-5">UC-5</a></p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><a id="br-602"></a>BR-602</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Fehler</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Falls Touch und Bild noch nie abgeglichen sind, dann muss die Einrichtung zuerst zwei Kreuze antippen lassen. PWR überspringt das; passen die Punkte nicht zusammen, beginnt der Abgleich von vorn.</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>ablauf.cpp:7-13, 131-142, 155</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><a href="03_anwendungsfaelle_geraet.html#uc-5">UC-5</a></p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><a id="br-603"></a>BR-603</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">immer</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Das Gerät muss sich bis zu fünf Netze merken. Falls die Liste voll und das Netz neu ist, muss es auffordern, erst eines zu löschen.</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>netze.h:34</code>, <code>ablauf.cpp:5, 192-194, 263-265</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><a href="03_anwendungsfaelle_geraet.html#uc-5">UC-5</a></p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><a id="br-604"></a>BR-604</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">immer</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Die Auswahl darf nur Netze mit WPA2 oder WPA3 und Passwort zeigen, jeden Namen einmal, das stärkste zuerst.</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>netze.cpp:64-74</code>, <code>netzsuche.cpp:11-14</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><a href="03_anwendungsfaelle_geraet.html#uc-5">UC-5</a></p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><a id="br-605"></a>BR-605</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">immer</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Ein Netzname muss 1 bis 32 Bytes gültiges UTF-8 ohne Steuerzeichen haben, ein Passwort 8 bis 63 druckbare ASCII-Zeichen oder 64 Hexziffern.</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>netze.cpp:26-41</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><a href="03_anwendungsfaelle_geraet.html#uc-5">UC-5</a></p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><a id="br-606"></a>BR-606</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Ereignis</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Wenn ein Netz bei der Prüfung die Uhrzeit liefert, muss das Gerät es speichern. Ohne diesen Erfolg darf es nur auf ausdrücklichen Wunsch speichern.</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>ablauf.cpp:216-218, 258-280, 319-326</code>, <code>firmware/README.md:173</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><a href="03_anwendungsfaelle_geraet.html#uc-5">UC-5</a></p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><a id="br-607"></a>BR-607</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Fehler</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Falls die Prüfung scheitert, dann muss das Gerät den Grund nennen und „Trotzdem speichern“ anbieten. Am Display bleibt das Passwort zum Verbessern stehen.</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>ablauf.cpp:73-76, 224, 319-323</code>, <code>ergebnis.h:9-23</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><a href="03_anwendungsfaelle_geraet.html#uc-5">UC-5</a></p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><a id="br-608"></a>BR-608</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Ereignis</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Wenn der Zugangspunkt startet, muss er WPA2 nutzen, höchstens ein Gerät zulassen und Name und Passwort (60 Bit Zufall) neu würfeln.</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>portal.cpp:13-14, 21-28, 115-135</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><a href="03_anwendungsfaelle_geraet.html#uc-5">UC-5</a></p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><a id="br-609"></a>BR-609</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Ereignis</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Wenn ein Netz gespeichert ist, muss der Zugangspunkt nach 8 s enden, nach Abbruch sofort und sonst spätestens nach 5 min.</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>ablauf.h:21</code>, <code>ablauf.cpp:171-173, 244-249</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><a href="03_anwendungsfaelle_geraet.html#uc-5">UC-5</a></p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><a id="br-610"></a>BR-610</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Fehler</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Falls eine Änderung ohne gültiges Token kommt, dann muss die Seite sie mit Status 403 ablehnen und nichts ändern.</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>portal.cpp:76-81</code>, <code>seite.cpp:33-38</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><a href="03_anwendungsfaelle_geraet.html#uc-5">UC-5</a></p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><a id="br-611"></a>BR-611</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Fehler</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Falls eine Anfrage einen fremden Host-Namen trägt, dann muss das Gerät sie nur zur eigenen Adresse weiterleiten.</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>portal.cpp:69-74</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><a href="03_anwendungsfaelle_geraet.html#uc-5">UC-5</a></p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><a id="br-612"></a>BR-612</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">immer</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Die Seite muss ohne JavaScript auskommen, Netznamen in HTML maskieren und Skripte per Content-Security-Policy verbieten.</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>seite.cpp:3-4, 18-31</code>, <code>portal.cpp:54-61</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><a href="03_anwendungsfaelle_geraet.html#uc-5">UC-5</a></p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><a id="br-613"></a>BR-613</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">immer</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">WLAN-Passwörter dürfen weder auf der Konsole noch auf der Webseite erscheinen.</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>seite.cpp:61-100</code>, <code>firmware/README.md:181</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><a href="03_anwendungsfaelle_geraet.html#uc-5">UC-5</a></p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><a id="br-614"></a>BR-614</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Ereignis</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Wenn die Einrichtung endet, muss das Gerät die Passwörter in Tastatur und Prüfauftrag löschen und den Funk ausschalten.</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>ablauf.cpp:15-28</code>, <code>tastatur.cpp:15-19</code>, <code>einrichtung.cpp:44-51</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><a href="03_anwendungsfaelle_geraet.html#uc-5">UC-5</a></p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><a id="br-615"></a>BR-615</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Ereignis</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Wenn der Nutzer am Display ein gespeichertes Netz wählt, muss das Gerät vor dem Löschen fragen, mit „Behalten“ als Vorauswahl. Beim Löschen verschwindet auch das Passwort.</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>ablauf.cpp:77-79, 187-190, 219-222</code>, <code>netze.cpp:92-98</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><a href="03_anwendungsfaelle_geraet.html#uc-5">UC-5</a></p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><a id="br-616"></a>BR-616</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Fehler</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Falls 3 min lang keine Eingabe kommt und weder Zugangspunkt noch Prüfung oder Suche läuft, dann muss die Einrichtung zur Uhr zurückkehren.</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>ablauf.h:21</code>, <code>ablauf.cpp:254-255</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><a href="03_anwendungsfaelle_geraet.html#uc-5">UC-5</a></p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><a id="br-617"></a>BR-617</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Fehler</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Falls sich das Bild in Einrichtung oder Einstellungen dreht, während ein Finger aufliegt, dann darf dieser Finger nichts auslösen.</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>ablauf.cpp:106-112</code>, <code>weckruf.cpp:136</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><a href="03_anwendungsfaelle_geraet.html#uc-5">UC-5</a>, <a href="02_anwendungsfaelle_uhr.html#uc-7">UC-7</a></p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><a id="br-618"></a>BR-618</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">immer</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Alle Knöpfe in Einrichtung und Einstellungen müssen auch ohne Touch erreichbar sein: BOOT kurz weiter, PWR kurz wählen, BOOT lang zurück.</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>zeiger.cpp:59-64</code>, <code>ablauf.cpp:144-175</code>, <code>stellen.cpp:107-116</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><a href="03_anwendungsfaelle_geraet.html#uc-5">UC-5</a>, <a href="02_anwendungsfaelle_uhr.html#uc-6">UC-6</a>, <a href="02_anwendungsfaelle_uhr.html#uc-9">UC-9</a></p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><a id="br-619"></a>BR-619</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Zustand</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Solange noch kein Zugang des Werksprogramms übernommen ist, muss das Gerät beim Laden der Netze danach suchen und ihn einmal übernehmen. Das Original bleibt. Ist die Liste voll, gilt er als übernommen, ohne gespeichert zu sein.</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>netzspeicher.cpp:9-35, 48</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><a href="03_anwendungsfaelle_geraet.html#uc-5">UC-5</a></p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><a id="br-620"></a>BR-620</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Zustand</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Solange eine Prüfung läuft, darf die Seite keine weitere annehmen.</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>ablauf.cpp:258-260</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><a href="03_anwendungsfaelle_geraet.html#uc-5">UC-5</a></p></td>
+</tr>
+</tbody>
+</table>
+</div>
+<div class="sect2">
+<h3 id="_strom_start_bedienung_und_daten">Strom, Start, Bedienung und Daten</h3>
+<table class="tableblock frame-all grid-all stretch">
+<colgroup>
+<col style="width: 10%;">
+<col style="width: 10%;">
+<col style="width: 45%;">
+<col style="width: 25%;">
+<col style="width: 10%;">
+</colgroup>
+<thead>
+<tr>
+<th class="tableblock halign-left valign-top">Kennung</th>
+<th class="tableblock halign-left valign-top">Muster</th>
+<th class="tableblock halign-left valign-top">Regel</th>
+<th class="tableblock halign-left valign-top">Quelle</th>
+<th class="tableblock halign-left valign-top">Fall</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><a id="br-701"></a>BR-701</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Ereignis</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Wenn das Gerät startet, muss es als Erstes den Akkustrom halten.</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>main.cpp:441-443</code>, <code>platine.cpp:67-72</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><a href="03_anwendungsfaelle_geraet.html#uc-8">UC-8</a></p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><a id="br-702"></a>BR-702</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Ereignis</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Wenn der Nutzer PWR allein 2 s hält, muss sich das Gerät in jeder Ansicht ausschalten: Das Display wird dunkel, der Akkustrom endet beim Loslassen. Einen Hinweis davor regelt <a href="05_regeln_geraet.html#br-719">BR-719</a>.</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>zeiger.cpp:58</code>, <code>main.cpp:364-379</code>, <code>tastenpaar.h:7</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><a href="03_anwendungsfaelle_geraet.html#uc-8">UC-8</a></p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><a id="br-703"></a>BR-703</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Option</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Wo Strom über USB anliegt, muss das Gerät nach dem Ausschalten dunkel bleiben, bis jemand PWR drückt, und dann neu starten.</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>main.cpp:363-379</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><a href="03_anwendungsfaelle_geraet.html#uc-8">UC-8</a></p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><a id="br-704"></a>BR-704</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Fehler</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Falls PWR beim Einschalten noch gehalten wird, dann darf das nichts auslösen.</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>taste.h:19-20</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><a href="03_anwendungsfaelle_geraet.html#uc-8">UC-8</a></p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><a id="br-705"></a>BR-705</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Zustand</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Solange die Akkuspannung unter 3,4 V gefallen ist und noch nicht wieder 3,5 V erreicht hat, muss das Display in Uhr und Pointer warnen.</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>main.cpp:27-31, 381-386, 420</code>, <code>zeigerbild.cpp:112-119</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><a href="03_anwendungsfaelle_geraet.html#uc-8">UC-8</a></p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><a id="br-706"></a>BR-706</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Fehler</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Falls keine Akkuspannung messbar ist, dann darf die Uhr nicht warnen und der Pointer muss „KEIN AKKU“ zeigen.</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>platine.cpp:110-115</code>, <code>main.cpp:386-387</code>, <code>zeigerbild.cpp:114</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><a href="03_anwendungsfaelle_geraet.html#uc-8">UC-8</a></p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><a id="br-707"></a>BR-707</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Zustand</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Solange Bluetooth bereit ist und eine Akkuspannung messbar ist, muss das Gerät den Akkustand als Wert von 0 bis 100 % bereitstellen.</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>main.cpp:388-389</code>, <code>funk.cpp:378-382</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><a href="03_anwendungsfaelle_geraet.html#uc-3">UC-3</a>, <a href="03_anwendungsfaelle_geraet.html#uc-8">UC-8</a></p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><a id="br-708"></a>BR-708</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Ereignis</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Wenn das Gerät startet, muss es ein Startbild mit der Firmware-Version zeigen, mindestens 2 s lang.</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>main.cpp:117-123, 452-457</code>, <code>zeichner.cpp:135-147</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><a href="03_anwendungsfaelle_geraet.html#uc-8">UC-8</a></p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><a id="br-709"></a>BR-709</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Fehler</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Falls beim Start PSRAM, Portexpander, RTC oder die Übertragung zum Display versagt, dann muss der Startbericht das mit <code>[FEHLER]</code> nennen und alles Übrige weiterlaufen.</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>main.cpp:47-55, 89-91, 104-129</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><a href="03_anwendungsfaelle_geraet.html#uc-8">UC-8</a></p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><a id="br-710"></a>BR-710</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Fehler</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Falls die Übertragung zum Display scheitert, dann müssen Uhrzeit, Wecker, Tasten und Konsole weiterlaufen; die Konsole wiederholt den Startbericht samt Fehler alle 5 s.</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>main.cpp:433-439, 481-485, 491-495</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><a href="03_anwendungsfaelle_geraet.html#uc-8">UC-8</a></p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><a id="br-711"></a>BR-711</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">immer</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Ein Tastendruck unter 20 ms darf nicht zählen. Kurz zählt beim Loslassen, lang noch während des Drückens.</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>taste.h:8</code>, <code>taste.cpp:3-24</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><a href="03_anwendungsfaelle_geraet.html#uc-3">UC-3</a>, <a href="03_anwendungsfaelle_geraet.html#uc-5">UC-5</a>, <a href="02_anwendungsfaelle_uhr.html#uc-6">UC-6</a></p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><a id="br-712"></a>BR-712</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Zustand</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Solange BOOT und PWR zusammen gedrückt waren und noch nicht beide los sind, dürfen die Einzeltasten nichts auslösen.</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>tastenpaar.cpp:3-23</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><a href="03_anwendungsfaelle_geraet.html#uc-5">UC-5</a></p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><a id="br-713"></a>BR-713</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Fehler</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Falls der Touch-Chip keinen gültigen Messwert liefert, dann muss der letzte Zustand höchstens 200 ms weitergelten. Danach gilt der Finger als abgehoben.</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>touch.cpp:5-19</code>, <code>touch.h:11-15</code>, Commit <code>ef2cc1c</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><a href="02_anwendungsfaelle_uhr.html#uc-2">UC-2</a>, <a href="03_anwendungsfaelle_geraet.html#uc-3">UC-3</a></p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><a id="br-714"></a>BR-714</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">immer</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Die Konsole muss Befehle ohne Rücksicht auf Groß- und Kleinschreibung annehmen und auf Unbekanntes hinweisen, ohne etwas zu ändern.</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>befehl.cpp:49-56, 74-89</code>, <code>main.cpp:294-296</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><a href="02_anwendungsfaelle_uhr.html#uc-1">UC-1</a>, <a href="03_anwendungsfaelle_geraet.html#uc-3">UC-3</a>, <a href="02_anwendungsfaelle_uhr.html#uc-6">UC-6</a>, <a href="02_anwendungsfaelle_uhr.html#uc-9">UC-9</a></p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><a id="br-715"></a>BR-715</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Fehler</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Falls eine Einstellung nie gespeichert wurde, dann muss die Vorgabe gelten, ohne dass das als Fehler erscheint.</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>speicher.cpp:5-11</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><a href="03_anwendungsfaelle_geraet.html#uc-8">UC-8</a></p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><a id="br-716"></a>BR-716</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Fehler</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Falls das Speichern einer Einstellung scheitert, dann muss die Konsole das melden; die Einstellung gilt bis zum Neustart weiter. Ausnahmen: Ein WLAN-Netz gilt dann nicht, und beim Pointer meldet die Konsole nur, wenn sich der Speicher nicht öffnen lässt.</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>bildlage.cpp:18-24</code>, <code>figurwahl.cpp:62-65</code>, <code>weckruf.cpp:38-41</code>, <code>zeiger.cpp:246-250</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><a href="02_anwendungsfaelle_uhr.html#uc-2">UC-2</a>, <a href="03_anwendungsfaelle_geraet.html#uc-3">UC-3</a>, <a href="02_anwendungsfaelle_uhr.html#uc-7">UC-7</a>, <a href="02_anwendungsfaelle_uhr.html#uc-9">UC-9</a></p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><a id="br-717"></a>BR-717</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">immer</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Einstellungen zum Abdunkeln, Lichtprobe und Zeitraffer dürfen einen Neustart nicht überdauern.</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>dunkeln.cpp:14-16</code>, <code>firmware/README.md:122</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><a href="02_anwendungsfaelle_uhr.html#uc-1">UC-1</a></p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><a id="br-718"></a>BR-718</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Zustand</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Solange der Pointer läuft, muss die Konsole <code>W</code>, <code>WLAN</code> und <code>LAGE</code> ablehnen, solange die Uhr läuft, <code>KOPPELN</code> und <code>LOESCHEN</code>.</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>main.cpp:171-181, 218-224, 248-251</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><a href="03_anwendungsfaelle_geraet.html#uc-4">UC-4</a>, <a href="03_anwendungsfaelle_geraet.html#uc-5">UC-5</a>, <a href="02_anwendungsfaelle_uhr.html#uc-6">UC-6</a></p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><a id="br-719"></a>BR-719</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Ereignis</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Wenn der Nutzer das Gerät ausschaltet, während der Wecker an ist oder schlummert, muss das Display 2,5 s lang sagen, dass er ausgeschaltet nicht klingelt. Das Ausschalten braucht keine Bestätigung.</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>main.cpp:357-373</code>, <code>weckruf.cpp:197-203</code>, Vorgabe vom 29.12.2026</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><a href="03_anwendungsfaelle_geraet.html#uc-8">UC-8</a>, <a href="02_anwendungsfaelle_uhr.html#uc-9">UC-9</a></p></td>
+</tr>
+</tbody>
+</table>
+</div>
+<div class="sect2">
+<h3 id="_simulation_im_browser">Simulation im Browser</h3>
+<table class="tableblock frame-all grid-all stretch">
+<colgroup>
+<col style="width: 10%;">
+<col style="width: 10%;">
+<col style="width: 45%;">
+<col style="width: 25%;">
+<col style="width: 10%;">
+</colgroup>
+<thead>
+<tr>
+<th class="tableblock halign-left valign-top">Kennung</th>
+<th class="tableblock halign-left valign-top">Muster</th>
+<th class="tableblock halign-left valign-top">Regel</th>
+<th class="tableblock halign-left valign-top">Quelle</th>
+<th class="tableblock halign-left valign-top">Fall</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><a id="br-801"></a>BR-801</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">immer</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Simulation und Firmware müssen in Uhr, Einstellungen und Klingelbild im selben Takt dieselben Bildpunkte zeigen.</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>test_uhr.cpp:311</code>, <code>test.sh</code>, Commit <code>d6ca620</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><a href="03_anwendungsfaelle_geraet.html#uc-10">UC-10</a></p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><a id="br-802"></a>BR-802</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">immer</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Die Simulation muss ohne Server und ohne Netz laufen, auch als lokale Datei.</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>README.md:49</code>, <code>simulation/index.html:152</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><a href="03_anwendungsfaelle_geraet.html#uc-10">UC-10</a></p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><a id="br-803"></a>BR-803</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Ereignis</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Wenn der Betrachter Figur oder Wecker ändert, muss der Browser sich das merken. Falls er das Speichern sperrt, läuft die Simulation ohne Merken weiter.</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>app.js:24-35</code>, <code>weckerapp.js:42-48</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><a href="03_anwendungsfaelle_geraet.html#uc-10">UC-10</a></p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><a id="br-804"></a>BR-804</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Option</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Wo die Adresse <code>szenario=HH:MM</code> enthält, muss die Simulation 3 s vor dem Umbau auf die nächste Minute beginnen.</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>app.js:11-12, 149-156, 218-220</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><a href="03_anwendungsfaelle_geraet.html#uc-10">UC-10</a></p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><a id="br-805"></a>BR-805</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Option</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Wo die Adresse <code>szenario</code> und <code>nach=ms</code> enthält, muss die Simulation das Bild so viele Millisekunden nach dem Beginn des Szenarios als Standbild zeigen. Ohne <code>szenario</code> zeigt das Standbild die Zeit des Rechners.</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>app.js:228-255</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><a href="03_anwendungsfaelle_geraet.html#uc-10">UC-10</a></p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><a id="br-806"></a>BR-806</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Option</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Wo die Adresse <code>nur-uhr</code> enthält, darf die Seite nur Uhr und Figurwahl zeigen.</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>simulation/index.html:24-29</code>, Commit <code>22e3ab4</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><a href="03_anwendungsfaelle_geraet.html#uc-10">UC-10</a></p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><a id="br-807"></a>BR-807</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Fehler</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Falls <code>figur</code> einen unbekannten Namen trägt, dann muss die Simulation Magister Nibble zeigen.</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>figurensatz.js:33-34</code>, <code>app.js:29</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><a href="03_anwendungsfaelle_geraet.html#uc-10">UC-10</a></p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><a id="br-808"></a>BR-808</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Fehler</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Falls der Browser noch keinen Ton erlaubt, dann muss der Wecker nur zu sehen sein. Nach einem Klick auf „Menü öffnen“, „Wecker testen“ oder das Klingelbild darf er zu hören sein.</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>weckerapp.js:7-14, 25-28, 83-84</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><a href="03_anwendungsfaelle_geraet.html#uc-10">UC-10</a></p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><a id="br-809"></a>BR-809</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Option</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Wo die Adresse <code>ungestellt</code> enthält, muss die Simulation die Uhr zeigen, wie sie vor dem Stellen aussieht, bis jemand sie im Menü stellt.</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>app.js:17-18</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><a href="03_anwendungsfaelle_geraet.html#uc-10">UC-10</a></p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><a id="br-810"></a>BR-810</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Ereignis</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Wenn der Nutzer „PWR 2 s halten“ anklickt, muss die Simulation das Display wie das Gerät ausschalten, bei gestelltem Wecker nach dem Hinweis. PWR kurz schaltet es frühestens 2,5 s danach wieder ein.</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>weckerapp.js:59-69, 96</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><a href="03_anwendungsfaelle_geraet.html#uc-10">UC-10</a></p></td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+</div>
+        </p>
+
+        <!-- Rückmeldung abgeschaltet: Ohne öffentliches Repository führten die Links des Themes ins Leere. -->
+
+
+        <br>
+
+        <!--div class="text-muted mt-5 pt-3 border-top">Last modified July 3, 2019: <a
+                href="https://github.com/google/docsy-example/commit/d6aa89c8b24089d7e6741030864eff209465e896">Added
+            links to user guide repo (d6aa89c)</a>
+        </div-->
+    </div>
+
+
+			</main>
+
+		</div>
+	</div>
+
+
+	
+    <footer class="bg-dark py-5 row d-print-none">
+        <div class="container-fluid mx-sm-5">
+            <div class="row">
+                <div class="col-6 col-sm-4 text-xs-center order-sm-2">
+
+
+                    <ul class="list-inline mb-0">
+                        
+                        
+                        
+                    </ul>
+
+
+                </div>
+                <div class="col-6 col-sm-4 text-right text-xs-center order-sm-3">
+
+
+                    <ul class="list-inline mb-0">
+
+                        
+
+                        
+
+
+                    </ul>
+
+
+                </div>
+                <div class="col-12 col-sm-4 text-center py-2 order-sm-2">
+
+                        [<small class="text-white">Gebaut mit <a href="https://doctoolchain.org">docToolchain</a> und <a href="https://asciidoctor.org">Asciidoctor</a>, Vorlage: <a href="https://arc42.org">arc42</a></small>]
+
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <script src="../../js/popper.min.js"></script>
+    <script src="../../js/bootstrap.min.js"></script>
+
+
+    <script src="../../js/main.min.b5fc1b29d2465835844254bd4d804738eaf24c0cec53009b4c6899989be55a47.js"></script>
+    <script src="../../js/blocks.js" ></script>
+    <script src="../../js/prettify.js"></script>
+    <script src="../../js/copy-n-paste.js"></script>
+    <script src="../../js/submenucollapse.js"></script>
+
+    <!-- docToolchain v4 — colour-scheme toggle -->
+    <script>
+        function dtcToggleTheme() {
+            var root = document.documentElement;
+            var next = root.getAttribute('data-theme') === 'dark' ? 'light' : 'dark';
+            root.setAttribute('data-theme', next);
+            try { localStorage.setItem('dtc-theme', next); } catch (e) {}
+            document.querySelectorAll('.dtc-theme-toggle').forEach(function (b) {
+                b.textContent = next === 'dark' ? '☀️' : '🌙';
+            });
+        }
+        // sync icon with the theme applied in <head>
+        document.addEventListener('DOMContentLoaded', function () {
+            var dark = document.documentElement.getAttribute('data-theme') === 'dark';
+            document.querySelectorAll('.dtc-theme-toggle').forEach(function (b) {
+                b.textContent = dark ? '☀️' : '🌙';
+            });
+        });
+    </script>
+
+
+</body>
+</html>

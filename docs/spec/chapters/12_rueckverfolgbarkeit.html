@@ -1,0 +1,1685 @@
+<!doctype html>
+<html lang="de">
+<head>
+    
+    <!-- sourceuri: spec/chapters/12_rueckverfolgbarkeit.html -->
+    <meta content="text/html; charset=UTF-8" http-equiv="Content-Type">
+    <!-- Zwei Stylesheets des Themes laden Schriften von cdnjs und jsdelivr nach. Diese Regel verhindert das: nichts von fremden Servern. -->
+    <meta http-equiv="Content-Security-Policy" content="default-src 'self' file: data: 'unsafe-inline'">
+
+    <meta content="width=device-width, initial-scale=1, shrink-to-fit=no" name="viewport">
+    <meta content="jbake" name="generator">
+    <meta content="INDEX, FOLLOW" name="ROBOTS">
+
+    <title>Rückverfolgbarkeit</title>
+    <meta content="Rückverfolgbarkeit" property="og:title">
+    <meta content="Eine Uhr, die eine kleine Figur jede Minute umbaut, und ein Bluetooth-Pointer für Vorträge. Simulation, Firmware und Architektur." property="og:description">
+    <meta content="website" property="og:type">
+    <meta content="Segment-Uhr und Pointer" property="og:site_name">
+    <meta content="Segment-Uhr und Pointer" itemprop="name">
+    <meta content="Eine Uhr, die eine kleine Figur jede Minute umbaut, und ein Bluetooth-Pointer für Vorträge. Simulation, Firmware und Architektur." itemprop="description">
+    <meta content="summary" name="twitter:card">
+    <meta content="Rückverfolgbarkeit" name="twitter:title">
+    <meta content="Eine Uhr, die eine kleine Figur jede Minute umbaut, und ein Bluetooth-Pointer für Vorträge. Simulation, Firmware und Architektur." name="twitter:description">
+
+    <link as="style"
+        href="../../css/main.min.881fe5f7b53609f55ebfb496c7097c3b30b2e8ceb20a54bc6a48350ded67224f.css"
+        rel="preload">
+    <link href="../../css/main.min.881fe5f7b53609f55ebfb496c7097c3b30b2e8ceb20a54bc6a48350ded67224f.css"
+        integrity=""
+        rel="stylesheet">
+    <link href="../../css/asciidoctor.css" rel="stylesheet">
+    <link href="../../css/prettify.css" rel="stylesheet">
+    <link href="../../css/theme-v4.css" rel="stylesheet">
+
+    <meta content="Eine Uhr, die eine kleine Figur jede Minute umbaut, und ein Bluetooth-Pointer für Vorträge. Simulation, Firmware und Architektur." name="description">
+
+    <!-- favicon generated with https://www.favicon-generator.org/ -->
+    <link rel="shortcut icon" href="../../favicon.ico">
+    <link rel="apple-touch-icon" sizes="57x57" href="../../apple-icon-57x57.png">
+    <link rel="apple-touch-icon" sizes="60x60" href="../../apple-icon-60x60.png">
+    <link rel="apple-touch-icon" sizes="72x72" href="../../apple-icon-72x72.png">
+    <link rel="apple-touch-icon" sizes="76x76" href="../../apple-icon-76x76.png">
+    <link rel="apple-touch-icon" sizes="114x114" href="../../apple-icon-114x114.png">
+    <link rel="apple-touch-icon" sizes="120x120" href="../../apple-icon-120x120.png">
+    <link rel="apple-touch-icon" sizes="144x144" href="../../apple-icon-144x144.png">
+    <link rel="apple-touch-icon" sizes="152x152" href="../../apple-icon-152x152.png">
+    <link rel="apple-touch-icon" sizes="180x180" href="../../apple-icon-180x180.png">
+    <link rel="icon" type="image/png" sizes="192x192" href="../../android-icon-192x192.png">
+    <link rel="icon" type="image/png" sizes="32x32" href="../../favicon-32x32.png">
+    <link rel="icon" type="image/png" sizes="96x96" href="../../favicon-96x96.png">
+    <link rel="icon" type="image/png" sizes="16x16" href="../../favicon-16x16.png">
+    <link rel="manifest" href="../../manifest.json">
+    <meta name="msapplication-TileColor" content="#ffffff">
+    <meta name="msapplication-TileImage" content="../../ms-icon-144x144.png">
+    <meta name="theme-color" content="#ffffff">
+
+    <script src="../../js/jquery-3.5.1.min.js"></script>
+    <style>
+    div.bg-light {
+        background-color: rgba(127, 180, 224, 0.3) !important;
+    }
+
+    /* for blog posts */
+    span.blogtag {
+        border-radius: 10px;
+        background-color: #30638E;
+        color: white;
+        padding: 5px 10px;
+    }
+
+    span.blogblogtag a {
+        color: white;
+        padding: 0
+    }
+
+    span.blogtag span {
+        margin-left: 10px;
+        border-radius: 10px;
+        background-color: white;
+        color: #30638E;
+    }
+
+    div.td-toc {
+        height: calc(100vh - 5rem) !important;
+    }
+
+    div#toctitle {
+        display: none
+    }
+
+    #td-section-nav {
+        max-height: calc(100vh - 4rem);
+        font-size: smaller;
+        line-height: 1.1;
+    }
+
+    .td-page-meta {
+        font-size: smaller;
+        line-height: 1.1;
+    }
+
+    #td-section-nav ul.td-sidebar-nav__section {
+        padding-left: 0;
+    }
+
+    span.navbar-logo {
+        padding-right: 1.5em;
+    }
+
+    .match {
+        font-size: smaller;
+    }
+
+    .admonitionblock td.icon .fa:before {
+        font-size: xxx-large;
+    }
+    </style>
+
+    <style>
+    div.openblock.primary div.content, div.openblock.secondary div.content {
+        border: 1px solid #7a2518;
+        padding: 5px;
+    }
+
+    div.openblock.primary div.content div.content, div.openblock.secondary div.content div.content {
+        border: 0 solid #7a2518;
+        padding: 0;
+    }
+
+    .hidden {
+        display: none;
+    }
+
+    .switch {
+        border-width: 1px 1px 0 1px;
+        border-style: solid;
+        border-color: #7a2518;
+        display: inline-block;
+    }
+
+    .switch--item {
+        padding: 2px 10px;
+        background-color: #ffffff;
+        color: #7a2518;
+        display: inline-block;
+        cursor: pointer;
+    }
+
+    .switch--item:not(:first-child) {
+        border-width: 0 0 0 1px;
+        border-style: solid;
+        border-color: #7a2518;
+    }
+
+    .switch--item.selected {
+        background-color: #7a2519;
+        color: #ffffff;
+    }
+    </style>
+
+    <!-- copy-n-paste.js -->
+    <style>
+        div.listingblock {
+            position: relative;
+        }
+        div.listingblock > span.icon {
+            position: absolute;
+            top: 2px;
+            right: 6px;
+            visibility: hidden;
+            z-index: 2;
+            cursor: pointer;
+        }
+        div.listingblock:hover > span.icon {
+            visibility: visible;
+        }
+        div.listingblock div.content pre {
+            margin: 0;
+        }
+    </style>
+    <style>
+        .td-sidebar-nav__section {
+            padding-left: 9px;
+        }
+        details {
+            margin-left: 10px;
+        }
+        summary {
+            cursor: pointer;
+            padding-left: 10px; /* Erhöhter linker Padding für den Pfeil */
+            list-style: none;
+            position: relative; /* Für absolute Positionierung des Pfeils */
+        }
+        summary::before {
+            content: '>';
+            position: absolute;
+            left: 10px; /* Position des Pfeils */
+            top: 50%;
+            transform: translateY(-50%) translateX(-120%);
+            transition: transform 0.3s;
+        }
+        details[open] > summary::before {
+            transform: translateY(-50%) translateX(-120%) rotate(90deg);
+        }
+    </style>
+
+    <!-- docToolchain v4 theme overlay — self-hosted fonts (no Google CDN) -->
+    <link href="../../css/fonts.css" rel="stylesheet">
+    <link href="../../css/doctoolchain-v4.css" rel="stylesheet">
+
+    <style>.td-navbar .td-search-input::placeholder { color: var(--dtc-muted) !important; opacity: 1; }</style>
+
+    <!-- brand customization from docToolchainConfig.groovy (microsite.color* / microsite.font*) -->
+    <!-- dtc:theme-config:start -->
+    
+    
+    <!-- dtc:theme-config:end -->
+    <script>
+        // apply persisted colour scheme before first paint (no flash)
+        (function () {
+            try {
+                var t = localStorage.getItem('dtc-theme');
+                if (!t) {
+                    t = window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
+                }
+                document.documentElement.setAttribute('data-theme', t);
+            } catch (e) {}
+        })();
+    </script>
+</head>
+
+<body onload="prettyPrint()" class="td-section">
+<header>
+	
+<nav class="js-navbar-scroll navbar navbar-expand navbar-dark flex-column flex-md-row td-navbar">
+    <a class="navbar-brand" href="../../index.html">
+        <span class="navbar-logo"><img src="../../images/doctoolchain-logo-blue.png" alt="Segment-Uhr und Pointer" width="32px" /></span><span
+            class="font-weight-bold">Segment-Uhr und Pointer</span>
+    </a>
+    <div class="td-navbar-nav-scroll ml-md-auto" id="main_navbar">
+        <ul class="navbar-nav mt-2 mt-lg-0">
+    <li class="nav-item mr-4 mb-2 mb-lg-0"><!--img src="../../images/status.png" alt="status" width="16" height="16" onerror="this.style.display='none'"--></li>
+
+            <li class="nav-item mr-4 mb-2 mb-lg-0">
+                <a class="nav-link " href="../../handbuch/handbuch.html"><span>Handbuch</span></a>
+            </li>
+
+            <li class="nav-item mr-4 mb-2 mb-lg-0">
+                <a class="nav-link active" href="../../spec/chapters/01_ueberblick.html"><span>Spezifikation</span></a>
+            </li>
+
+            <li class="nav-item mr-4 mb-2 mb-lg-0">
+                <a class="nav-link " href="../../arc42/chapters/01_introduction_and_goals.html"><span>Architektur (arc42)</span></a>
+            </li>
+
+        </ul>
+    </div>
+    <div class="navbar-nav d-none d-lg-block" >
+    
+        <form action="../../search.html">
+        <input aria-label="Search this site…" autocomplete="off" class="form-control td-search-input"
+               placeholder=" Search this site…" type="search" name="q">
+        </form>
+    
+    </div>
+    <button type="button" class="dtc-theme-toggle" aria-label="Toggle colour scheme" onclick="dtcToggleTheme()">🌙</button>
+</nav>
+
+</header>
+<div class="container-fluid td-outer">
+	<div class="td-main">
+		<div class="row flex-xl-nowrap">
+			<div class="col-12 col-md-3 col-xl-2 td-sidebar d-print-none">
+				<div class="td-sidebar__inner" id="td-sidebar-menu" >
+					
+     
+        <form class="td-sidebar__search d-flex align-items-center d-lg-none" action="../../search.html">
+
+            <input aria-label="Search this site…" name="q" autocomplete="off" class="form-control td-search-input"
+                   placeholder=" Search this site…" type="search">
+
+
+            <button aria-controls="td-docs-nav" aria-expanded="false"
+                    aria-label="Toggle section navigation" class="btn btn-link td-sidebar__toggle d-md-none p-0 ml-3 fas fa-bars" data-target="#td-section-nav"
+                    data-toggle="collapse" type="button">
+            </button>
+        </form>
+    
+
+
+        <nav aria-label="Submenu" class="collapse td-sidebar-nav" id="td-section-nav" >
+
+            <ul class="td-sidebar-nav__section">
+                <li class="td-sidebar-nav__section-title">
+                    <span class="align-left pl-0 pr-2 pt-2 active td-sidebar-link td-sidebar-link__section">Spezifikation</span>
+                </li>
+                <li>
+                  <ul>
+                      <li class="collapse show" id="docs">
+                          
+                        <ul class="td-sidebar-nav__section ul-0">
+                            <li class="td-sidebar-nav__section-title td-sidebar-nav__section without-child">
+                                <a class="align-left pl-0 pr-2 pt-2 td-sidebar-link td-sidebar-link__section "
+                                   href="../../spec/chapters/01_ueberblick.html" title="Überblick"><span class="arc42-num">01</span> Überblick</a>
+                                
+                            </li>
+                            <li class="td-sidebar-nav__section-title td-sidebar-nav__section without-child">
+                                <a class="align-left pl-0 pr-2 pt-2 td-sidebar-link td-sidebar-link__section "
+                                   href="../../spec/chapters/02_anwendungsfaelle_uhr.html" title="Anwendungsfälle: Uhr"><span class="arc42-num">02</span> Anwendungsfälle: Uhr</a>
+                                
+                            </li>
+                            <li class="td-sidebar-nav__section-title td-sidebar-nav__section without-child">
+                                <a class="align-left pl-0 pr-2 pt-2 td-sidebar-link td-sidebar-link__section "
+                                   href="../../spec/chapters/03_anwendungsfaelle_geraet.html" title="Anwendungsfälle: Pointer, Gerät"><span class="arc42-num">03</span> Anwendungsfälle: Pointer, Gerät</a>
+                                
+                            </li>
+                            <li class="td-sidebar-nav__section-title td-sidebar-nav__section without-child">
+                                <a class="align-left pl-0 pr-2 pt-2 td-sidebar-link td-sidebar-link__section "
+                                   href="../../spec/chapters/04_regeln_uhr.html" title="Regeln: Uhr und Wecker"><span class="arc42-num">04</span> Regeln: Uhr und Wecker</a>
+                                
+                            </li>
+                            <li class="td-sidebar-nav__section-title td-sidebar-nav__section without-child">
+                                <a class="align-left pl-0 pr-2 pt-2 td-sidebar-link td-sidebar-link__section "
+                                   href="../../spec/chapters/05_regeln_geraet.html" title="Regeln: Pointer, WLAN, Gerät"><span class="arc42-num">05</span> Regeln: Pointer, WLAN, Gerät</a>
+                                
+                            </li>
+                            <li class="td-sidebar-nav__section-title td-sidebar-nav__section without-child">
+                                <a class="align-left pl-0 pr-2 pt-2 td-sidebar-link td-sidebar-link__section "
+                                   href="../../spec/chapters/06_schnittstellen_bedienung.html" title="Schnittstellen: Bedienung"><span class="arc42-num">06</span> Schnittstellen: Bedienung</a>
+                                
+                            </li>
+                            <li class="td-sidebar-nav__section-title td-sidebar-nav__section without-child">
+                                <a class="align-left pl-0 pr-2 pt-2 td-sidebar-link td-sidebar-link__section "
+                                   href="../../spec/chapters/07_schnittstellen_funk_daten.html" title="Schnittstellen: Funk, Daten"><span class="arc42-num">07</span> Schnittstellen: Funk, Daten</a>
+                                
+                            </li>
+                            <li class="td-sidebar-nav__section-title td-sidebar-nav__section without-child">
+                                <a class="align-left pl-0 pr-2 pt-2 td-sidebar-link td-sidebar-link__section "
+                                   href="../../spec/chapters/08_daten_zustaende.html" title="Daten und Zustände"><span class="arc42-num">08</span> Daten und Zustände</a>
+                                
+                            </li>
+                            <li class="td-sidebar-nav__section-title td-sidebar-nav__section without-child">
+                                <a class="align-left pl-0 pr-2 pt-2 td-sidebar-link td-sidebar-link__section "
+                                   href="../../spec/chapters/09_szenarien_uhr.html" title="Szenarien: Uhr"><span class="arc42-num">09</span> Szenarien: Uhr</a>
+                                
+                            </li>
+                            <li class="td-sidebar-nav__section-title td-sidebar-nav__section without-child">
+                                <a class="align-left pl-0 pr-2 pt-2 td-sidebar-link td-sidebar-link__section "
+                                   href="../../spec/chapters/10_szenarien_wecker_pointer.html" title="Szenarien: Wecker, Pointer"><span class="arc42-num">10</span> Szenarien: Wecker, Pointer</a>
+                                
+                            </li>
+                            <li class="td-sidebar-nav__section-title td-sidebar-nav__section without-child">
+                                <a class="align-left pl-0 pr-2 pt-2 td-sidebar-link td-sidebar-link__section "
+                                   href="../../spec/chapters/11_szenarien_wlan_strom.html" title="Szenarien: WLAN, Strom, Simulation"><span class="arc42-num">11</span> Szenarien: WLAN, Strom, Simulation</a>
+                                
+                            </li>
+                            <li class="td-sidebar-nav__section-title td-sidebar-nav__section without-child">
+                                <a class="align-left pl-0 pr-2 pt-2 td-sidebar-link td-sidebar-link__section active"
+                                   href="../../spec/chapters/12_rueckverfolgbarkeit.html" title="Rückverfolgbarkeit"><span class="arc42-num">12</span> Rückverfolgbarkeit</a>
+                                
+                            </li>
+                            <li class="td-sidebar-nav__section-title td-sidebar-nav__section without-child">
+                                <a class="align-left pl-0 pr-2 pt-2 td-sidebar-link td-sidebar-link__section "
+                                   href="../../spec/chapters/13_offene_fragen.html" title="Offene Fragen"><span class="arc42-num">13</span> Offene Fragen</a>
+                                
+                            </li>
+                        </ul>
+                      </li>
+                  </ul>
+                <li>
+        </nav>
+
+				</div>
+			</div>
+			<div class="d-none d-xl-block col-xl-2 td-toc d-print-none">
+				<div class="td-page-meta ml-2 pb-1 pt-2 mb-0">
+					
+
+
+        
+
+        <hr />
+
+        <div id="toc" class="toc">
+<div id="toctitle">Table of Contents</div>
+<ul class="sectlevel1">
+<li><a href="#rueckverfolgbarkeit">Rückverfolgbarkeit</a>
+<ul class="sectlevel2">
+<li><a href="#_uhrzeit_anzeigen">Uhrzeit anzeigen</a></li>
+<li><a href="#_figur_und_lage_des_bildes">Figur und Lage des Bildes</a></li>
+<li><a href="#_uhrzeit_stellen">Uhrzeit stellen</a></li>
+<li><a href="#_wecken">Wecken</a></li>
+<li><a href="#_pointer_und_kopplung">Pointer und Kopplung</a></li>
+<li><a href="#_wlan_einrichten">WLAN einrichten</a></li>
+<li><a href="#_strom_start_bedienung_und_daten">Strom, Start, Bedienung und Daten</a></li>
+<li><a href="#_simulation_im_browser">Simulation im Browser</a></li>
+</ul>
+</li>
+</ul>
+</div>
+
+
+
+
+
+				</div>
+			</div>
+			<main class="col-12 col-md-9 col-xl-8 pl-md-5" role="main">
+				    <nav aria-label="breadcrumb" class="d-none d-md-block d-print-none">
+        <ol class="breadcrumb spb-1">
+            <!--li aria-current="page" class="breadcrumb-item active">
+                <a href="https://example.docsy.dev/docs/">Documentation</a>
+            </li-->
+
+        </ol>
+    </nav>
+
+
+    <div class="td-content">
+        <p>
+            
+<div class="sect1">
+<h2 id="rueckverfolgbarkeit">Rückverfolgbarkeit</h2>
+<div class="sectionbody">
+<div class="paragraph">
+<p>Die Tabelle führt von der Regel über das Szenario zum vorhandenen Test. Die Regeln vom 29.12.2026 haben eigene Tests bekommen, außer <a href="04_regeln_uhr.html#br-324">BR-324</a>, für die älteren sind keine neuen entstanden.</p>
+</div>
+<table class="tableblock frame-all grid-all stretch">
+<colgroup>
+<col style="width: 22.2222%;">
+<col style="width: 11.1111%;">
+<col style="width: 66.6667%;">
+</colgroup>
+<thead>
+<tr>
+<th class="tableblock halign-left valign-top">Deckung</th>
+<th class="tableblock halign-left valign-top">Regeln</th>
+<th class="tableblock halign-left valign-top">Bedeutung</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">ganz</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">42</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Ein automatischer Test prüft, was die Regel verlangt, am PC und ohne Gerät.</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">teilweise</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">83</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Geprüft ist nur die Logik, oder nur ein Teil der Regel. Verdrahtung, Speicher, Funk, Ton oder Anzeige am Gerät prüft kein Test.</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">kein Test</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">35</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Die Regel ist nur aus dem Code abgelesen.</p></td>
+</tr>
+</tbody>
+</table>
+<div class="paragraph">
+<p>Von 160 Regeln sind 35 ohne Test. Das betrifft vor allem Funk, Speichern und Strom, denn dieser Code läuft nur am Gerät. Was dort von Hand geprüft ist, steht in <a href="../../arc42/chapters/08_concepts.html#konzept-test">arc42 Kapitel 8</a>.</p>
+</div>
+<div class="paragraph">
+<p>Tests aus <code>simulation/test/</code> stehen mit dem Anfang ihres Titels, Tests aus <code>firmware/test_host/</code> mit ihrem Funktionsnamen.</p>
+</div>
+<div class="sect2">
+<h3 id="_uhrzeit_anzeigen">Uhrzeit anzeigen</h3>
+<table class="tableblock frame-all grid-all stretch">
+<colgroup>
+<col style="width: 13.3333%;">
+<col style="width: 20%;">
+<col style="width: 53.3333%;">
+<col style="width: 13.3334%;">
+</colgroup>
+<thead>
+<tr>
+<th class="tableblock halign-left valign-top">Regel</th>
+<th class="tableblock halign-left valign-top">Szenario</th>
+<th class="tableblock halign-left valign-top">Test</th>
+<th class="tableblock halign-left valign-top">Deckung</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><a href="04_regeln_uhr.html#br-101">BR-101</a></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><a href="09_szenarien_uhr.html#sz-1-1">SZ-1-1</a></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>testWechsel</code> (<code>test_uhr.cpp</code>), „Ziffernmasken …“ (<code>planer.test.js</code>)</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">teilweise</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><a href="04_regeln_uhr.html#br-102">BR-102</a></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><a href="09_szenarien_uhr.html#sz-1-1">SZ-1-1</a></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">„Sekundenwechsel …“ (<code>zeichner.test.js</code>), <code>testReferenz</code> (<code>test_uhr.cpp</code>)</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">teilweise</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><a href="04_regeln_uhr.html#br-103">BR-103</a></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><a href="09_szenarien_uhr.html#sz-1-1">SZ-1-1</a>, <a href="09_szenarien_uhr.html#sz-1-3">SZ-1-3</a></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>testReferenz</code> (<code>test_uhr.cpp</code>), <code>testUngestellt</code> (<code>test_wecker.cpp</code>)</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">teilweise</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><a href="04_regeln_uhr.html#br-104">BR-104</a></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><a href="09_szenarien_uhr.html#sz-1-1">SZ-1-1</a></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>testMitte</code> (<code>test_uhr.cpp</code>), <code>testTag</code> (<code>test_schwaeche.cpp</code>), „Uhrwerk: Die Mitte …“ (<code>automat.test.js</code>)</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">ganz</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><a href="04_regeln_uhr.html#br-105">BR-105</a></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><a href="09_szenarien_uhr.html#sz-1-1">SZ-1-1</a></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>testWechsel</code> (<code>test_uhr.cpp</code>), <code>testTageslauf</code> (<code>test_uhr.cpp</code>), „alle 1440 …“ (<code>automat.test.js</code>)</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">ganz</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><a href="04_regeln_uhr.html#br-106">BR-106</a></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><a href="09_szenarien_uhr.html#sz-1-2">SZ-1-2</a></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>testTageslauf</code> (<code>test_uhr.cpp</code>), <code>testSpruenge</code> (<code>test_uhr.cpp</code>), „ganzer Tag …“ (<code>automat.test.js</code>), <code>testTag</code> (<code>test_schwaeche.cpp</code>)</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">ganz</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><a href="04_regeln_uhr.html#br-107">BR-107</a></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><a href="09_szenarien_uhr.html#sz-1-1">SZ-1-1</a></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>testPlaner</code> (<code>test_uhr.cpp</code>), „Fehlende Segmente …“ (<code>planer.test.js</code>)</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">ganz</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><a href="04_regeln_uhr.html#br-108">BR-108</a></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><a href="09_szenarien_uhr.html#sz-1-1">SZ-1-1</a></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">„Vorrat reicht …“ (<code>planer.test.js</code>), <code>testTageslauf</code> (<code>test_uhr.cpp</code>)</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">ganz</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><a href="04_regeln_uhr.html#br-109">BR-109</a></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><a href="09_szenarien_uhr.html#sz-1-1">SZ-1-1</a></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>testWechsel</code> (<code>test_uhr.cpp</code>), <code>testPlaner</code> (<code>test_uhr.cpp</code>)</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">ganz</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><a href="04_regeln_uhr.html#br-110">BR-110</a></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><a href="09_szenarien_uhr.html#sz-1-4">SZ-1-4</a></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>testSpruenge</code> (<code>test_uhr.cpp</code>), „Zielwechsel …“ (<code>automat.test.js</code>)</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">ganz</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><a href="04_regeln_uhr.html#br-111">BR-111</a></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><a href="09_szenarien_uhr.html#sz-1-5">SZ-1-5</a></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>testUhrwerk</code> (<code>test_uhr.cpp</code>), „Uhrwerk: nach Stunden …“ (<code>automat.test.js</code>)</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">teilweise</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><a href="04_regeln_uhr.html#br-112">BR-112</a></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><a href="09_szenarien_uhr.html#sz-1-6">SZ-1-6</a></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>testChancen</code> (<code>test_schwaeche.cpp</code>), „Wahrscheinlichkeiten …“ (<code>schwaeche.test.js</code>), „Helligkeit …“ (<code>schwaeche.test.js</code>)</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">teilweise</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><a href="04_regeln_uhr.html#br-113">BR-113</a></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><a href="09_szenarien_uhr.html#sz-1-6">SZ-1-6</a></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>testChancen</code> (<code>test_schwaeche.cpp</code>), „Wahrscheinlichkeiten …“ (<code>schwaeche.test.js</code>)</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">ganz</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><a href="04_regeln_uhr.html#br-114">BR-114</a></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><a href="09_szenarien_uhr.html#sz-1-8">SZ-1-8</a></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>testTag</code> (<code>test_schwaeche.cpp</code>), „Auswahl …“ (<code>schwaeche.test.js</code>), „Vorrang …“ (<code>schwaeche.test.js</code>)</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">ganz</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><a href="04_regeln_uhr.html#br-115">BR-115</a></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><a href="09_szenarien_uhr.html#sz-1-7">SZ-1-7</a></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">„Tausch: Helles …“ (<code>schwaeche.test.js</code>), „Helligkeit …“ (<code>schwaeche.test.js</code>)</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">teilweise</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><a href="04_regeln_uhr.html#br-116">BR-116</a></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><a href="09_szenarien_uhr.html#sz-1-7">SZ-1-7</a></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>testLeeresLager</code> (<code>test_schwaeche.cpp</code>), „Leeres Lager …“ (<code>schwaeche.test.js</code>)</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">ganz</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><a href="04_regeln_uhr.html#br-117">BR-117</a></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><a href="09_szenarien_uhr.html#sz-1-9">SZ-1-9</a></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>testLichtlauf</code> (<code>test_licht.cpp</code>), „Das Licht folgt …“ (<code>licht.test.js</code>)</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">teilweise</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><a href="04_regeln_uhr.html#br-118">BR-118</a></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><a href="09_szenarien_uhr.html#sz-1-3">SZ-1-3</a></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>testLichtlauf</code> (<code>test_licht.cpp</code>), „Ungestellt neutral …“ (<code>licht.test.js</code>)</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">ganz</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><a href="04_regeln_uhr.html#br-119">BR-119</a></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><a href="09_szenarien_uhr.html#sz-1-9">SZ-1-9</a></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">„Stufe 3 …“ (<code>schwaeche.test.js</code>)</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">teilweise</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><a href="04_regeln_uhr.html#br-120">BR-120</a></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><a href="09_szenarien_uhr.html#sz-1-10">SZ-1-10</a></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>testTageslauf</code> (<code>test_uhr.cpp</code>), „ganzer Tag …“ (<code>automat.test.js</code>)</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">ganz</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><a href="04_regeln_uhr.html#br-121">BR-121</a></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><a href="09_szenarien_uhr.html#sz-1-3">SZ-1-3</a></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>testUngestellt</code> (<code>test_wecker.cpp</code>), „Ohne gestellte Uhr steht …“ (<code>zeichner.test.js</code>)</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">ganz</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+<div class="sect2">
+<h3 id="_figur_und_lage_des_bildes">Figur und Lage des Bildes</h3>
+<table class="tableblock frame-all grid-all stretch">
+<colgroup>
+<col style="width: 13.3333%;">
+<col style="width: 20%;">
+<col style="width: 53.3333%;">
+<col style="width: 13.3334%;">
+</colgroup>
+<thead>
+<tr>
+<th class="tableblock halign-left valign-top">Regel</th>
+<th class="tableblock halign-left valign-top">Szenario</th>
+<th class="tableblock halign-left valign-top">Test</th>
+<th class="tableblock halign-left valign-top">Deckung</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><a href="04_regeln_uhr.html#br-201">BR-201</a></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><a href="09_szenarien_uhr.html#sz-2-1">SZ-2-1</a></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>testStrich</code> (<code>test_wechsel.cpp</code>), „Kurze waagerechte …“ (<code>wischen.test.js</code>)</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">teilweise</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><a href="04_regeln_uhr.html#br-202">BR-202</a></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><a href="09_szenarien_uhr.html#sz-2-3">SZ-2-3</a></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>testStrich</code> (<code>test_wechsel.cpp</code>), <code>testAussetzer</code> (<code>test_wechsel.cpp</code>), „Tippen, langsames …“ (<code>wischen.test.js</code>)</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">teilweise</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><a href="04_regeln_uhr.html#br-203">BR-203</a></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><a href="09_szenarien_uhr.html#sz-2-1">SZ-2-1</a></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>testWechsel</code> (<code>test_wechsel.cpp</code>), „Wechsel: eine Figur …“ (<code>wischen.test.js</code>)</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">ganz</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><a href="04_regeln_uhr.html#br-204">BR-204</a></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><a href="09_szenarien_uhr.html#sz-2-5">SZ-2-5</a></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>testAblauf</code> (<code>test_wechsel.cpp</code>), „Wischen in jeder Phase …“ (<code>bau.test.js</code>)</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">ganz</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><a href="04_regeln_uhr.html#br-205">BR-205</a></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><a href="09_szenarien_uhr.html#sz-2-1">SZ-2-1</a></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">–</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><strong>kein Test</strong></p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><a href="04_regeln_uhr.html#br-206">BR-206</a></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><a href="09_szenarien_uhr.html#sz-2-4">SZ-2-4</a></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>testStrich</code> (<code>test_wechsel.cpp</code>), „Steht das Bild …“ (<code>wischen.test.js</code>)</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">ganz</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><a href="04_regeln_uhr.html#br-207">BR-207</a></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><a href="09_szenarien_uhr.html#sz-2-5">SZ-2-5</a></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>testWechsel</code> (<code>test_wechsel.cpp</code>), „Schnelles mehrfaches …“ (<code>wischen.test.js</code>)</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">ganz</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><a href="04_regeln_uhr.html#br-208">BR-208</a></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><a href="09_szenarien_uhr.html#sz-2-2">SZ-2-2</a></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>testAussetzer</code> (<code>test_wechsel.cpp</code>)</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">teilweise</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><a href="04_regeln_uhr.html#br-211">BR-211</a></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><a href="09_szenarien_uhr.html#sz-7-1">SZ-7-1</a></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>testGrundlage</code> (<code>test_lage.cpp</code>), <code>testAlleUebergaenge</code> (<code>test_lage.cpp</code>)</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">teilweise</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><a href="04_regeln_uhr.html#br-212">BR-212</a></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><a href="09_szenarien_uhr.html#sz-7-2">SZ-7-2</a></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>testAlleUebergaenge</code> (<code>test_lage.cpp</code>), <code>testKurzUndBewegt</code> (<code>test_lage.cpp</code>), <code>testHysterese</code> (<code>test_lage.cpp</code>)</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">ganz</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><a href="04_regeln_uhr.html#br-213">BR-213</a></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><a href="09_szenarien_uhr.html#sz-7-5">SZ-7-5</a></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>testBefehle</code> (<code>test_uhr.cpp</code>)</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">teilweise</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><a href="04_regeln_uhr.html#br-214">BR-214</a></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><a href="09_szenarien_uhr.html#sz-7-5">SZ-7-5</a></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>testBefehle</code> (<code>test_uhr.cpp</code>)</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">teilweise</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><a href="04_regeln_uhr.html#br-215">BR-215</a></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><a href="09_szenarien_uhr.html#sz-7-4">SZ-7-4</a></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>testUmgekehrt</code> (<code>test_lage.cpp</code>), <code>testBefehle</code> (<code>test_uhr.cpp</code>)</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">teilweise</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><a href="04_regeln_uhr.html#br-216">BR-216</a></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><a href="09_szenarien_uhr.html#sz-7-5">SZ-7-5</a></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">–</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><strong>kein Test</strong></p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><a href="04_regeln_uhr.html#br-217">BR-217</a></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><a href="09_szenarien_uhr.html#sz-7-3">SZ-7-3</a></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>testKaputteWerte</code> (<code>test_lage.cpp</code>)</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">teilweise</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><a href="04_regeln_uhr.html#br-218">BR-218</a></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><a href="09_szenarien_uhr.html#sz-7-7">SZ-7-7</a></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>testAnfang</code> (<code>test_lage.cpp</code>)</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">teilweise</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+<div class="sect2">
+<h3 id="_uhrzeit_stellen">Uhrzeit stellen</h3>
+<table class="tableblock frame-all grid-all stretch">
+<colgroup>
+<col style="width: 13.3333%;">
+<col style="width: 20%;">
+<col style="width: 53.3333%;">
+<col style="width: 13.3334%;">
+</colgroup>
+<thead>
+<tr>
+<th class="tableblock halign-left valign-top">Regel</th>
+<th class="tableblock halign-left valign-top">Szenario</th>
+<th class="tableblock halign-left valign-top">Test</th>
+<th class="tableblock halign-left valign-top">Deckung</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><a href="04_regeln_uhr.html#br-301">BR-301</a></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><a href="09_szenarien_uhr.html#sz-6-2">SZ-6-2</a></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>testBefehle</code> (<code>test_uhr.cpp</code>)</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">teilweise</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><a href="04_regeln_uhr.html#br-302">BR-302</a></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><a href="09_szenarien_uhr.html#sz-6-1">SZ-6-1</a></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>testHalten</code> (<code>test_wecker.cpp</code>), „Halten …“ (<code>wecker.test.js</code>)</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">teilweise</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><a href="04_regeln_uhr.html#br-303">BR-303</a></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><a href="09_szenarien_uhr.html#sz-6-1">SZ-6-1</a></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">„Uhr stellen …“ (<code>stellen.test.js</code>), <code>testMenue</code> (<code>test_wecker.cpp</code>)</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">teilweise</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><a href="04_regeln_uhr.html#br-304">BR-304</a></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><a href="09_szenarien_uhr.html#sz-6-3">SZ-6-3</a></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">„Halten zählt …“ (<code>stellen.test.js</code>), <code>testMenue</code> (<code>test_wecker.cpp</code>)</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">teilweise</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><a href="04_regeln_uhr.html#br-305">BR-305</a></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><a href="09_szenarien_uhr.html#sz-6-1">SZ-6-1</a></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">„Uhr stellen …“ (<code>stellen.test.js</code>)</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">ganz</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><a href="04_regeln_uhr.html#br-306">BR-306</a></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><a href="09_szenarien_uhr.html#sz-6-4">SZ-6-4</a></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">„Ohne Eingabe …“ (<code>stellen.test.js</code>), <code>testMenueWartet</code> (<code>test_wecker.cpp</code>)</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">ganz</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><a href="04_regeln_uhr.html#br-307">BR-307</a></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><a href="09_szenarien_uhr.html#sz-6-4">SZ-6-4</a></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">„Das Menü führt …“ (<code>stellen.test.js</code>), „BOOT und PWR …“ (<code>stellen.test.js</code>)</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">ganz</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><a href="04_regeln_uhr.html#br-308">BR-308</a></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><a href="09_szenarien_uhr.html#sz-6-9">SZ-6-9</a></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>testBefehle</code> (<code>test_uhr.cpp</code>)</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">teilweise</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><a href="04_regeln_uhr.html#br-309">BR-309</a></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><a href="09_szenarien_uhr.html#sz-6-6">SZ-6-6</a></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">–</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><strong>kein Test</strong></p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><a href="04_regeln_uhr.html#br-310">BR-310</a></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><a href="09_szenarien_uhr.html#sz-6-7">SZ-6-7</a></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>testNetzliste</code> (<code>test_wlan.cpp</code>)</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">teilweise</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><a href="04_regeln_uhr.html#br-311">BR-311</a></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><a href="11_szenarien_wlan_strom.html#sz-5-5">SZ-5-5</a></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>testNetzliste</code> (<code>test_wlan.cpp</code>)</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">teilweise</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><a href="04_regeln_uhr.html#br-312">BR-312</a></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><a href="09_szenarien_uhr.html#sz-6-8">SZ-6-8</a></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">–</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><strong>kein Test</strong></p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><a href="04_regeln_uhr.html#br-313">BR-313</a></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><a href="09_szenarien_uhr.html#sz-6-9">SZ-6-9</a></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">–</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><strong>kein Test</strong></p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><a href="04_regeln_uhr.html#br-314">BR-314</a></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><a href="09_szenarien_uhr.html#sz-6-10">SZ-6-10</a></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>testRtcabgleich</code> (<code>test_zeit.cpp</code>)</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">teilweise</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><a href="04_regeln_uhr.html#br-315">BR-315</a></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><a href="09_szenarien_uhr.html#sz-1-3">SZ-1-3</a></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">–</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><strong>kein Test</strong></p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><a href="04_regeln_uhr.html#br-316">BR-316</a></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><a href="09_szenarien_uhr.html#sz-1-9">SZ-1-9</a></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>testBefehle</code> (<code>test_uhr.cpp</code>)</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">teilweise</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><a href="04_regeln_uhr.html#br-317">BR-317</a></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><a href="09_szenarien_uhr.html#sz-1-11">SZ-1-11</a></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>testBefehle</code> (<code>test_schwaeche.cpp</code>)</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">teilweise</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><a href="04_regeln_uhr.html#br-318">BR-318</a></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><a href="09_szenarien_uhr.html#sz-6-5">SZ-6-5</a></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>testRtcabgleich</code> (<code>test_zeit.cpp</code>)</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">teilweise</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><a href="04_regeln_uhr.html#br-319">BR-319</a></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><a href="09_szenarien_uhr.html#sz-6-9">SZ-6-9</a></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>testNetzliste</code> (<code>test_wlan.cpp</code>)</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">teilweise</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><a href="04_regeln_uhr.html#br-320">BR-320</a></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><a href="10_szenarien_wecker_pointer.html#sz-3-1">SZ-3-1</a></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">–</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><strong>kein Test</strong></p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><a href="04_regeln_uhr.html#br-321">BR-321</a></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><a href="09_szenarien_uhr.html#sz-6-11">SZ-6-11</a>, <a href="09_szenarien_uhr.html#sz-6-14">SZ-6-14</a></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>testEinmalJeNacht</code> (<code>test_zeit.cpp</code>), <code>testNichtStoeren</code> (<code>test_zeit.cpp</code>), <code>testZeitumstellung</code> (<code>test_zeit.cpp</code>)</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">teilweise</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><a href="04_regeln_uhr.html#br-322">BR-322</a></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><a href="09_szenarien_uhr.html#sz-6-12">SZ-6-12</a></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>testNichtStoeren</code> (<code>test_zeit.cpp</code>)</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">teilweise</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><a href="04_regeln_uhr.html#br-323">BR-323</a></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><a href="09_szenarien_uhr.html#sz-6-13">SZ-6-13</a></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>testMisserfolg</code> (<code>test_zeit.cpp</code>)</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">teilweise</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><a href="04_regeln_uhr.html#br-324">BR-324</a></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><a href="09_szenarien_uhr.html#sz-6-11">SZ-6-11</a></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">–</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><strong>kein Test</strong></p></td>
+</tr>
+</tbody>
+</table>
+</div>
+<div class="sect2">
+<h3 id="_wecken">Wecken</h3>
+<table class="tableblock frame-all grid-all stretch">
+<colgroup>
+<col style="width: 13.3333%;">
+<col style="width: 20%;">
+<col style="width: 53.3333%;">
+<col style="width: 13.3334%;">
+</colgroup>
+<thead>
+<tr>
+<th class="tableblock halign-left valign-top">Regel</th>
+<th class="tableblock halign-left valign-top">Szenario</th>
+<th class="tableblock halign-left valign-top">Test</th>
+<th class="tableblock halign-left valign-top">Deckung</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><a href="04_regeln_uhr.html#br-401">BR-401</a></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><a href="10_szenarien_wecker_pointer.html#sz-9-2">SZ-9-2</a></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">„Klingelt, wenn …“ (<code>wecker.test.js</code>)</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">teilweise</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><a href="04_regeln_uhr.html#br-402">BR-402</a></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><a href="10_szenarien_wecker_pointer.html#sz-9-1">SZ-9-1</a></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">„Einmal: Danach …“ (<code>wecker.test.js</code>)</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">teilweise</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><a href="04_regeln_uhr.html#br-403">BR-403</a></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><a href="10_szenarien_wecker_pointer.html#sz-9-1">SZ-9-1</a></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>testWecker</code> (<code>test_wecker.cpp</code>), „Klingelt, wenn …“ (<code>wecker.test.js</code>)</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">ganz</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><a href="04_regeln_uhr.html#br-404">BR-404</a></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><a href="10_szenarien_wecker_pointer.html#sz-3-11">SZ-3-11</a></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>testKlingelbild</code> (<code>test_wecker.cpp</code>)</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">teilweise</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><a href="04_regeln_uhr.html#br-405">BR-405</a></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><a href="10_szenarien_wecker_pointer.html#sz-9-5">SZ-9-5</a></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">„Nach einem Neustart …“ (<code>wecker.test.js</code>)</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">ganz</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><a href="04_regeln_uhr.html#br-406">BR-406</a></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><a href="10_szenarien_wecker_pointer.html#sz-9-4">SZ-9-4</a></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">„Montag bis Freitag …“ (<code>wecker.test.js</code>), <code>testWochentag</code> (<code>test_wecker.cpp</code>)</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">ganz</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><a href="04_regeln_uhr.html#br-407">BR-407</a></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><a href="10_szenarien_wecker_pointer.html#sz-9-3">SZ-9-3</a></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">„Montag bis Freitag …“ (<code>wecker.test.js</code>)</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">teilweise</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><a href="04_regeln_uhr.html#br-408">BR-408</a></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><a href="10_szenarien_wecker_pointer.html#sz-9-2">SZ-9-2</a></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">„Wecker: Zeit ändern …“ (<code>stellen.test.js</code>)</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">teilweise</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><a href="04_regeln_uhr.html#br-409">BR-409</a></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><a href="10_szenarien_wecker_pointer.html#sz-9-6">SZ-9-6</a></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">„Uhr stellen …“ (<code>wecker.test.js</code>)</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">ganz</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><a href="04_regeln_uhr.html#br-410">BR-410</a></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><a href="10_szenarien_wecker_pointer.html#sz-9-6">SZ-9-6</a></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">„Kleine Sprünge …“ (<code>wecker.test.js</code>)</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">ganz</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><a href="04_regeln_uhr.html#br-411">BR-411</a></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><a href="10_szenarien_wecker_pointer.html#sz-9-6">SZ-9-6</a></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">„Kleine Sprünge …“ (<code>wecker.test.js</code>)</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">teilweise</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><a href="04_regeln_uhr.html#br-412">BR-412</a></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><a href="10_szenarien_wecker_pointer.html#sz-9-9">SZ-9-9</a>, <a href="10_szenarien_wecker_pointer.html#sz-9-14">SZ-9-14</a></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">„Nach einem Neustart …“ (<code>wecker.test.js</code>)</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">teilweise</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><a href="04_regeln_uhr.html#br-413">BR-413</a></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><a href="10_szenarien_wecker_pointer.html#sz-9-10">SZ-9-10</a></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">„Schlummern …“ (<code>wecker.test.js</code>)</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">teilweise</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><a href="04_regeln_uhr.html#br-414">BR-414</a></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><a href="10_szenarien_wecker_pointer.html#sz-9-1">SZ-9-1</a></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">„Schlummern …“ (<code>wecker.test.js</code>)</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">teilweise</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><a href="04_regeln_uhr.html#br-415">BR-415</a></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><a href="10_szenarien_wecker_pointer.html#sz-9-11">SZ-9-11</a></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>testWecker</code> (<code>test_wecker.cpp</code>), „Klingelt, wenn …“ (<code>wecker.test.js</code>)</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">ganz</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><a href="04_regeln_uhr.html#br-416">BR-416</a></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><a href="10_szenarien_wecker_pointer.html#sz-9-11">SZ-9-11</a>, <a href="10_szenarien_wecker_pointer.html#sz-9-14">SZ-9-14</a></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">„Einmal: Danach …“ (<code>wecker.test.js</code>), „Einmal gilt …“ (<code>wecker.test.js</code>)</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">teilweise</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><a href="04_regeln_uhr.html#br-417">BR-417</a></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><a href="10_szenarien_wecker_pointer.html#sz-9-1">SZ-9-1</a></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>testTon</code> (<code>test_wecker.cpp</code>), „Der Ton beginnt …“ (<code>wecker.test.js</code>)</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">teilweise</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><a href="04_regeln_uhr.html#br-418">BR-418</a></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><a href="10_szenarien_wecker_pointer.html#sz-9-8">SZ-9-8</a></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">–</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><strong>kein Test</strong></p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><a href="04_regeln_uhr.html#br-419">BR-419</a></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><a href="10_szenarien_wecker_pointer.html#sz-9-1">SZ-9-1</a>, <a href="10_szenarien_wecker_pointer.html#sz-9-10">SZ-9-10</a></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>testSchild</code> (<code>test_wecker.cpp</code>), „Die Glocke …“ (<code>stellen.test.js</code>)</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">teilweise</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><a href="04_regeln_uhr.html#br-420">BR-420</a></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><a href="10_szenarien_wecker_pointer.html#sz-9-1">SZ-9-1</a></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">„Wecker: Zeit ändern …“ (<code>stellen.test.js</code>)</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">ganz</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><a href="04_regeln_uhr.html#br-421">BR-421</a></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><a href="10_szenarien_wecker_pointer.html#sz-9-13">SZ-9-13</a></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>testHalten</code> (<code>test_wecker.cpp</code>)</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">teilweise</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><a href="04_regeln_uhr.html#br-422">BR-422</a></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><a href="10_szenarien_wecker_pointer.html#sz-3-11">SZ-3-11</a></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">–</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><strong>kein Test</strong></p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><a href="04_regeln_uhr.html#br-423">BR-423</a></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><a href="10_szenarien_wecker_pointer.html#sz-9-7">SZ-9-7</a></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>testMenueWartet</code> (<code>test_wecker.cpp</code>)</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">teilweise</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><a href="04_regeln_uhr.html#br-424">BR-424</a></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><a href="10_szenarien_wecker_pointer.html#sz-9-12">SZ-9-12</a></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>testBefehle</code> (<code>test_wecker.cpp</code>), „Eine neue Weckzeit …“ (<code>wecker.test.js</code>)</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">teilweise</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><a href="04_regeln_uhr.html#br-425">BR-425</a></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><a href="10_szenarien_wecker_pointer.html#sz-9-12">SZ-9-12</a></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">„Schlummern …“ (<code>wecker.test.js</code>)</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">teilweise</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><a href="04_regeln_uhr.html#br-426">BR-426</a></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><a href="09_szenarien_uhr.html#sz-6-14">SZ-6-14</a>, <a href="10_szenarien_wecker_pointer.html#sz-9-15">SZ-9-15</a></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>testZeitumstellung</code> (<code>test_zeit.cpp</code>), „Zeitumstellung nachts …“ (<code>wecker.test.js</code>), „Nach der Zeitumstellung …“ (<code>wecker.test.js</code>)</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">ganz</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><a href="04_regeln_uhr.html#br-427">BR-427</a></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><a href="10_szenarien_wecker_pointer.html#sz-9-5">SZ-9-5</a></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>testMenue</code> (<code>test_wecker.cpp</code>), „Ohne gestellte Uhr sagt …“ (<code>stellen.test.js</code>)</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">teilweise</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+<div class="sect2">
+<h3 id="_pointer_und_kopplung">Pointer und Kopplung</h3>
+<table class="tableblock frame-all grid-all stretch">
+<colgroup>
+<col style="width: 13.3333%;">
+<col style="width: 20%;">
+<col style="width: 53.3333%;">
+<col style="width: 13.3334%;">
+</colgroup>
+<thead>
+<tr>
+<th class="tableblock halign-left valign-top">Regel</th>
+<th class="tableblock halign-left valign-top">Szenario</th>
+<th class="tableblock halign-left valign-top">Test</th>
+<th class="tableblock halign-left valign-top">Deckung</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><a href="05_regeln_geraet.html#br-501">BR-501</a></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><a href="10_szenarien_wecker_pointer.html#sz-3-6">SZ-3-6</a></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>testRichtungen</code> (<code>test_zeiger.cpp</code>)</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">teilweise</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><a href="05_regeln_geraet.html#br-502">BR-502</a></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><a href="10_szenarien_wecker_pointer.html#sz-3-8">SZ-3-8</a></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>testRichtungen</code> (<code>test_zeiger.cpp</code>), <code>testAussetzerBeimZeigen</code> (<code>test_zeiger.cpp</code>)</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">ganz</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><a href="05_regeln_geraet.html#br-503">BR-503</a></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><a href="10_szenarien_wecker_pointer.html#sz-3-10">SZ-3-10</a></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>testTippen</code> (<code>test_zeiger.cpp</code>)</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">teilweise</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><a href="05_regeln_geraet.html#br-504">BR-504</a></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><a href="10_szenarien_wecker_pointer.html#sz-3-10">SZ-3-10</a></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>testTasten</code> (<code>test_zeiger.cpp</code>)</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">teilweise</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><a href="05_regeln_geraet.html#br-505">BR-505</a></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><a href="10_szenarien_wecker_pointer.html#sz-3-5">SZ-3-5</a></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>testNullpunkt</code> (<code>test_zeiger.cpp</code>)</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">teilweise</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><a href="05_regeln_geraet.html#br-506">BR-506</a></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><a href="10_szenarien_wecker_pointer.html#sz-3-6">SZ-3-6</a></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>testSchraegGehalten</code> (<code>test_zeiger.cpp</code>), <code>testRichtungen</code> (<code>test_zeiger.cpp</code>)</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">ganz</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><a href="05_regeln_geraet.html#br-507">BR-507</a></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><a href="10_szenarien_wecker_pointer.html#sz-3-7">SZ-3-7</a></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>testAussetzerBeimZeigen</code> (<code>test_zeiger.cpp</code>), <code>testTippen</code> (<code>test_zeiger.cpp</code>)</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">ganz</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><a href="05_regeln_geraet.html#br-508">BR-508</a></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><a href="10_szenarien_wecker_pointer.html#sz-3-6">SZ-3-6</a></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>testFeinheiten</code> (<code>test_zeiger.cpp</code>)</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">ganz</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><a href="05_regeln_geraet.html#br-509">BR-509</a></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><a href="10_szenarien_wecker_pointer.html#sz-3-4">SZ-3-4</a></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>testKopplung</code> (<code>test_zeiger.cpp</code>)</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">teilweise</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><a href="05_regeln_geraet.html#br-510">BR-510</a></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><a href="10_szenarien_wecker_pointer.html#sz-3-1">SZ-3-1</a></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>testTasten</code> (<code>test_zeiger.cpp</code>), <code>testTastenpaar</code> (<code>test_eingabe.cpp</code>)</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">teilweise</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><a href="05_regeln_geraet.html#br-511">BR-511</a></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><a href="10_szenarien_wecker_pointer.html#sz-3-1">SZ-3-1</a></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>testBild</code> (<code>test_zeiger.cpp</code>)</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">teilweise</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><a href="05_regeln_geraet.html#br-512">BR-512</a></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><a href="10_szenarien_wecker_pointer.html#sz-3-1">SZ-3-1</a></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">–</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><strong>kein Test</strong></p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><a href="05_regeln_geraet.html#br-513">BR-513</a></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><a href="10_szenarien_wecker_pointer.html#sz-3-9">SZ-3-9</a></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>testEinstellungen</code> (<code>test_zeiger.cpp</code>), <code>testBefehle</code> (<code>test_uhr.cpp</code>)</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">teilweise</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><a href="05_regeln_geraet.html#br-521">BR-521</a></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><a href="10_szenarien_wecker_pointer.html#sz-3-3">SZ-3-3</a></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>testKopplung</code> (<code>test_zeiger.cpp</code>)</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">teilweise</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><a href="05_regeln_geraet.html#br-522">BR-522</a></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><a href="10_szenarien_wecker_pointer.html#sz-4-1">SZ-4-1</a></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>testKopplung</code> (<code>test_zeiger.cpp</code>)</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">teilweise</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><a href="05_regeln_geraet.html#br-523">BR-523</a></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><a href="10_szenarien_wecker_pointer.html#sz-4-4">SZ-4-4</a></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>testKopplung</code> (<code>test_zeiger.cpp</code>)</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">teilweise</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><a href="05_regeln_geraet.html#br-524">BR-524</a></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><a href="10_szenarien_wecker_pointer.html#sz-4-5">SZ-4-5</a></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">–</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><strong>kein Test</strong></p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><a href="05_regeln_geraet.html#br-525">BR-525</a></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><a href="10_szenarien_wecker_pointer.html#sz-4-1">SZ-4-1</a></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>testKopplung</code> (<code>test_zeiger.cpp</code>)</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">teilweise</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><a href="05_regeln_geraet.html#br-526">BR-526</a></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><a href="10_szenarien_wecker_pointer.html#sz-4-6">SZ-4-6</a></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>testKopplung</code> (<code>test_zeiger.cpp</code>)</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">teilweise</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><a href="05_regeln_geraet.html#br-527">BR-527</a></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><a href="10_szenarien_wecker_pointer.html#sz-4-2">SZ-4-2</a>, <a href="10_szenarien_wecker_pointer.html#sz-4-3">SZ-4-3</a></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>testKopplung</code> (<code>test_zeiger.cpp</code>)</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">teilweise</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><a href="05_regeln_geraet.html#br-528">BR-528</a></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><a href="10_szenarien_wecker_pointer.html#sz-4-7">SZ-4-7</a></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>testBefehle</code> (<code>test_uhr.cpp</code>)</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">teilweise</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><a href="05_regeln_geraet.html#br-529">BR-529</a></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><a href="10_szenarien_wecker_pointer.html#sz-3-2">SZ-3-2</a></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>testBild</code> (<code>test_zeiger.cpp</code>)</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">teilweise</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><a href="05_regeln_geraet.html#br-530">BR-530</a></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><a href="10_szenarien_wecker_pointer.html#sz-3-4">SZ-3-4</a></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">–</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><strong>kein Test</strong></p></td>
+</tr>
+</tbody>
+</table>
+</div>
+<div class="sect2">
+<h3 id="_wlan_einrichten">WLAN einrichten</h3>
+<table class="tableblock frame-all grid-all stretch">
+<colgroup>
+<col style="width: 13.3333%;">
+<col style="width: 20%;">
+<col style="width: 53.3333%;">
+<col style="width: 13.3334%;">
+</colgroup>
+<thead>
+<tr>
+<th class="tableblock halign-left valign-top">Regel</th>
+<th class="tableblock halign-left valign-top">Szenario</th>
+<th class="tableblock halign-left valign-top">Test</th>
+<th class="tableblock halign-left valign-top">Deckung</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><a href="05_regeln_geraet.html#br-601">BR-601</a></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><a href="11_szenarien_wlan_strom.html#sz-5-1">SZ-5-1</a></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>testTastenpaar</code> (<code>test_eingabe.cpp</code>), <code>testBefehle</code> (<code>test_uhr.cpp</code>)</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">teilweise</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><a href="05_regeln_geraet.html#br-602">BR-602</a></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><a href="11_szenarien_wlan_strom.html#sz-5-2">SZ-5-2</a></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>testAbgleichAnsicht</code> (<code>test_wlan.cpp</code>), <code>testAbgleich</code> (<code>test_eingabe.cpp</code>)</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">ganz</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><a href="05_regeln_geraet.html#br-603">BR-603</a></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><a href="11_szenarien_wlan_strom.html#sz-5-7">SZ-5-7</a></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>testNetzliste</code> (<code>test_wlan.cpp</code>), <code>testTasten</code> (<code>test_wlan.cpp</code>)</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">teilweise</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><a href="05_regeln_geraet.html#br-604">BR-604</a></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><a href="11_szenarien_wlan_strom.html#sz-5-5">SZ-5-5</a></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>testNetzliste</code> (<code>test_wlan.cpp</code>), <code>testWegDisplay</code> (<code>test_wlan.cpp</code>)</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">teilweise</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><a href="05_regeln_geraet.html#br-605">BR-605</a></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><a href="11_szenarien_wlan_strom.html#sz-5-6">SZ-5-6</a></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>testNetzliste</code> (<code>test_wlan.cpp</code>), <code>testWegSeite</code> (<code>test_wlan.cpp</code>)</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">ganz</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><a href="05_regeln_geraet.html#br-606">BR-606</a></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><a href="11_szenarien_wlan_strom.html#sz-5-1">SZ-5-1</a>, <a href="11_szenarien_wlan_strom.html#sz-5-8">SZ-5-8</a></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>testWegDisplay</code> (<code>test_wlan.cpp</code>), <code>testWegSeite</code> (<code>test_wlan.cpp</code>)</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">teilweise</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><a href="05_regeln_geraet.html#br-607">BR-607</a></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><a href="11_szenarien_wlan_strom.html#sz-5-10">SZ-5-10</a>, <a href="11_szenarien_wlan_strom.html#sz-5-11">SZ-5-11</a></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>testWegDisplay</code> (<code>test_wlan.cpp</code>), <code>testSeite</code> (<code>test_wlan.cpp</code>)</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">teilweise</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><a href="05_regeln_geraet.html#br-608">BR-608</a></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><a href="11_szenarien_wlan_strom.html#sz-5-1">SZ-5-1</a></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">–</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><strong>kein Test</strong></p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><a href="05_regeln_geraet.html#br-609">BR-609</a></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><a href="11_szenarien_wlan_strom.html#sz-5-1">SZ-5-1</a>, <a href="11_szenarien_wlan_strom.html#sz-5-12">SZ-5-12</a>, <a href="11_szenarien_wlan_strom.html#sz-5-14">SZ-5-14</a></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>testWegSeite</code> (<code>test_wlan.cpp</code>)</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">teilweise</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><a href="05_regeln_geraet.html#br-610">BR-610</a></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><a href="11_szenarien_wlan_strom.html#sz-5-9">SZ-5-9</a></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>testSeite</code> (<code>test_wlan.cpp</code>)</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">teilweise</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><a href="05_regeln_geraet.html#br-611">BR-611</a></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><a href="11_szenarien_wlan_strom.html#sz-5-9">SZ-5-9</a></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">–</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><strong>kein Test</strong></p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><a href="05_regeln_geraet.html#br-612">BR-612</a></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><a href="11_szenarien_wlan_strom.html#sz-5-9">SZ-5-9</a></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>testSeite</code> (<code>test_wlan.cpp</code>)</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">teilweise</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><a href="05_regeln_geraet.html#br-613">BR-613</a></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><a href="11_szenarien_wlan_strom.html#sz-5-10">SZ-5-10</a></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>testSeite</code> (<code>test_wlan.cpp</code>)</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">teilweise</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><a href="05_regeln_geraet.html#br-614">BR-614</a></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><a href="11_szenarien_wlan_strom.html#sz-5-1">SZ-5-1</a>, <a href="11_szenarien_wlan_strom.html#sz-5-4">SZ-5-4</a></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>testWegDisplay</code> (<code>test_wlan.cpp</code>), <code>testWegSeite</code> (<code>test_wlan.cpp</code>)</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">teilweise</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><a href="05_regeln_geraet.html#br-615">BR-615</a></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><a href="11_szenarien_wlan_strom.html#sz-5-3">SZ-5-3</a></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>testTasten</code> (<code>test_wlan.cpp</code>), <code>testNetzliste</code> (<code>test_wlan.cpp</code>)</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">ganz</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><a href="05_regeln_geraet.html#br-616">BR-616</a></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><a href="11_szenarien_wlan_strom.html#sz-5-13">SZ-5-13</a></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>testTasten</code> (<code>test_wlan.cpp</code>)</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">teilweise</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><a href="05_regeln_geraet.html#br-617">BR-617</a></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><a href="09_szenarien_uhr.html#sz-7-6">SZ-7-6</a></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>testDrehungBeimTippen</code> (<code>test_wlan.cpp</code>), „Halten zählt …“ (<code>stellen.test.js</code>)</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">teilweise</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><a href="05_regeln_geraet.html#br-618">BR-618</a></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><a href="11_szenarien_wlan_strom.html#sz-5-14">SZ-5-14</a></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>testTasten</code> (<code>test_wlan.cpp</code>), „BOOT und PWR …“ (<code>stellen.test.js</code>)</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">teilweise</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><a href="05_regeln_geraet.html#br-619">BR-619</a></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><a href="11_szenarien_wlan_strom.html#sz-5-15">SZ-5-15</a></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">–</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><strong>kein Test</strong></p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><a href="05_regeln_geraet.html#br-620">BR-620</a></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><a href="11_szenarien_wlan_strom.html#sz-5-6">SZ-5-6</a></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>testWegSeite</code> (<code>test_wlan.cpp</code>)</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">ganz</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+<div class="sect2">
+<h3 id="_strom_start_bedienung_und_daten">Strom, Start, Bedienung und Daten</h3>
+<table class="tableblock frame-all grid-all stretch">
+<colgroup>
+<col style="width: 13.3333%;">
+<col style="width: 20%;">
+<col style="width: 53.3333%;">
+<col style="width: 13.3334%;">
+</colgroup>
+<thead>
+<tr>
+<th class="tableblock halign-left valign-top">Regel</th>
+<th class="tableblock halign-left valign-top">Szenario</th>
+<th class="tableblock halign-left valign-top">Test</th>
+<th class="tableblock halign-left valign-top">Deckung</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><a href="05_regeln_geraet.html#br-701">BR-701</a></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><a href="11_szenarien_wlan_strom.html#sz-8-1">SZ-8-1</a></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">–</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><strong>kein Test</strong></p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><a href="05_regeln_geraet.html#br-702">BR-702</a></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><a href="11_szenarien_wlan_strom.html#sz-8-6">SZ-8-6</a></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>testAusschalttaste</code> (<code>test_zeiger.cpp</code>), <code>testTastenpaar</code> (<code>test_eingabe.cpp</code>)</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">teilweise</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><a href="05_regeln_geraet.html#br-703">BR-703</a></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><a href="11_szenarien_wlan_strom.html#sz-8-6">SZ-8-6</a></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">–</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><strong>kein Test</strong></p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><a href="05_regeln_geraet.html#br-704">BR-704</a></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><a href="11_szenarien_wlan_strom.html#sz-8-1">SZ-8-1</a></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>testTasten</code> (<code>test_zeiger.cpp</code>), <code>testTastenpaar</code> (<code>test_eingabe.cpp</code>)</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">ganz</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><a href="05_regeln_geraet.html#br-705">BR-705</a></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><a href="11_szenarien_wlan_strom.html#sz-8-3">SZ-8-3</a></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>testBild</code> (<code>test_zeiger.cpp</code>)</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">teilweise</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><a href="05_regeln_geraet.html#br-706">BR-706</a></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><a href="11_szenarien_wlan_strom.html#sz-8-4">SZ-8-4</a></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">–</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><strong>kein Test</strong></p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><a href="05_regeln_geraet.html#br-707">BR-707</a></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><a href="11_szenarien_wlan_strom.html#sz-8-3">SZ-8-3</a></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">–</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><strong>kein Test</strong></p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><a href="05_regeln_geraet.html#br-708">BR-708</a></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><a href="11_szenarien_wlan_strom.html#sz-8-1">SZ-8-1</a></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>testStartbild</code> (<code>test_uhr.cpp</code>)</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">teilweise</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><a href="05_regeln_geraet.html#br-709">BR-709</a></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><a href="11_szenarien_wlan_strom.html#sz-8-2">SZ-8-2</a></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">–</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><strong>kein Test</strong></p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><a href="05_regeln_geraet.html#br-710">BR-710</a></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><a href="11_szenarien_wlan_strom.html#sz-8-5">SZ-8-5</a></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">–</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><strong>kein Test</strong></p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><a href="05_regeln_geraet.html#br-711">BR-711</a></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><a href="11_szenarien_wlan_strom.html#sz-5-16">SZ-5-16</a></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>testTasten</code> (<code>test_zeiger.cpp</code>)</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">ganz</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><a href="05_regeln_geraet.html#br-712">BR-712</a></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><a href="11_szenarien_wlan_strom.html#sz-5-16">SZ-5-16</a></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>testTastenpaar</code> (<code>test_eingabe.cpp</code>)</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">ganz</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><a href="05_regeln_geraet.html#br-713">BR-713</a></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><a href="10_szenarien_wecker_pointer.html#sz-3-7">SZ-3-7</a></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>testTouch</code> (<code>test_zeiger.cpp</code>), <code>testZeigerMitUngueltigenAntworten</code> (<code>test_zeiger.cpp</code>)</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">ganz</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><a href="05_regeln_geraet.html#br-714">BR-714</a></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><a href="09_szenarien_uhr.html#sz-6-2">SZ-6-2</a></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>testBefehle</code> (<code>test_uhr.cpp</code>), <code>testBefehle</code> (<code>test_schwaeche.cpp</code>), <code>testBefehle</code> (<code>test_wecker.cpp</code>)</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">teilweise</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><a href="05_regeln_geraet.html#br-715">BR-715</a></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><a href="11_szenarien_wlan_strom.html#sz-8-2">SZ-8-2</a></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">–</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><strong>kein Test</strong></p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><a href="05_regeln_geraet.html#br-716">BR-716</a></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><a href="09_szenarien_uhr.html#sz-2-6">SZ-2-6</a></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">–</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><strong>kein Test</strong></p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><a href="05_regeln_geraet.html#br-717">BR-717</a></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><a href="09_szenarien_uhr.html#sz-1-11">SZ-1-11</a></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">–</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><strong>kein Test</strong></p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><a href="05_regeln_geraet.html#br-718">BR-718</a></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><a href="10_szenarien_wecker_pointer.html#sz-4-8">SZ-4-8</a></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">–</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><strong>kein Test</strong></p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><a href="05_regeln_geraet.html#br-719">BR-719</a></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><a href="10_szenarien_wecker_pointer.html#sz-9-16">SZ-9-16</a></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>testUngestellt</code> (<code>test_wecker.cpp</code>) (nur die Bilder)</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">teilweise</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+<div class="sect2">
+<h3 id="_simulation_im_browser">Simulation im Browser</h3>
+<table class="tableblock frame-all grid-all stretch">
+<colgroup>
+<col style="width: 13.3333%;">
+<col style="width: 20%;">
+<col style="width: 53.3333%;">
+<col style="width: 13.3334%;">
+</colgroup>
+<thead>
+<tr>
+<th class="tableblock halign-left valign-top">Regel</th>
+<th class="tableblock halign-left valign-top">Szenario</th>
+<th class="tableblock halign-left valign-top">Test</th>
+<th class="tableblock halign-left valign-top">Deckung</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><a href="05_regeln_geraet.html#br-801">BR-801</a></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><a href="11_szenarien_wlan_strom.html#sz-10-5">SZ-10-5</a></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>testReferenz</code> (<code>test_uhr.cpp</code>), <code>testReferenz</code> (<code>test_schwaeche.cpp</code>), <code>testReferenz</code> (<code>test_wechsel.cpp</code>), <code>testMenue</code> (<code>test_wecker.cpp</code>), <code>testKlingelbild</code> (<code>test_wecker.cpp</code>), <code>testSchild</code> (<code>test_wecker.cpp</code>), <code>testBautrupp</code> (<code>test_wechsel.cpp</code>)</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">ganz</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><a href="05_regeln_geraet.html#br-802">BR-802</a></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><a href="11_szenarien_wlan_strom.html#sz-10-1">SZ-10-1</a></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">–</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><strong>kein Test</strong></p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><a href="05_regeln_geraet.html#br-803">BR-803</a></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><a href="11_szenarien_wlan_strom.html#sz-10-3">SZ-10-3</a></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">–</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><strong>kein Test</strong></p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><a href="05_regeln_geraet.html#br-804">BR-804</a></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><a href="11_szenarien_wlan_strom.html#sz-10-1">SZ-10-1</a></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">–</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><strong>kein Test</strong></p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><a href="05_regeln_geraet.html#br-805">BR-805</a></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><a href="11_szenarien_wlan_strom.html#sz-10-1">SZ-10-1</a></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">–</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><strong>kein Test</strong></p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><a href="05_regeln_geraet.html#br-806">BR-806</a></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><a href="11_szenarien_wlan_strom.html#sz-10-1">SZ-10-1</a></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">–</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><strong>kein Test</strong></p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><a href="05_regeln_geraet.html#br-807">BR-807</a></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><a href="11_szenarien_wlan_strom.html#sz-10-2">SZ-10-2</a></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">–</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><strong>kein Test</strong></p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><a href="05_regeln_geraet.html#br-808">BR-808</a></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><a href="11_szenarien_wlan_strom.html#sz-10-4">SZ-10-4</a></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">–</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><strong>kein Test</strong></p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><a href="05_regeln_geraet.html#br-809">BR-809</a></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><a href="11_szenarien_wlan_strom.html#sz-10-6">SZ-10-6</a></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">–</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><strong>kein Test</strong></p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><a href="05_regeln_geraet.html#br-810">BR-810</a></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><a href="11_szenarien_wlan_strom.html#sz-10-7">SZ-10-7</a></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">–</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><strong>kein Test</strong></p></td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+</div>
+        </p>
+
+        <!-- Rückmeldung abgeschaltet: Ohne öffentliches Repository führten die Links des Themes ins Leere. -->
+
+
+        <br>
+
+        <!--div class="text-muted mt-5 pt-3 border-top">Last modified July 3, 2019: <a
+                href="https://github.com/google/docsy-example/commit/d6aa89c8b24089d7e6741030864eff209465e896">Added
+            links to user guide repo (d6aa89c)</a>
+        </div-->
+    </div>
+
+
+			</main>
+
+		</div>
+	</div>
+
+
+	
+    <footer class="bg-dark py-5 row d-print-none">
+        <div class="container-fluid mx-sm-5">
+            <div class="row">
+                <div class="col-6 col-sm-4 text-xs-center order-sm-2">
+
+
+                    <ul class="list-inline mb-0">
+                        
+                        
+                        
+                    </ul>
+
+
+                </div>
+                <div class="col-6 col-sm-4 text-right text-xs-center order-sm-3">
+
+
+                    <ul class="list-inline mb-0">
+
+                        
+
+                        
+
+
+                    </ul>
+
+
+                </div>
+                <div class="col-12 col-sm-4 text-center py-2 order-sm-2">
+
+                        [<small class="text-white">Gebaut mit <a href="https://doctoolchain.org">docToolchain</a> und <a href="https://asciidoctor.org">Asciidoctor</a>, Vorlage: <a href="https://arc42.org">arc42</a></small>]
+
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <script src="../../js/popper.min.js"></script>
+    <script src="../../js/bootstrap.min.js"></script>
+
+
+    <script src="../../js/main.min.b5fc1b29d2465835844254bd4d804738eaf24c0cec53009b4c6899989be55a47.js"></script>
+    <script src="../../js/blocks.js" ></script>
+    <script src="../../js/prettify.js"></script>
+    <script src="../../js/copy-n-paste.js"></script>
+    <script src="../../js/submenucollapse.js"></script>
+
+    <!-- docToolchain v4 — colour-scheme toggle -->
+    <script>
+        function dtcToggleTheme() {
+            var root = document.documentElement;
+            var next = root.getAttribute('data-theme') === 'dark' ? 'light' : 'dark';
+            root.setAttribute('data-theme', next);
+            try { localStorage.setItem('dtc-theme', next); } catch (e) {}
+            document.querySelectorAll('.dtc-theme-toggle').forEach(function (b) {
+                b.textContent = next === 'dark' ? '☀️' : '🌙';
+            });
+        }
+        // sync icon with the theme applied in <head>
+        document.addEventListener('DOMContentLoaded', function () {
+            var dark = document.documentElement.getAttribute('data-theme') === 'dark';
+            document.querySelectorAll('.dtc-theme-toggle').forEach(function (b) {
+                b.textContent = dark ? '☀️' : '🌙';
+            });
+        });
+    </script>
+
+
+</body>
+</html>

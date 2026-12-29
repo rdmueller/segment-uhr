@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 660 330" font-family="system-ui, Arial, sans-serif" font-size="16" fill="#1a2130">
+  <title>Skizze des Geräts: vorn das Display, an einer langen Seite drei Tasten, an einer kurzen Seite USB</title>
+  <rect width="660" height="330" fill="#fff"/>
+  <g stroke="#1a2130" stroke-width="2">
+    <rect x="30" y="34" width="492" height="150" rx="14" fill="#dbe7f5"/>
+    <rect x="58" y="48" width="436" height="122" fill="#12151c"/>
+    <rect x="522" y="92" width="14" height="34" rx="4" fill="#9aa6b8"/>
+    <rect x="30" y="222" width="492" height="62" rx="8" fill="#dbe7f5"/>
+    <rect x="522" y="240" width="14" height="24" rx="4" fill="#9aa6b8"/>
+    <g fill="#fff"><rect x="336" y="232" width="40" height="42" rx="6"/><rect x="386" y="232" width="40" height="42" rx="6"/><rect x="436" y="232" width="40" height="42" rx="6"/></g>
+    <g fill="none"><path d="M349 246a9 9 0 1 1-1 11M349 238v8h8"/><path d="M400 245a9 9 0 1 0 12 0M406 240v11"/><circle cx="456" cy="253" r="6"/><path d="M456 243v-3M456 266v-3M446 253h-3M469 253h-3M449 246l-2-2M463 260l2 2M463 246l2-2M449 260l-2 2"/></g>
+    <path d="M262 240v26M271 240v26M280 240v26M289 240v26M298 240v26M307 240v26" fill="none"/>
+  </g>
+  <text x="276" y="115" fill="#dfe7f5" text-anchor="middle">Display (Touch)</text>
+  <text x="30" y="24">von vorn</text>
+  <text x="30" y="212">lange Seite mit den Tasten</text>
+  <text x="546" y="115">USB-C</text>
+  <text x="546" y="258">USB-C</text>
+  <g text-anchor="middle" font-weight="700"><text x="356" y="308">RESET</text><text x="410" y="308">PWR</text><text x="460" y="308">BOOT</text></g>
+</svg>

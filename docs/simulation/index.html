@@ -1,0 +1,154 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Segment-Uhr – Simulation</title>
+<link rel="icon" href="data:,">
+<style>
+  :root { color-scheme: dark; }
+  body { margin: 0; padding: 24px 16px; background: #14171f; color: #dfe7f5; font: 16px/1.5 system-ui, sans-serif; }
+  main { max-width: 1280px; margin: 0 auto; }
+  h1 { font-size: 1.3rem; margin: 0 0 12px; }
+  h1 small { color: #9aa3b2; font-weight: normal; }
+  canvas { display: block; width: 100%; aspect-ratio: 640 / 172; image-rendering: pixelated; border-radius: 10px; background: #0a0d14; touch-action: pan-y; cursor: grab; user-select: none; }
+  .bedienung { display: flex; flex-wrap: wrap; gap: 12px 32px; margin: 16px 0; }
+  fieldset { border: 0; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: 8px; }
+  legend { padding: 0 0 4px; color: #9aa3b2; font-size: .9rem; }
+  button { font: inherit; color: inherit; background: #242a37; border: 1px solid #4a566c; border-radius: 6px; padding: 6px 14px; cursor: pointer; }
+  button[aria-pressed="true"] { background: #1d6b4a; border-color: #3df2a0; }
+  p { max-width: 75ch; color: #b7c0d0; }
+  form.bedienung { align-items: end; gap: 12px; }
+  input[type=time] { font: inherit; padding: 4px 8px; }
+  input[type=range] { width: 100%; }
+  /* index.html?nur-uhr: nur Uhr und Figurwahl, zum Einbetten in die Landing-Page */
+  .nur-uhr body { padding: 0; }
+  .nur-uhr main > :not(canvas, .bedienung), .nur-uhr .bedienung ~ .bedienung, .nur-uhr fieldset ~ fieldset { display: none; }
+  .nur-uhr .bedienung { margin: 12px; }
+</style>
+<script>if (new URLSearchParams(location.search).has('nur-uhr')) document.documentElement.classList.add('nur-uhr');</script>
+</head>
+<body>
+<main>
+  <h1>Segment-Uhr <small>Simulation, Version 0.11.0</small></h1>
+  <canvas id="display" width="640" height="172" role="img" aria-label="Digitaluhr, deren Segmente ein kleiner Bauzauberer oder ein Bauarbeiter umbaut"></canvas>
+  <div class="bedienung">
+    <fieldset>
+      <legend>Figur (oder auf der Uhr nach links oder rechts wischen)</legend>
+      <button type="button" id="figur">Figur wechseln</button>
+    </fieldset>
+    <fieldset>
+      <legend>Uhr und Wecker stellen (oder die Uhr eine Sekunde lang gedrückt halten)</legend>
+      <button type="button" id="menue">Menü öffnen</button>
+      <button type="button" id="wecker-probe">Wecker testen, mit Ton</button>
+    </fieldset>
+    <fieldset>
+      <legend>Tasten am Gerät</legend>
+      <button type="button" data-taste="boot">BOOT kurz</button>
+      <button type="button" data-taste="pwr">PWR kurz</button>
+      <button type="button" data-taste="bootlang">BOOT lang</button>
+      <button type="button" data-taste="pwrlang">PWR 2 s halten</button>
+    </fieldset>
+    <fieldset>
+      <legend>Zeit</legend>
+      <button type="button" data-quelle="echt" aria-pressed="true">Echtzeit</button>
+      <button type="button" data-quelle="09:59" aria-pressed="false">09:59 → 10:00</button>
+      <button type="button" data-quelle="23:59" aria-pressed="false">23:59 → 00:00</button>
+      <button type="button" data-quelle="19:59" aria-pressed="false">19:59 → 20:00</button>
+      <button type="button" data-quelle="08:59" aria-pressed="false">08:59 → 09:00</button>
+      <button type="button" data-quelle="12:34" aria-pressed="false">12:34 → 12:35</button>
+    </fieldset>
+    <fieldset>
+      <legend>Tempo</legend>
+      <button type="button" data-tempo="1" aria-pressed="true">1x</button>
+      <button type="button" data-tempo="4" aria-pressed="false">4x</button>
+      <button type="button" data-tempo="8" aria-pressed="false">8x</button>
+    </fieldset>
+  </div>
+  <div class="bedienung">
+    <fieldset>
+      <legend>Leuchtkraft</legend>
+      <label><input id="schwach-an" type="checkbox" checked> Segmente werden dunkler</label>
+      <button type="button" id="schwach-jetzt">Jetzt abdunkeln</button>
+      <button type="button" id="schwach-raffer">Im Zeitraffer (Uhr läuft 8x)</button>
+      <label>Dunkler je Teil und Minute <input id="schwach-chance" type="range" min="0" max="100" value="10" style="width:200px;vertical-align:middle"> <span id="schwach-wert"></span></label>
+      <label>Bemerkt Stufe 1 <input id="merk-1" type="range" min="0" max="100" value="75" style="width:120px;vertical-align:middle"> <span id="merk-wert-1"></span></label>
+      <label>Bemerkt Stufe 2 <input id="merk-2" type="range" min="0" max="100" value="90" style="width:120px;vertical-align:middle"> <span id="merk-wert-2"></span></label>
+    </fieldset>
+  </div>
+  <p id="wecker-stand"></p>
+  <p id="schwach-stand"></p>
+  <p id="stufe"></p>
+  <div class="bedienung">
+    <fieldset>
+      <legend>Lichtstufen</legend>
+      <button type="button" data-zu="02:00">02:00 Nacht</button>
+      <button type="button" data-zu="06:15">06:15 Morgengrauen</button>
+      <button type="button" data-zu="07:15">07:15 Sonnenaufgang</button>
+      <button type="button" data-zu="09:00">09:00 Vormittag</button>
+      <button type="button" data-zu="12:00">12:00 Mittag</button>
+      <button type="button" data-zu="15:00">15:00 Nachmittag</button>
+      <button type="button" data-zu="17:30">17:30 Goldene Stunde</button>
+      <button type="button" data-zu="19:00">19:00 Sonnenuntergang</button>
+      <button type="button" data-zu="20:15">20:15 Blaue Stunde</button>
+    </fieldset>
+  </div>
+  <form id="wechsel" class="bedienung">
+    <label>Uhrzeit, zu der gewechselt wird<br><input id="zielzeit" type="time" value="07:15" required></label>
+    <button type="submit">Wechseln</button>
+    <button type="button" id="raffer" aria-pressed="false">Ganzer Tag im Zeitraffer</button>
+  </form>
+  <label>Nur das Licht verschieben<br><input id="regler" type="range" min="0" max="1439"></label>
+  <p>Bei jedem Minutenwechsel baut Magister Nibble, der Bauzauberer, die Ziffern um. Er schwebt im
+    Schneidersitz, lässt die Segmente mit Energie fliegen und holt sich für jede weitere Ziffer einen Klon.
+    Was eine Ziffer übrig hat, fliegt direkt zu einer, der etwas fehlt, zum Beispiel um 08:59.
+    Gebaut wird mit 26 Segmenten: So viele braucht 08:08, dann ist das Lager rechts leer.</p>
+  <p>Wer auf der Uhr wischt, holt Polier Byte: Er arbeitet auf einer fahrbaren Hebebühne, versetzt die Segmente mit
+    Fernbedienung und Magnetkran und ruft Kollegen über Funk, die ein Transporter bringt.</p>
+  <p>Wer die Uhr eine Sekunde lang gedrückt hält, stellt Uhrzeit und Wecker. Klingelt er, heißt Tippen fünf Minuten
+    schlummern, Halten oder PWR stellt ihn ab. Nach zehn Minuten schweigt er von selbst.</p>
+  <p>Himmel, Sonne, Mond und Sterne folgen der Uhrzeit.</p>
+  <p>Grüne Ziffern stimmen, gelbe sind Baustelle. Die Tafel oben rechts zeigt immer die richtige Zeit, auch die Sekunden.</p>
+  <noscript><p>Die Animation braucht JavaScript.</p></noscript>
+</main>
+<script src="js/geometrie.js"></script>
+<script src="js/bahn.js"></script>
+<script src="js/reihe.js"></script>
+<script src="js/schwaeche.js"></script>
+<script src="js/planer.js"></script>
+<script src="js/tausch.js"></script>
+<script src="js/zustand.js"></script>
+<script src="js/haltung.js"></script>
+<script src="js/wagen.js"></script>
+<script src="js/automat.js"></script>
+<script src="js/uhrwerk.js"></script>
+<script src="js/wischen.js"></script>
+<script src="js/wechsel.js"></script>
+<script src="js/wecker.js"></script>
+<script src="js/weckton.js"></script>
+<script src="js/stellen.js"></script>
+<script src="js/figur.js"></script>
+<script src="js/figurBau.js"></script>
+<script src="js/pinsel.js"></script>
+<script src="js/schrift.js"></script>
+<script src="js/stellbild.js"></script>
+<script src="js/licht.js"></script>
+<script src="js/lichtlauf.js"></script>
+<script src="js/magier.js"></script>
+<script src="js/pflege.js"></script>
+<script src="js/gesten.js"></script>
+<script src="js/strom.js"></script>
+<script src="js/himmel.js"></script>
+<script src="js/zauber.js"></script>
+<script src="js/transporter.js"></script>
+<script src="js/bauarbeiter.js"></script>
+<script src="js/baustelle.js"></script>
+<script src="js/bauPausen.js"></script>
+<script src="js/figurensatz.js"></script>
+<script src="js/szene.js"></script>
+<script src="js/weckbild.js"></script>
+<script src="js/zeichner.js"></script>
+<script src="js/weckerapp.js"></script>
+<script src="js/app.js"></script>
+</body>
+</html>

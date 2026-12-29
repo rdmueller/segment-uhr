@@ -1,0 +1,757 @@
+<!doctype html>
+<html lang="de">
+<head>
+    
+    <!-- sourceuri: arc42/chapters/11_technical_risks.html -->
+    <meta content="text/html; charset=UTF-8" http-equiv="Content-Type">
+    <!-- Zwei Stylesheets des Themes laden Schriften von cdnjs und jsdelivr nach. Diese Regel verhindert das: nichts von fremden Servern. -->
+    <meta http-equiv="Content-Security-Policy" content="default-src 'self' file: data: 'unsafe-inline'">
+
+    <meta content="width=device-width, initial-scale=1, shrink-to-fit=no" name="viewport">
+    <meta content="jbake" name="generator">
+    <meta content="INDEX, FOLLOW" name="ROBOTS">
+
+    <title>Risiken und technische Schulden</title>
+    <meta content="Risiken und technische Schulden" property="og:title">
+    <meta content="Eine Uhr, die eine kleine Figur jede Minute umbaut, und ein Bluetooth-Pointer für Vorträge. Simulation, Firmware und Architektur." property="og:description">
+    <meta content="website" property="og:type">
+    <meta content="Segment-Uhr und Pointer" property="og:site_name">
+    <meta content="Segment-Uhr und Pointer" itemprop="name">
+    <meta content="Eine Uhr, die eine kleine Figur jede Minute umbaut, und ein Bluetooth-Pointer für Vorträge. Simulation, Firmware und Architektur." itemprop="description">
+    <meta content="summary" name="twitter:card">
+    <meta content="Risiken und technische Schulden" name="twitter:title">
+    <meta content="Eine Uhr, die eine kleine Figur jede Minute umbaut, und ein Bluetooth-Pointer für Vorträge. Simulation, Firmware und Architektur." name="twitter:description">
+
+    <link as="style"
+        href="../../css/main.min.881fe5f7b53609f55ebfb496c7097c3b30b2e8ceb20a54bc6a48350ded67224f.css"
+        rel="preload">
+    <link href="../../css/main.min.881fe5f7b53609f55ebfb496c7097c3b30b2e8ceb20a54bc6a48350ded67224f.css"
+        integrity=""
+        rel="stylesheet">
+    <link href="../../css/asciidoctor.css" rel="stylesheet">
+    <link href="../../css/prettify.css" rel="stylesheet">
+    <link href="../../css/theme-v4.css" rel="stylesheet">
+
+    <meta content="Eine Uhr, die eine kleine Figur jede Minute umbaut, und ein Bluetooth-Pointer für Vorträge. Simulation, Firmware und Architektur." name="description">
+
+    <!-- favicon generated with https://www.favicon-generator.org/ -->
+    <link rel="shortcut icon" href="../../favicon.ico">
+    <link rel="apple-touch-icon" sizes="57x57" href="../../apple-icon-57x57.png">
+    <link rel="apple-touch-icon" sizes="60x60" href="../../apple-icon-60x60.png">
+    <link rel="apple-touch-icon" sizes="72x72" href="../../apple-icon-72x72.png">
+    <link rel="apple-touch-icon" sizes="76x76" href="../../apple-icon-76x76.png">
+    <link rel="apple-touch-icon" sizes="114x114" href="../../apple-icon-114x114.png">
+    <link rel="apple-touch-icon" sizes="120x120" href="../../apple-icon-120x120.png">
+    <link rel="apple-touch-icon" sizes="144x144" href="../../apple-icon-144x144.png">
+    <link rel="apple-touch-icon" sizes="152x152" href="../../apple-icon-152x152.png">
+    <link rel="apple-touch-icon" sizes="180x180" href="../../apple-icon-180x180.png">
+    <link rel="icon" type="image/png" sizes="192x192" href="../../android-icon-192x192.png">
+    <link rel="icon" type="image/png" sizes="32x32" href="../../favicon-32x32.png">
+    <link rel="icon" type="image/png" sizes="96x96" href="../../favicon-96x96.png">
+    <link rel="icon" type="image/png" sizes="16x16" href="../../favicon-16x16.png">
+    <link rel="manifest" href="../../manifest.json">
+    <meta name="msapplication-TileColor" content="#ffffff">
+    <meta name="msapplication-TileImage" content="../../ms-icon-144x144.png">
+    <meta name="theme-color" content="#ffffff">
+
+    <script src="../../js/jquery-3.5.1.min.js"></script>
+    <style>
+    div.bg-light {
+        background-color: rgba(127, 180, 224, 0.3) !important;
+    }
+
+    /* for blog posts */
+    span.blogtag {
+        border-radius: 10px;
+        background-color: #30638E;
+        color: white;
+        padding: 5px 10px;
+    }
+
+    span.blogblogtag a {
+        color: white;
+        padding: 0
+    }
+
+    span.blogtag span {
+        margin-left: 10px;
+        border-radius: 10px;
+        background-color: white;
+        color: #30638E;
+    }
+
+    div.td-toc {
+        height: calc(100vh - 5rem) !important;
+    }
+
+    div#toctitle {
+        display: none
+    }
+
+    #td-section-nav {
+        max-height: calc(100vh - 4rem);
+        font-size: smaller;
+        line-height: 1.1;
+    }
+
+    .td-page-meta {
+        font-size: smaller;
+        line-height: 1.1;
+    }
+
+    #td-section-nav ul.td-sidebar-nav__section {
+        padding-left: 0;
+    }
+
+    span.navbar-logo {
+        padding-right: 1.5em;
+    }
+
+    .match {
+        font-size: smaller;
+    }
+
+    .admonitionblock td.icon .fa:before {
+        font-size: xxx-large;
+    }
+    </style>
+
+    <style>
+    div.openblock.primary div.content, div.openblock.secondary div.content {
+        border: 1px solid #7a2518;
+        padding: 5px;
+    }
+
+    div.openblock.primary div.content div.content, div.openblock.secondary div.content div.content {
+        border: 0 solid #7a2518;
+        padding: 0;
+    }
+
+    .hidden {
+        display: none;
+    }
+
+    .switch {
+        border-width: 1px 1px 0 1px;
+        border-style: solid;
+        border-color: #7a2518;
+        display: inline-block;
+    }
+
+    .switch--item {
+        padding: 2px 10px;
+        background-color: #ffffff;
+        color: #7a2518;
+        display: inline-block;
+        cursor: pointer;
+    }
+
+    .switch--item:not(:first-child) {
+        border-width: 0 0 0 1px;
+        border-style: solid;
+        border-color: #7a2518;
+    }
+
+    .switch--item.selected {
+        background-color: #7a2519;
+        color: #ffffff;
+    }
+    </style>
+
+    <!-- copy-n-paste.js -->
+    <style>
+        div.listingblock {
+            position: relative;
+        }
+        div.listingblock > span.icon {
+            position: absolute;
+            top: 2px;
+            right: 6px;
+            visibility: hidden;
+            z-index: 2;
+            cursor: pointer;
+        }
+        div.listingblock:hover > span.icon {
+            visibility: visible;
+        }
+        div.listingblock div.content pre {
+            margin: 0;
+        }
+    </style>
+    <style>
+        .td-sidebar-nav__section {
+            padding-left: 9px;
+        }
+        details {
+            margin-left: 10px;
+        }
+        summary {
+            cursor: pointer;
+            padding-left: 10px; /* Erhöhter linker Padding für den Pfeil */
+            list-style: none;
+            position: relative; /* Für absolute Positionierung des Pfeils */
+        }
+        summary::before {
+            content: '>';
+            position: absolute;
+            left: 10px; /* Position des Pfeils */
+            top: 50%;
+            transform: translateY(-50%) translateX(-120%);
+            transition: transform 0.3s;
+        }
+        details[open] > summary::before {
+            transform: translateY(-50%) translateX(-120%) rotate(90deg);
+        }
+    </style>
+
+    <!-- docToolchain v4 theme overlay — self-hosted fonts (no Google CDN) -->
+    <link href="../../css/fonts.css" rel="stylesheet">
+    <link href="../../css/doctoolchain-v4.css" rel="stylesheet">
+
+    <style>.td-navbar .td-search-input::placeholder { color: var(--dtc-muted) !important; opacity: 1; }</style>
+
+    <!-- brand customization from docToolchainConfig.groovy (microsite.color* / microsite.font*) -->
+    <!-- dtc:theme-config:start -->
+    
+    
+    <!-- dtc:theme-config:end -->
+    <script>
+        // apply persisted colour scheme before first paint (no flash)
+        (function () {
+            try {
+                var t = localStorage.getItem('dtc-theme');
+                if (!t) {
+                    t = window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
+                }
+                document.documentElement.setAttribute('data-theme', t);
+            } catch (e) {}
+        })();
+    </script>
+</head>
+
+<body onload="prettyPrint()" class="td-section">
+<header>
+	
+<nav class="js-navbar-scroll navbar navbar-expand navbar-dark flex-column flex-md-row td-navbar">
+    <a class="navbar-brand" href="../../index.html">
+        <span class="navbar-logo"><img src="../../images/doctoolchain-logo-blue.png" alt="Segment-Uhr und Pointer" width="32px" /></span><span
+            class="font-weight-bold">Segment-Uhr und Pointer</span>
+    </a>
+    <div class="td-navbar-nav-scroll ml-md-auto" id="main_navbar">
+        <ul class="navbar-nav mt-2 mt-lg-0">
+    <li class="nav-item mr-4 mb-2 mb-lg-0"><!--img src="../../images/status.png" alt="status" width="16" height="16" onerror="this.style.display='none'"--></li>
+
+            <li class="nav-item mr-4 mb-2 mb-lg-0">
+                <a class="nav-link " href="../../handbuch/handbuch.html"><span>Handbuch</span></a>
+            </li>
+
+            <li class="nav-item mr-4 mb-2 mb-lg-0">
+                <a class="nav-link " href="../../spec/chapters/01_ueberblick.html"><span>Spezifikation</span></a>
+            </li>
+
+            <li class="nav-item mr-4 mb-2 mb-lg-0">
+                <a class="nav-link active" href="../../arc42/chapters/01_introduction_and_goals.html"><span>Architektur (arc42)</span></a>
+            </li>
+
+        </ul>
+    </div>
+    <div class="navbar-nav d-none d-lg-block" >
+    
+        <form action="../../search.html">
+        <input aria-label="Search this site…" autocomplete="off" class="form-control td-search-input"
+               placeholder=" Search this site…" type="search" name="q">
+        </form>
+    
+    </div>
+    <button type="button" class="dtc-theme-toggle" aria-label="Toggle colour scheme" onclick="dtcToggleTheme()">🌙</button>
+</nav>
+
+</header>
+<div class="container-fluid td-outer">
+	<div class="td-main">
+		<div class="row flex-xl-nowrap">
+			<div class="col-12 col-md-3 col-xl-2 td-sidebar d-print-none">
+				<div class="td-sidebar__inner" id="td-sidebar-menu" >
+					
+     
+        <form class="td-sidebar__search d-flex align-items-center d-lg-none" action="../../search.html">
+
+            <input aria-label="Search this site…" name="q" autocomplete="off" class="form-control td-search-input"
+                   placeholder=" Search this site…" type="search">
+
+
+            <button aria-controls="td-docs-nav" aria-expanded="false"
+                    aria-label="Toggle section navigation" class="btn btn-link td-sidebar__toggle d-md-none p-0 ml-3 fas fa-bars" data-target="#td-section-nav"
+                    data-toggle="collapse" type="button">
+            </button>
+        </form>
+    
+
+
+        <nav aria-label="Submenu" class="collapse td-sidebar-nav" id="td-section-nav" >
+
+            <ul class="td-sidebar-nav__section">
+                <li class="td-sidebar-nav__section-title">
+                    <span class="align-left pl-0 pr-2 pt-2 active td-sidebar-link td-sidebar-link__section">Architektur (arc42)</span>
+                </li>
+                <li>
+                  <ul>
+                      <li class="collapse show" id="docs">
+                          
+                        <ul class="td-sidebar-nav__section ul-0">
+                            <li class="td-sidebar-nav__section-title td-sidebar-nav__section without-child">
+                                <a class="align-left pl-0 pr-2 pt-2 td-sidebar-link td-sidebar-link__section "
+                                   href="../../arc42/chapters/01_introduction_and_goals.html" title="Einführung und Ziele"><span class="arc42-num">01</span> Einführung und Ziele</a>
+                                
+                            </li>
+                            <li class="td-sidebar-nav__section-title td-sidebar-nav__section without-child">
+                                <a class="align-left pl-0 pr-2 pt-2 td-sidebar-link td-sidebar-link__section "
+                                   href="../../arc42/chapters/02_architecture_constraints.html" title="Randbedingungen"><span class="arc42-num">02</span> Randbedingungen</a>
+                                
+                            </li>
+                            <li class="td-sidebar-nav__section-title td-sidebar-nav__section without-child">
+                                <a class="align-left pl-0 pr-2 pt-2 td-sidebar-link td-sidebar-link__section "
+                                   href="../../arc42/chapters/03_context_and_scope.html" title="Kontextabgrenzung"><span class="arc42-num">03</span> Kontextabgrenzung</a>
+                                
+                            </li>
+                            <li class="td-sidebar-nav__section-title td-sidebar-nav__section without-child">
+                                <a class="align-left pl-0 pr-2 pt-2 td-sidebar-link td-sidebar-link__section "
+                                   href="../../arc42/chapters/04_solution_strategy.html" title="Lösungsstrategie"><span class="arc42-num">04</span> Lösungsstrategie</a>
+                                
+                            </li>
+                            <li class="td-sidebar-nav__section-title td-sidebar-nav__section without-child">
+                                <a class="align-left pl-0 pr-2 pt-2 td-sidebar-link td-sidebar-link__section "
+                                   href="../../arc42/chapters/05_building_block_view.html" title="Bausteinsicht"><span class="arc42-num">05</span> Bausteinsicht</a>
+                                
+                            </li>
+                            <li class="td-sidebar-nav__section-title td-sidebar-nav__section without-child">
+                                <a class="align-left pl-0 pr-2 pt-2 td-sidebar-link td-sidebar-link__section "
+                                   href="../../arc42/chapters/06_runtime_view.html" title="Laufzeitsicht"><span class="arc42-num">06</span> Laufzeitsicht</a>
+                                
+                            </li>
+                            <li class="td-sidebar-nav__section-title td-sidebar-nav__section without-child">
+                                <a class="align-left pl-0 pr-2 pt-2 td-sidebar-link td-sidebar-link__section "
+                                   href="../../arc42/chapters/07_deployment_view.html" title="Verteilungssicht"><span class="arc42-num">07</span> Verteilungssicht</a>
+                                
+                            </li>
+                            <li class="td-sidebar-nav__section-title td-sidebar-nav__section without-child">
+                                <a class="align-left pl-0 pr-2 pt-2 td-sidebar-link td-sidebar-link__section "
+                                   href="../../arc42/chapters/08_concepts.html" title="Querschnittliche Konzepte"><span class="arc42-num">08</span> Querschnittliche Konzepte</a>
+                                
+                            </li>
+                            <li class="td-sidebar-nav__section-title td-sidebar-nav__section without-child">
+                                <a class="align-left pl-0 pr-2 pt-2 td-sidebar-link td-sidebar-link__section "
+                                   href="../../arc42/chapters/09_architecture_decisions.html" title="Architekturentscheidungen"><span class="arc42-num">09</span> Architekturentscheidungen</a>
+                                
+                            </li>
+                            <li class="td-sidebar-nav__section-title td-sidebar-nav__section without-child">
+                                <a class="align-left pl-0 pr-2 pt-2 td-sidebar-link td-sidebar-link__section "
+                                   href="../../arc42/chapters/10_quality_requirements.html" title="Qualitätsanforderungen"><span class="arc42-num">10</span> Qualitätsanforderungen</a>
+                                
+                            </li>
+                            <li class="td-sidebar-nav__section-title td-sidebar-nav__section without-child">
+                                <a class="align-left pl-0 pr-2 pt-2 td-sidebar-link td-sidebar-link__section active"
+                                   href="../../arc42/chapters/11_technical_risks.html" title="Risiken und technische Schulden"><span class="arc42-num">11</span> Risiken und technische Schulden</a>
+                                
+                            </li>
+                            <li class="td-sidebar-nav__section-title td-sidebar-nav__section without-child">
+                                <a class="align-left pl-0 pr-2 pt-2 td-sidebar-link td-sidebar-link__section "
+                                   href="../../arc42/chapters/12_glossary.html" title="Glossar"><span class="arc42-num">12</span> Glossar</a>
+                                
+                            </li>
+                        </ul>
+                      </li>
+                  </ul>
+                <li>
+        </nav>
+
+				</div>
+			</div>
+			<div class="d-none d-xl-block col-xl-2 td-toc d-print-none">
+				<div class="td-page-meta ml-2 pb-1 pt-2 mb-0">
+					
+
+
+        
+
+        <hr />
+
+        <div id="toc" class="toc">
+<div id="toctitle">Table of Contents</div>
+<ul class="sectlevel1">
+<li><a href="#section-technical-risks">Risiken und technische Schulden</a>
+<ul class="sectlevel2">
+<li><a href="#_risiken">Risiken</a></li>
+<li><a href="#_technische_schulden">Technische Schulden</a></li>
+</ul>
+</li>
+</ul>
+</div>
+
+
+
+
+
+				</div>
+			</div>
+			<main class="col-12 col-md-9 col-xl-8 pl-md-5" role="main">
+				    <nav aria-label="breadcrumb" class="d-none d-md-block d-print-none">
+        <ol class="breadcrumb spb-1">
+            <!--li aria-current="page" class="breadcrumb-item active">
+                <a href="https://example.docsy.dev/docs/">Documentation</a>
+            </li-->
+
+        </ol>
+    </nav>
+
+
+    <div class="td-content">
+        <p>
+            
+<div class="sect1">
+<h2 id="section-technical-risks">Risiken und technische Schulden</h2>
+<div class="sectionbody">
+<div class="sect2">
+<h3 id="_risiken">Risiken</h3>
+<div class="paragraph">
+<p>Wahrscheinlichkeit (W) und Auswirkung (A) sind geschätzt: 1 gering, 2 mittel, 3 hoch. Die Summe ergibt die Priorität: ab 5 hoch, 4 mittel, darunter gering.</p>
+</div>
+<table class="tableblock frame-all grid-all stretch">
+<colgroup>
+<col style="width: 6.6666%;">
+<col style="width: 40%;">
+<col style="width: 6.6666%;">
+<col style="width: 6.6666%;">
+<col style="width: 6.6666%;">
+<col style="width: 33.3336%;">
+</colgroup>
+<thead>
+<tr>
+<th class="tableblock halign-left valign-top">Kennung</th>
+<th class="tableblock halign-left valign-top">Risiko</th>
+<th class="tableblock halign-left valign-top">W</th>
+<th class="tableblock halign-left valign-top">A</th>
+<th class="tableblock halign-left valign-top">Priorität</th>
+<th class="tableblock halign-left valign-top">Maßnahme</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><a id="r-001"></a>R-001</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><strong>Die Animation stockt.</strong> Mit 0.13.0 dauert das längste Bild in der Uhr 36 ms (0.10.0: 78 ms), beim Abruf mit <code>W</code> aber 82 ms (<a href="#ts-7">TS-7</a>). Der nächtliche Abruf ist nicht gemessen.</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">1</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">2</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">gering</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><a href="09_architecture_decisions.html#adr-010">ADR-010</a>; einen nächtlichen Abruf mit der Bildstatistik gegen <a href="10_quality_requirements.html#qs-4">QS-4</a> messen</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><a id="r-002"></a>R-002</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><strong>Die WLAN-Einrichtung versagt am Gerät.</strong> Sie lief bisher nur in Host-Tests.</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">2</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">3</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">hoch</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Beide Wege einmal am Gerät durchgehen, auch mit falschem Passwort; Ersatzweg: Uhr am Display stellen</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><a id="r-003"></a>R-003</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><strong>Ausschalten oder Akkubetrieb versagt.</strong> Niemand hat beides am Gerät geprüft, auch die Warnschwelle nicht.</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">2</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">3</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">hoch</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Am Akku prüfen: einschalten, 2 s PWR, Warnung (<a href="10_quality_requirements.html#qs-10">QS-10</a>)</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><a id="r-004"></a>R-004</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><strong>Die Uhr geht nach der Zeitumstellung eine Stunde falsch.</strong> Seit 0.13.0 holt sie die Zeit einmal je Nacht nach. Das hilft nur mit einem bekannten, erreichbaren WLAN, und erst zwischen 3 und 4 Uhr: Bis dahin geht sie falsch, eine Weckzeit kurz davor klingelt im Herbst eine Stunde zu früh, im Frühjahr bis zu einer Stunde zu spät. Am Gerät ist der Abruf nicht erprobt.</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">2</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">2</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">mittel</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Ohne WLAN nach der Umstellung von Hand stellen; am Gerät eine Nacht laufen lassen und die Konsole ansehen (<a href="08_concepts.html#konzept-zeit">Abschnitt 8.10</a>)</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><a id="r-005"></a>R-005</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><strong>Ein übernommener Teil bleibt ohne Hinweis.</strong> Eigener Code steht unter MIT, fremde Teile unter Apache-2.0, MIT und BSD sind in <code>THIRD-PARTY-NOTICES.md</code> aufgeführt. Kommt neuer Fremdcode dazu, muss jemand die Liste nachführen.</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">1</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">2</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">gering</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Liste vor jeder neuen Fassung mit den Quellenangaben im Code vergleichen</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><a id="r-006"></a>R-006</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><strong>Simulation und Firmware laufen auseinander.</strong> Zwischen Vorlage und Portierung ist der Bildvergleich rot, ein Fehler fällt dann nicht auf.</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">2</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">2</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">mittel</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><a href="10_quality_requirements.html#qs-7">QS-7</a>; Portierung zeitnah nachziehen</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><a id="r-007"></a>R-007</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><strong>Passwörter werden ausgelesen.</strong> Sie liegen unverschlüsselt im NVS.</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">1</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">3</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">mittel</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Gerät nicht aus der Hand geben, Netze vorher löschen; möglich wäre Flash-Verschlüsselung (<a href="08_concepts.html#t-009">T-009</a>)</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><a id="r-008"></a>R-008</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><strong>Eine neue Plattform bricht die Sicherheitsprüfung.</strong> <code>funk.cpp</code> ruft <code>BTM_GetSecurityFlagsByTransport</code>, eine interne Funktion des Bluetooth-Stacks.</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">1</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">3</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">mittel</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Plattform bleibt fest auf 7.1.3; vor jedem Wechsel <a href="10_quality_requirements.html#qs-5">QS-5</a> am Gerät prüfen</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><a id="r-009"></a>R-009</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><strong>Das Display bleibt schwarz.</strong> Nach einem Übertragungsfehler versucht die Firmware keinen neuen Anlauf.</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">1</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">3</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">mittel</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Neustart von Hand; besser: Anzeige neu starten (<a href="08_concepts.html#konzept-fehler">Abschnitt 8.6</a>)</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><a id="r-010"></a>R-010</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><strong>Der Webserver lässt sich überlasten.</strong> DNS- und Webserver aus dem Arduino-Kern prüfen Längen kaum.</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">1</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">3</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">mittel</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Erreichbar nur mit dem Passwort vom Display (<a href="08_concepts.html#m-06">M-06</a>)</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><a id="r-011"></a>R-011</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><strong>Ein Nachbauer nimmt die falsche Platine.</strong> Auf V1 liegen Pins anders, ohne PSRAM bleibt das Bild aus.</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">2</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">2</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">mittel</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Hinweis in README und <a href="02_architecture_constraints.html#section-architecture-constraints">Kapitel 2</a>; der Startbericht nennt fehlende Bausteine</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><a id="r-012"></a>R-012</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><strong>Sicherheitslücken bleiben offen.</strong> Neue Firmware kommt nur über USB aufs Gerät.</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">2</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">2</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">mittel</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Funk ist meist aus (<a href="08_concepts.html#m-09">M-09</a>); Nachbauer über neue Fassungen informieren</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><a id="r-013"></a>R-013</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><strong>Der Touch verhält sich anders als gedacht.</strong> Was 0xDD bedeutet, ist nicht dokumentiert.</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">3</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">1</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">mittel</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><a href="10_quality_requirements.html#qs-8">QS-8</a>; Aussetzer stehen in der Diagnose</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><a id="r-014"></a>R-014</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><strong>Das Gerät ist wiedererkennbar.</strong> Die Bluetooth-Adresse ist fest.</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">2</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">1</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">gering</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Bluetooth nur im Pointer (<a href="08_concepts.html#m-09">M-09</a>)</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><a id="r-015"></a>R-015</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><strong>Jemand verstellt das Gerät per USB.</strong> Die Konsole kennt keine Anmeldung.</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">1</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">2</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">gering</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">hingenommen, wer am Gerät ist, kann es ohnehin neu bespielen</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><a id="r-016"></a>R-016</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><strong>Zwei Figuren kosten doppelte Pflege.</strong> Jede neue Wirkung entsteht je Figur in zwei Sprachen.</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">2</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">1</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">gering</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Gemeinsames im Automaten halten (<a href="09_architecture_decisions.html#adr-006">ADR-006</a>)</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><a id="r-017"></a>R-017</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><strong>Diagramm und Modell passen nicht mehr zusammen.</strong> Der Export der Bilder ist ein eigener Schritt.</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">2</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">1</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">gering</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><a href="07_deployment_view.html#bauen">Schritte in Kapitel 7</a> einhalten; später im Testlauf prüfen (<a href="09_architecture_decisions.html#adr-011">ADR-011</a>)</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><a id="r-018"></a>R-018</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><strong>Der Wecker schweigt, weil das Gerät aus ist.</strong> Laut Schaltplan kann die Echtzeituhr das Gerät nicht einschalten.</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">1</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">3</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">mittel</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Hinweis beim Ausschalten und im Handbuch; zum Wecken am Netzteil lassen</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><a id="r-019"></a>R-019</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><strong>Die Uhr verliert ausgeschaltet die Zeit.</strong> Laut Schaltplan hat die RTC am Akku keinen Puffer. Bis die Uhr wieder gestellt ist, klingelt auch der Wecker nicht.</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">3</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">2</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">hoch</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Am Gerät prüfen; nach dem Einschalten holt die Uhr die Zeit von selbst, wenn ein bekanntes WLAN da ist</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><a id="r-020"></a>R-020</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><strong>Der Weckton bleibt aus oder ist zu leise.</strong> Ohne Lautsprecher spielt die Firmware ins Leere und merkt es nicht. 0.12.0 war dem Auftraggeber zu leise; ab 0.13.0 ist der Ton im Mittel 11,7 dB stärker, er spielt am Gerät, ob er laut genug ist, ist nicht beurteilt.</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">1</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">3</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">mittel</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Nach dem Zusammenbau <code>WECKER TEST</code> senden; der Wecker ist immer auch zu sehen</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+<div class="sect2">
+<h3 id="_technische_schulden">Technische Schulden</h3>
+<table class="tableblock frame-all grid-all stretch">
+<colgroup>
+<col style="width: 6.6666%;">
+<col style="width: 46.6666%;">
+<col style="width: 20%;">
+<col style="width: 26.6668%;">
+</colgroup>
+<thead>
+<tr>
+<th class="tableblock halign-left valign-top">Kennung</th>
+<th class="tableblock halign-left valign-top">Schuld</th>
+<th class="tableblock halign-left valign-top">Baustein</th>
+<th class="tableblock halign-left valign-top">Abbau</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><a id="ts-1"></a>TS-1</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>main.cpp</code> hat 498 Zeilen, die Grenze liegt bei 500. Die gestellte Zeit ist seit 0.13.0 ausgelagert (<code>echtzeit</code>). Demo, Konsole und Bildschleife stehen in einer Datei.</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><a href="05_building_block_view.html#b-haupt">Hauptprogramm</a></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Konsole auslagern</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><a id="ts-2"></a>TS-2</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Zeitgrenzen und Wiederholungen der Netzzeit, außer dem nächtlichen Plan, stecken im Geräteprogramm. Kein Host-Test prüft sie (<a href="10_quality_requirements.html#qs-9">QS-9</a>).</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><a href="05_building_block_view.html#b-netzzeit">Netzzeit</a></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Ablauf wie bei der Einrichtung in eine Bibliothek ziehen</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><a id="ts-3"></a>TS-3</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Tempo, Chancen und Farben stehen doppelt, in JavaScript und C&#43;&#43;.</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><a href="05_building_block_view.html#b-planer">Planer</a>, <a href="05_building_block_view.html#b-licht">Licht und Himmel</a>, <a href="05_building_block_view.html#b-simulation">Simulation</a></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Werte aus einer Datei erzeugen</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><a id="ts-4"></a>TS-4</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>befehl.*</code> liegt in der Uhrlogik, kennt aber auch Befehle für Pointer, WLAN und Wecker.</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><a href="05_building_block_view.html#b-befehl">Befehlsleser</a></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">in eine eigene Bibliothek verschieben</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><a id="ts-5"></a>TS-5</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Kein automatischer Testlauf. Ob ein Commit grün ist, weiß nur, wer die Tests startet.</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><a href="05_building_block_view.html#b-hosttests">Host-Tests</a></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Testlauf bei jedem Push einrichten</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><a id="ts-6"></a>TS-6</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Der Ablauf der Kopplung steckt in Rückrufen des Bluetooth-Stacks. Testbar ist nur die ausgelagerte Regel.</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><a href="05_building_block_view.html#b-funk">Funk</a></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Zustände in die Pointer-Logik ziehen</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><a id="ts-7"></a>TS-7</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Der Abruf mit <code>W</code> oder PWR hält das Bild an: 64 ms zu Beginn der Netzsuche, 82 ms am Ende, gemessen mit 0.13.0. Welcher Schritt am Ende bremst, Speichern oder Abschalten des WLANs, ist nicht untersucht.</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><a href="05_building_block_view.html#b-netzzeit">Netzzeit</a></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">auch diesen Abruf in den Task der Nachtzeit legen</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+</div>
+        </p>
+
+        <!-- Rückmeldung abgeschaltet: Ohne öffentliches Repository führten die Links des Themes ins Leere. -->
+
+
+        <br>
+
+        <!--div class="text-muted mt-5 pt-3 border-top">Last modified July 3, 2019: <a
+                href="https://github.com/google/docsy-example/commit/d6aa89c8b24089d7e6741030864eff209465e896">Added
+            links to user guide repo (d6aa89c)</a>
+        </div-->
+    </div>
+
+
+			</main>
+
+		</div>
+	</div>
+
+
+	
+    <footer class="bg-dark py-5 row d-print-none">
+        <div class="container-fluid mx-sm-5">
+            <div class="row">
+                <div class="col-6 col-sm-4 text-xs-center order-sm-2">
+
+
+                    <ul class="list-inline mb-0">
+                        
+                        
+                        
+                    </ul>
+
+
+                </div>
+                <div class="col-6 col-sm-4 text-right text-xs-center order-sm-3">
+
+
+                    <ul class="list-inline mb-0">
+
+                        
+
+                        
+
+
+                    </ul>
+
+
+                </div>
+                <div class="col-12 col-sm-4 text-center py-2 order-sm-2">
+
+                        [<small class="text-white">Gebaut mit <a href="https://doctoolchain.org">docToolchain</a> und <a href="https://asciidoctor.org">Asciidoctor</a>, Vorlage: <a href="https://arc42.org">arc42</a></small>]
+
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <script src="../../js/popper.min.js"></script>
+    <script src="../../js/bootstrap.min.js"></script>
+
+
+    <script src="../../js/main.min.b5fc1b29d2465835844254bd4d804738eaf24c0cec53009b4c6899989be55a47.js"></script>
+    <script src="../../js/blocks.js" ></script>
+    <script src="../../js/prettify.js"></script>
+    <script src="../../js/copy-n-paste.js"></script>
+    <script src="../../js/submenucollapse.js"></script>
+
+    <!-- docToolchain v4 — colour-scheme toggle -->
+    <script>
+        function dtcToggleTheme() {
+            var root = document.documentElement;
+            var next = root.getAttribute('data-theme') === 'dark' ? 'light' : 'dark';
+            root.setAttribute('data-theme', next);
+            try { localStorage.setItem('dtc-theme', next); } catch (e) {}
+            document.querySelectorAll('.dtc-theme-toggle').forEach(function (b) {
+                b.textContent = next === 'dark' ? '☀️' : '🌙';
+            });
+        }
+        // sync icon with the theme applied in <head>
+        document.addEventListener('DOMContentLoaded', function () {
+            var dark = document.documentElement.getAttribute('data-theme') === 'dark';
+            document.querySelectorAll('.dtc-theme-toggle').forEach(function (b) {
+                b.textContent = dark ? '☀️' : '🌙';
+            });
+        });
+    </script>
+
+
+</body>
+</html>

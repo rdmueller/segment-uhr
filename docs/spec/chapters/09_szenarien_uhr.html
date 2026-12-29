@@ -1,0 +1,1053 @@
+<!doctype html>
+<html lang="de">
+<head>
+    
+    <!-- sourceuri: spec/chapters/09_szenarien_uhr.html -->
+    <meta content="text/html; charset=UTF-8" http-equiv="Content-Type">
+    <!-- Zwei Stylesheets des Themes laden Schriften von cdnjs und jsdelivr nach. Diese Regel verhindert das: nichts von fremden Servern. -->
+    <meta http-equiv="Content-Security-Policy" content="default-src 'self' file: data: 'unsafe-inline'">
+
+    <meta content="width=device-width, initial-scale=1, shrink-to-fit=no" name="viewport">
+    <meta content="jbake" name="generator">
+    <meta content="INDEX, FOLLOW" name="ROBOTS">
+
+    <title>Szenarien: Uhr</title>
+    <meta content="Szenarien: Uhr" property="og:title">
+    <meta content="Eine Uhr, die eine kleine Figur jede Minute umbaut, und ein Bluetooth-Pointer für Vorträge. Simulation, Firmware und Architektur." property="og:description">
+    <meta content="website" property="og:type">
+    <meta content="Segment-Uhr und Pointer" property="og:site_name">
+    <meta content="Segment-Uhr und Pointer" itemprop="name">
+    <meta content="Eine Uhr, die eine kleine Figur jede Minute umbaut, und ein Bluetooth-Pointer für Vorträge. Simulation, Firmware und Architektur." itemprop="description">
+    <meta content="summary" name="twitter:card">
+    <meta content="Szenarien: Uhr" name="twitter:title">
+    <meta content="Eine Uhr, die eine kleine Figur jede Minute umbaut, und ein Bluetooth-Pointer für Vorträge. Simulation, Firmware und Architektur." name="twitter:description">
+
+    <link as="style"
+        href="../../css/main.min.881fe5f7b53609f55ebfb496c7097c3b30b2e8ceb20a54bc6a48350ded67224f.css"
+        rel="preload">
+    <link href="../../css/main.min.881fe5f7b53609f55ebfb496c7097c3b30b2e8ceb20a54bc6a48350ded67224f.css"
+        integrity=""
+        rel="stylesheet">
+    <link href="../../css/asciidoctor.css" rel="stylesheet">
+    <link href="../../css/prettify.css" rel="stylesheet">
+    <link href="../../css/theme-v4.css" rel="stylesheet">
+
+    <meta content="Eine Uhr, die eine kleine Figur jede Minute umbaut, und ein Bluetooth-Pointer für Vorträge. Simulation, Firmware und Architektur." name="description">
+
+    <!-- favicon generated with https://www.favicon-generator.org/ -->
+    <link rel="shortcut icon" href="../../favicon.ico">
+    <link rel="apple-touch-icon" sizes="57x57" href="../../apple-icon-57x57.png">
+    <link rel="apple-touch-icon" sizes="60x60" href="../../apple-icon-60x60.png">
+    <link rel="apple-touch-icon" sizes="72x72" href="../../apple-icon-72x72.png">
+    <link rel="apple-touch-icon" sizes="76x76" href="../../apple-icon-76x76.png">
+    <link rel="apple-touch-icon" sizes="114x114" href="../../apple-icon-114x114.png">
+    <link rel="apple-touch-icon" sizes="120x120" href="../../apple-icon-120x120.png">
+    <link rel="apple-touch-icon" sizes="144x144" href="../../apple-icon-144x144.png">
+    <link rel="apple-touch-icon" sizes="152x152" href="../../apple-icon-152x152.png">
+    <link rel="apple-touch-icon" sizes="180x180" href="../../apple-icon-180x180.png">
+    <link rel="icon" type="image/png" sizes="192x192" href="../../android-icon-192x192.png">
+    <link rel="icon" type="image/png" sizes="32x32" href="../../favicon-32x32.png">
+    <link rel="icon" type="image/png" sizes="96x96" href="../../favicon-96x96.png">
+    <link rel="icon" type="image/png" sizes="16x16" href="../../favicon-16x16.png">
+    <link rel="manifest" href="../../manifest.json">
+    <meta name="msapplication-TileColor" content="#ffffff">
+    <meta name="msapplication-TileImage" content="../../ms-icon-144x144.png">
+    <meta name="theme-color" content="#ffffff">
+
+    <script src="../../js/jquery-3.5.1.min.js"></script>
+    <style>
+    div.bg-light {
+        background-color: rgba(127, 180, 224, 0.3) !important;
+    }
+
+    /* for blog posts */
+    span.blogtag {
+        border-radius: 10px;
+        background-color: #30638E;
+        color: white;
+        padding: 5px 10px;
+    }
+
+    span.blogblogtag a {
+        color: white;
+        padding: 0
+    }
+
+    span.blogtag span {
+        margin-left: 10px;
+        border-radius: 10px;
+        background-color: white;
+        color: #30638E;
+    }
+
+    div.td-toc {
+        height: calc(100vh - 5rem) !important;
+    }
+
+    div#toctitle {
+        display: none
+    }
+
+    #td-section-nav {
+        max-height: calc(100vh - 4rem);
+        font-size: smaller;
+        line-height: 1.1;
+    }
+
+    .td-page-meta {
+        font-size: smaller;
+        line-height: 1.1;
+    }
+
+    #td-section-nav ul.td-sidebar-nav__section {
+        padding-left: 0;
+    }
+
+    span.navbar-logo {
+        padding-right: 1.5em;
+    }
+
+    .match {
+        font-size: smaller;
+    }
+
+    .admonitionblock td.icon .fa:before {
+        font-size: xxx-large;
+    }
+    </style>
+
+    <style>
+    div.openblock.primary div.content, div.openblock.secondary div.content {
+        border: 1px solid #7a2518;
+        padding: 5px;
+    }
+
+    div.openblock.primary div.content div.content, div.openblock.secondary div.content div.content {
+        border: 0 solid #7a2518;
+        padding: 0;
+    }
+
+    .hidden {
+        display: none;
+    }
+
+    .switch {
+        border-width: 1px 1px 0 1px;
+        border-style: solid;
+        border-color: #7a2518;
+        display: inline-block;
+    }
+
+    .switch--item {
+        padding: 2px 10px;
+        background-color: #ffffff;
+        color: #7a2518;
+        display: inline-block;
+        cursor: pointer;
+    }
+
+    .switch--item:not(:first-child) {
+        border-width: 0 0 0 1px;
+        border-style: solid;
+        border-color: #7a2518;
+    }
+
+    .switch--item.selected {
+        background-color: #7a2519;
+        color: #ffffff;
+    }
+    </style>
+
+    <!-- copy-n-paste.js -->
+    <style>
+        div.listingblock {
+            position: relative;
+        }
+        div.listingblock > span.icon {
+            position: absolute;
+            top: 2px;
+            right: 6px;
+            visibility: hidden;
+            z-index: 2;
+            cursor: pointer;
+        }
+        div.listingblock:hover > span.icon {
+            visibility: visible;
+        }
+        div.listingblock div.content pre {
+            margin: 0;
+        }
+    </style>
+    <style>
+        .td-sidebar-nav__section {
+            padding-left: 9px;
+        }
+        details {
+            margin-left: 10px;
+        }
+        summary {
+            cursor: pointer;
+            padding-left: 10px; /* Erhöhter linker Padding für den Pfeil */
+            list-style: none;
+            position: relative; /* Für absolute Positionierung des Pfeils */
+        }
+        summary::before {
+            content: '>';
+            position: absolute;
+            left: 10px; /* Position des Pfeils */
+            top: 50%;
+            transform: translateY(-50%) translateX(-120%);
+            transition: transform 0.3s;
+        }
+        details[open] > summary::before {
+            transform: translateY(-50%) translateX(-120%) rotate(90deg);
+        }
+    </style>
+
+    <!-- docToolchain v4 theme overlay — self-hosted fonts (no Google CDN) -->
+    <link href="../../css/fonts.css" rel="stylesheet">
+    <link href="../../css/doctoolchain-v4.css" rel="stylesheet">
+
+    <style>.td-navbar .td-search-input::placeholder { color: var(--dtc-muted) !important; opacity: 1; }</style>
+
+    <!-- brand customization from docToolchainConfig.groovy (microsite.color* / microsite.font*) -->
+    <!-- dtc:theme-config:start -->
+    
+    
+    <!-- dtc:theme-config:end -->
+    <script>
+        // apply persisted colour scheme before first paint (no flash)
+        (function () {
+            try {
+                var t = localStorage.getItem('dtc-theme');
+                if (!t) {
+                    t = window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
+                }
+                document.documentElement.setAttribute('data-theme', t);
+            } catch (e) {}
+        })();
+    </script>
+</head>
+
+<body onload="prettyPrint()" class="td-section">
+<header>
+	
+<nav class="js-navbar-scroll navbar navbar-expand navbar-dark flex-column flex-md-row td-navbar">
+    <a class="navbar-brand" href="../../index.html">
+        <span class="navbar-logo"><img src="../../images/doctoolchain-logo-blue.png" alt="Segment-Uhr und Pointer" width="32px" /></span><span
+            class="font-weight-bold">Segment-Uhr und Pointer</span>
+    </a>
+    <div class="td-navbar-nav-scroll ml-md-auto" id="main_navbar">
+        <ul class="navbar-nav mt-2 mt-lg-0">
+    <li class="nav-item mr-4 mb-2 mb-lg-0"><!--img src="../../images/status.png" alt="status" width="16" height="16" onerror="this.style.display='none'"--></li>
+
+            <li class="nav-item mr-4 mb-2 mb-lg-0">
+                <a class="nav-link " href="../../handbuch/handbuch.html"><span>Handbuch</span></a>
+            </li>
+
+            <li class="nav-item mr-4 mb-2 mb-lg-0">
+                <a class="nav-link active" href="../../spec/chapters/01_ueberblick.html"><span>Spezifikation</span></a>
+            </li>
+
+            <li class="nav-item mr-4 mb-2 mb-lg-0">
+                <a class="nav-link " href="../../arc42/chapters/01_introduction_and_goals.html"><span>Architektur (arc42)</span></a>
+            </li>
+
+        </ul>
+    </div>
+    <div class="navbar-nav d-none d-lg-block" >
+    
+        <form action="../../search.html">
+        <input aria-label="Search this site…" autocomplete="off" class="form-control td-search-input"
+               placeholder=" Search this site…" type="search" name="q">
+        </form>
+    
+    </div>
+    <button type="button" class="dtc-theme-toggle" aria-label="Toggle colour scheme" onclick="dtcToggleTheme()">🌙</button>
+</nav>
+
+</header>
+<div class="container-fluid td-outer">
+	<div class="td-main">
+		<div class="row flex-xl-nowrap">
+			<div class="col-12 col-md-3 col-xl-2 td-sidebar d-print-none">
+				<div class="td-sidebar__inner" id="td-sidebar-menu" >
+					
+     
+        <form class="td-sidebar__search d-flex align-items-center d-lg-none" action="../../search.html">
+
+            <input aria-label="Search this site…" name="q" autocomplete="off" class="form-control td-search-input"
+                   placeholder=" Search this site…" type="search">
+
+
+            <button aria-controls="td-docs-nav" aria-expanded="false"
+                    aria-label="Toggle section navigation" class="btn btn-link td-sidebar__toggle d-md-none p-0 ml-3 fas fa-bars" data-target="#td-section-nav"
+                    data-toggle="collapse" type="button">
+            </button>
+        </form>
+    
+
+
+        <nav aria-label="Submenu" class="collapse td-sidebar-nav" id="td-section-nav" >
+
+            <ul class="td-sidebar-nav__section">
+                <li class="td-sidebar-nav__section-title">
+                    <span class="align-left pl-0 pr-2 pt-2 active td-sidebar-link td-sidebar-link__section">Spezifikation</span>
+                </li>
+                <li>
+                  <ul>
+                      <li class="collapse show" id="docs">
+                          
+                        <ul class="td-sidebar-nav__section ul-0">
+                            <li class="td-sidebar-nav__section-title td-sidebar-nav__section without-child">
+                                <a class="align-left pl-0 pr-2 pt-2 td-sidebar-link td-sidebar-link__section "
+                                   href="../../spec/chapters/01_ueberblick.html" title="Überblick"><span class="arc42-num">01</span> Überblick</a>
+                                
+                            </li>
+                            <li class="td-sidebar-nav__section-title td-sidebar-nav__section without-child">
+                                <a class="align-left pl-0 pr-2 pt-2 td-sidebar-link td-sidebar-link__section "
+                                   href="../../spec/chapters/02_anwendungsfaelle_uhr.html" title="Anwendungsfälle: Uhr"><span class="arc42-num">02</span> Anwendungsfälle: Uhr</a>
+                                
+                            </li>
+                            <li class="td-sidebar-nav__section-title td-sidebar-nav__section without-child">
+                                <a class="align-left pl-0 pr-2 pt-2 td-sidebar-link td-sidebar-link__section "
+                                   href="../../spec/chapters/03_anwendungsfaelle_geraet.html" title="Anwendungsfälle: Pointer, Gerät"><span class="arc42-num">03</span> Anwendungsfälle: Pointer, Gerät</a>
+                                
+                            </li>
+                            <li class="td-sidebar-nav__section-title td-sidebar-nav__section without-child">
+                                <a class="align-left pl-0 pr-2 pt-2 td-sidebar-link td-sidebar-link__section "
+                                   href="../../spec/chapters/04_regeln_uhr.html" title="Regeln: Uhr und Wecker"><span class="arc42-num">04</span> Regeln: Uhr und Wecker</a>
+                                
+                            </li>
+                            <li class="td-sidebar-nav__section-title td-sidebar-nav__section without-child">
+                                <a class="align-left pl-0 pr-2 pt-2 td-sidebar-link td-sidebar-link__section "
+                                   href="../../spec/chapters/05_regeln_geraet.html" title="Regeln: Pointer, WLAN, Gerät"><span class="arc42-num">05</span> Regeln: Pointer, WLAN, Gerät</a>
+                                
+                            </li>
+                            <li class="td-sidebar-nav__section-title td-sidebar-nav__section without-child">
+                                <a class="align-left pl-0 pr-2 pt-2 td-sidebar-link td-sidebar-link__section "
+                                   href="../../spec/chapters/06_schnittstellen_bedienung.html" title="Schnittstellen: Bedienung"><span class="arc42-num">06</span> Schnittstellen: Bedienung</a>
+                                
+                            </li>
+                            <li class="td-sidebar-nav__section-title td-sidebar-nav__section without-child">
+                                <a class="align-left pl-0 pr-2 pt-2 td-sidebar-link td-sidebar-link__section "
+                                   href="../../spec/chapters/07_schnittstellen_funk_daten.html" title="Schnittstellen: Funk, Daten"><span class="arc42-num">07</span> Schnittstellen: Funk, Daten</a>
+                                
+                            </li>
+                            <li class="td-sidebar-nav__section-title td-sidebar-nav__section without-child">
+                                <a class="align-left pl-0 pr-2 pt-2 td-sidebar-link td-sidebar-link__section "
+                                   href="../../spec/chapters/08_daten_zustaende.html" title="Daten und Zustände"><span class="arc42-num">08</span> Daten und Zustände</a>
+                                
+                            </li>
+                            <li class="td-sidebar-nav__section-title td-sidebar-nav__section without-child">
+                                <a class="align-left pl-0 pr-2 pt-2 td-sidebar-link td-sidebar-link__section active"
+                                   href="../../spec/chapters/09_szenarien_uhr.html" title="Szenarien: Uhr"><span class="arc42-num">09</span> Szenarien: Uhr</a>
+                                
+                            </li>
+                            <li class="td-sidebar-nav__section-title td-sidebar-nav__section without-child">
+                                <a class="align-left pl-0 pr-2 pt-2 td-sidebar-link td-sidebar-link__section "
+                                   href="../../spec/chapters/10_szenarien_wecker_pointer.html" title="Szenarien: Wecker, Pointer"><span class="arc42-num">10</span> Szenarien: Wecker, Pointer</a>
+                                
+                            </li>
+                            <li class="td-sidebar-nav__section-title td-sidebar-nav__section without-child">
+                                <a class="align-left pl-0 pr-2 pt-2 td-sidebar-link td-sidebar-link__section "
+                                   href="../../spec/chapters/11_szenarien_wlan_strom.html" title="Szenarien: WLAN, Strom, Simulation"><span class="arc42-num">11</span> Szenarien: WLAN, Strom, Simulation</a>
+                                
+                            </li>
+                            <li class="td-sidebar-nav__section-title td-sidebar-nav__section without-child">
+                                <a class="align-left pl-0 pr-2 pt-2 td-sidebar-link td-sidebar-link__section "
+                                   href="../../spec/chapters/12_rueckverfolgbarkeit.html" title="Rückverfolgbarkeit"><span class="arc42-num">12</span> Rückverfolgbarkeit</a>
+                                
+                            </li>
+                            <li class="td-sidebar-nav__section-title td-sidebar-nav__section without-child">
+                                <a class="align-left pl-0 pr-2 pt-2 td-sidebar-link td-sidebar-link__section "
+                                   href="../../spec/chapters/13_offene_fragen.html" title="Offene Fragen"><span class="arc42-num">13</span> Offene Fragen</a>
+                                
+                            </li>
+                        </ul>
+                      </li>
+                  </ul>
+                <li>
+        </nav>
+
+				</div>
+			</div>
+			<div class="d-none d-xl-block col-xl-2 td-toc d-print-none">
+				<div class="td-page-meta ml-2 pb-1 pt-2 mb-0">
+					
+
+
+        
+
+        <hr />
+
+        <div id="toc" class="toc">
+<div id="toctitle">Table of Contents</div>
+<ul class="sectlevel1">
+<li><a href="#szenarien">Szenarien der Uhr</a>
+<ul class="sectlevel2">
+<li><a href="#_uc_1_uhrzeit_ablesen">UC-1: Uhrzeit ablesen</a></li>
+<li><a href="#_uc_2_figur_wechseln">UC-2: Figur wechseln</a></li>
+<li><a href="#_uc_7_bild_richtig_herum_sehen">UC-7: Bild richtig herum sehen</a></li>
+<li><a href="#_uc_6_uhrzeit_stellen">UC-6: Uhrzeit stellen</a></li>
+</ul>
+</li>
+</ul>
+</div>
+
+
+
+
+
+				</div>
+			</div>
+			<main class="col-12 col-md-9 col-xl-8 pl-md-5" role="main">
+				    <nav aria-label="breadcrumb" class="d-none d-md-block d-print-none">
+        <ol class="breadcrumb spb-1">
+            <!--li aria-current="page" class="breadcrumb-item active">
+                <a href="https://example.docsy.dev/docs/">Documentation</a>
+            </li-->
+
+        </ol>
+    </nav>
+
+
+    <div class="td-content">
+        <p>
+            
+<div class="sect1">
+<h2 id="szenarien">Szenarien der Uhr</h2>
+<div class="sectionbody">
+<div class="paragraph">
+<p>Die Szenarien sind auf Deutsch in Gherkin geschrieben (<code># language: de</code>). Jedes nennt die Regeln, die es belegt, und die Erweiterung, zu der es gehört. Ausführbar sind sie nicht: Welche vorhandenen Tests dieselbe Regel prüfen, zeigt die <a href="12_rueckverfolgbarkeit.html#rueckverfolgbarkeit">Rückverfolgbarkeit</a>.</p>
+</div>
+<div class="sect2">
+<h3 id="_uc_1_uhrzeit_ablesen">UC-1: Uhrzeit ablesen</h3>
+<div id="sz-1-1" class="paragraph">
+<p><strong>SZ-1-1: Umbau von 09:59 auf 10:00</strong><br>
+Belegt <a href="04_regeln_uhr.html#br-101">BR-101</a>, <a href="04_regeln_uhr.html#br-102">BR-102</a>, <a href="04_regeln_uhr.html#br-103">BR-103</a>, <a href="04_regeln_uhr.html#br-104">BR-104</a>, <a href="04_regeln_uhr.html#br-105">BR-105</a>, <a href="04_regeln_uhr.html#br-107">BR-107</a>, <a href="04_regeln_uhr.html#br-108">BR-108</a>, <a href="04_regeln_uhr.html#br-109">BR-109</a>. Ablauf von <a href="02_anwendungsfaelle_uhr.html#uc-1">UC-1</a>.</p>
+</div>
+<div class="listingblock">
+<div class="content">
+<pre class="prettyprint highlight"><code data-lang="gherkin">Szenario: Umbau von 09:59 auf 10:00
+  Angenommen die Uhr zeigt 09:59
+  Wenn die Uhr ohne Zeitsprung auf 10:00 läuft
+  Dann liegt die Mitte des Umbaus höchstens 400 ms neben dem Minutenwechsel
+  Und der Umbau dauert höchstens 26 s
+  Und vier Figuren arbeiten, je eine an ihrer Ziffer
+  Und unfertige Ziffern sind gelb, fertige grün
+  Und die Tafel zeigt durchgehend die laufende Zeit mit Sekunden
+  Und Ziffern, Lager und schwebende Segmente ergeben zusammen 26</code></pre>
+</div>
+</div>
+<div id="sz-1-2" class="paragraph">
+<p><strong>SZ-1-2: Nichts stößt zusammen</strong><br>
+Belegt <a href="04_regeln_uhr.html#br-106">BR-106</a>. Ablauf von <a href="02_anwendungsfaelle_uhr.html#uc-1">UC-1</a>.</p>
+</div>
+<div class="listingblock">
+<div class="content">
+<pre class="prettyprint highlight"><code data-lang="gherkin">Szenario: Nichts stößt zusammen
+  Angenommen die Uhr läuft einen ganzen Tag
+  Wenn alle 1440 Minutenwechsel vergehen
+  Dann berührt in keinem Takt eine Figur oder ein schwebendes Segment ein anderes</code></pre>
+</div>
+</div>
+<div id="sz-1-3" class="paragraph">
+<p><strong>SZ-1-3: Uhr ohne gestellte Zeit</strong><br>
+Belegt <a href="04_regeln_uhr.html#br-103">BR-103</a>, <a href="04_regeln_uhr.html#br-118">BR-118</a>, <a href="04_regeln_uhr.html#br-121">BR-121</a>, <a href="04_regeln_uhr.html#br-315">BR-315</a>. Erweiterung <a href="02_anwendungsfaelle_uhr.html#uc-1-1a">UC-1-1a</a>, <a href="03_anwendungsfaelle_geraet.html#uc-8-2b">UC-8-2b</a>.</p>
+</div>
+<div class="listingblock">
+<div class="content">
+<pre class="prettyprint highlight"><code data-lang="gherkin">Szenario: Uhr ohne gestellte Zeit
+  Angenommen die RTC hat keine gültige Zeit
+  Wenn das Gerät startet
+  Dann zeigt die Uhr die Demo ab 09:59:35 mit grauen Ziffern
+  Und auf der Tafel steht „UHR STELLEN“ und keine Uhrzeit
+  Und das Licht ist neutral dunkel
+  Wenn die Uhr danach gestellt wird
+  Dann blendet das Licht in 2 s auf die Tageszeit ein</code></pre>
+</div>
+</div>
+<div id="sz-1-4" class="paragraph">
+<p><strong>SZ-1-4: Neue Zeit mitten im Umbau</strong><br>
+Belegt <a href="04_regeln_uhr.html#br-110">BR-110</a>. Erweiterung <a href="02_anwendungsfaelle_uhr.html#uc-1-3a">UC-1-3a</a>.</p>
+</div>
+<div class="listingblock">
+<div class="content">
+<pre class="prettyprint highlight"><code data-lang="gherkin">Szenario: Neue Zeit mitten im Umbau
+  Angenommen die Figuren bauen von 08:59 auf 09:00 um
+  Wenn jemand die Uhr auf 04:00 stellt
+  Dann setzen die Figuren ein, was gerade schwebt
+  Und danach zeigen die Ziffern 04:00
+  Und alle 26 Segmente sind da</code></pre>
+</div>
+</div>
+<div id="sz-1-5" class="paragraph">
+<p><strong>SZ-1-5: Lange Lücke</strong><br>
+Belegt <a href="04_regeln_uhr.html#br-111">BR-111</a>. Erweiterung <a href="02_anwendungsfaelle_uhr.html#uc-1-4a">UC-1-4a</a>.</p>
+</div>
+<div class="listingblock">
+<div class="content">
+<pre class="prettyprint highlight"><code data-lang="gherkin">Szenario: Lange Lücke
+  Angenommen die Ziffern zeigen 10:00
+  Und die Anzeige steht fünf Stunden still
+  Wenn sie wieder läuft
+  Dann spielt sie höchstens die letzten 120 s nach
+  Und zeigt danach 15:00</code></pre>
+</div>
+</div>
+<div id="sz-1-6" class="paragraph">
+<p><strong>SZ-1-6: Segmente werden dunkler und auffällig</strong><br>
+Belegt <a href="04_regeln_uhr.html#br-112">BR-112</a>, <a href="04_regeln_uhr.html#br-113">BR-113</a>. Ablauf von <a href="02_anwendungsfaelle_uhr.html#uc-1">UC-1</a>.</p>
+</div>
+<div class="listingblock">
+<div class="content">
+<pre class="prettyprint highlight"><code data-lang="gherkin">Szenario: Segmente werden dunkler und auffällig
+  Angenommen das Abdunkeln steht auf 10 %
+  Wenn eine Minute mit Umbau vergeht
+  Dann wird jedes leuchtende Segment mit 10 % Chance eine Stufe dunkler
+  Und die Figur bemerkt Stufe 1 mit 75 %, Stufe 2 mit 90 % und Stufe 3 immer</code></pre>
+</div>
+</div>
+<div id="sz-1-7" class="paragraph">
+<p><strong>SZ-1-7: Tausch bei leerem Lager</strong><br>
+Belegt <a href="04_regeln_uhr.html#br-115">BR-115</a>, <a href="04_regeln_uhr.html#br-116">BR-116</a>. Erweiterung <a href="02_anwendungsfaelle_uhr.html#uc-1-5a">UC-1-5a</a>.</p>
+</div>
+<div class="listingblock">
+<div class="content">
+<pre class="prettyprint highlight"><code data-lang="gherkin">Szenario: Tausch bei leerem Lager
+  Angenommen die Uhr zeigt 08:08 und das Lager ist leer
+  Und ein Segment der Stufe 3 ist bemerkt
+  Wenn die Figur sich an den Tausch macht
+  Dann bringt sie das Segment ins Lager
+  Und dort wird es je 600 ms eine Stufe heller
+  Und danach sitzt es hell wieder in seiner Ziffer</code></pre>
+</div>
+</div>
+<div id="sz-1-8" class="paragraph">
+<p><strong>SZ-1-8: Zu wenig Zeit für alle</strong><br>
+Belegt <a href="04_regeln_uhr.html#br-114">BR-114</a>. Erweiterung <a href="02_anwendungsfaelle_uhr.html#uc-1-5b">UC-1-5b</a>.</p>
+</div>
+<div class="listingblock">
+<div class="content">
+<pre class="prettyprint highlight"><code data-lang="gherkin">Szenario: Zu wenig Zeit für alle
+  Angenommen in vier Ziffern sind Segmente bemerkt, eines davon auf Stufe 3
+  Und bis zum nächsten Umbau reicht die Zeit nur für einen Tausch
+  Wenn die Figur auswählt
+  Dann tauscht sie das Segment der Stufe 3
+  Und die anderen bleiben bemerkt</code></pre>
+</div>
+</div>
+<div id="sz-1-9" class="paragraph">
+<p><strong>SZ-1-9: Licht folgt der echten Zeit</strong><br>
+Belegt <a href="04_regeln_uhr.html#br-117">BR-117</a>, <a href="04_regeln_uhr.html#br-119">BR-119</a>, <a href="04_regeln_uhr.html#br-316">BR-316</a>. Ablauf von <a href="02_anwendungsfaelle_uhr.html#uc-1">UC-1</a>.</p>
+</div>
+<div class="listingblock">
+<div class="content">
+<pre class="prettyprint highlight"><code data-lang="gherkin">Szenario: Licht folgt der echten Zeit
+  Angenommen die Uhr ist auf 23:00 gestellt
+  Wenn der Nachbauer D sendet
+  Dann zeigen die Ziffern die Demo ab 09:59:35
+  Und der Himmel bleibt nächtlich
+  Und auch ein Segment der Stufe 3 hebt sich mit mindestens 2 zu 1 vom ausgeschalteten ab
+  Und nach 85 s zeigt die Uhr wieder die echte Zeit</code></pre>
+</div>
+</div>
+<div id="sz-1-10" class="paragraph">
+<p><strong>SZ-1-10: Pausen</strong><br>
+Belegt <a href="04_regeln_uhr.html#br-120">BR-120</a>. Ablauf von <a href="02_anwendungsfaelle_uhr.html#uc-1">UC-1</a>.</p>
+</div>
+<div class="listingblock">
+<div class="content">
+<pre class="prettyprint highlight"><code data-lang="gherkin">Szenario: Pausen
+  Angenommen kein Umbau steht an und kein Segment ist bemerkt oder zu putzen
+  Wenn die Figur eine Weile gewartet hat
+  Dann zeigt sie eine Pausengeste</code></pre>
+</div>
+</div>
+<div id="sz-1-11" class="paragraph">
+<p><strong>SZ-1-11: Zeitraffer und Probe enden mit dem Neustart</strong><br>
+Belegt <a href="04_regeln_uhr.html#br-317">BR-317</a>, <a href="05_regeln_geraet.html#br-717">BR-717</a>. Ablauf von <a href="02_anwendungsfaelle_uhr.html#uc-1">UC-1</a>.</p>
+</div>
+<div class="listingblock">
+<div class="content">
+<pre class="prettyprint highlight"><code data-lang="gherkin">Szenario: Zeitraffer und Probe enden mit dem Neustart
+  Angenommen die Uhr ist gestellt
+  Und RAFFER, LICHT 17:30 und DUNKEL 50 sind gesetzt
+  Wenn das Gerät neu startet
+  Dann läuft die Uhr in normalem Tempo
+  Und das Licht folgt der Uhr
+  Und die Chance zum Abdunkeln steht wieder auf 10 %</code></pre>
+</div>
+</div>
+</div>
+<div class="sect2">
+<h3 id="_uc_2_figur_wechseln">UC-2: Figur wechseln</h3>
+<div id="sz-2-1" class="paragraph">
+<p><strong>SZ-2-1: Zügig wischen</strong><br>
+Belegt <a href="04_regeln_uhr.html#br-201">BR-201</a>, <a href="04_regeln_uhr.html#br-203">BR-203</a>, <a href="04_regeln_uhr.html#br-205">BR-205</a>. Ablauf von <a href="02_anwendungsfaelle_uhr.html#uc-2">UC-2</a>.</p>
+</div>
+<div class="listingblock">
+<div class="content">
+<pre class="prettyprint highlight"><code data-lang="gherkin">Szenario: Zügig wischen
+  Angenommen Magister Nibble ist im Bild
+  Wenn der Nutzer in 300 ms 200 Punkte nach rechts wischt
+  Dann gleitet er in 0,5 s nach rechts hinaus und Polier Byte kommt von links
+  Und nach einem Neustart ist Polier Byte im Bild</code></pre>
+</div>
+</div>
+<div id="sz-2-2" class="paragraph">
+<p><strong>SZ-2-2: Wischen zählt nur in der Uhr</strong><br>
+Belegt <a href="04_regeln_uhr.html#br-208">BR-208</a>. Erweiterung <a href="02_anwendungsfaelle_uhr.html#uc-2-1a">UC-2-1a</a>.</p>
+</div>
+<div class="listingblock">
+<div class="content">
+<pre class="prettyprint highlight"><code data-lang="gherkin">Szenario: Wischen zählt nur in der Uhr
+  Angenommen die Einstellungen sind offen
+  Wenn der Nutzer 200 Punkte in 300 ms über das Display streicht
+  Dann bleibt die Figur dieselbe</code></pre>
+</div>
+</div>
+<div id="sz-2-3" class="paragraph">
+<p><strong>SZ-2-3: Striche, die kein Wisch sind</strong><br>
+Belegt <a href="04_regeln_uhr.html#br-202">BR-202</a>. Erweiterung <a href="02_anwendungsfaelle_uhr.html#uc-2-2a">UC-2-2a</a>.</p>
+</div>
+<div class="listingblock">
+<div class="content">
+<pre class="prettyprint highlight"><code data-lang="gherkin">Szenario: Striche, die kein Wisch sind
+  Angenommen die Uhr ist im Bild
+  Wenn der Nutzer nacheinander diese Striche macht
+    | Weg | Dauer  | Höhe | Finger |
+    | 99  | 200 ms | 0    | 1      |
+    | 300 | 701 ms | 0    | 1      |
+    | 120 | 200 ms | 120  | 1      |
+    | 200 | 200 ms | 0    | 2      |
+  Dann bleibt die Figur jedes Mal dieselbe
+  Und die Konsole nennt je Strich den Grund</code></pre>
+</div>
+</div>
+<div id="sz-2-4" class="paragraph">
+<p><strong>SZ-2-4: Wischen im gedrehten Bild</strong><br>
+Belegt <a href="04_regeln_uhr.html#br-206">BR-206</a>. Erweiterung <a href="02_anwendungsfaelle_uhr.html#uc-2-2b">UC-2-2b</a>.</p>
+</div>
+<div class="listingblock">
+<div class="content">
+<pre class="prettyprint highlight"><code data-lang="gherkin">Szenario: Wischen im gedrehten Bild
+  Angenommen das Bild steht um 180 Grad gedreht
+  Wenn der Nutzer aus seiner Sicht nach rechts wischt
+  Dann gleiten die Figuren aus seiner Sicht nach rechts</code></pre>
+</div>
+</div>
+<div id="sz-2-5" class="paragraph">
+<p><strong>SZ-2-5: Mehrmals schnell wischen</strong><br>
+Belegt <a href="04_regeln_uhr.html#br-204">BR-204</a>, <a href="04_regeln_uhr.html#br-207">BR-207</a>. Erweiterung <a href="02_anwendungsfaelle_uhr.html#uc-2-3a">UC-2-3a</a>.</p>
+</div>
+<div class="listingblock">
+<div class="content">
+<pre class="prettyprint highlight"><code data-lang="gherkin">Szenario: Mehrmals schnell wischen
+  Angenommen Magister Nibble ist im Bild und die Figuren bauen gerade um
+  Wenn der Nutzer dreimal schnell hintereinander wischt
+  Dann ist am Ende Polier Byte im Bild
+  Und der Umbau verlief genau wie ohne Wischen</code></pre>
+</div>
+</div>
+<div id="sz-2-6" class="paragraph">
+<p><strong>SZ-2-6: Speichern scheitert</strong><br>
+Belegt <a href="05_regeln_geraet.html#br-716">BR-716</a>. Erweiterung <a href="02_anwendungsfaelle_uhr.html#uc-2-4a">UC-2-4a</a>.</p>
+</div>
+<div class="listingblock">
+<div class="content">
+<pre class="prettyprint highlight"><code data-lang="gherkin">Szenario: Speichern scheitert
+  Angenommen der Flash nimmt keine Daten an
+  Wenn der Nutzer die Figur wechselt
+  Dann ist die neue Figur im Bild
+  Und die Konsole meldet „[FEHLER] Figur nicht gespeichert“</code></pre>
+</div>
+</div>
+</div>
+<div class="sect2">
+<h3 id="_uc_7_bild_richtig_herum_sehen">UC-7: Bild richtig herum sehen</h3>
+<div id="sz-7-1" class="paragraph">
+<p><strong>SZ-7-1: Gerät umstellen</strong><br>
+Belegt <a href="04_regeln_uhr.html#br-211">BR-211</a>. Ablauf von <a href="02_anwendungsfaelle_uhr.html#uc-7">UC-7</a>.</p>
+</div>
+<div class="listingblock">
+<div class="content">
+<pre class="prettyprint highlight"><code data-lang="gherkin">Szenario: Gerät umstellen
+  Angenommen das Bild steht normal und die Automatik ist an
+  Wenn das Gerät ruhig auf der anderen langen Kante steht
+  Dann dreht sich das Bild nach 0,5 s, spätestens nach 1,2 s</code></pre>
+</div>
+</div>
+<div id="sz-7-2" class="paragraph">
+<p><strong>SZ-7-2: Flach, hochkant, unterwegs</strong><br>
+Belegt <a href="04_regeln_uhr.html#br-212">BR-212</a>. Erweiterung <a href="02_anwendungsfaelle_uhr.html#uc-7-2a">UC-7-2a</a>.</p>
+</div>
+<div class="listingblock">
+<div class="content">
+<pre class="prettyprint highlight"><code data-lang="gherkin">Szenario: Flach, hochkant, unterwegs
+  Angenommen das Bild steht gedreht
+  Wenn das Gerät flach liegt, hochkant steht oder getragen wird
+  Dann bleibt das Bild gedreht</code></pre>
+</div>
+</div>
+<div id="sz-7-3" class="paragraph">
+<p><strong>SZ-7-3: Sensor fällt aus</strong><br>
+Belegt <a href="04_regeln_uhr.html#br-217">BR-217</a>. Erweiterung <a href="02_anwendungsfaelle_uhr.html#uc-7-2b">UC-7-2b</a>.</p>
+</div>
+<div class="listingblock">
+<div class="content">
+<pre class="prettyprint highlight"><code data-lang="gherkin">Szenario: Sensor fällt aus
+  Angenommen der Lagesensor antwortet nicht
+  Wenn das Gerät startet
+  Dann steht das Bild in der gespeicherten Lage
+  Und die Konsole nennt den Sensor</code></pre>
+</div>
+</div>
+<div id="sz-7-4" class="paragraph">
+<p><strong>SZ-7-4: Kante vertauschen</strong><br>
+Belegt <a href="04_regeln_uhr.html#br-215">BR-215</a>. Erweiterung <a href="02_anwendungsfaelle_uhr.html#uc-7-3a">UC-7-3a</a>.</p>
+</div>
+<div class="listingblock">
+<div class="content">
+<pre class="prettyprint highlight"><code data-lang="gherkin">Szenario: Kante vertauschen
+  Angenommen das Bild steht genau verkehrt herum
+  Wenn der Nachbauer KANTE sendet
+  Dann dreht die Automatik es richtig herum
+  Und das bleibt nach einem Neustart so</code></pre>
+</div>
+</div>
+<div id="sz-7-5" class="paragraph">
+<p><strong>SZ-7-5: Von Hand drehen</strong><br>
+Belegt <a href="04_regeln_uhr.html#br-213">BR-213</a>, <a href="04_regeln_uhr.html#br-214">BR-214</a>, <a href="04_regeln_uhr.html#br-216">BR-216</a>. Erweiterung <a href="02_anwendungsfaelle_uhr.html#uc-7-3b">UC-7-3b</a>.</p>
+</div>
+<div class="listingblock">
+<div class="content">
+<pre class="prettyprint highlight"><code data-lang="gherkin">Szenario: Von Hand drehen
+  Angenommen die Automatik ist an
+  Wenn der Nachbauer in der Uhr R sendet
+  Dann dreht sich das Bild und die Automatik ist aus
+  Und das Bild des Pointers bleibt, wie es war
+  Wenn er AUTO sendet
+  Dann folgt das Bild wieder der Schwerkraft</code></pre>
+</div>
+</div>
+<div id="sz-7-6" class="paragraph">
+<p><strong>SZ-7-6: Drehung unter dem Finger</strong><br>
+Belegt <a href="05_regeln_geraet.html#br-617">BR-617</a>. Erweiterung <a href="02_anwendungsfaelle_uhr.html#uc-7-3c">UC-7-3c</a>.</p>
+</div>
+<div class="listingblock">
+<div class="content">
+<pre class="prettyprint highlight"><code data-lang="gherkin">Szenario: Drehung unter dem Finger
+  Angenommen ein Finger liegt in der Einrichtung auf einem Knopf
+  Wenn sich das Bild dreht und der Finger danach abhebt
+  Dann löst er nichts aus</code></pre>
+</div>
+</div>
+<div id="sz-7-7" class="paragraph">
+<p><strong>SZ-7-7: Flach eingeschaltet</strong><br>
+Belegt <a href="04_regeln_uhr.html#br-218">BR-218</a>. Ablauf von <a href="02_anwendungsfaelle_uhr.html#uc-7">UC-7</a>.</p>
+</div>
+<div class="listingblock">
+<div class="content">
+<pre class="prettyprint highlight"><code data-lang="gherkin">Szenario: Flach eingeschaltet
+  Angenommen der Nachbauer hat das Bild zuletzt mit R gedreht und danach AUTO gesendet
+  Wenn das Gerät flach liegend startet
+  Dann steht das Bild gedreht</code></pre>
+</div>
+</div>
+</div>
+<div class="sect2">
+<h3 id="_uc_6_uhrzeit_stellen">UC-6: Uhrzeit stellen</h3>
+<div id="sz-6-1" class="paragraph">
+<p><strong>SZ-6-1: Am Display stellen</strong><br>
+Belegt <a href="04_regeln_uhr.html#br-302">BR-302</a>, <a href="04_regeln_uhr.html#br-303">BR-303</a>, <a href="04_regeln_uhr.html#br-305">BR-305</a>. Ablauf von <a href="02_anwendungsfaelle_uhr.html#uc-6">UC-6</a>.</p>
+</div>
+<div class="listingblock">
+<div class="content">
+<pre class="prettyprint highlight"><code data-lang="gherkin">Szenario: Am Display stellen
+  Angenommen die Uhr zeigt 23:59
+  Wenn der Nutzer den Finger 1 s ruhig auflegt, „Uhr stellen“ wählt und einmal Minute Plus drückt
+  Dann steht dort 23:00
+  Wenn er OK wählt
+  Dann läuft die Uhr ab 23:00:00 und die RTC auch</code></pre>
+</div>
+</div>
+<div id="sz-6-2" class="paragraph">
+<p><strong>SZ-6-2: Auf der Konsole</strong><br>
+Belegt <a href="04_regeln_uhr.html#br-301">BR-301</a>, <a href="05_regeln_geraet.html#br-714">BR-714</a>. Erweiterung <a href="02_anwendungsfaelle_uhr.html#uc-6-1a">UC-6-1a</a>.</p>
+</div>
+<div class="listingblock">
+<div class="content">
+<pre class="prettyprint highlight"><code data-lang="gherkin">Szenario: Auf der Konsole
+  Angenommen die Uhr läuft
+  Wenn der Nachbauer „t 12:34:56“ sendet
+  Dann zeigt die Tafel 12:34:56
+  Wenn er „T 24:00:00“ sendet
+  Dann antwortet die Konsole „Unbekannt“
+  Und die Uhr läuft unverändert weiter</code></pre>
+</div>
+</div>
+<div id="sz-6-3" class="paragraph">
+<p><strong>SZ-6-3: Finger liegen lassen</strong><br>
+Belegt <a href="04_regeln_uhr.html#br-304">BR-304</a>. Erweiterung <a href="02_anwendungsfaelle_uhr.html#uc-6-3a">UC-6-3a</a>.</p>
+</div>
+<div class="listingblock">
+<div class="content">
+<pre class="prettyprint highlight"><code data-lang="gherkin">Szenario: Finger liegen lassen
+  Angenommen „Uhr stellen“ ist offen und die Minute steht auf 00
+  Wenn der Finger 5 s auf Minute Plus liegt
+  Dann zählt die Minute nach 450 ms weiter und wird nach 1,5 s und nach 3 s schneller</code></pre>
+</div>
+</div>
+<div id="sz-6-4" class="paragraph">
+<p><strong>SZ-6-4: Abbrechen und vergessen</strong><br>
+Belegt <a href="04_regeln_uhr.html#br-306">BR-306</a>, <a href="04_regeln_uhr.html#br-307">BR-307</a>. Erweiterung <a href="02_anwendungsfaelle_uhr.html#uc-6-3b">UC-6-3b</a>.</p>
+</div>
+<div class="listingblock">
+<div class="content">
+<pre class="prettyprint highlight"><code data-lang="gherkin">Szenario: Abbrechen und vergessen
+  Angenommen der Nutzer hat unter „Uhr stellen“ die Stunde geändert
+  Wenn er „Abbrechen“ wählt
+  Dann ist das Menü im Bild und die Uhr läuft unverändert
+  Wenn er danach 30 s nichts tut
+  Dann ist die Uhr im Bild</code></pre>
+</div>
+</div>
+<div id="sz-6-5" class="paragraph">
+<p><strong>SZ-6-5: RTC nimmt die Zeit nicht an</strong><br>
+Belegt <a href="04_regeln_uhr.html#br-318">BR-318</a>. Erweiterung <a href="02_anwendungsfaelle_uhr.html#uc-6-4a">UC-6-4a</a>.</p>
+</div>
+<div class="listingblock">
+<div class="content">
+<pre class="prettyprint highlight"><code data-lang="gherkin">Szenario: RTC nimmt die Zeit nicht an
+  Angenommen die RTC antwortet nicht
+  Wenn der Nutzer die Uhr auf 08:00 stellt
+  Dann zeigt die Uhr 08:00
+  Und die Konsole meldet, dass die Zeit nur bis zum Ausschalten gilt
+  Angenommen die RTC läuft mit ihrer alten Zeit 07:00 weiter
+  Wenn drei Minuten vergehen
+  Dann zeigt die Uhr 08:03 und nicht 07:03</code></pre>
+</div>
+</div>
+<div id="sz-6-6" class="paragraph">
+<p><strong>SZ-6-6: Ungestellte Uhr fragt selbst</strong><br>
+Belegt <a href="04_regeln_uhr.html#br-309">BR-309</a>. Erweiterung <a href="02_anwendungsfaelle_uhr.html#uc-6-n1a">UC-6-N1a</a>.</p>
+</div>
+<div class="listingblock">
+<div class="content">
+<pre class="prettyprint highlight"><code data-lang="gherkin">Szenario: Ungestellte Uhr fragt selbst
+  Angenommen die Uhr ist nicht gestellt und ein Netz ist gespeichert
+  Wenn das Gerät startet
+  Dann sucht es gleich nach dem Netz
+  Wenn das scheitert
+  Dann versucht es das 10 min nach Beginn des letzten Versuchs wieder</code></pre>
+</div>
+</div>
+<div id="sz-6-7" class="paragraph">
+<p><strong>SZ-6-7: Kein bekanntes Netz zu sehen</strong><br>
+Belegt <a href="04_regeln_uhr.html#br-310">BR-310</a>. Erweiterung <a href="02_anwendungsfaelle_uhr.html#uc-6-n2a">UC-6-N2a</a>.</p>
+</div>
+<div class="listingblock">
+<div class="content">
+<pre class="prettyprint highlight"><code data-lang="gherkin">Szenario: Kein bekanntes Netz zu sehen
+  Angenommen drei Netze sind gespeichert und keines ist sichtbar
+  Wenn der Nutzer kurz PWR drückt
+  Dann sucht das Gerät zweimal
+  Und probiert danach das erste Netz der Liste</code></pre>
+</div>
+</div>
+<div id="sz-6-8" class="paragraph">
+<p><strong>SZ-6-8: Netzzeit scheitert</strong><br>
+Belegt <a href="04_regeln_uhr.html#br-312">BR-312</a>. Erweiterung <a href="02_anwendungsfaelle_uhr.html#uc-6-n2b">UC-6-N2b</a>.</p>
+</div>
+<div class="listingblock">
+<div class="content">
+<pre class="prettyprint highlight"><code data-lang="gherkin">Szenario: Netzzeit scheitert
+  Angenommen das bekannte Netz antwortet nicht
+  Wenn der Nutzer kurz PWR drückt
+  Dann ist nach 20 s das WLAN aus
+  Und das Display zeigt 4 s „KEINE NETZZEIT“
+  Und die Uhr läuft unverändert weiter</code></pre>
+</div>
+</div>
+<div id="sz-6-9" class="paragraph">
+<p><strong>SZ-6-9: Netzzeit gelingt</strong><br>
+Belegt <a href="04_regeln_uhr.html#br-308">BR-308</a>, <a href="04_regeln_uhr.html#br-313">BR-313</a>, <a href="04_regeln_uhr.html#br-319">BR-319</a>. Ablauf von <a href="02_anwendungsfaelle_uhr.html#uc-6">UC-6</a>.</p>
+</div>
+<div class="listingblock">
+<div class="content">
+<pre class="prettyprint highlight"><code data-lang="gherkin">Szenario: Netzzeit gelingt
+  Angenommen zwei bekannte Netze sind sichtbar
+  Wenn der Nutzer kurz PWR drückt
+  Dann nimmt das Gerät das stärkere
+  Und stellt Uhrzeit, Datum und RTC auf Berliner Ortszeit
+  Und dieses Netz steht vorn in der Liste
+  Und das WLAN ist aus</code></pre>
+</div>
+</div>
+<div id="sz-6-10" class="paragraph">
+<p><strong>SZ-6-10: Abgleich mit der RTC</strong><br>
+Belegt <a href="04_regeln_uhr.html#br-314">BR-314</a>. Ablauf von <a href="02_anwendungsfaelle_uhr.html#uc-6">UC-6</a>.</p>
+</div>
+<div class="listingblock">
+<div class="content">
+<pre class="prettyprint highlight"><code data-lang="gherkin">Szenario: Abgleich mit der RTC
+  Angenommen die Uhr weicht 2 s von der RTC ab
+  Wenn eine Minute vergeht
+  Dann stimmen beide wieder überein</code></pre>
+</div>
+</div>
+<div id="sz-6-11" class="paragraph">
+<p><strong>SZ-6-11: Netzzeit in der Nacht</strong><br>
+Belegt <a href="04_regeln_uhr.html#br-321">BR-321</a>, <a href="04_regeln_uhr.html#br-324">BR-324</a>. Erweiterung <a href="02_anwendungsfaelle_uhr.html#uc-6-n1b">UC-6-N1b</a>.</p>
+</div>
+<div class="listingblock">
+<div class="content">
+<pre class="prettyprint highlight"><code data-lang="gherkin">Szenario: Netzzeit in der Nacht
+  Angenommen die Uhr ist gestellt, geht 4 s nach und kennt ein Netz
+  Wenn es zwischen 03:00 und 03:44 die ausgewürfelte Minute wird
+  Dann holt das Gerät die Zeit, ohne dass auf dem Display etwas davon steht
+  Und die Uhr stimmt wieder, ohne dass die Figur neu ansetzt
+  Und bis zur nächsten Nacht folgt kein weiterer Abruf</code></pre>
+</div>
+</div>
+<div id="sz-6-12" class="paragraph">
+<p><strong>SZ-6-12: Nachts nicht stören</strong><br>
+Belegt <a href="04_regeln_uhr.html#br-322">BR-322</a>. Erweiterung <a href="02_anwendungsfaelle_uhr.html#uc-6-n1b">UC-6-N1b</a>.</p>
+</div>
+<div class="listingblock">
+<div class="content">
+<pre class="prettyprint highlight"><code data-lang="gherkin">Szenario: Nachts nicht stören
+  Angenommen der Abruf ist für 03:10 ausgewürfelt und der Wecker steht auf 03:15
+  Wenn es 03:10 wird
+  Dann beginnt kein Abruf
+  Wenn der Wecker geklingelt hat und abgestellt ist
+  Dann beginnt der Abruf
+  Wenn der Nutzer dabei zum Pointer wechselt
+  Dann endet der Abruf und das WLAN ist aus, bevor Bluetooth startet</code></pre>
+</div>
+</div>
+<div id="sz-6-13" class="paragraph">
+<p><strong>SZ-6-13: Nachts kein Netz</strong><br>
+Belegt <a href="04_regeln_uhr.html#br-323">BR-323</a>. Erweiterung <a href="02_anwendungsfaelle_uhr.html#uc-6-n1b">UC-6-N1b</a>.</p>
+</div>
+<div class="listingblock">
+<div class="content">
+<pre class="prettyprint highlight"><code data-lang="gherkin">Szenario: Nachts kein Netz
+  Angenommen das bekannte Netz antwortet in dieser Nacht nicht
+  Wenn der erste Abruf um 03:20 scheitert
+  Dann folgt genau ein zweiter, 10 bis 15 min später
+  Und auf dem Display erscheint nie „KEINE NETZZEIT“</code></pre>
+</div>
+</div>
+<div id="sz-6-14" class="paragraph">
+<p><strong>SZ-6-14: Zeitumstellung</strong><br>
+Belegt <a href="04_regeln_uhr.html#br-321">BR-321</a>, <a href="04_regeln_uhr.html#br-426">BR-426</a>. Erweiterung <a href="02_anwendungsfaelle_uhr.html#uc-6-n3a">UC-6-N3a</a>.</p>
+</div>
+<div class="listingblock">
+<div class="content">
+<pre class="prettyprint highlight"><code data-lang="gherkin">Szenario: Zeitumstellung
+  Angenommen die Uhr zeigt am 28.03.2027 um 03:20 noch Winterzeit
+  Wenn der nächtliche Abruf gelingt
+  Dann zeigt die Uhr 04:20
+  Angenommen sie zeigt am 31.10.2027 um 03:20 noch Sommerzeit
+  Wenn der nächtliche Abruf gelingt
+  Dann zeigt die Uhr 02:20
+  Und wenn sie wieder 03:20 zeigt, folgt kein zweiter Abruf</code></pre>
+</div>
+</div>
+</div>
+</div>
+</div>
+        </p>
+
+        <!-- Rückmeldung abgeschaltet: Ohne öffentliches Repository führten die Links des Themes ins Leere. -->
+
+
+        <br>
+
+        <!--div class="text-muted mt-5 pt-3 border-top">Last modified July 3, 2019: <a
+                href="https://github.com/google/docsy-example/commit/d6aa89c8b24089d7e6741030864eff209465e896">Added
+            links to user guide repo (d6aa89c)</a>
+        </div-->
+    </div>
+
+
+			</main>
+
+		</div>
+	</div>
+
+
+	
+    <footer class="bg-dark py-5 row d-print-none">
+        <div class="container-fluid mx-sm-5">
+            <div class="row">
+                <div class="col-6 col-sm-4 text-xs-center order-sm-2">
+
+
+                    <ul class="list-inline mb-0">
+                        
+                        
+                        
+                    </ul>
+
+
+                </div>
+                <div class="col-6 col-sm-4 text-right text-xs-center order-sm-3">
+
+
+                    <ul class="list-inline mb-0">
+
+                        
+
+                        
+
+
+                    </ul>
+
+
+                </div>
+                <div class="col-12 col-sm-4 text-center py-2 order-sm-2">
+
+                        [<small class="text-white">Gebaut mit <a href="https://doctoolchain.org">docToolchain</a> und <a href="https://asciidoctor.org">Asciidoctor</a>, Vorlage: <a href="https://arc42.org">arc42</a></small>]
+
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <script src="../../js/popper.min.js"></script>
+    <script src="../../js/bootstrap.min.js"></script>
+
+
+    <script src="../../js/main.min.b5fc1b29d2465835844254bd4d804738eaf24c0cec53009b4c6899989be55a47.js"></script>
+    <script src="../../js/blocks.js" ></script>
+    <script src="../../js/prettify.js"></script>
+    <script src="../../js/copy-n-paste.js"></script>
+    <script src="../../js/submenucollapse.js"></script>
+
+    <!-- docToolchain v4 — colour-scheme toggle -->
+    <script>
+        function dtcToggleTheme() {
+            var root = document.documentElement;
+            var next = root.getAttribute('data-theme') === 'dark' ? 'light' : 'dark';
+            root.setAttribute('data-theme', next);
+            try { localStorage.setItem('dtc-theme', next); } catch (e) {}
+            document.querySelectorAll('.dtc-theme-toggle').forEach(function (b) {
+                b.textContent = next === 'dark' ? '☀️' : '🌙';
+            });
+        }
+        // sync icon with the theme applied in <head>
+        document.addEventListener('DOMContentLoaded', function () {
+            var dark = document.documentElement.getAttribute('data-theme') === 'dark';
+            document.querySelectorAll('.dtc-theme-toggle').forEach(function (b) {
+                b.textContent = dark ? '☀️' : '🌙';
+            });
+        });
+    </script>
+
+
+</body>
+</html>

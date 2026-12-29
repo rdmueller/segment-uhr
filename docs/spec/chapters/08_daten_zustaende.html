@@ -1,0 +1,693 @@
+<!doctype html>
+<html lang="de">
+<head>
+    
+    <!-- sourceuri: spec/chapters/08_daten_zustaende.html -->
+    <meta content="text/html; charset=UTF-8" http-equiv="Content-Type">
+    <!-- Zwei Stylesheets des Themes laden Schriften von cdnjs und jsdelivr nach. Diese Regel verhindert das: nichts von fremden Servern. -->
+    <meta http-equiv="Content-Security-Policy" content="default-src 'self' file: data: 'unsafe-inline'">
+
+    <meta content="width=device-width, initial-scale=1, shrink-to-fit=no" name="viewport">
+    <meta content="jbake" name="generator">
+    <meta content="INDEX, FOLLOW" name="ROBOTS">
+
+    <title>Daten und Zustände</title>
+    <meta content="Daten und Zustände" property="og:title">
+    <meta content="Eine Uhr, die eine kleine Figur jede Minute umbaut, und ein Bluetooth-Pointer für Vorträge. Simulation, Firmware und Architektur." property="og:description">
+    <meta content="website" property="og:type">
+    <meta content="Segment-Uhr und Pointer" property="og:site_name">
+    <meta content="Segment-Uhr und Pointer" itemprop="name">
+    <meta content="Eine Uhr, die eine kleine Figur jede Minute umbaut, und ein Bluetooth-Pointer für Vorträge. Simulation, Firmware und Architektur." itemprop="description">
+    <meta content="summary" name="twitter:card">
+    <meta content="Daten und Zustände" name="twitter:title">
+    <meta content="Eine Uhr, die eine kleine Figur jede Minute umbaut, und ein Bluetooth-Pointer für Vorträge. Simulation, Firmware und Architektur." name="twitter:description">
+
+    <link as="style"
+        href="../../css/main.min.881fe5f7b53609f55ebfb496c7097c3b30b2e8ceb20a54bc6a48350ded67224f.css"
+        rel="preload">
+    <link href="../../css/main.min.881fe5f7b53609f55ebfb496c7097c3b30b2e8ceb20a54bc6a48350ded67224f.css"
+        integrity=""
+        rel="stylesheet">
+    <link href="../../css/asciidoctor.css" rel="stylesheet">
+    <link href="../../css/prettify.css" rel="stylesheet">
+    <link href="../../css/theme-v4.css" rel="stylesheet">
+
+    <meta content="Eine Uhr, die eine kleine Figur jede Minute umbaut, und ein Bluetooth-Pointer für Vorträge. Simulation, Firmware und Architektur." name="description">
+
+    <!-- favicon generated with https://www.favicon-generator.org/ -->
+    <link rel="shortcut icon" href="../../favicon.ico">
+    <link rel="apple-touch-icon" sizes="57x57" href="../../apple-icon-57x57.png">
+    <link rel="apple-touch-icon" sizes="60x60" href="../../apple-icon-60x60.png">
+    <link rel="apple-touch-icon" sizes="72x72" href="../../apple-icon-72x72.png">
+    <link rel="apple-touch-icon" sizes="76x76" href="../../apple-icon-76x76.png">
+    <link rel="apple-touch-icon" sizes="114x114" href="../../apple-icon-114x114.png">
+    <link rel="apple-touch-icon" sizes="120x120" href="../../apple-icon-120x120.png">
+    <link rel="apple-touch-icon" sizes="144x144" href="../../apple-icon-144x144.png">
+    <link rel="apple-touch-icon" sizes="152x152" href="../../apple-icon-152x152.png">
+    <link rel="apple-touch-icon" sizes="180x180" href="../../apple-icon-180x180.png">
+    <link rel="icon" type="image/png" sizes="192x192" href="../../android-icon-192x192.png">
+    <link rel="icon" type="image/png" sizes="32x32" href="../../favicon-32x32.png">
+    <link rel="icon" type="image/png" sizes="96x96" href="../../favicon-96x96.png">
+    <link rel="icon" type="image/png" sizes="16x16" href="../../favicon-16x16.png">
+    <link rel="manifest" href="../../manifest.json">
+    <meta name="msapplication-TileColor" content="#ffffff">
+    <meta name="msapplication-TileImage" content="../../ms-icon-144x144.png">
+    <meta name="theme-color" content="#ffffff">
+
+    <script src="../../js/jquery-3.5.1.min.js"></script>
+    <style>
+    div.bg-light {
+        background-color: rgba(127, 180, 224, 0.3) !important;
+    }
+
+    /* for blog posts */
+    span.blogtag {
+        border-radius: 10px;
+        background-color: #30638E;
+        color: white;
+        padding: 5px 10px;
+    }
+
+    span.blogblogtag a {
+        color: white;
+        padding: 0
+    }
+
+    span.blogtag span {
+        margin-left: 10px;
+        border-radius: 10px;
+        background-color: white;
+        color: #30638E;
+    }
+
+    div.td-toc {
+        height: calc(100vh - 5rem) !important;
+    }
+
+    div#toctitle {
+        display: none
+    }
+
+    #td-section-nav {
+        max-height: calc(100vh - 4rem);
+        font-size: smaller;
+        line-height: 1.1;
+    }
+
+    .td-page-meta {
+        font-size: smaller;
+        line-height: 1.1;
+    }
+
+    #td-section-nav ul.td-sidebar-nav__section {
+        padding-left: 0;
+    }
+
+    span.navbar-logo {
+        padding-right: 1.5em;
+    }
+
+    .match {
+        font-size: smaller;
+    }
+
+    .admonitionblock td.icon .fa:before {
+        font-size: xxx-large;
+    }
+    </style>
+
+    <style>
+    div.openblock.primary div.content, div.openblock.secondary div.content {
+        border: 1px solid #7a2518;
+        padding: 5px;
+    }
+
+    div.openblock.primary div.content div.content, div.openblock.secondary div.content div.content {
+        border: 0 solid #7a2518;
+        padding: 0;
+    }
+
+    .hidden {
+        display: none;
+    }
+
+    .switch {
+        border-width: 1px 1px 0 1px;
+        border-style: solid;
+        border-color: #7a2518;
+        display: inline-block;
+    }
+
+    .switch--item {
+        padding: 2px 10px;
+        background-color: #ffffff;
+        color: #7a2518;
+        display: inline-block;
+        cursor: pointer;
+    }
+
+    .switch--item:not(:first-child) {
+        border-width: 0 0 0 1px;
+        border-style: solid;
+        border-color: #7a2518;
+    }
+
+    .switch--item.selected {
+        background-color: #7a2519;
+        color: #ffffff;
+    }
+    </style>
+
+    <!-- copy-n-paste.js -->
+    <style>
+        div.listingblock {
+            position: relative;
+        }
+        div.listingblock > span.icon {
+            position: absolute;
+            top: 2px;
+            right: 6px;
+            visibility: hidden;
+            z-index: 2;
+            cursor: pointer;
+        }
+        div.listingblock:hover > span.icon {
+            visibility: visible;
+        }
+        div.listingblock div.content pre {
+            margin: 0;
+        }
+    </style>
+    <style>
+        .td-sidebar-nav__section {
+            padding-left: 9px;
+        }
+        details {
+            margin-left: 10px;
+        }
+        summary {
+            cursor: pointer;
+            padding-left: 10px; /* Erhöhter linker Padding für den Pfeil */
+            list-style: none;
+            position: relative; /* Für absolute Positionierung des Pfeils */
+        }
+        summary::before {
+            content: '>';
+            position: absolute;
+            left: 10px; /* Position des Pfeils */
+            top: 50%;
+            transform: translateY(-50%) translateX(-120%);
+            transition: transform 0.3s;
+        }
+        details[open] > summary::before {
+            transform: translateY(-50%) translateX(-120%) rotate(90deg);
+        }
+    </style>
+
+    <!-- docToolchain v4 theme overlay — self-hosted fonts (no Google CDN) -->
+    <link href="../../css/fonts.css" rel="stylesheet">
+    <link href="../../css/doctoolchain-v4.css" rel="stylesheet">
+
+    <style>.td-navbar .td-search-input::placeholder { color: var(--dtc-muted) !important; opacity: 1; }</style>
+
+    <!-- brand customization from docToolchainConfig.groovy (microsite.color* / microsite.font*) -->
+    <!-- dtc:theme-config:start -->
+    
+    
+    <!-- dtc:theme-config:end -->
+    <script>
+        // apply persisted colour scheme before first paint (no flash)
+        (function () {
+            try {
+                var t = localStorage.getItem('dtc-theme');
+                if (!t) {
+                    t = window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
+                }
+                document.documentElement.setAttribute('data-theme', t);
+            } catch (e) {}
+        })();
+    </script>
+</head>
+
+<body onload="prettyPrint()" class="td-section">
+<header>
+	
+<nav class="js-navbar-scroll navbar navbar-expand navbar-dark flex-column flex-md-row td-navbar">
+    <a class="navbar-brand" href="../../index.html">
+        <span class="navbar-logo"><img src="../../images/doctoolchain-logo-blue.png" alt="Segment-Uhr und Pointer" width="32px" /></span><span
+            class="font-weight-bold">Segment-Uhr und Pointer</span>
+    </a>
+    <div class="td-navbar-nav-scroll ml-md-auto" id="main_navbar">
+        <ul class="navbar-nav mt-2 mt-lg-0">
+    <li class="nav-item mr-4 mb-2 mb-lg-0"><!--img src="../../images/status.png" alt="status" width="16" height="16" onerror="this.style.display='none'"--></li>
+
+            <li class="nav-item mr-4 mb-2 mb-lg-0">
+                <a class="nav-link " href="../../handbuch/handbuch.html"><span>Handbuch</span></a>
+            </li>
+
+            <li class="nav-item mr-4 mb-2 mb-lg-0">
+                <a class="nav-link active" href="../../spec/chapters/01_ueberblick.html"><span>Spezifikation</span></a>
+            </li>
+
+            <li class="nav-item mr-4 mb-2 mb-lg-0">
+                <a class="nav-link " href="../../arc42/chapters/01_introduction_and_goals.html"><span>Architektur (arc42)</span></a>
+            </li>
+
+        </ul>
+    </div>
+    <div class="navbar-nav d-none d-lg-block" >
+    
+        <form action="../../search.html">
+        <input aria-label="Search this site…" autocomplete="off" class="form-control td-search-input"
+               placeholder=" Search this site…" type="search" name="q">
+        </form>
+    
+    </div>
+    <button type="button" class="dtc-theme-toggle" aria-label="Toggle colour scheme" onclick="dtcToggleTheme()">🌙</button>
+</nav>
+
+</header>
+<div class="container-fluid td-outer">
+	<div class="td-main">
+		<div class="row flex-xl-nowrap">
+			<div class="col-12 col-md-3 col-xl-2 td-sidebar d-print-none">
+				<div class="td-sidebar__inner" id="td-sidebar-menu" >
+					
+     
+        <form class="td-sidebar__search d-flex align-items-center d-lg-none" action="../../search.html">
+
+            <input aria-label="Search this site…" name="q" autocomplete="off" class="form-control td-search-input"
+                   placeholder=" Search this site…" type="search">
+
+
+            <button aria-controls="td-docs-nav" aria-expanded="false"
+                    aria-label="Toggle section navigation" class="btn btn-link td-sidebar__toggle d-md-none p-0 ml-3 fas fa-bars" data-target="#td-section-nav"
+                    data-toggle="collapse" type="button">
+            </button>
+        </form>
+    
+
+
+        <nav aria-label="Submenu" class="collapse td-sidebar-nav" id="td-section-nav" >
+
+            <ul class="td-sidebar-nav__section">
+                <li class="td-sidebar-nav__section-title">
+                    <span class="align-left pl-0 pr-2 pt-2 active td-sidebar-link td-sidebar-link__section">Spezifikation</span>
+                </li>
+                <li>
+                  <ul>
+                      <li class="collapse show" id="docs">
+                          
+                        <ul class="td-sidebar-nav__section ul-0">
+                            <li class="td-sidebar-nav__section-title td-sidebar-nav__section without-child">
+                                <a class="align-left pl-0 pr-2 pt-2 td-sidebar-link td-sidebar-link__section "
+                                   href="../../spec/chapters/01_ueberblick.html" title="Überblick"><span class="arc42-num">01</span> Überblick</a>
+                                
+                            </li>
+                            <li class="td-sidebar-nav__section-title td-sidebar-nav__section without-child">
+                                <a class="align-left pl-0 pr-2 pt-2 td-sidebar-link td-sidebar-link__section "
+                                   href="../../spec/chapters/02_anwendungsfaelle_uhr.html" title="Anwendungsfälle: Uhr"><span class="arc42-num">02</span> Anwendungsfälle: Uhr</a>
+                                
+                            </li>
+                            <li class="td-sidebar-nav__section-title td-sidebar-nav__section without-child">
+                                <a class="align-left pl-0 pr-2 pt-2 td-sidebar-link td-sidebar-link__section "
+                                   href="../../spec/chapters/03_anwendungsfaelle_geraet.html" title="Anwendungsfälle: Pointer, Gerät"><span class="arc42-num">03</span> Anwendungsfälle: Pointer, Gerät</a>
+                                
+                            </li>
+                            <li class="td-sidebar-nav__section-title td-sidebar-nav__section without-child">
+                                <a class="align-left pl-0 pr-2 pt-2 td-sidebar-link td-sidebar-link__section "
+                                   href="../../spec/chapters/04_regeln_uhr.html" title="Regeln: Uhr und Wecker"><span class="arc42-num">04</span> Regeln: Uhr und Wecker</a>
+                                
+                            </li>
+                            <li class="td-sidebar-nav__section-title td-sidebar-nav__section without-child">
+                                <a class="align-left pl-0 pr-2 pt-2 td-sidebar-link td-sidebar-link__section "
+                                   href="../../spec/chapters/05_regeln_geraet.html" title="Regeln: Pointer, WLAN, Gerät"><span class="arc42-num">05</span> Regeln: Pointer, WLAN, Gerät</a>
+                                
+                            </li>
+                            <li class="td-sidebar-nav__section-title td-sidebar-nav__section without-child">
+                                <a class="align-left pl-0 pr-2 pt-2 td-sidebar-link td-sidebar-link__section "
+                                   href="../../spec/chapters/06_schnittstellen_bedienung.html" title="Schnittstellen: Bedienung"><span class="arc42-num">06</span> Schnittstellen: Bedienung</a>
+                                
+                            </li>
+                            <li class="td-sidebar-nav__section-title td-sidebar-nav__section without-child">
+                                <a class="align-left pl-0 pr-2 pt-2 td-sidebar-link td-sidebar-link__section "
+                                   href="../../spec/chapters/07_schnittstellen_funk_daten.html" title="Schnittstellen: Funk, Daten"><span class="arc42-num">07</span> Schnittstellen: Funk, Daten</a>
+                                
+                            </li>
+                            <li class="td-sidebar-nav__section-title td-sidebar-nav__section without-child">
+                                <a class="align-left pl-0 pr-2 pt-2 td-sidebar-link td-sidebar-link__section active"
+                                   href="../../spec/chapters/08_daten_zustaende.html" title="Daten und Zustände"><span class="arc42-num">08</span> Daten und Zustände</a>
+                                
+                            </li>
+                            <li class="td-sidebar-nav__section-title td-sidebar-nav__section without-child">
+                                <a class="align-left pl-0 pr-2 pt-2 td-sidebar-link td-sidebar-link__section "
+                                   href="../../spec/chapters/09_szenarien_uhr.html" title="Szenarien: Uhr"><span class="arc42-num">09</span> Szenarien: Uhr</a>
+                                
+                            </li>
+                            <li class="td-sidebar-nav__section-title td-sidebar-nav__section without-child">
+                                <a class="align-left pl-0 pr-2 pt-2 td-sidebar-link td-sidebar-link__section "
+                                   href="../../spec/chapters/10_szenarien_wecker_pointer.html" title="Szenarien: Wecker, Pointer"><span class="arc42-num">10</span> Szenarien: Wecker, Pointer</a>
+                                
+                            </li>
+                            <li class="td-sidebar-nav__section-title td-sidebar-nav__section without-child">
+                                <a class="align-left pl-0 pr-2 pt-2 td-sidebar-link td-sidebar-link__section "
+                                   href="../../spec/chapters/11_szenarien_wlan_strom.html" title="Szenarien: WLAN, Strom, Simulation"><span class="arc42-num">11</span> Szenarien: WLAN, Strom, Simulation</a>
+                                
+                            </li>
+                            <li class="td-sidebar-nav__section-title td-sidebar-nav__section without-child">
+                                <a class="align-left pl-0 pr-2 pt-2 td-sidebar-link td-sidebar-link__section "
+                                   href="../../spec/chapters/12_rueckverfolgbarkeit.html" title="Rückverfolgbarkeit"><span class="arc42-num">12</span> Rückverfolgbarkeit</a>
+                                
+                            </li>
+                            <li class="td-sidebar-nav__section-title td-sidebar-nav__section without-child">
+                                <a class="align-left pl-0 pr-2 pt-2 td-sidebar-link td-sidebar-link__section "
+                                   href="../../spec/chapters/13_offene_fragen.html" title="Offene Fragen"><span class="arc42-num">13</span> Offene Fragen</a>
+                                
+                            </li>
+                        </ul>
+                      </li>
+                  </ul>
+                <li>
+        </nav>
+
+				</div>
+			</div>
+			<div class="d-none d-xl-block col-xl-2 td-toc d-print-none">
+				<div class="td-page-meta ml-2 pb-1 pt-2 mb-0">
+					
+
+
+        
+
+        <hr />
+
+        <div id="toc" class="toc">
+<div id="toctitle">Table of Contents</div>
+<ul class="sectlevel1">
+<li><a href="#daten-zustaende">Daten, Zustände und Grenzwerte</a>
+<ul class="sectlevel2">
+<li><a href="#_entitätenmodell">Entitätenmodell</a></li>
+<li><a href="#_was_im_bild_ist">Was im Bild ist</a></li>
+<li><a href="#_wecker">Wecker</a></li>
+<li><a href="#_einstellungen_am_display">Einstellungen am Display</a></li>
+<li><a href="#_wlan_einrichtung">WLAN-Einrichtung</a></li>
+<li><a href="#_netzzeit">Netzzeit</a></li>
+<li><a href="#_bluetooth">Bluetooth</a></li>
+<li><a href="#_helligkeit_eines_segments">Helligkeit eines Segments</a></li>
+<li><a href="#_gültige_werte">Gültige Werte</a></li>
+</ul>
+</li>
+</ul>
+</div>
+
+
+
+
+
+				</div>
+			</div>
+			<main class="col-12 col-md-9 col-xl-8 pl-md-5" role="main">
+				    <nav aria-label="breadcrumb" class="d-none d-md-block d-print-none">
+        <ol class="breadcrumb spb-1">
+            <!--li aria-current="page" class="breadcrumb-item active">
+                <a href="https://example.docsy.dev/docs/">Documentation</a>
+            </li-->
+
+        </ol>
+    </nav>
+
+
+    <div class="td-content">
+        <p>
+            
+<div class="sect1">
+<h2 id="daten-zustaende">Daten, Zustände und Grenzwerte</h2>
+<div class="sectionbody">
+<div class="sect2">
+<h3 id="_entitätenmodell">Entitätenmodell</h3>
+<div class="paragraph">
+<p>Das Modell ergänzt das <a href="../../arc42/chapters/08_concepts.html#konzept-domaene">Domänenmodell in arc42</a> um Zustände und gespeicherte Einstellungen. Die Begriffe erklärt das <a href="../../arc42/chapters/12_glossary.html#section-glossary">Glossar</a>.</p>
+</div>
+<div class="imageblock">
+<div class="content">
+<img src="../../images/spec-entitaeten.svg" alt="spec entitaeten" width="1258" height="616">
+</div>
+</div>
+<div class="paragraph">
+<p>Ein Segment liegt immer an genau einem Ort: in einer Ziffer, im Lager oder schwebend in einem Auftrag. Die Zahl 26 folgt aus 08:08, der Uhrzeit mit den meisten Segmenten (<a href="04_regeln_uhr.html#br-108">BR-108</a>).</p>
+</div>
+</div>
+<div class="sect2">
+<h3 id="_was_im_bild_ist">Was im Bild ist</h3>
+<div class="imageblock">
+<div class="content">
+<img src="../../images/spec-zustand-bild.svg" alt="spec zustand bild" width="806" height="612">
+</div>
+</div>
+<div class="paragraph">
+<p>PWR 2 s schaltet aus jeder Ansicht heraus ab (<a href="05_regeln_geraet.html#br-702">BR-702</a>). Das Klingelbild steht über allen Ansichten (<a href="04_regeln_uhr.html#br-404">BR-404</a>), die Pfeile zeigen das nur für die Uhr.</p>
+</div>
+</div>
+<div class="sect2">
+<h3 id="_wecker">Wecker</h3>
+<div class="imageblock">
+<div class="content">
+<img src="../../images/spec-zustand-wecker.svg" alt="spec zustand wecker" width="965" height="480">
+</div>
+</div>
+<div class="paragraph">
+<p>Ein Test ändert die Einstellung nicht, auch „einmal“ bleibt danach an (<a href="04_regeln_uhr.html#br-424">BR-424</a>).</p>
+</div>
+</div>
+<div class="sect2">
+<h3 id="_einstellungen_am_display">Einstellungen am Display</h3>
+<div class="imageblock">
+<div class="content">
+<img src="../../images/spec-zustand-einstellungen.svg" alt="spec zustand einstellungen" width="815" height="422">
+</div>
+</div>
+</div>
+<div class="sect2">
+<h3 id="_wlan_einrichtung">WLAN-Einrichtung</h3>
+<div class="imageblock">
+<div class="content">
+<img src="../../images/spec-zustand-einrichtung.svg" alt="spec zustand einrichtung" width="1589" height="1593">
+</div>
+</div>
+<div class="paragraph">
+<p>BOOT lang führt aus „Passwort“ zur Netzwahl, aus der Löschfrage zur Liste, aus dem Menü zur Uhr und sonst ins Menü. Ohne Zugangspunkt endet die Einrichtung nach 3 min Ruhe aus jeder Ansicht außer „Sucht“, „Zugang startet“ und „Prüft“ (<a href="05_regeln_geraet.html#br-616">BR-616</a>).</p>
+</div>
+</div>
+<div class="sect2">
+<h3 id="_netzzeit">Netzzeit</h3>
+<div class="imageblock">
+<div class="content">
+<img src="../../images/spec-zustand-netzzeit.svg" alt="spec zustand netzzeit" width="1083" height="688">
+</div>
+</div>
+</div>
+<div class="sect2">
+<h3 id="_bluetooth">Bluetooth</h3>
+<div class="imageblock">
+<div class="content">
+<img src="../../images/spec-zustand-funk.svg" alt="spec zustand funk" width="1104" height="831">
+</div>
+</div>
+</div>
+<div class="sect2">
+<h3 id="_helligkeit_eines_segments">Helligkeit eines Segments</h3>
+<div class="imageblock">
+<div class="content">
+<img src="../../images/spec-zustand-segment.svg" alt="spec zustand segment" width="726" height="830">
+</div>
+</div>
+<div class="paragraph">
+<p>Auch ein bemerktes Segment kann noch dunkler werden, bis es getauscht ist.</p>
+</div>
+</div>
+<div class="sect2">
+<h3 id="_gültige_werte">Gültige Werte</h3>
+<table class="tableblock frame-all grid-all stretch">
+<colgroup>
+<col style="width: 21.4285%;">
+<col style="width: 35.7142%;">
+<col style="width: 28.5714%;">
+<col style="width: 14.2859%;">
+</colgroup>
+<thead>
+<tr>
+<th class="tableblock halign-left valign-top">Wert</th>
+<th class="tableblock halign-left valign-top">Gültig</th>
+<th class="tableblock halign-left valign-top">Sonst</th>
+<th class="tableblock halign-left valign-top">Regel</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Uhrzeit auf der Konsole</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>HH:MM:SS</code>, zweistellig, 00:00:00 bis 23:59:59</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">„Unbekannt“, nichts geändert</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><a href="04_regeln_uhr.html#br-301">BR-301</a></p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Weckzeit, Lichtzeit</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>HH:MM</code>, zweistellig, 00:00 bis 23:59</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">„Unbekannt“, nichts geändert</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><a href="05_regeln_geraet.html#br-714">BR-714</a></p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Tempo des Zeigers</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">1 bis 200 Bildpunkte je Grad</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">„Unbekannt“, nichts geändert</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><a href="05_regeln_geraet.html#br-513">BR-513</a></p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Chancen, Testlautstärke</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">0 bis 100 Prozent</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">„Unbekannt“, nichts geändert</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><a href="05_regeln_geraet.html#br-714">BR-714</a></p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Netzname</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">1 bis 32 Bytes gültiges UTF-8 ohne Steuerzeichen</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Hinweis, nichts gespeichert</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><a href="05_regeln_geraet.html#br-605">BR-605</a></p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">WLAN-Passwort</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">8 bis 63 druckbare ASCII-Zeichen oder 64 Hexziffern</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Hinweis, nichts gespeichert</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><a href="05_regeln_geraet.html#br-605">BR-605</a></p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Gespeicherte Netze</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">höchstens 5, Block mit Fassung 1</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">leere Liste, Fehler auf der Konsole</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><a href="05_regeln_geraet.html#br-603">BR-603</a></p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Gespeicherte Weckzeit</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Minute 0 bis 1439, Wiederholung 0 bis 2</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Vorgabe 07:00, täglich, aus</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><a href="04_regeln_uhr.html#br-401">BR-401</a></p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Gespeicherter Touch-Abgleich</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Maßstab zwischen 0,6 und 1,6</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Vorgabe, Abgleich beim nächsten Einrichten</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><a href="05_regeln_geraet.html#br-602">BR-602</a></p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Zeit der RTC</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">gültige Uhrzeit, Merker für Stromausfall nicht gesetzt</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Uhr gilt als nicht gestellt</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><a href="04_regeln_uhr.html#br-315">BR-315</a></p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Datum der RTC</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">nur nach einer Netzzeit seit dem letzten Stromausfall</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Wochentag unbekannt</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><a href="04_regeln_uhr.html#br-407">BR-407</a></p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Akkuspannung</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">über 2,5 V</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">„kein Akku“</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><a href="05_regeln_geraet.html#br-706">BR-706</a></p></td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+</div>
+        </p>
+
+        <!-- Rückmeldung abgeschaltet: Ohne öffentliches Repository führten die Links des Themes ins Leere. -->
+
+
+        <br>
+
+        <!--div class="text-muted mt-5 pt-3 border-top">Last modified July 3, 2019: <a
+                href="https://github.com/google/docsy-example/commit/d6aa89c8b24089d7e6741030864eff209465e896">Added
+            links to user guide repo (d6aa89c)</a>
+        </div-->
+    </div>
+
+
+			</main>
+
+		</div>
+	</div>
+
+
+	
+    <footer class="bg-dark py-5 row d-print-none">
+        <div class="container-fluid mx-sm-5">
+            <div class="row">
+                <div class="col-6 col-sm-4 text-xs-center order-sm-2">
+
+
+                    <ul class="list-inline mb-0">
+                        
+                        
+                        
+                    </ul>
+
+
+                </div>
+                <div class="col-6 col-sm-4 text-right text-xs-center order-sm-3">
+
+
+                    <ul class="list-inline mb-0">
+
+                        
+
+                        
+
+
+                    </ul>
+
+
+                </div>
+                <div class="col-12 col-sm-4 text-center py-2 order-sm-2">
+
+                        [<small class="text-white">Gebaut mit <a href="https://doctoolchain.org">docToolchain</a> und <a href="https://asciidoctor.org">Asciidoctor</a>, Vorlage: <a href="https://arc42.org">arc42</a></small>]
+
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <script src="../../js/popper.min.js"></script>
+    <script src="../../js/bootstrap.min.js"></script>
+
+
+    <script src="../../js/main.min.b5fc1b29d2465835844254bd4d804738eaf24c0cec53009b4c6899989be55a47.js"></script>
+    <script src="../../js/blocks.js" ></script>
+    <script src="../../js/prettify.js"></script>
+    <script src="../../js/copy-n-paste.js"></script>
+    <script src="../../js/submenucollapse.js"></script>
+
+    <!-- docToolchain v4 — colour-scheme toggle -->
+    <script>
+        function dtcToggleTheme() {
+            var root = document.documentElement;
+            var next = root.getAttribute('data-theme') === 'dark' ? 'light' : 'dark';
+            root.setAttribute('data-theme', next);
+            try { localStorage.setItem('dtc-theme', next); } catch (e) {}
+            document.querySelectorAll('.dtc-theme-toggle').forEach(function (b) {
+                b.textContent = next === 'dark' ? '☀️' : '🌙';
+            });
+        }
+        // sync icon with the theme applied in <head>
+        document.addEventListener('DOMContentLoaded', function () {
+            var dark = document.documentElement.getAttribute('data-theme') === 'dark';
+            document.querySelectorAll('.dtc-theme-toggle').forEach(function (b) {
+                b.textContent = dark ? '☀️' : '🌙';
+            });
+        });
+    </script>
+
+
+</body>
+</html>

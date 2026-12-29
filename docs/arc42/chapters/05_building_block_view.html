@@ -1,0 +1,741 @@
+<!doctype html>
+<html lang="de">
+<head>
+    
+    <!-- sourceuri: arc42/chapters/05_building_block_view.html -->
+    <meta content="text/html; charset=UTF-8" http-equiv="Content-Type">
+    <!-- Zwei Stylesheets des Themes laden Schriften von cdnjs und jsdelivr nach. Diese Regel verhindert das: nichts von fremden Servern. -->
+    <meta http-equiv="Content-Security-Policy" content="default-src 'self' file: data: 'unsafe-inline'">
+
+    <meta content="width=device-width, initial-scale=1, shrink-to-fit=no" name="viewport">
+    <meta content="jbake" name="generator">
+    <meta content="INDEX, FOLLOW" name="ROBOTS">
+
+    <title>Bausteinsicht</title>
+    <meta content="Bausteinsicht" property="og:title">
+    <meta content="Eine Uhr, die eine kleine Figur jede Minute umbaut, und ein Bluetooth-Pointer für Vorträge. Simulation, Firmware und Architektur." property="og:description">
+    <meta content="website" property="og:type">
+    <meta content="Segment-Uhr und Pointer" property="og:site_name">
+    <meta content="Segment-Uhr und Pointer" itemprop="name">
+    <meta content="Eine Uhr, die eine kleine Figur jede Minute umbaut, und ein Bluetooth-Pointer für Vorträge. Simulation, Firmware und Architektur." itemprop="description">
+    <meta content="summary" name="twitter:card">
+    <meta content="Bausteinsicht" name="twitter:title">
+    <meta content="Eine Uhr, die eine kleine Figur jede Minute umbaut, und ein Bluetooth-Pointer für Vorträge. Simulation, Firmware und Architektur." name="twitter:description">
+
+    <link as="style"
+        href="../../css/main.min.881fe5f7b53609f55ebfb496c7097c3b30b2e8ceb20a54bc6a48350ded67224f.css"
+        rel="preload">
+    <link href="../../css/main.min.881fe5f7b53609f55ebfb496c7097c3b30b2e8ceb20a54bc6a48350ded67224f.css"
+        integrity=""
+        rel="stylesheet">
+    <link href="../../css/asciidoctor.css" rel="stylesheet">
+    <link href="../../css/prettify.css" rel="stylesheet">
+    <link href="../../css/theme-v4.css" rel="stylesheet">
+
+    <meta content="Eine Uhr, die eine kleine Figur jede Minute umbaut, und ein Bluetooth-Pointer für Vorträge. Simulation, Firmware und Architektur." name="description">
+
+    <!-- favicon generated with https://www.favicon-generator.org/ -->
+    <link rel="shortcut icon" href="../../favicon.ico">
+    <link rel="apple-touch-icon" sizes="57x57" href="../../apple-icon-57x57.png">
+    <link rel="apple-touch-icon" sizes="60x60" href="../../apple-icon-60x60.png">
+    <link rel="apple-touch-icon" sizes="72x72" href="../../apple-icon-72x72.png">
+    <link rel="apple-touch-icon" sizes="76x76" href="../../apple-icon-76x76.png">
+    <link rel="apple-touch-icon" sizes="114x114" href="../../apple-icon-114x114.png">
+    <link rel="apple-touch-icon" sizes="120x120" href="../../apple-icon-120x120.png">
+    <link rel="apple-touch-icon" sizes="144x144" href="../../apple-icon-144x144.png">
+    <link rel="apple-touch-icon" sizes="152x152" href="../../apple-icon-152x152.png">
+    <link rel="apple-touch-icon" sizes="180x180" href="../../apple-icon-180x180.png">
+    <link rel="icon" type="image/png" sizes="192x192" href="../../android-icon-192x192.png">
+    <link rel="icon" type="image/png" sizes="32x32" href="../../favicon-32x32.png">
+    <link rel="icon" type="image/png" sizes="96x96" href="../../favicon-96x96.png">
+    <link rel="icon" type="image/png" sizes="16x16" href="../../favicon-16x16.png">
+    <link rel="manifest" href="../../manifest.json">
+    <meta name="msapplication-TileColor" content="#ffffff">
+    <meta name="msapplication-TileImage" content="../../ms-icon-144x144.png">
+    <meta name="theme-color" content="#ffffff">
+
+    <script src="../../js/jquery-3.5.1.min.js"></script>
+    <style>
+    div.bg-light {
+        background-color: rgba(127, 180, 224, 0.3) !important;
+    }
+
+    /* for blog posts */
+    span.blogtag {
+        border-radius: 10px;
+        background-color: #30638E;
+        color: white;
+        padding: 5px 10px;
+    }
+
+    span.blogblogtag a {
+        color: white;
+        padding: 0
+    }
+
+    span.blogtag span {
+        margin-left: 10px;
+        border-radius: 10px;
+        background-color: white;
+        color: #30638E;
+    }
+
+    div.td-toc {
+        height: calc(100vh - 5rem) !important;
+    }
+
+    div#toctitle {
+        display: none
+    }
+
+    #td-section-nav {
+        max-height: calc(100vh - 4rem);
+        font-size: smaller;
+        line-height: 1.1;
+    }
+
+    .td-page-meta {
+        font-size: smaller;
+        line-height: 1.1;
+    }
+
+    #td-section-nav ul.td-sidebar-nav__section {
+        padding-left: 0;
+    }
+
+    span.navbar-logo {
+        padding-right: 1.5em;
+    }
+
+    .match {
+        font-size: smaller;
+    }
+
+    .admonitionblock td.icon .fa:before {
+        font-size: xxx-large;
+    }
+    </style>
+
+    <style>
+    div.openblock.primary div.content, div.openblock.secondary div.content {
+        border: 1px solid #7a2518;
+        padding: 5px;
+    }
+
+    div.openblock.primary div.content div.content, div.openblock.secondary div.content div.content {
+        border: 0 solid #7a2518;
+        padding: 0;
+    }
+
+    .hidden {
+        display: none;
+    }
+
+    .switch {
+        border-width: 1px 1px 0 1px;
+        border-style: solid;
+        border-color: #7a2518;
+        display: inline-block;
+    }
+
+    .switch--item {
+        padding: 2px 10px;
+        background-color: #ffffff;
+        color: #7a2518;
+        display: inline-block;
+        cursor: pointer;
+    }
+
+    .switch--item:not(:first-child) {
+        border-width: 0 0 0 1px;
+        border-style: solid;
+        border-color: #7a2518;
+    }
+
+    .switch--item.selected {
+        background-color: #7a2519;
+        color: #ffffff;
+    }
+    </style>
+
+    <!-- copy-n-paste.js -->
+    <style>
+        div.listingblock {
+            position: relative;
+        }
+        div.listingblock > span.icon {
+            position: absolute;
+            top: 2px;
+            right: 6px;
+            visibility: hidden;
+            z-index: 2;
+            cursor: pointer;
+        }
+        div.listingblock:hover > span.icon {
+            visibility: visible;
+        }
+        div.listingblock div.content pre {
+            margin: 0;
+        }
+    </style>
+    <style>
+        .td-sidebar-nav__section {
+            padding-left: 9px;
+        }
+        details {
+            margin-left: 10px;
+        }
+        summary {
+            cursor: pointer;
+            padding-left: 10px; /* Erhöhter linker Padding für den Pfeil */
+            list-style: none;
+            position: relative; /* Für absolute Positionierung des Pfeils */
+        }
+        summary::before {
+            content: '>';
+            position: absolute;
+            left: 10px; /* Position des Pfeils */
+            top: 50%;
+            transform: translateY(-50%) translateX(-120%);
+            transition: transform 0.3s;
+        }
+        details[open] > summary::before {
+            transform: translateY(-50%) translateX(-120%) rotate(90deg);
+        }
+    </style>
+
+    <!-- docToolchain v4 theme overlay — self-hosted fonts (no Google CDN) -->
+    <link href="../../css/fonts.css" rel="stylesheet">
+    <link href="../../css/doctoolchain-v4.css" rel="stylesheet">
+
+    <style>.td-navbar .td-search-input::placeholder { color: var(--dtc-muted) !important; opacity: 1; }</style>
+
+    <!-- brand customization from docToolchainConfig.groovy (microsite.color* / microsite.font*) -->
+    <!-- dtc:theme-config:start -->
+    
+    
+    <!-- dtc:theme-config:end -->
+    <script>
+        // apply persisted colour scheme before first paint (no flash)
+        (function () {
+            try {
+                var t = localStorage.getItem('dtc-theme');
+                if (!t) {
+                    t = window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
+                }
+                document.documentElement.setAttribute('data-theme', t);
+            } catch (e) {}
+        })();
+    </script>
+</head>
+
+<body onload="prettyPrint()" class="td-section">
+<header>
+	
+<nav class="js-navbar-scroll navbar navbar-expand navbar-dark flex-column flex-md-row td-navbar">
+    <a class="navbar-brand" href="../../index.html">
+        <span class="navbar-logo"><img src="../../images/doctoolchain-logo-blue.png" alt="Segment-Uhr und Pointer" width="32px" /></span><span
+            class="font-weight-bold">Segment-Uhr und Pointer</span>
+    </a>
+    <div class="td-navbar-nav-scroll ml-md-auto" id="main_navbar">
+        <ul class="navbar-nav mt-2 mt-lg-0">
+    <li class="nav-item mr-4 mb-2 mb-lg-0"><!--img src="../../images/status.png" alt="status" width="16" height="16" onerror="this.style.display='none'"--></li>
+
+            <li class="nav-item mr-4 mb-2 mb-lg-0">
+                <a class="nav-link " href="../../handbuch/handbuch.html"><span>Handbuch</span></a>
+            </li>
+
+            <li class="nav-item mr-4 mb-2 mb-lg-0">
+                <a class="nav-link " href="../../spec/chapters/01_ueberblick.html"><span>Spezifikation</span></a>
+            </li>
+
+            <li class="nav-item mr-4 mb-2 mb-lg-0">
+                <a class="nav-link active" href="../../arc42/chapters/01_introduction_and_goals.html"><span>Architektur (arc42)</span></a>
+            </li>
+
+        </ul>
+    </div>
+    <div class="navbar-nav d-none d-lg-block" >
+    
+        <form action="../../search.html">
+        <input aria-label="Search this site…" autocomplete="off" class="form-control td-search-input"
+               placeholder=" Search this site…" type="search" name="q">
+        </form>
+    
+    </div>
+    <button type="button" class="dtc-theme-toggle" aria-label="Toggle colour scheme" onclick="dtcToggleTheme()">🌙</button>
+</nav>
+
+</header>
+<div class="container-fluid td-outer">
+	<div class="td-main">
+		<div class="row flex-xl-nowrap">
+			<div class="col-12 col-md-3 col-xl-2 td-sidebar d-print-none">
+				<div class="td-sidebar__inner" id="td-sidebar-menu" >
+					
+     
+        <form class="td-sidebar__search d-flex align-items-center d-lg-none" action="../../search.html">
+
+            <input aria-label="Search this site…" name="q" autocomplete="off" class="form-control td-search-input"
+                   placeholder=" Search this site…" type="search">
+
+
+            <button aria-controls="td-docs-nav" aria-expanded="false"
+                    aria-label="Toggle section navigation" class="btn btn-link td-sidebar__toggle d-md-none p-0 ml-3 fas fa-bars" data-target="#td-section-nav"
+                    data-toggle="collapse" type="button">
+            </button>
+        </form>
+    
+
+
+        <nav aria-label="Submenu" class="collapse td-sidebar-nav" id="td-section-nav" >
+
+            <ul class="td-sidebar-nav__section">
+                <li class="td-sidebar-nav__section-title">
+                    <span class="align-left pl-0 pr-2 pt-2 active td-sidebar-link td-sidebar-link__section">Architektur (arc42)</span>
+                </li>
+                <li>
+                  <ul>
+                      <li class="collapse show" id="docs">
+                          
+                        <ul class="td-sidebar-nav__section ul-0">
+                            <li class="td-sidebar-nav__section-title td-sidebar-nav__section without-child">
+                                <a class="align-left pl-0 pr-2 pt-2 td-sidebar-link td-sidebar-link__section "
+                                   href="../../arc42/chapters/01_introduction_and_goals.html" title="Einführung und Ziele"><span class="arc42-num">01</span> Einführung und Ziele</a>
+                                
+                            </li>
+                            <li class="td-sidebar-nav__section-title td-sidebar-nav__section without-child">
+                                <a class="align-left pl-0 pr-2 pt-2 td-sidebar-link td-sidebar-link__section "
+                                   href="../../arc42/chapters/02_architecture_constraints.html" title="Randbedingungen"><span class="arc42-num">02</span> Randbedingungen</a>
+                                
+                            </li>
+                            <li class="td-sidebar-nav__section-title td-sidebar-nav__section without-child">
+                                <a class="align-left pl-0 pr-2 pt-2 td-sidebar-link td-sidebar-link__section "
+                                   href="../../arc42/chapters/03_context_and_scope.html" title="Kontextabgrenzung"><span class="arc42-num">03</span> Kontextabgrenzung</a>
+                                
+                            </li>
+                            <li class="td-sidebar-nav__section-title td-sidebar-nav__section without-child">
+                                <a class="align-left pl-0 pr-2 pt-2 td-sidebar-link td-sidebar-link__section "
+                                   href="../../arc42/chapters/04_solution_strategy.html" title="Lösungsstrategie"><span class="arc42-num">04</span> Lösungsstrategie</a>
+                                
+                            </li>
+                            <li class="td-sidebar-nav__section-title td-sidebar-nav__section without-child">
+                                <a class="align-left pl-0 pr-2 pt-2 td-sidebar-link td-sidebar-link__section active"
+                                   href="../../arc42/chapters/05_building_block_view.html" title="Bausteinsicht"><span class="arc42-num">05</span> Bausteinsicht</a>
+                                
+                            </li>
+                            <li class="td-sidebar-nav__section-title td-sidebar-nav__section without-child">
+                                <a class="align-left pl-0 pr-2 pt-2 td-sidebar-link td-sidebar-link__section "
+                                   href="../../arc42/chapters/06_runtime_view.html" title="Laufzeitsicht"><span class="arc42-num">06</span> Laufzeitsicht</a>
+                                
+                            </li>
+                            <li class="td-sidebar-nav__section-title td-sidebar-nav__section without-child">
+                                <a class="align-left pl-0 pr-2 pt-2 td-sidebar-link td-sidebar-link__section "
+                                   href="../../arc42/chapters/07_deployment_view.html" title="Verteilungssicht"><span class="arc42-num">07</span> Verteilungssicht</a>
+                                
+                            </li>
+                            <li class="td-sidebar-nav__section-title td-sidebar-nav__section without-child">
+                                <a class="align-left pl-0 pr-2 pt-2 td-sidebar-link td-sidebar-link__section "
+                                   href="../../arc42/chapters/08_concepts.html" title="Querschnittliche Konzepte"><span class="arc42-num">08</span> Querschnittliche Konzepte</a>
+                                
+                            </li>
+                            <li class="td-sidebar-nav__section-title td-sidebar-nav__section without-child">
+                                <a class="align-left pl-0 pr-2 pt-2 td-sidebar-link td-sidebar-link__section "
+                                   href="../../arc42/chapters/09_architecture_decisions.html" title="Architekturentscheidungen"><span class="arc42-num">09</span> Architekturentscheidungen</a>
+                                
+                            </li>
+                            <li class="td-sidebar-nav__section-title td-sidebar-nav__section without-child">
+                                <a class="align-left pl-0 pr-2 pt-2 td-sidebar-link td-sidebar-link__section "
+                                   href="../../arc42/chapters/10_quality_requirements.html" title="Qualitätsanforderungen"><span class="arc42-num">10</span> Qualitätsanforderungen</a>
+                                
+                            </li>
+                            <li class="td-sidebar-nav__section-title td-sidebar-nav__section without-child">
+                                <a class="align-left pl-0 pr-2 pt-2 td-sidebar-link td-sidebar-link__section "
+                                   href="../../arc42/chapters/11_technical_risks.html" title="Risiken und technische Schulden"><span class="arc42-num">11</span> Risiken und technische Schulden</a>
+                                
+                            </li>
+                            <li class="td-sidebar-nav__section-title td-sidebar-nav__section without-child">
+                                <a class="align-left pl-0 pr-2 pt-2 td-sidebar-link td-sidebar-link__section "
+                                   href="../../arc42/chapters/12_glossary.html" title="Glossar"><span class="arc42-num">12</span> Glossar</a>
+                                
+                            </li>
+                        </ul>
+                      </li>
+                  </ul>
+                <li>
+        </nav>
+
+				</div>
+			</div>
+			<div class="d-none d-xl-block col-xl-2 td-toc d-print-none">
+				<div class="td-page-meta ml-2 pb-1 pt-2 mb-0">
+					
+
+
+        
+
+        <hr />
+
+        <div id="toc" class="toc">
+<div id="toctitle">Table of Contents</div>
+<ul class="sectlevel1">
+<li><a href="#section-building-block-view">Bausteinsicht</a>
+<ul class="sectlevel2">
+<li><a href="#_whitebox_gesamtsystem">Whitebox Gesamtsystem</a></li>
+<li><a href="#_ebene_2">Ebene 2</a></li>
+</ul>
+</li>
+</ul>
+</div>
+
+
+
+
+
+				</div>
+			</div>
+			<main class="col-12 col-md-9 col-xl-8 pl-md-5" role="main">
+				    <nav aria-label="breadcrumb" class="d-none d-md-block d-print-none">
+        <ol class="breadcrumb spb-1">
+            <!--li aria-current="page" class="breadcrumb-item active">
+                <a href="https://example.docsy.dev/docs/">Documentation</a>
+            </li-->
+
+        </ol>
+    </nav>
+
+
+    <div class="td-content">
+        <p>
+            
+<div class="sect1">
+<h2 id="section-building-block-view">Bausteinsicht</h2>
+<div class="sectionbody">
+<div class="sect2">
+<h3 id="_whitebox_gesamtsystem">Whitebox Gesamtsystem</h3>
+<div class="imageblock">
+<div class="content">
+<a class="image" href="../../images/architecture-ebene1.svg"><img src="../../images/architecture-ebene1.svg" alt="Sechs Bausteine der Ebene 1 mit ihren Nachbarn"></a>
+</div>
+<div class="title">Abbildung 1. Ebene 1, aus dem Modell <code>architecture.jsonc</code></div>
+</div>
+<div class="paragraph">
+<p>Die Zerlegung folgt einer Frage: Braucht der Code die Platine? Nur das Geräteprogramm braucht sie. Die drei Bibliotheken unter <code>firmware/lib/</code> kennen weder Arduino noch Bluetooth noch WLAN und laufen deshalb auch auf dem PC. Abhängigkeiten zeigen vom Geräteprogramm zu den Bibliotheken, nie zurück. Modelliert ist die Sicht mit Bausteinsicht (<a href="09_architecture_decisions.html#adr-011">ADR-011</a>).</p>
+</div>
+<table class="tableblock frame-all grid-all stretch">
+<caption class="title">Tabelle 1. Bausteine der Ebene 1</caption>
+<colgroup>
+<col style="width: 15.3846%;">
+<col style="width: 30.7692%;">
+<col style="width: 30.7692%;">
+<col style="width: 23.077%;">
+</colgroup>
+<thead>
+<tr>
+<th class="tableblock halign-left valign-top">Baustein</th>
+<th class="tableblock halign-left valign-top">Verantwortung</th>
+<th class="tableblock halign-left valign-top">Schnittstelle</th>
+<th class="tableblock halign-left valign-top">Ort</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><a id="b-simulation"></a>Simulation</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Zeigt die Uhr im Browser und legt Ablauf, Tempo, Farben und Figuren fest.</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>index.html</code> mit Parametern wie <code>?szenario=09:59&amp;licht=17:30</code>; je Datei ein Modul unter <code>SegmentUhr</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>simulation/index.html</code>, <code>simulation/js/</code>, Tests in <code>simulation/test/</code></p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><a id="b-hosttests"></a>Host-Tests</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Übersetzen die Bibliotheken auf dem PC, holen Referenzwerte aus der Simulation und vergleichen.</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>test.sh [Ordner]</code>; mit Ordner legt es Bilder und Seiten zum Ansehen ab</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>firmware/test_host/</code></p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><a id="b-geraet"></a>Geräteprogramm</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Startet die Platine, bedient alle Nachbarsysteme, hält die Bildschleife in Gang.</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Konsole, Tasten, Touch, Bluetooth, WLAN</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>firmware/src/</code></p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><a id="b-uhr"></a>Uhrlogik</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Rechnet Ablauf und Bild der Uhr aus Uhrzeit und Zustand.</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>stelle(Uhrwerk&amp;, Uhr&amp;, jetztMs)</code>, <code>zeichne(Flaeche, Himmel, Uhr, …)</code>, <code>leseBefehl(zeile)</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>firmware/lib/uhr/</code></p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><a id="b-zeiger"></a>Pointer-Logik</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Macht aus Drehrate, Schwerkraft und Daumen Zeigerschritte und Klicks. Hält die Regeln für Tasten, Lage und Kopplung.</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>Bewegung::rechne</code>, <code>Tastenpaar::pruefe</code>, <code>Lagewahl::pruefe</code>, <code>Touchfilter::werte</code>, <code>Kopplung</code>, <code>zeichneZeiger</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>firmware/lib/zeiger/</code></p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><a id="b-einrichtung"></a>Einrichtungslogik</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Führt durch die WLAN-Einrichtung, prüft Eingaben, verwaltet die Netzliste, baut Bild und Webseite. Führt auch durch das Menü für Uhr und Wecker (<code>stellen.*</code>) und malt es (<code>stellbild.*</code>).</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>Ablauf</code> mit Eingaben, <code>nimmAuftrag</code> und Antworten; <code>Netzliste</code>; <code>startseite</code>, <code>ergebnisseite</code>; <code>Stellen</code> mit <code>nimmErgebnis</code>, <code>zeichneStellen</code>, <code>zeichneAus</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>firmware/lib/einrichtung/</code></p></td>
+</tr>
+</tbody>
+</table>
+</div>
+<div class="sect2">
+<h3 id="_ebene_2">Ebene 2</h3>
+<div class="sect3">
+<h4 id="_whitebox_geräteprogramm">Whitebox Geräteprogramm</h4>
+<div class="imageblock">
+<div class="content">
+<a class="image" href="../../images/architecture-geraet.svg"><img src="../../images/architecture-geraet.svg" alt="Neun Bausteine des Geräteprogramms"></a>
+</div>
+<div class="title">Abbildung 2. Ebene 2: Geräteprogramm</div>
+</div>
+<table class="tableblock frame-all grid-all stretch">
+<colgroup>
+<col style="width: 15.3846%;">
+<col style="width: 30.7692%;">
+<col style="width: 30.7692%;">
+<col style="width: 23.077%;">
+</colgroup>
+<thead>
+<tr>
+<th class="tableblock halign-left valign-top">Baustein</th>
+<th class="tableblock halign-left valign-top">Verantwortung</th>
+<th class="tableblock halign-left valign-top">Schnittstelle</th>
+<th class="tableblock halign-left valign-top">Ort</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><a id="b-haupt"></a>Hauptprogramm</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Startet alles in fester Reihenfolge, wählt die Zeitquelle (RTC, Demo, Zeitraffer), rechnet aus der Laufzeit die Uhrzeit (<code>zeitbasis.h</code>), gleicht sie mit der RTC ab (<code>echtzeit</code>), führt Konsolenbefehle aus und treibt die Bildschleife.</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>setup()</code>, <code>loop()</code>, Konsolenbefehle; Statistikzeile alle 5 s</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>main.cpp</code>, <code>echtzeit.*</code>, <code>bildstatistik.*</code>, <code>zeitbasis.h</code></p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><a id="b-weckruf"></a>Weckruf</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Verbindet Wecker und Stellmenü mit Touch, Tasten, Ton, Bild, RTC und NVS. Entscheidet beim Klingeln, wer die Eingaben bekommt.</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>pflegeWeckruf(stand)</code> liefert die am Display gestellte Minute, <code>weckerKlingelt()</code>, <code>maleKlingeln</code>, <code>weckschild()</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>weckruf.*</code></p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><a id="b-ton"></a>Ton</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Spielt den Weckton in einem eigenen Task. Schaltet Codec und Verstärker nur dafür ein.</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>spieleWeckton(promille)</code>, <code>stoppeWeckton()</code>, <code>tonzustand()</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>ton.*</code></p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><a id="b-steuerung"></a>Uhrsteuerung</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Dreht das Bild, dunkelt Segmente ab, wechselt die Figur. Speichert Lage und Figur.</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>pflegeBildlage</code>, <code>pflegeDunkeln</code>, <code>pflegeFigurwahl</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>bildlage.*</code>, <code>dunkeln.*</code>, <code>figurwahl.*</code></p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><a id="b-zeigertask"></a>Zeigertask</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Fragt alle 8 ms die Tasten ab, alle 16 ms den Touch, im Pointer auch den Lagesensor. Reicht Wünsche an die Bildschleife weiter.</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>moduswechselGewuenscht()</code>, <code>naechsterWisch()</code>, <code>naechsteEingabe()</code>, <code>starteZeigermodus()</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>zeiger.*</code></p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><a id="b-funk"></a>Funk</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Wirbt, koppelt, prüft die Sicherheit der Verbindung und schickt HID-Berichte.</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>starteFunk()</code>, <code>pflegeFunk()</code>, <code>sendeMaus</code>, <code>klicke</code>, <code>tippeTaste</code>, <code>funkzustand()</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>funk.*</code>, <code>hid_tabelle.*</code></p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><a id="b-portal"></a>Einrichtung und Portal</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Führt die Aufträge des Ablaufs aus, betreibt Zugangspunkt, DNS und Webserver.</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>starteEinrichtung()</code>, <code>pflegeEinrichtung()</code>, <code>startePortal()</code>; HTTP-Wege <code>/</code>, <code>/ergebnis</code>, <code>/netz</code>, <code>/trotzdem</code>, <code>/loeschen</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>einrichtung.*</code>, <code>portal.*</code></p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><a id="b-netzzeit"></a>Netzzeit</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Sucht das stärkste bekannte Netz, holt die Uhrzeit und schaltet das WLAN wieder aus. Tut das nachts von selbst in einem eigenen Task (<code>nachtzeit</code>). Lädt und speichert die Netzliste.</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>starteNetzzeit()</code>, <code>pruefeNetz(zugang)</code>, <code>pflegeNetzzeit(ort)</code>, <code>netzergebnis()</code>; <code>pflegeNachtzeit(…)</code>, <code>beendeNachtzeit()</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>netzzeit.*</code>, <code>nachtzeit.*</code>, <code>netzsuche.*</code>, <code>netzspeicher.*</code></p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><a id="b-treiber"></a>Treiber</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Kennen Pins, Busse und Bausteine der Platine. Melden Fehler als <code>false</code>, nicht als Ausnahme.</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>sendeBild(bild, danach)</code>, <code>leseLage</code>, <code>leseTouch</code>, <code>leseRtc</code>, <code>stelleRtc</code>, <code>setzeExpander</code>, <code>oeffneLesend</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>platine.*</code>, <code>anzeige.*</code>, <code>sensoren.*</code>, <code>speicher.*</code></p></td>
+</tr>
+</tbody>
+</table>
+</div>
+<div class="sect3">
+<h4 id="_whitebox_uhrlogik">Whitebox Uhrlogik</h4>
+<div class="imageblock">
+<div class="content">
+<a class="image" href="../../images/architecture-uhrlogik.svg"><img src="../../images/architecture-uhrlogik.svg" alt="Acht Bausteine der Uhrlogik, dazu Hauptprogramm, Uhrsteuerung und Weckruf als Aufrufer"></a>
+</div>
+<div class="title">Abbildung 3. Ebene 2: Uhrlogik</div>
+</div>
+<table class="tableblock frame-all grid-all stretch">
+<colgroup>
+<col style="width: 15.3846%;">
+<col style="width: 30.7692%;">
+<col style="width: 30.7692%;">
+<col style="width: 23.077%;">
+</colgroup>
+<thead>
+<tr>
+<th class="tableblock halign-left valign-top">Baustein</th>
+<th class="tableblock halign-left valign-top">Verantwortung</th>
+<th class="tableblock halign-left valign-top">Schnittstelle</th>
+<th class="tableblock halign-left valign-top">Ort</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><a id="b-befehl"></a>Befehlsleser</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Erkennt Konsolenzeilen, auch für Pointer, Einrichtung und Wecker.</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>leseBefehl(zeile)</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>befehl.*</code></p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><a id="b-uhrwerk"></a>Uhrwerk</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Übersetzt vergangene Zeit in Takte, holt Lücken bis 120 s nach, legt die Mitte des Umbaus auf den Minutenwechsel. Daneben die Regeln der Zeitquelle: wann nachts ein Abruf fällig ist (<code>netzplan</code>) und wann die Uhr der RTC folgt (<code>rtcabgleich</code>).</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>erzeugeUhrwerk</code>, <code>stelle</code>; <code>Netzplan::faellig</code>, <code>Rtcabgleich::korrektur</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>uhrwerk.*</code>, <code>netzplan.*</code>, <code>rtcabgleich.h</code></p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><a id="b-automat"></a>Automat</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Führt Original und Klone durch elf Phasen vom Warten über den Umbau bis zum Putzen. Kennt die Figur nicht.</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>setzeZiel</code>, <code>takt</code>, <code>istFertig</code>, <code>umbauMs</code>, <code>vergeheMinute</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>automat.*</code>, <code>zustand.*</code>, <code>haltung.*</code>, <code>schwaeche.*</code>, <code>wagen.*</code></p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><a id="b-planer"></a>Planer</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Legt für jedes Segment Weg und Startzeit fest, sodass sich nichts berührt.</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>plane</code>, <code>Tauschplaner::schritt</code>, <code>planeVoraus</code>, <code>holeTausch</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>planer.*</code>, <code>tausch.*</code>, <code>reihe.*</code>, <code>bahn.*</code>, <code>geometrie.*</code></p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><a id="b-zeichner"></a>Zeichner</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Malt aus Zustand und Restzeit ein Bild, nur aus gefüllten Rechtecken.</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>zeichne</code>, <code>zeichneStart</code>, <code>rechteck</code>, <code>sprite</code>, <code>segment</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>zeichner.*</code>, <code>szene.*</code>, <code>pinsel.*</code>, <code>figur.*</code></p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><a id="b-figurensatz"></a>Figurensätze</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Sammeln in einer Tabelle alles, worin sich die Figuren unterscheiden. Blenden zwischen beiden über.</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>FIGURENSAETZE[2]</code>, <code>Wechsel::wische</code>, <code>Strich::erkenne</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>figurensatz.*</code>, <code>wechsel.*</code>, <code>wischen.*</code>; Zauberer: <code>magier.*</code>, <code>zauber.*</code>, <code>gesten.*</code>, <code>pflege.*</code>, <code>strom.*</code>; Bauarbeiter: <code>bauarbeiter.cpp</code>, <code>baustelle.*</code>, <code>baupausen.cpp</code>, <code>figurbau.cpp</code>, <code>transporter.cpp</code></p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><a id="b-licht"></a>Licht und Himmel</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Bestimmt Farben, Sonne und Mond zu jeder Minute und malt daraus den Hintergrund.</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>lichtFuer</code>, <code>Lichtlauf::stelle</code>, <code>frischeAuf</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>licht.*</code>, <code>lichtlauf.*</code>, <code>himmel.*</code></p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><a id="b-wecker"></a>Wecker</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Bestimmt, wann es klingelt, schlummert und endet (<code>wecker</code>). Rechnet die Tonfolge (<code>weckton</code>) und malt Klingelbild und Glocke (<code>weckbild</code>).</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>Wecker::stelle</code>, <code>schlummere</code>, <code>stelleAb</code>, <code>nachtabgleich</code>; <code>weckpegel</code>, <code>weckton(n)</code>; <code>zeichneWeckbild</code>, <code>zeichneWeckschild</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>wecker.*</code>, <code>weckton.*</code>, <code>weckbild.*</code></p></td>
+</tr>
+</tbody>
+</table>
+<div class="paragraph">
+<p>Beide Figuren sind seit Firmware 0.11.0 vollständig portiert, punktgleich zur Simulation 0.9.0. Die Fahrten von Hebebühnen und Transporter rechnet der Automat in jedem Takt mit, auch wenn der Zauberer im Bild ist. Deshalb stimmt nach dem Wischen alles, egal wann (<code>firmware/README.md</code>).</p>
+</div>
+<div class="paragraph">
+<p>Den Ton holt sich der Baustein <a href="#b-ton">Ton</a> Wert für Wert aus dem Wecker (<code>weckton(n)</code>). Das Bild oben zeigt diesen Zugriff nicht.</p>
+</div>
+<div class="paragraph">
+<p>Pointer-Logik, Einrichtungslogik, Simulation und Host-Tests zerlegt diese Dokumentation nicht weiter. Ihre Dateien erklären <code>README.md</code> und <code>firmware/README.md</code>.</p>
+</div>
+</div>
+</div>
+</div>
+</div>
+        </p>
+
+        <!-- Rückmeldung abgeschaltet: Ohne öffentliches Repository führten die Links des Themes ins Leere. -->
+
+
+        <br>
+
+        <!--div class="text-muted mt-5 pt-3 border-top">Last modified July 3, 2019: <a
+                href="https://github.com/google/docsy-example/commit/d6aa89c8b24089d7e6741030864eff209465e896">Added
+            links to user guide repo (d6aa89c)</a>
+        </div-->
+    </div>
+
+
+			</main>
+
+		</div>
+	</div>
+
+
+	
+    <footer class="bg-dark py-5 row d-print-none">
+        <div class="container-fluid mx-sm-5">
+            <div class="row">
+                <div class="col-6 col-sm-4 text-xs-center order-sm-2">
+
+
+                    <ul class="list-inline mb-0">
+                        
+                        
+                        
+                    </ul>
+
+
+                </div>
+                <div class="col-6 col-sm-4 text-right text-xs-center order-sm-3">
+
+
+                    <ul class="list-inline mb-0">
+
+                        
+
+                        
+
+
+                    </ul>
+
+
+                </div>
+                <div class="col-12 col-sm-4 text-center py-2 order-sm-2">
+
+                        [<small class="text-white">Gebaut mit <a href="https://doctoolchain.org">docToolchain</a> und <a href="https://asciidoctor.org">Asciidoctor</a>, Vorlage: <a href="https://arc42.org">arc42</a></small>]
+
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <script src="../../js/popper.min.js"></script>
+    <script src="../../js/bootstrap.min.js"></script>
+
+
+    <script src="../../js/main.min.b5fc1b29d2465835844254bd4d804738eaf24c0cec53009b4c6899989be55a47.js"></script>
+    <script src="../../js/blocks.js" ></script>
+    <script src="../../js/prettify.js"></script>
+    <script src="../../js/copy-n-paste.js"></script>
+    <script src="../../js/submenucollapse.js"></script>
+
+    <!-- docToolchain v4 — colour-scheme toggle -->
+    <script>
+        function dtcToggleTheme() {
+            var root = document.documentElement;
+            var next = root.getAttribute('data-theme') === 'dark' ? 'light' : 'dark';
+            root.setAttribute('data-theme', next);
+            try { localStorage.setItem('dtc-theme', next); } catch (e) {}
+            document.querySelectorAll('.dtc-theme-toggle').forEach(function (b) {
+                b.textContent = next === 'dark' ? '☀️' : '🌙';
+            });
+        }
+        // sync icon with the theme applied in <head>
+        document.addEventListener('DOMContentLoaded', function () {
+            var dark = document.documentElement.getAttribute('data-theme') === 'dark';
+            document.querySelectorAll('.dtc-theme-toggle').forEach(function (b) {
+                b.textContent = dark ? '☀️' : '🌙';
+            });
+        });
+    </script>
+
+
+</body>
+</html>

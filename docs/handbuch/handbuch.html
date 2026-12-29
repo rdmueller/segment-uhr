@@ -1,0 +1,851 @@
+<!doctype html>
+<html lang="de">
+<head>
+    
+    <!-- sourceuri: handbuch/handbuch.html -->
+    <meta content="text/html; charset=UTF-8" http-equiv="Content-Type">
+    <!-- Zwei Stylesheets des Themes laden Schriften von cdnjs und jsdelivr nach. Diese Regel verhindert das: nichts von fremden Servern. -->
+    <meta http-equiv="Content-Security-Policy" content="default-src 'self' file: data: 'unsafe-inline'">
+
+    <meta content="width=device-width, initial-scale=1, shrink-to-fit=no" name="viewport">
+    <meta content="jbake" name="generator">
+    <meta content="INDEX, FOLLOW" name="ROBOTS">
+
+    <title>Handbuch</title>
+    <meta content="Handbuch" property="og:title">
+    <meta content="Eine Uhr, die eine kleine Figur jede Minute umbaut, und ein Bluetooth-Pointer für Vorträge. Simulation, Firmware und Architektur." property="og:description">
+    <meta content="website" property="og:type">
+    <meta content="Segment-Uhr und Pointer" property="og:site_name">
+    <meta content="Segment-Uhr und Pointer" itemprop="name">
+    <meta content="Eine Uhr, die eine kleine Figur jede Minute umbaut, und ein Bluetooth-Pointer für Vorträge. Simulation, Firmware und Architektur." itemprop="description">
+    <meta content="summary" name="twitter:card">
+    <meta content="Handbuch" name="twitter:title">
+    <meta content="Eine Uhr, die eine kleine Figur jede Minute umbaut, und ein Bluetooth-Pointer für Vorträge. Simulation, Firmware und Architektur." name="twitter:description">
+
+    <link as="style"
+        href="../css/main.min.881fe5f7b53609f55ebfb496c7097c3b30b2e8ceb20a54bc6a48350ded67224f.css"
+        rel="preload">
+    <link href="../css/main.min.881fe5f7b53609f55ebfb496c7097c3b30b2e8ceb20a54bc6a48350ded67224f.css"
+        integrity=""
+        rel="stylesheet">
+    <link href="../css/asciidoctor.css" rel="stylesheet">
+    <link href="../css/prettify.css" rel="stylesheet">
+    <link href="../css/theme-v4.css" rel="stylesheet">
+
+    <meta content="Eine Uhr, die eine kleine Figur jede Minute umbaut, und ein Bluetooth-Pointer für Vorträge. Simulation, Firmware und Architektur." name="description">
+
+    <!-- favicon generated with https://www.favicon-generator.org/ -->
+    <link rel="shortcut icon" href="../favicon.ico">
+    <link rel="apple-touch-icon" sizes="57x57" href="../apple-icon-57x57.png">
+    <link rel="apple-touch-icon" sizes="60x60" href="../apple-icon-60x60.png">
+    <link rel="apple-touch-icon" sizes="72x72" href="../apple-icon-72x72.png">
+    <link rel="apple-touch-icon" sizes="76x76" href="../apple-icon-76x76.png">
+    <link rel="apple-touch-icon" sizes="114x114" href="../apple-icon-114x114.png">
+    <link rel="apple-touch-icon" sizes="120x120" href="../apple-icon-120x120.png">
+    <link rel="apple-touch-icon" sizes="144x144" href="../apple-icon-144x144.png">
+    <link rel="apple-touch-icon" sizes="152x152" href="../apple-icon-152x152.png">
+    <link rel="apple-touch-icon" sizes="180x180" href="../apple-icon-180x180.png">
+    <link rel="icon" type="image/png" sizes="192x192" href="../android-icon-192x192.png">
+    <link rel="icon" type="image/png" sizes="32x32" href="../favicon-32x32.png">
+    <link rel="icon" type="image/png" sizes="96x96" href="../favicon-96x96.png">
+    <link rel="icon" type="image/png" sizes="16x16" href="../favicon-16x16.png">
+    <link rel="manifest" href="../manifest.json">
+    <meta name="msapplication-TileColor" content="#ffffff">
+    <meta name="msapplication-TileImage" content="../ms-icon-144x144.png">
+    <meta name="theme-color" content="#ffffff">
+
+    <script src="../js/jquery-3.5.1.min.js"></script>
+    <style>
+    div.bg-light {
+        background-color: rgba(127, 180, 224, 0.3) !important;
+    }
+
+    /* for blog posts */
+    span.blogtag {
+        border-radius: 10px;
+        background-color: #30638E;
+        color: white;
+        padding: 5px 10px;
+    }
+
+    span.blogblogtag a {
+        color: white;
+        padding: 0
+    }
+
+    span.blogtag span {
+        margin-left: 10px;
+        border-radius: 10px;
+        background-color: white;
+        color: #30638E;
+    }
+
+    div.td-toc {
+        height: calc(100vh - 5rem) !important;
+    }
+
+    div#toctitle {
+        display: none
+    }
+
+    #td-section-nav {
+        max-height: calc(100vh - 4rem);
+        font-size: smaller;
+        line-height: 1.1;
+    }
+
+    .td-page-meta {
+        font-size: smaller;
+        line-height: 1.1;
+    }
+
+    #td-section-nav ul.td-sidebar-nav__section {
+        padding-left: 0;
+    }
+
+    span.navbar-logo {
+        padding-right: 1.5em;
+    }
+
+    .match {
+        font-size: smaller;
+    }
+
+    .admonitionblock td.icon .fa:before {
+        font-size: xxx-large;
+    }
+    </style>
+
+    <style>
+    div.openblock.primary div.content, div.openblock.secondary div.content {
+        border: 1px solid #7a2518;
+        padding: 5px;
+    }
+
+    div.openblock.primary div.content div.content, div.openblock.secondary div.content div.content {
+        border: 0 solid #7a2518;
+        padding: 0;
+    }
+
+    .hidden {
+        display: none;
+    }
+
+    .switch {
+        border-width: 1px 1px 0 1px;
+        border-style: solid;
+        border-color: #7a2518;
+        display: inline-block;
+    }
+
+    .switch--item {
+        padding: 2px 10px;
+        background-color: #ffffff;
+        color: #7a2518;
+        display: inline-block;
+        cursor: pointer;
+    }
+
+    .switch--item:not(:first-child) {
+        border-width: 0 0 0 1px;
+        border-style: solid;
+        border-color: #7a2518;
+    }
+
+    .switch--item.selected {
+        background-color: #7a2519;
+        color: #ffffff;
+    }
+    </style>
+
+    <!-- copy-n-paste.js -->
+    <style>
+        div.listingblock {
+            position: relative;
+        }
+        div.listingblock > span.icon {
+            position: absolute;
+            top: 2px;
+            right: 6px;
+            visibility: hidden;
+            z-index: 2;
+            cursor: pointer;
+        }
+        div.listingblock:hover > span.icon {
+            visibility: visible;
+        }
+        div.listingblock div.content pre {
+            margin: 0;
+        }
+    </style>
+    <style>
+        .td-sidebar-nav__section {
+            padding-left: 9px;
+        }
+        details {
+            margin-left: 10px;
+        }
+        summary {
+            cursor: pointer;
+            padding-left: 10px; /* Erhöhter linker Padding für den Pfeil */
+            list-style: none;
+            position: relative; /* Für absolute Positionierung des Pfeils */
+        }
+        summary::before {
+            content: '>';
+            position: absolute;
+            left: 10px; /* Position des Pfeils */
+            top: 50%;
+            transform: translateY(-50%) translateX(-120%);
+            transition: transform 0.3s;
+        }
+        details[open] > summary::before {
+            transform: translateY(-50%) translateX(-120%) rotate(90deg);
+        }
+    </style>
+
+    <!-- docToolchain v4 theme overlay — self-hosted fonts (no Google CDN) -->
+    <link href="../css/fonts.css" rel="stylesheet">
+    <link href="../css/doctoolchain-v4.css" rel="stylesheet">
+
+    <style>.td-navbar .td-search-input::placeholder { color: var(--dtc-muted) !important; opacity: 1; }</style>
+
+    <!-- brand customization from docToolchainConfig.groovy (microsite.color* / microsite.font*) -->
+    <!-- dtc:theme-config:start -->
+    
+    
+    <!-- dtc:theme-config:end -->
+    <script>
+        // apply persisted colour scheme before first paint (no flash)
+        (function () {
+            try {
+                var t = localStorage.getItem('dtc-theme');
+                if (!t) {
+                    t = window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
+                }
+                document.documentElement.setAttribute('data-theme', t);
+            } catch (e) {}
+        })();
+    </script>
+</head>
+
+<body onload="prettyPrint()" class="td-section">
+<header>
+	
+<nav class="js-navbar-scroll navbar navbar-expand navbar-dark flex-column flex-md-row td-navbar">
+    <a class="navbar-brand" href="../index.html">
+        <span class="navbar-logo"><img src="../images/doctoolchain-logo-blue.png" alt="Segment-Uhr und Pointer" width="32px" /></span><span
+            class="font-weight-bold">Segment-Uhr und Pointer</span>
+    </a>
+    <div class="td-navbar-nav-scroll ml-md-auto" id="main_navbar">
+        <ul class="navbar-nav mt-2 mt-lg-0">
+    <li class="nav-item mr-4 mb-2 mb-lg-0"><!--img src="../images/status.png" alt="status" width="16" height="16" onerror="this.style.display='none'"--></li>
+
+            <li class="nav-item mr-4 mb-2 mb-lg-0">
+                <a class="nav-link active" href="../handbuch/handbuch.html"><span>Handbuch</span></a>
+            </li>
+
+            <li class="nav-item mr-4 mb-2 mb-lg-0">
+                <a class="nav-link " href="../spec/chapters/01_ueberblick.html"><span>Spezifikation</span></a>
+            </li>
+
+            <li class="nav-item mr-4 mb-2 mb-lg-0">
+                <a class="nav-link " href="../arc42/chapters/01_introduction_and_goals.html"><span>Architektur (arc42)</span></a>
+            </li>
+
+        </ul>
+    </div>
+    <div class="navbar-nav d-none d-lg-block" >
+    
+        <form action="../search.html">
+        <input aria-label="Search this site…" autocomplete="off" class="form-control td-search-input"
+               placeholder=" Search this site…" type="search" name="q">
+        </form>
+    
+    </div>
+    <button type="button" class="dtc-theme-toggle" aria-label="Toggle colour scheme" onclick="dtcToggleTheme()">🌙</button>
+</nav>
+
+</header>
+<div class="container-fluid td-outer">
+	<div class="td-main">
+		<div class="row flex-xl-nowrap">
+			<div class="col-12 col-md-3 col-xl-2 td-sidebar d-print-none">
+				<div class="td-sidebar__inner" id="td-sidebar-menu" >
+					
+     
+        <form class="td-sidebar__search d-flex align-items-center d-lg-none" action="../search.html">
+
+            <input aria-label="Search this site…" name="q" autocomplete="off" class="form-control td-search-input"
+                   placeholder=" Search this site…" type="search">
+
+
+            <button aria-controls="td-docs-nav" aria-expanded="false"
+                    aria-label="Toggle section navigation" class="btn btn-link td-sidebar__toggle d-md-none p-0 ml-3 fas fa-bars" data-target="#td-section-nav"
+                    data-toggle="collapse" type="button">
+            </button>
+        </form>
+    
+
+
+        <nav aria-label="Submenu" class="collapse td-sidebar-nav" id="td-section-nav" >
+
+            <ul class="td-sidebar-nav__section">
+                <li class="td-sidebar-nav__section-title">
+                    <span class="align-left pl-0 pr-2 pt-2 active td-sidebar-link td-sidebar-link__section">Handbuch</span>
+                </li>
+                <li>
+                  <ul>
+                      <li class="collapse show" id="docs">
+                          
+                        <ul class="td-sidebar-nav__section ul-0">
+                            <li class="td-sidebar-nav__section-title td-sidebar-nav__section without-child">
+                                <a class="align-left pl-0 pr-2 pt-2 td-sidebar-link td-sidebar-link__section active"
+                                   href="../handbuch/handbuch.html" title="Handbuch"><span class="arc42-num">01</span> Handbuch</a>
+                                
+                            </li>
+                        </ul>
+                      </li>
+                  </ul>
+                <li>
+        </nav>
+
+				</div>
+			</div>
+			<div class="d-none d-xl-block col-xl-2 td-toc d-print-none">
+				<div class="td-page-meta ml-2 pb-1 pt-2 mb-0">
+					
+
+
+        
+
+        <hr />
+
+        <div id="toc" class="toc">
+<div id="toctitle">Table of Contents</div>
+<ul class="sectlevel1">
+<li><a href="#_handbuch_segment_uhr_und_pointer">Handbuch: Segment-Uhr und Pointer</a>
+<ul class="sectlevel2">
+<li><a href="#tasten">Tasten auf einen Blick</a></li>
+<li><a href="#_einschalten_und_ausschalten">Einschalten und ausschalten</a></li>
+<li><a href="#uhr-stellen">Uhr am Gerät stellen</a></li>
+<li><a href="#wlan">WLAN einrichten</a></li>
+<li><a href="#wecker">Wecker stellen</a></li>
+<li><a href="#_wenn_der_wecker_klingelt">Wenn der Wecker klingelt</a></li>
+<li><a href="#_figur_und_bild">Figur und Bild</a></li>
+<li><a href="#pointer">Pointer für Vorträge</a></li>
+<li><a href="#akku">Akku und Laden</a></li>
+<li><a href="#_das_sollten_sie_wissen">Das sollten Sie wissen</a></li>
+<li><a href="#hilfe">Wenn etwas nicht klappt</a></li>
+</ul>
+</li>
+</ul>
+</div>
+
+
+
+
+
+				</div>
+			</div>
+			<main class="col-12 col-md-9 col-xl-8 pl-md-5" role="main">
+				    <nav aria-label="breadcrumb" class="d-none d-md-block d-print-none">
+        <ol class="breadcrumb spb-1">
+            <!--li aria-current="page" class="breadcrumb-item active">
+                <a href="https://example.docsy.dev/docs/">Documentation</a>
+            </li-->
+
+        </ol>
+    </nav>
+
+
+    <div class="td-content">
+        <p>
+            
+<link rel="stylesheet" href="../css/handbuch.css">
+<div class="sect1">
+<h2 id="_handbuch_segment_uhr_und_pointer">Handbuch: Segment-Uhr und Pointer</h2>
+<div class="sectionbody">
+<div class="paragraph">
+<p>Für das Waveshare ESP32-S3-Touch-LCD-3.49 (Fassung V2) mit der Firmware 0.13.0. Die Seite lässt sich drucken, sie passt auf zwei Blätter A4.</p>
+</div>
+<div class="sect2">
+<h3 id="tasten">Tasten auf einen Blick</h3>
+<div class="imageblock skizze">
+<div class="content">
+<img src="../images/geraet-skizze.svg" alt="Skizze: Vorn liegt das Display. An einer langen Seite sitzen drei Tasten, vom USB-Anschluss aus zuerst BOOT, dann PWR, dann RESET.">
+</div>
+</div>
+<div class="paragraph">
+<p>Die Tasten tragen Zeichen: BOOT ein Zahnrad, PWR das Einschaltzeichen, RESET einen Kreispfeil. Die Skizze gilt für Gehäuse A. Bei Gehäuse B können sie anders liegen.</p>
+</div>
+<table class="tableblock frame-all grid-all stretch">
+<colgroup>
+<col style="width: 28.5714%;">
+<col style="width: 35.7142%;">
+<col style="width: 35.7144%;">
+</colgroup>
+<thead>
+<tr>
+<th class="tableblock halign-left valign-top">Was Sie tun</th>
+<th class="tableblock halign-left valign-top">In der Uhr</th>
+<th class="tableblock halign-left valign-top">Im Pointer</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Finger 1 Sekunde ruhig auflegen</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Uhr und Wecker stellen</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">–</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Nach links oder rechts wischen</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">andere Figur</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">–</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Kurz tippen</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">–</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Mausklick</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Finger auflegen und Gerät drehen</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">–</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Mauszeiger bewegen</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">BOOT kurz</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">–</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">nächste Folie</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">PWR kurz</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Uhrzeit über WLAN holen</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">vorige Folie</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">BOOT 1 Sekunde halten</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">zum Pointer</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">zur Uhr</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">PWR 2 Sekunden halten</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">ausschalten</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">ausschalten</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">BOOT und PWR zusammen 2 Sekunden halten</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">WLAN einrichten</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">–</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">RESET</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">neu starten</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">neu starten</p></td>
+</tr>
+</tbody>
+</table>
+<div class="paragraph">
+<p>In allen Menüs gilt: BOOT kurz = weiter, PWR kurz = wählen, BOOT halten = zurück.</p>
+</div>
+</div>
+<div class="sect2">
+<h3 id="_einschalten_und_ausschalten">Einschalten und ausschalten</h3>
+<div class="olist arabic">
+<ol class="arabic">
+<li>
+<p>Stecken Sie ein USB-C-Kabel ein. Das Gerät startet von selbst.</p>
+</li>
+<li>
+<p>Am Akku: Halten Sie PWR, bis das Display leuchtet. Lassen Sie dann los.</p>
+</li>
+<li>
+<p>Zum Ausschalten halten Sie PWR 2 Sekunden, bis das Display dunkel wird. Ist der Wecker gestellt, steht vorher kurz da, dass er ausgeschaltet nicht klingelt.</p>
+</li>
+</ol>
+</div>
+<div class="paragraph">
+<p>Steht oben rechts „UHR STELLEN“ und sind fertige Ziffern grau, ist das nur eine Vorführung. Stellen Sie dann zuerst die Uhrzeit.</p>
+</div>
+</div>
+<div class="sect2">
+<h3 id="uhr-stellen">Uhr am Gerät stellen</h3>
+<div class="olist arabic">
+<ol class="arabic">
+<li>
+<p>Legen Sie einen Finger 1 Sekunde ruhig auf die Uhr. Heben Sie ihn wieder ab, sobald das Menü erscheint.</p>
+</li>
+<li>
+<p>Tippen Sie auf „Uhr stellen“.</p>
+</li>
+<li>
+<p>Stellen Sie Stunde und Minute mit − und +. Wer den Finger liegen lässt, zählt schneller.</p>
+</li>
+<li>
+<p>Tippen Sie auf „OK“, sobald diese Minute beginnt. Die Uhr startet bei Sekunde 0.</p>
+</li>
+</ol>
+</div>
+<div class="paragraph">
+<p>„Abbrechen“ ändert nichts. Nach 30 Sekunden ohne Eingabe schließt sich das Menü von selbst.</p>
+</div>
+<div class="imageblock schirm">
+<div class="content">
+<img src="../images/stellen-uhr.png" alt="Menü Uhr stellen: Stunde 12, Minute 34, daneben Minus und Plus, rechts OK und Abbrechen">
+</div>
+</div>
+</div>
+<div class="sect2">
+<h3 id="wlan">WLAN einrichten</h3>
+<div class="paragraph">
+<p>Die Uhr holt sich die Zeit aus dem Internet. Dafür braucht sie einmal Name und Passwort Ihres WLANs. Sie merkt sich bis zu fünf Netze.</p>
+</div>
+<div class="olist arabic">
+<ol class="arabic">
+<li>
+<p>Halten Sie BOOT und PWR zusammen 2 Sekunden.</p>
+</li>
+<li>
+<p>Beim ersten Mal erscheinen nacheinander zwei Kreuze. Tippen Sie beide an.</p>
+</li>
+<li>
+<p>Tippen Sie auf „Per Handy oder Laptop“.</p>
+</li>
+<li>
+<p>Scannen Sie den QR-Code mit dem Handy. Es verbindet sich mit der Uhr.</p>
+</li>
+<li>
+<p>Eine Seite öffnet sich. Wenn nicht, geben Sie die Adresse vom Display in den Browser ein.</p>
+</li>
+<li>
+<p>Wählen Sie Ihr Netz, geben Sie das Passwort ein und tippen Sie auf „Prüfen und speichern“.</p>
+</li>
+</ol>
+</div>
+<div class="paragraph">
+<p>Ohne Handy: Wählen Sie „Am Display“, dann das Netz, tippen Sie das Passwort und „FERTIG“.</p>
+</div>
+<div class="paragraph">
+<p>Für den Hotspot desselben Handys nehmen Sie „Ohne Prüfung speichern“ und schalten ihn danach ein.</p>
+</div>
+<div class="paragraph">
+<p><strong>Uhrzeit holen:</strong> Drücken Sie in der Uhr kurz PWR. Ist die Uhr nicht gestellt, versucht sie es alle zehn Minuten selbst. Danach fragt sie nachts zwischen 3 und 4 Uhr einmal nach, wenn die Uhr im Bild ist.</p>
+</div>
+</div>
+<div class="sect2">
+<h3 id="wecker">Wecker stellen</h3>
+<div class="olist arabic">
+<ol class="arabic">
+<li>
+<p>Legen Sie einen Finger 1 Sekunde ruhig auf die Uhr und tippen Sie auf „Wecker“.</p>
+</li>
+<li>
+<p>Stellen Sie die Weckzeit mit − und +. Der Wecker ist damit an.</p>
+</li>
+<li>
+<p>Tippen Sie unten rechts so oft, bis dort steht, was Sie wollen: „einmal“, „täglich“ oder „Mo bis Fr“.</p>
+</li>
+<li>
+<p>Tippen Sie auf „OK“.</p>
+</li>
+</ol>
+</div>
+<div class="paragraph">
+<p>Ist der Wecker an, zeigt die Uhr eine kleine Glocke mit der Weckzeit. Zum Ausschalten tippen Sie im selben Menü auf „Wecker an“, dann auf „OK“.</p>
+</div>
+<div class="paragraph">
+<p>„Mo bis Fr“ gibt es erst, wenn die Uhr die Zeit einmal über WLAN geholt hat. Vorher kennt sie den Wochentag nicht.</p>
+</div>
+<div class="imageblock schirm">
+<div class="content">
+<img src="../images/stellen-wecker.png" alt="Menü Wecker stellen: 07:00, Wecker an, täglich, rechts OK und Abbrechen">
+</div>
+</div>
+</div>
+<div class="sect2">
+<h3 id="_wenn_der_wecker_klingelt">Wenn der Wecker klingelt</h3>
+<div class="imageblock schirm">
+<div class="content">
+<img src="../images/wecker-bauarbeiter.png" alt="Der Wecker klingelt: Die Ziffern blinken, der Bauarbeiter schlägt mit dem Hammer an eine große Glocke">
+</div>
+</div>
+<table class="tableblock frame-all grid-all stretch">
+<colgroup>
+<col style="width: 50%;">
+<col style="width: 50%;">
+</colgroup>
+<thead>
+<tr>
+<th class="tableblock halign-left valign-top">Was Sie tun</th>
+<th class="tableblock halign-left valign-top">Was geschieht</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Aufs Display tippen oder BOOT drücken</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">5 Minuten Ruhe, dann klingelt er wieder</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Finger 1 Sekunde liegen lassen oder PWR kurz drücken</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">aus</p></td>
+</tr>
+</tbody>
+</table>
+<div class="paragraph">
+<p>Der Ton beginnt sehr leise und wird 45 Sekunden lang lauter. „einmal“ ist mit dem ersten Klingeln erledigt. Nach zehn Minuten hört er von selbst auf. Er klingelt auch, wenn gerade der Pointer läuft.</p>
+</div>
+</div>
+<div class="sect2">
+<h3 id="_figur_und_bild">Figur und Bild</h3>
+<div class="ulist">
+<ul>
+<li>
+<p><strong>Figur wechseln:</strong> Wischen Sie zügig quer über die Uhr. Es wechseln der Zauberer Magister Nibble und der Bauarbeiter Polier Byte.</p>
+</li>
+<li>
+<p><strong>Bild drehen:</strong> Stellen Sie das Gerät auf die andere lange Seite. Nach etwa einer halben Sekunde dreht sich das Bild mit. Im Pointer dreht es sich nicht.</p>
+</li>
+</ul>
+</div>
+</div>
+<div class="sect2">
+<h3 id="pointer">Pointer für Vorträge</h3>
+<div class="paragraph">
+<p><strong>Einmal koppeln:</strong></p>
+</div>
+<div class="olist arabic">
+<ol class="arabic">
+<li>
+<p>Halten Sie BOOT 1 Sekunde. Das Gerät wechselt zum Pointer.</p>
+</li>
+<li>
+<p>Öffnen Sie am Computer die Bluetooth-Einstellungen und wählen Sie „Nibble Pointer“.</p>
+</li>
+<li>
+<p>Geben Sie am Computer die sechs Ziffern vom Display ein. Danach steht dort „VERBUNDEN“.</p>
+</li>
+</ol>
+</div>
+<div class="paragraph">
+<p><strong>Benutzen:</strong></p>
+</div>
+<div class="olist arabic">
+<ol class="arabic">
+<li>
+<p>Legen Sie das Gerät nach dem Umschalten kurz ruhig hin, bis „KURZ RUHIG HINLEGEN“ verschwindet.</p>
+</li>
+<li>
+<p>Legen Sie den Daumen aufs Display und drehen Sie das Gerät. Der Mauszeiger folgt.</p>
+</li>
+<li>
+<p>Tippen Sie kurz für einen Klick. BOOT blättert vor, PWR zurück.</p>
+</li>
+<li>
+<p>Halten Sie BOOT 1 Sekunde, um zur Uhr zurückzukehren.</p>
+</li>
+</ol>
+</div>
+<div class="paragraph">
+<p>Das Display zeigt, wie lange der Pointer schon läuft. Ist ein Computer gekoppelt, lässt das Gerät keinen weiteren zu. Soll ein anderer dazukommen, muss jemand, der sich mit dem Aufspielen des Programms auskennt, das Gerät per USB-Kabel dafür freischalten.</p>
+</div>
+</div>
+<div class="sect2">
+<h3 id="akku">Akku und Laden</h3>
+<div class="paragraph">
+<p>Gehäuse A nimmt eine Rundzelle vom Typ 18650 (3,7 V, 65 mm lang) auf. Geladen wird über USB-C. <strong>Den Betrieb am Akku haben wir am Gerät noch nicht geprüft.</strong></p>
+</div>
+<div class="admonitionblock warning">
+<table>
+<tr>
+<td class="icon">
+<div class="title">Achtung</div>
+</td>
+<td class="content">
+<div class="title">Sicherheit</div>
+<div class="ulist">
+<ul>
+<li>
+<p>Ziehen Sie das USB-Kabel ab, bevor Sie den Akku einsetzen oder herausnehmen.</p>
+</li>
+<li>
+<p>Achten Sie auf Plus und Minus. Der Minuspol zeigt zur USB-Buchse. Vergleichen Sie das mit dem Aufdruck im Halter.</p>
+</li>
+<li>
+<p>Nehmen Sie nur unbeschädigte Markenzellen. Eine verbeulte, heiße oder undichte Zelle nicht mehr benutzen.</p>
+</li>
+<li>
+<p>Laden Sie nicht unbeaufsichtigt, nicht auf brennbarem Untergrund und nicht in der prallen Sonne.</p>
+</li>
+<li>
+<p>Schließen Sie die Pole nie kurz. Alte Zellen gehören in die Batteriesammlung.</p>
+</li>
+</ul>
+</div>
+</td>
+</tr>
+</table>
+</div>
+<div class="paragraph">
+<p>Steht in der Uhr „AKKU“ mit einer Spannung und Ausrufezeichen, ist der Akku fast leer (unter 3,4 V). Der Pointer zeigt die Spannung immer an.</p>
+</div>
+</div>
+<div class="sect2">
+<h3 id="_das_sollten_sie_wissen">Das sollten Sie wissen</h3>
+<div class="ulist">
+<ul>
+<li>
+<p><strong>Der Wecker klingelt nur, wenn das Gerät eingeschaltet und die Uhr gestellt ist.</strong></p>
+</li>
+<li>
+<p>Auf Sommer- und Winterzeit stellt sich die Uhr nachts zwischen 3 und 4 Uhr um, wenn die Uhr im Bild ist und sie Ihr WLAN kennt. Sonst drücken Sie kurz PWR oder stellen sie von Hand.</p>
+</li>
+<li>
+<p>Ohne Strom vergisst die Uhr die Zeit, laut Schaltplan auch, wenn sie am Akku ausgeschaltet ist. Am Gerät ist das nicht geprüft. Weckzeit und WLAN bleiben gespeichert.</p>
+</li>
+<li>
+<p>Danach kennt sie den Wochentag nicht mehr. „Mo bis Fr“ klingelt dann jeden Tag, bis die Uhr die Zeit wieder über WLAN geholt hat.</p>
+</li>
+<li>
+<p>Das WLAN muss mit 2,4 GHz funken und mindestens WPA2 nutzen. Offene Netze und Netze mit Anmeldeseite gehen nicht.</p>
+</li>
+</ul>
+</div>
+</div>
+<div class="sect2">
+<h3 id="hilfe">Wenn etwas nicht klappt</h3>
+<table class="tableblock frame-all grid-all stretch">
+<colgroup>
+<col style="width: 40%;">
+<col style="width: 60%;">
+</colgroup>
+<thead>
+<tr>
+<th class="tableblock halign-left valign-top">Problem</th>
+<th class="tableblock halign-left valign-top">Das hilft</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Tipper landen neben dem Knopf</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">BOOT und PWR zusammen 2 Sekunden halten, „Touch abgleichen“ wählen (mit BOOT und PWR), beide Kreuze antippen.</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">„KEINE NETZZEIT“</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Ist das WLAN in Reichweite und gespeichert? Sonst <a href="#wlan">WLAN einrichten</a> oder die Uhr <a href="#uhr-stellen">von Hand stellen</a>.</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Der Wecker klingelt ohne Ton</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Prüfen Sie, ob ein Lautsprecher angeschlossen ist. Das Gerät merkt nicht, wenn er fehlt.</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Das Bild steht auf dem Kopf</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Gerät aufrecht auf eine lange Seite stellen und kurz ruhig lassen. Flach auf dem Tisch dreht es sich nicht.</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Der Mauszeiger wandert von selbst</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Zur Uhr und wieder zum Pointer wechseln, dann das Gerät kurz ruhig hinlegen.</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Der Computer findet den Pointer nicht</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Zeigt das Display „KOPPELBAR“? Bei „SUCHT PC“ ist schon ein Computer gekoppelt. Schalten Sie dort Bluetooth ein.</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Nichts reagiert</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">RESET drücken.</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+</div>
+        </p>
+
+        <!-- Rückmeldung abgeschaltet: Ohne öffentliches Repository führten die Links des Themes ins Leere. -->
+
+
+        <br>
+
+        <!--div class="text-muted mt-5 pt-3 border-top">Last modified July 3, 2019: <a
+                href="https://github.com/google/docsy-example/commit/d6aa89c8b24089d7e6741030864eff209465e896">Added
+            links to user guide repo (d6aa89c)</a>
+        </div-->
+    </div>
+
+
+			</main>
+
+		</div>
+	</div>
+
+
+	
+    <footer class="bg-dark py-5 row d-print-none">
+        <div class="container-fluid mx-sm-5">
+            <div class="row">
+                <div class="col-6 col-sm-4 text-xs-center order-sm-2">
+
+
+                    <ul class="list-inline mb-0">
+                        
+                        
+                        
+                    </ul>
+
+
+                </div>
+                <div class="col-6 col-sm-4 text-right text-xs-center order-sm-3">
+
+
+                    <ul class="list-inline mb-0">
+
+                        
+
+                        
+
+
+                    </ul>
+
+
+                </div>
+                <div class="col-12 col-sm-4 text-center py-2 order-sm-2">
+
+                        [<small class="text-white">Gebaut mit <a href="https://doctoolchain.org">docToolchain</a> und <a href="https://asciidoctor.org">Asciidoctor</a>, Vorlage: <a href="https://arc42.org">arc42</a></small>]
+
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <script src="../js/popper.min.js"></script>
+    <script src="../js/bootstrap.min.js"></script>
+
+
+    <script src="../js/main.min.b5fc1b29d2465835844254bd4d804738eaf24c0cec53009b4c6899989be55a47.js"></script>
+    <script src="../js/blocks.js" ></script>
+    <script src="../js/prettify.js"></script>
+    <script src="../js/copy-n-paste.js"></script>
+    <script src="../js/submenucollapse.js"></script>
+
+    <!-- docToolchain v4 — colour-scheme toggle -->
+    <script>
+        function dtcToggleTheme() {
+            var root = document.documentElement;
+            var next = root.getAttribute('data-theme') === 'dark' ? 'light' : 'dark';
+            root.setAttribute('data-theme', next);
+            try { localStorage.setItem('dtc-theme', next); } catch (e) {}
+            document.querySelectorAll('.dtc-theme-toggle').forEach(function (b) {
+                b.textContent = next === 'dark' ? '☀️' : '🌙';
+            });
+        }
+        // sync icon with the theme applied in <head>
+        document.addEventListener('DOMContentLoaded', function () {
+            var dark = document.documentElement.getAttribute('data-theme') === 'dark';
+            document.querySelectorAll('.dtc-theme-toggle').forEach(function (b) {
+                b.textContent = dark ? '☀️' : '🌙';
+            });
+        });
+    </script>
+
+
+</body>
+</html>

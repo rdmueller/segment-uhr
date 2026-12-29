@@ -1,0 +1,819 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<mxfile host="bausteinsicht" compressed="false">
+  <diagram id="view-kontext" name="Fachlicher Kontext">
+    <mxGraphModel dx="1422" dy="794" grid="1" gridSize="10" page="1" pageWidth="1169" pageHeight="827" background="#ffffff">
+      <root>
+        <mxCell id="0"/>
+        <mxCell id="1" parent="0"/>
+        <object id="kontext--entwickler" bausteinsicht_id="entwickler" bausteinsicht_kind="actor" tooltip="baut Figuren und Firmware">
+          <mxCell style="shape=mxgraph.c4.person2;whiteSpace=wrap;html=1;align=center;verticalAlign=top;verticalLabelPosition=bottom;fillColor=#08427B;fontColor=#ffffff;strokeColor=#073B6F;fontSize=13;spacing=2;container=1;" vertex="1" parent="1">
+            <mxGeometry x="895" y="20" width="110" height="130" as="geometry"/>
+          </mxCell>
+        </object>
+        <mxCell id="kontext--entwickler-title" value="Entwickler" style="text;html=1;fontStyle=1;fillColor=none;strokeColor=none;align=center;verticalAlign=middle;movable=1;resizable=1;deletable=1;editable=1;rotatable=1;locked=0;connectable=1;container=0;pointerEvents=0;overflow=hidden;fontColor=#ffffff;fontSize=13;whiteSpace=wrap;" vertex="1" connectable="0" parent="kontext--entwickler">
+          <mxGeometry x="0" y="55" width="110" height="20" as="geometry"/>
+        </mxCell>
+        <mxCell id="kontext--entwickler-desc" value="baut Figuren und Firmware" style="text;html=1;fillColor=none;strokeColor=none;align=center;verticalAlign=middle;movable=1;resizable=1;deletable=1;editable=1;rotatable=1;locked=0;connectable=1;container=0;pointerEvents=0;overflow=hidden;fontColor=#ffffff;fontSize=11;whiteSpace=wrap;" vertex="1" connectable="0" parent="kontext--entwickler">
+          <mxGeometry x="0" y="77" width="110" height="50" as="geometry"/>
+        </mxCell>
+        <object id="kontext--handy" bausteinsicht_id="handy" bausteinsicht_kind="external_system" tooltip="Browser für die WLAN-Einrichtung">
+          <mxCell style="rounded=1;whiteSpace=wrap;html=1;fontColor=#ffffff;arcSize=5;fontSize=13;align=center;verticalAlign=middle;spacing=4;container=1;movable=1;resizable=1;rotatable=1;deletable=1;editable=1;locked=0;connectable=1;fillColor=#5F6368;strokeColor=#4A4D51;" vertex="1" parent="1">
+            <mxGeometry x="0" y="290" width="190" height="110" as="geometry"/>
+          </mxCell>
+        </object>
+        <mxCell id="kontext--handy-title" value="Handy oder Laptop" style="text;html=1;fontStyle=1;fillColor=none;strokeColor=none;align=center;verticalAlign=middle;movable=1;resizable=1;deletable=1;editable=1;rotatable=1;locked=0;connectable=1;pointerEvents=0;overflow=hidden;fontColor=#ffffff;fontSize=15;" vertex="1" connectable="0" parent="kontext--handy">
+          <mxGeometry x="0" y="0" width="190" height="30" as="geometry"/>
+        </mxCell>
+        <mxCell id="kontext--handy-desc" value="Browser für die WLAN-Einrichtung" style="text;html=1;fillColor=none;strokeColor=none;align=center;verticalAlign=middle;movable=1;resizable=1;deletable=1;editable=1;rotatable=1;locked=0;connectable=1;pointerEvents=0;overflow=hidden;fontColor=#ffffff;fontSize=12;whiteSpace=wrap;" vertex="1" connectable="0" parent="kontext--handy">
+          <mxGeometry x="0" y="50" width="190" height="55" as="geometry"/>
+        </mxCell>
+        <object id="kontext--netz" bausteinsicht_id="netz" bausteinsicht_kind="external_system" tooltip="Weg ins Internet">
+          <mxCell style="rounded=1;whiteSpace=wrap;html=1;fontColor=#ffffff;arcSize=5;fontSize=13;align=center;verticalAlign=middle;spacing=4;container=1;movable=1;resizable=1;rotatable=1;deletable=1;editable=1;locked=0;connectable=1;fillColor=#5F6368;strokeColor=#4A4D51;" vertex="1" parent="1">
+            <mxGeometry x="130" y="560" width="230" height="110" as="geometry"/>
+          </mxCell>
+        </object>
+        <mxCell id="kontext--netz-title" value="WLAN-Router oder Hotspot" style="text;html=1;fontStyle=1;fillColor=none;strokeColor=none;align=center;verticalAlign=middle;movable=1;resizable=1;deletable=1;editable=1;rotatable=1;locked=0;connectable=1;pointerEvents=0;overflow=hidden;fontColor=#ffffff;fontSize=15;" vertex="1" connectable="0" parent="kontext--netz">
+          <mxGeometry x="0" y="0" width="230" height="30" as="geometry"/>
+        </mxCell>
+        <mxCell id="kontext--netz-desc" value="Weg ins Internet" style="text;html=1;fillColor=none;strokeColor=none;align=center;verticalAlign=middle;movable=1;resizable=1;deletable=1;editable=1;rotatable=1;locked=0;connectable=1;pointerEvents=0;overflow=hidden;fontColor=#ffffff;fontSize=12;whiteSpace=wrap;" vertex="1" connectable="0" parent="kontext--netz">
+          <mxGeometry x="0" y="50" width="230" height="55" as="geometry"/>
+        </mxCell>
+        <object id="kontext--ntp" bausteinsicht_id="ntp" bausteinsicht_kind="external_system" tooltip="liefert die Uhrzeit">
+          <mxCell style="rounded=1;whiteSpace=wrap;html=1;fontColor=#ffffff;arcSize=5;fontSize=13;align=center;verticalAlign=middle;spacing=4;container=1;movable=1;resizable=1;rotatable=1;deletable=1;editable=1;locked=0;connectable=1;fillColor=#5F6368;strokeColor=#4A4D51;" vertex="1" parent="1">
+            <mxGeometry x="425" y="560" width="190" height="110" as="geometry"/>
+          </mxCell>
+        </object>
+        <mxCell id="kontext--ntp-title" value="Zeitserver" style="text;html=1;fontStyle=1;fillColor=none;strokeColor=none;align=center;verticalAlign=middle;movable=1;resizable=1;deletable=1;editable=1;rotatable=1;locked=0;connectable=1;pointerEvents=0;overflow=hidden;fontColor=#ffffff;fontSize=15;" vertex="1" connectable="0" parent="kontext--ntp">
+          <mxGeometry x="0" y="0" width="190" height="30" as="geometry"/>
+        </mxCell>
+        <mxCell id="kontext--ntp-desc" value="liefert die Uhrzeit" style="text;html=1;fillColor=none;strokeColor=none;align=center;verticalAlign=middle;movable=1;resizable=1;deletable=1;editable=1;rotatable=1;locked=0;connectable=1;pointerEvents=0;overflow=hidden;fontColor=#ffffff;fontSize=12;whiteSpace=wrap;" vertex="1" connectable="0" parent="kontext--ntp">
+          <mxGeometry x="0" y="50" width="190" height="55" as="geometry"/>
+        </mxCell>
+        <object id="kontext--nutzer" bausteinsicht_id="nutzer" bausteinsicht_kind="actor" tooltip="liest die Uhrzeit, hält Vorträge">
+          <mxCell style="shape=mxgraph.c4.person2;whiteSpace=wrap;html=1;align=center;verticalAlign=top;verticalLabelPosition=bottom;fillColor=#08427B;fontColor=#ffffff;strokeColor=#073B6F;fontSize=13;spacing=2;container=1;" vertex="1" parent="1">
+            <mxGeometry x="465" y="20" width="110" height="130" as="geometry"/>
+          </mxCell>
+        </object>
+        <mxCell id="kontext--nutzer-title" value="Nutzer" style="text;html=1;fontStyle=1;fillColor=none;strokeColor=none;align=center;verticalAlign=middle;movable=1;resizable=1;deletable=1;editable=1;rotatable=1;locked=0;connectable=1;container=0;pointerEvents=0;overflow=hidden;fontColor=#ffffff;fontSize=13;whiteSpace=wrap;" vertex="1" connectable="0" parent="kontext--nutzer">
+          <mxGeometry x="0" y="55" width="110" height="20" as="geometry"/>
+        </mxCell>
+        <mxCell id="kontext--nutzer-desc" value="liest die Uhrzeit, hält Vorträge" style="text;html=1;fillColor=none;strokeColor=none;align=center;verticalAlign=middle;movable=1;resizable=1;deletable=1;editable=1;rotatable=1;locked=0;connectable=1;container=0;pointerEvents=0;overflow=hidden;fontColor=#ffffff;fontSize=11;whiteSpace=wrap;" vertex="1" connectable="0" parent="kontext--nutzer">
+          <mxGeometry x="0" y="77" width="110" height="50" as="geometry"/>
+        </mxCell>
+        <object id="kontext--rechner" bausteinsicht_id="rechner" bausteinsicht_kind="external_system" tooltip="zeigt die Folien">
+          <mxCell style="rounded=1;whiteSpace=wrap;html=1;fontColor=#ffffff;arcSize=5;fontSize=13;align=center;verticalAlign=middle;spacing=4;container=1;movable=1;resizable=1;rotatable=1;deletable=1;editable=1;locked=0;connectable=1;fillColor=#5F6368;strokeColor=#4A4D51;" vertex="1" parent="1">
+            <mxGeometry x="680" y="560" width="210" height="110" as="geometry"/>
+          </mxCell>
+        </object>
+        <mxCell id="kontext--rechner-title" value="Präsentationsrechner" style="text;html=1;fontStyle=1;fillColor=none;strokeColor=none;align=center;verticalAlign=middle;movable=1;resizable=1;deletable=1;editable=1;rotatable=1;locked=0;connectable=1;pointerEvents=0;overflow=hidden;fontColor=#ffffff;fontSize=15;" vertex="1" connectable="0" parent="kontext--rechner">
+          <mxGeometry x="0" y="0" width="210" height="30" as="geometry"/>
+        </mxCell>
+        <mxCell id="kontext--rechner-desc" value="zeigt die Folien" style="text;html=1;fillColor=none;strokeColor=none;align=center;verticalAlign=middle;movable=1;resizable=1;deletable=1;editable=1;rotatable=1;locked=0;connectable=1;pointerEvents=0;overflow=hidden;fontColor=#ffffff;fontSize=12;whiteSpace=wrap;" vertex="1" connectable="0" parent="kontext--rechner">
+          <mxGeometry x="0" y="50" width="210" height="55" as="geometry"/>
+        </mxCell>
+        <object id="kontext--uhr" bausteinsicht_id="uhr" bausteinsicht_kind="system" tooltip="Uhr mit bauender Figur, Bluetooth-Maus und Simulation" link="data:page/id,view-ebene1">
+          <mxCell style="rounded=1;whiteSpace=wrap;html=1;fillColor=#1168BD;fontColor=#ffffff;strokeColor=#0B4884;arcSize=5;fontSize=13;align=center;verticalAlign=middle;spacing=4;container=1;" vertex="1" parent="1">
+            <mxGeometry x="400" y="270" width="240" height="150" as="geometry"/>
+          </mxCell>
+        </object>
+        <mxCell id="kontext--uhr-title" value="Segment-Uhr und Pointer" style="text;html=1;fontStyle=1;fillColor=none;strokeColor=none;align=center;verticalAlign=middle;movable=1;resizable=1;deletable=1;editable=1;rotatable=1;locked=0;connectable=1;container=0;fontColor=#ffffff;fontSize=15;pointerEvents=0;overflow=hidden;" vertex="1" connectable="0" parent="kontext--uhr">
+          <mxGeometry x="0" y="0" width="240" height="30" as="geometry"/>
+        </mxCell>
+        <mxCell id="kontext--uhr-desc" value="Uhr mit bauender Figur, Bluetooth-Maus und Simulation" style="text;html=1;fillColor=none;strokeColor=none;align=center;verticalAlign=middle;movable=1;resizable=1;deletable=1;editable=1;rotatable=1;locked=0;connectable=1;container=0;fontColor=#ffffff;fontSize=12;whiteSpace=wrap;pointerEvents=0;overflow=hidden;" vertex="1" connectable="0" parent="kontext--uhr">
+          <mxGeometry x="0" y="50" width="240" height="70" as="geometry"/>
+        </mxCell>
+        <object id="kontext--werkbank" bausteinsicht_id="werkbank" bausteinsicht_kind="external_system" tooltip="Browser, PlatformIO, serielle Konsole">
+          <mxCell style="rounded=1;whiteSpace=wrap;html=1;fontColor=#ffffff;arcSize=5;fontSize=13;align=center;verticalAlign=middle;spacing=4;container=1;movable=1;resizable=1;rotatable=1;deletable=1;editable=1;locked=0;connectable=1;fillColor=#5F6368;strokeColor=#4A4D51;" vertex="1" parent="1">
+            <mxGeometry x="850" y="290" width="200" height="110" as="geometry"/>
+          </mxCell>
+        </object>
+        <mxCell id="kontext--werkbank-title" value="Entwicklungsrechner" style="text;html=1;fontStyle=1;fillColor=none;strokeColor=none;align=center;verticalAlign=middle;movable=1;resizable=1;deletable=1;editable=1;rotatable=1;locked=0;connectable=1;pointerEvents=0;overflow=hidden;fontColor=#ffffff;fontSize=15;" vertex="1" connectable="0" parent="kontext--werkbank">
+          <mxGeometry x="0" y="0" width="200" height="30" as="geometry"/>
+        </mxCell>
+        <mxCell id="kontext--werkbank-desc" value="Browser, PlatformIO, serielle Konsole" style="text;html=1;fillColor=none;strokeColor=none;align=center;verticalAlign=middle;movable=1;resizable=1;deletable=1;editable=1;rotatable=1;locked=0;connectable=1;pointerEvents=0;overflow=hidden;fontColor=#ffffff;fontSize=12;whiteSpace=wrap;" vertex="1" connectable="0" parent="kontext--werkbank">
+          <mxGeometry x="0" y="50" width="200" height="55" as="geometry"/>
+        </mxCell>
+        <mxCell id="rel-kontext--entwickler-kontext--werkbank-1" value="arbeitet an" style="edgeStyle=none;rounded=1;html=1;endArrow=block;endFill=1;strokeWidth=1.5;exitX=0.5;exitY=1;exitDx=0;exitDy=0;entryX=0.5;entryY=0;entryDx=0;entryDy=0;fontSize=12;fontColor=#222222;strokeColor=#555555;labelBackgroundColor=#ffffff;" edge="1" source="kontext--entwickler" target="kontext--werkbank" parent="1">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="rel-kontext--werkbank-kontext--uhr-2" value="spielt auf, stellt, prüft" style="edgeStyle=none;rounded=1;html=1;endArrow=block;endFill=1;strokeWidth=1.5;exitX=0;exitY=0.25;exitDx=0;exitDy=0;entryX=1;entryY=0.317;entryDx=0;entryDy=0;fontSize=12;fontColor=#222222;strokeColor=#555555;labelBackgroundColor=#ffffff;" edge="1" source="kontext--werkbank" target="kontext--uhr" parent="1">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="rel-kontext--uhr-kontext--netz-6" value="meldet sich an" style="edgeStyle=none;rounded=1;html=1;endArrow=block;endFill=1;strokeWidth=1.5;exitX=0.15;exitY=1;exitDx=0;exitDy=0;entryX=0.6;entryY=0;entryDx=0;entryDy=0;fontSize=12;fontColor=#222222;strokeColor=#555555;labelBackgroundColor=#ffffff;" edge="1" source="kontext--uhr" target="kontext--netz" parent="1">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="rel-kontext--uhr-kontext--ntp-7" value="fragt die Uhrzeit" style="edgeStyle=none;rounded=1;html=1;endArrow=block;endFill=1;strokeWidth=1.5;exitX=0.5;exitY=1;exitDx=0;exitDy=0;entryX=0.5;entryY=0;entryDx=0;entryDy=0;fontSize=12;fontColor=#222222;strokeColor=#555555;labelBackgroundColor=#ffffff;" edge="1" source="kontext--uhr" target="kontext--ntp" parent="1">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="rel-kontext--handy-kontext--uhr-5" value="schickt Netz und Passwort" style="edgeStyle=none;rounded=1;html=1;endArrow=block;endFill=1;strokeWidth=1.5;exitX=1;exitY=0.5;exitDx=0;exitDy=0;entryX=0;entryY=0.5;entryDx=0;entryDy=0;fontSize=12;fontColor=#222222;strokeColor=#555555;labelBackgroundColor=#ffffff;" edge="1" source="kontext--handy" target="kontext--uhr" parent="1">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="rel-kontext--nutzer-kontext--uhr-0" value="wischt, drückt, dreht" style="edgeStyle=none;rounded=1;html=1;endArrow=block;endFill=1;strokeWidth=1.5;exitX=0.5;exitY=1;exitDx=0;exitDy=0;entryX=0.5;entryY=0;entryDx=0;entryDy=0;fontSize=12;fontColor=#222222;strokeColor=#555555;labelBackgroundColor=#ffffff;" edge="1" source="kontext--nutzer" target="kontext--uhr" parent="1">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="rel-kontext--uhr-kontext--rechner-4" value="zeigt, klickt, blättert" style="edgeStyle=none;rounded=1;html=1;endArrow=block;endFill=1;strokeWidth=1.5;exitX=0.85;exitY=1;exitDx=0;exitDy=0;entryX=0.4;entryY=0;entryDx=0;entryDy=0;fontSize=12;fontColor=#222222;strokeColor=#555555;labelBackgroundColor=#ffffff;" edge="1" source="kontext--uhr" target="kontext--rechner" parent="1">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+  <diagram id="view-ebene1" name="Ebene 1: Segment-Uhr und Pointer">
+    <mxGraphModel dx="1422" dy="794" grid="1" gridSize="10" page="1" pageWidth="1169" pageHeight="827" background="#ffffff">
+      <root>
+        <mxCell id="0"/>
+        <mxCell id="1" parent="0"/>
+        <object label="&lt;b&gt;Segment-Uhr und Pointer&lt;/b&gt;&lt;br&gt;&lt;font color=&quot;#BBBBBB&quot; style=&quot;font-size:11px&quot;&gt;Uhr mit bauender Figur, Bluetooth-Maus und Simulation&lt;/font&gt;" id="ebene1--uhr" bausteinsicht_id="uhr" bausteinsicht_kind="system_boundary" tooltip="Uhr mit bauender Figur, Bluetooth-Maus und Simulation" link="data:page/id,view-ebene1">
+          <mxCell style="swimlane;startSize=60;fillColor=#E8E8E8;strokeColor=#0B4884;fontColor=#0B4884;fontStyle=1;rounded=1;arcSize=5;whiteSpace=wrap;html=1;container=1;collapsible=0;fontSize=14;" vertex="1" parent="1">
+            <mxGeometry x="390" y="190" width="860" height="810" as="geometry"/>
+          </mxCell>
+        </object>
+        <object id="ebene1--entwickler" bausteinsicht_id="entwickler" bausteinsicht_kind="actor" tooltip="baut Figuren und Firmware">
+          <mxCell style="shape=mxgraph.c4.person2;whiteSpace=wrap;html=1;align=center;verticalAlign=top;verticalLabelPosition=bottom;fillColor=#08427B;fontColor=#ffffff;strokeColor=#073B6F;fontSize=13;spacing=2;container=1;" vertex="1" parent="1">
+            <mxGeometry x="1085" y="1050" width="110" height="130" as="geometry"/>
+          </mxCell>
+        </object>
+        <mxCell id="ebene1--entwickler-title" value="Entwickler" style="text;html=1;fontStyle=1;fillColor=none;strokeColor=none;align=center;verticalAlign=middle;movable=1;resizable=1;deletable=1;editable=1;rotatable=1;locked=0;connectable=1;container=0;pointerEvents=0;overflow=hidden;fontColor=#ffffff;fontSize=13;whiteSpace=wrap;" vertex="1" connectable="0" parent="ebene1--entwickler">
+          <mxGeometry x="0" y="55" width="110" height="20" as="geometry"/>
+        </mxCell>
+        <mxCell id="ebene1--entwickler-desc" value="baut Figuren und Firmware" style="text;html=1;fillColor=none;strokeColor=none;align=center;verticalAlign=middle;movable=1;resizable=1;deletable=1;editable=1;rotatable=1;locked=0;connectable=1;container=0;pointerEvents=0;overflow=hidden;fontColor=#ffffff;fontSize=11;whiteSpace=wrap;" vertex="1" connectable="0" parent="ebene1--entwickler">
+          <mxGeometry x="0" y="77" width="110" height="50" as="geometry"/>
+        </mxCell>
+        <object id="ebene1--handy" bausteinsicht_id="handy" bausteinsicht_kind="external_system" tooltip="Browser für die WLAN-Einrichtung">
+          <mxCell style="rounded=1;whiteSpace=wrap;html=1;fontColor=#ffffff;arcSize=5;fontSize=13;align=center;verticalAlign=middle;spacing=4;container=1;movable=1;resizable=1;rotatable=1;deletable=1;editable=1;locked=0;connectable=1;fillColor=#5F6368;strokeColor=#4A4D51;" vertex="1" parent="1">
+            <mxGeometry x="-25" y="290" width="215" height="100" as="geometry"/>
+          </mxCell>
+        </object>
+        <mxCell id="ebene1--handy-title" value="Handy oder Laptop" style="text;html=1;fontStyle=1;fillColor=none;strokeColor=none;align=center;verticalAlign=middle;movable=1;resizable=1;deletable=1;editable=1;rotatable=1;locked=0;connectable=1;pointerEvents=0;overflow=hidden;fontColor=#ffffff;fontSize=15;" vertex="1" connectable="0" parent="ebene1--handy">
+          <mxGeometry x="0" y="0" width="215" height="30" as="geometry"/>
+        </mxCell>
+        <mxCell id="ebene1--handy-desc" value="Browser für die WLAN-Einrichtung" style="text;html=1;fillColor=none;strokeColor=none;align=center;verticalAlign=middle;movable=1;resizable=1;deletable=1;editable=1;rotatable=1;locked=0;connectable=1;pointerEvents=0;overflow=hidden;fontColor=#ffffff;fontSize=12;whiteSpace=wrap;" vertex="1" connectable="0" parent="ebene1--handy">
+          <mxGeometry x="0" y="50" width="215" height="55" as="geometry"/>
+        </mxCell>
+        <object id="ebene1--netz" bausteinsicht_id="netz" bausteinsicht_kind="external_system" tooltip="Weg ins Internet">
+          <mxCell style="rounded=1;whiteSpace=wrap;html=1;fontColor=#ffffff;arcSize=5;fontSize=13;align=center;verticalAlign=middle;spacing=4;container=1;movable=1;resizable=1;rotatable=1;deletable=1;editable=1;locked=0;connectable=1;fillColor=#5F6368;strokeColor=#4A4D51;" vertex="1" parent="1">
+            <mxGeometry x="-25" y="550" width="215" height="100" as="geometry"/>
+          </mxCell>
+        </object>
+        <mxCell id="ebene1--netz-title" value="WLAN-Router oder Hotspot" style="text;html=1;fontStyle=1;fillColor=none;strokeColor=none;align=center;verticalAlign=middle;movable=1;resizable=1;deletable=1;editable=1;rotatable=1;locked=0;connectable=1;pointerEvents=0;overflow=hidden;fontColor=#ffffff;fontSize=15;" vertex="1" connectable="0" parent="ebene1--netz">
+          <mxGeometry x="0" y="0" width="215" height="30" as="geometry"/>
+        </mxCell>
+        <mxCell id="ebene1--netz-desc" value="Weg ins Internet" style="text;html=1;fillColor=none;strokeColor=none;align=center;verticalAlign=middle;movable=1;resizable=1;deletable=1;editable=1;rotatable=1;locked=0;connectable=1;pointerEvents=0;overflow=hidden;fontColor=#ffffff;fontSize=12;whiteSpace=wrap;" vertex="1" connectable="0" parent="ebene1--netz">
+          <mxGeometry x="0" y="50" width="215" height="55" as="geometry"/>
+        </mxCell>
+        <object id="ebene1--ntp" bausteinsicht_id="ntp" bausteinsicht_kind="external_system" tooltip="liefert die Uhrzeit">
+          <mxCell style="rounded=1;whiteSpace=wrap;html=1;fontColor=#ffffff;arcSize=5;fontSize=13;align=center;verticalAlign=middle;spacing=4;container=1;movable=1;resizable=1;rotatable=1;deletable=1;editable=1;locked=0;connectable=1;fillColor=#5F6368;strokeColor=#4A4D51;" vertex="1" parent="1">
+            <mxGeometry x="-25" y="680" width="215" height="100" as="geometry"/>
+          </mxCell>
+        </object>
+        <mxCell id="ebene1--ntp-title" value="Zeitserver" style="text;html=1;fontStyle=1;fillColor=none;strokeColor=none;align=center;verticalAlign=middle;movable=1;resizable=1;deletable=1;editable=1;rotatable=1;locked=0;connectable=1;pointerEvents=0;overflow=hidden;fontColor=#ffffff;fontSize=15;" vertex="1" connectable="0" parent="ebene1--ntp">
+          <mxGeometry x="0" y="0" width="215" height="30" as="geometry"/>
+        </mxCell>
+        <mxCell id="ebene1--ntp-desc" value="liefert die Uhrzeit" style="text;html=1;fillColor=none;strokeColor=none;align=center;verticalAlign=middle;movable=1;resizable=1;deletable=1;editable=1;rotatable=1;locked=0;connectable=1;pointerEvents=0;overflow=hidden;fontColor=#ffffff;fontSize=12;whiteSpace=wrap;" vertex="1" connectable="0" parent="ebene1--ntp">
+          <mxGeometry x="0" y="50" width="215" height="55" as="geometry"/>
+        </mxCell>
+        <object id="ebene1--nutzer" bausteinsicht_id="nutzer" bausteinsicht_kind="actor" tooltip="liest die Uhrzeit, hält Vorträge">
+          <mxCell style="shape=mxgraph.c4.person2;whiteSpace=wrap;html=1;align=center;verticalAlign=top;verticalLabelPosition=bottom;fillColor=#08427B;fontColor=#ffffff;strokeColor=#073B6F;fontSize=13;spacing=2;container=1;" vertex="1" parent="1">
+            <mxGeometry x="445" y="20" width="110" height="130" as="geometry"/>
+          </mxCell>
+        </object>
+        <mxCell id="ebene1--nutzer-title" value="Nutzer" style="text;html=1;fontStyle=1;fillColor=none;strokeColor=none;align=center;verticalAlign=middle;movable=1;resizable=1;deletable=1;editable=1;rotatable=1;locked=0;connectable=1;container=0;pointerEvents=0;overflow=hidden;fontColor=#ffffff;fontSize=13;whiteSpace=wrap;" vertex="1" connectable="0" parent="ebene1--nutzer">
+          <mxGeometry x="0" y="55" width="110" height="20" as="geometry"/>
+        </mxCell>
+        <mxCell id="ebene1--nutzer-desc" value="liest die Uhrzeit, hält Vorträge" style="text;html=1;fillColor=none;strokeColor=none;align=center;verticalAlign=middle;movable=1;resizable=1;deletable=1;editable=1;rotatable=1;locked=0;connectable=1;container=0;pointerEvents=0;overflow=hidden;fontColor=#ffffff;fontSize=11;whiteSpace=wrap;" vertex="1" connectable="0" parent="ebene1--nutzer">
+          <mxGeometry x="0" y="77" width="110" height="50" as="geometry"/>
+        </mxCell>
+        <object id="ebene1--rechner" bausteinsicht_id="rechner" bausteinsicht_kind="external_system" tooltip="zeigt die Folien">
+          <mxCell style="rounded=1;whiteSpace=wrap;html=1;fontColor=#ffffff;arcSize=5;fontSize=13;align=center;verticalAlign=middle;spacing=4;container=1;movable=1;resizable=1;rotatable=1;deletable=1;editable=1;locked=0;connectable=1;fillColor=#5F6368;strokeColor=#4A4D51;" vertex="1" parent="1">
+            <mxGeometry x="-25" y="420" width="215" height="100" as="geometry"/>
+          </mxCell>
+        </object>
+        <mxCell id="ebene1--rechner-title" value="Präsentationsrechner" style="text;html=1;fontStyle=1;fillColor=none;strokeColor=none;align=center;verticalAlign=middle;movable=1;resizable=1;deletable=1;editable=1;rotatable=1;locked=0;connectable=1;pointerEvents=0;overflow=hidden;fontColor=#ffffff;fontSize=15;" vertex="1" connectable="0" parent="ebene1--rechner">
+          <mxGeometry x="0" y="0" width="215" height="30" as="geometry"/>
+        </mxCell>
+        <mxCell id="ebene1--rechner-desc" value="zeigt die Folien" style="text;html=1;fillColor=none;strokeColor=none;align=center;verticalAlign=middle;movable=1;resizable=1;deletable=1;editable=1;rotatable=1;locked=0;connectable=1;pointerEvents=0;overflow=hidden;fontColor=#ffffff;fontSize=12;whiteSpace=wrap;" vertex="1" connectable="0" parent="ebene1--rechner">
+          <mxGeometry x="0" y="50" width="215" height="55" as="geometry"/>
+        </mxCell>
+        <object id="ebene1--uhr.einrichtungslogik" bausteinsicht_id="uhr.einrichtungslogik" bausteinsicht_kind="container" technology="C++" tooltip="WLAN-Ablauf, Stellmenü, Netzliste, HTML">
+          <mxCell style="rounded=1;whiteSpace=wrap;html=1;fontColor=#ffffff;arcSize=5;fontSize=13;align=center;verticalAlign=middle;spacing=4;container=1;fillColor=#2A6CB0;strokeColor=#1F5489;" vertex="1" parent="ebene1--uhr">
+            <mxGeometry x="355" y="90" width="180" height="110" as="geometry"/>
+          </mxCell>
+        </object>
+        <mxCell id="ebene1--uhr.einrichtungslogik-title" value="Einrichtungslogik" style="text;html=1;fontStyle=1;fillColor=none;strokeColor=none;align=center;verticalAlign=middle;movable=1;resizable=1;deletable=1;editable=1;rotatable=1;locked=0;connectable=1;container=0;fontColor=#ffffff;fontSize=15;whiteSpace=wrap;pointerEvents=0;overflow=hidden;" vertex="1" connectable="0" parent="ebene1--uhr.einrichtungslogik">
+          <mxGeometry x="0" y="0" width="180" height="30" as="geometry"/>
+        </mxCell>
+        <mxCell id="ebene1--uhr.einrichtungslogik-tech" value="[C++]" style="text;html=1;fontStyle=2;fillColor=none;strokeColor=none;align=center;verticalAlign=middle;movable=1;resizable=1;deletable=1;editable=1;rotatable=1;locked=0;connectable=1;container=0;fontColor=#ffffff;fontSize=12;whiteSpace=wrap;pointerEvents=0;overflow=hidden;" vertex="1" connectable="0" parent="ebene1--uhr.einrichtungslogik">
+          <mxGeometry x="0" y="30" width="180" height="20" as="geometry"/>
+        </mxCell>
+        <mxCell id="ebene1--uhr.einrichtungslogik-desc" value="WLAN-Ablauf, Stellmenü, Netzliste, HTML" style="text;html=1;fillColor=none;strokeColor=none;align=center;verticalAlign=middle;movable=1;resizable=1;deletable=1;editable=1;rotatable=1;locked=0;connectable=1;container=0;fontColor=#ffffff;fontSize=12;whiteSpace=wrap;pointerEvents=0;overflow=hidden;" vertex="1" connectable="0" parent="ebene1--uhr.einrichtungslogik">
+          <mxGeometry x="0" y="50" width="180" height="55" as="geometry"/>
+        </mxCell>
+        <object id="ebene1--uhr.geraet" bausteinsicht_id="uhr.geraet" bausteinsicht_kind="container" technology="C++, Arduino" tooltip="Startablauf, Treiber, Funk, Bildschleife" link="data:page/id,view-geraet">
+          <mxCell style="rounded=1;whiteSpace=wrap;html=1;fontColor=#ffffff;arcSize=5;fontSize=13;align=center;verticalAlign=middle;spacing=4;container=1;fillColor=#2A6CB0;strokeColor=#1F5489;" vertex="1" parent="ebene1--uhr">
+            <mxGeometry x="25" y="90" width="170" height="510" as="geometry"/>
+          </mxCell>
+        </object>
+        <mxCell id="ebene1--uhr.geraet-title" value="Geräteprogramm" style="text;html=1;fontStyle=1;fillColor=none;strokeColor=none;align=center;verticalAlign=middle;movable=1;resizable=1;deletable=1;editable=1;rotatable=1;locked=0;connectable=1;container=0;pointerEvents=0;overflow=hidden;fontColor=#ffffff;fontSize=15;whiteSpace=wrap;" vertex="1" connectable="0" parent="ebene1--uhr.geraet">
+          <mxGeometry x="0" y="200.0" width="170" height="30" as="geometry"/>
+        </mxCell>
+        <mxCell id="ebene1--uhr.geraet-tech" value="[C++, Arduino]" style="text;html=1;fontStyle=2;fillColor=none;strokeColor=none;align=center;verticalAlign=middle;movable=1;resizable=1;deletable=1;editable=1;rotatable=1;locked=0;connectable=1;container=0;pointerEvents=0;overflow=hidden;fontColor=#ffffff;fontSize=12;whiteSpace=wrap;" vertex="1" connectable="0" parent="ebene1--uhr.geraet">
+          <mxGeometry x="0" y="230.0" width="170" height="20" as="geometry"/>
+        </mxCell>
+        <mxCell id="ebene1--uhr.geraet-desc" value="Startablauf, Treiber, Funk, Bildschleife" style="text;html=1;fillColor=none;strokeColor=none;align=center;verticalAlign=middle;movable=1;resizable=1;deletable=1;editable=1;rotatable=1;locked=0;connectable=1;container=0;pointerEvents=0;overflow=hidden;fontColor=#ffffff;fontSize=12;whiteSpace=wrap;" vertex="1" connectable="0" parent="ebene1--uhr.geraet">
+          <mxGeometry x="0" y="250.0" width="170" height="70" as="geometry"/>
+        </mxCell>
+        <object id="ebene1--uhr.simulation" bausteinsicht_id="uhr.simulation" bausteinsicht_kind="container" technology="JavaScript" tooltip="Vorlage für Ablauf und Bild der Uhr">
+          <mxCell style="rounded=1;whiteSpace=wrap;html=1;fontColor=#ffffff;arcSize=5;fontSize=13;align=center;verticalAlign=middle;spacing=4;container=1;fillColor=#2A6CB0;strokeColor=#1F5489;" vertex="1" parent="ebene1--uhr">
+            <mxGeometry x="670" y="670" width="160" height="110" as="geometry"/>
+          </mxCell>
+        </object>
+        <mxCell id="ebene1--uhr.simulation-title" value="Simulation" style="text;html=1;fontStyle=1;fillColor=none;strokeColor=none;align=center;verticalAlign=middle;movable=1;resizable=1;deletable=1;editable=1;rotatable=1;locked=0;connectable=1;container=0;pointerEvents=0;overflow=hidden;fontColor=#ffffff;fontSize=15;whiteSpace=wrap;" vertex="1" connectable="0" parent="ebene1--uhr.simulation">
+          <mxGeometry x="0" y="0" width="160" height="30" as="geometry"/>
+        </mxCell>
+        <mxCell id="ebene1--uhr.simulation-tech" value="[JavaScript]" style="text;html=1;fontStyle=2;fillColor=none;strokeColor=none;align=center;verticalAlign=middle;movable=1;resizable=1;deletable=1;editable=1;rotatable=1;locked=0;connectable=1;container=0;pointerEvents=0;overflow=hidden;fontColor=#ffffff;fontSize=12;whiteSpace=wrap;" vertex="1" connectable="0" parent="ebene1--uhr.simulation">
+          <mxGeometry x="0" y="30" width="160" height="20" as="geometry"/>
+        </mxCell>
+        <mxCell id="ebene1--uhr.simulation-desc" value="Vorlage für Ablauf und Bild der Uhr" style="text;html=1;fillColor=none;strokeColor=none;align=center;verticalAlign=middle;movable=1;resizable=1;deletable=1;editable=1;rotatable=1;locked=0;connectable=1;container=0;pointerEvents=0;overflow=hidden;fontColor=#ffffff;fontSize=12;whiteSpace=wrap;" vertex="1" connectable="0" parent="ebene1--uhr.simulation">
+          <mxGeometry x="0" y="50" width="160" height="55" as="geometry"/>
+        </mxCell>
+        <object id="ebene1--uhr.tests" bausteinsicht_id="uhr.tests" bausteinsicht_kind="container" technology="C++, Node.js" tooltip="vergleichen Firmware und Simulation">
+          <mxCell style="rounded=1;whiteSpace=wrap;html=1;fontColor=#ffffff;arcSize=5;fontSize=13;align=center;verticalAlign=middle;spacing=4;container=1;fillColor=#2A6CB0;strokeColor=#1F5489;" vertex="1" parent="ebene1--uhr">
+            <mxGeometry x="670" y="90" width="160" height="510" as="geometry"/>
+          </mxCell>
+        </object>
+        <mxCell id="ebene1--uhr.tests-title" value="Host-Tests" style="text;html=1;fontStyle=1;fillColor=none;strokeColor=none;align=center;verticalAlign=middle;movable=1;resizable=1;deletable=1;editable=1;rotatable=1;locked=0;connectable=1;container=0;pointerEvents=0;overflow=hidden;fontColor=#ffffff;fontSize=15;whiteSpace=wrap;" vertex="1" connectable="0" parent="ebene1--uhr.tests">
+          <mxGeometry x="0" y="200.0" width="160" height="30" as="geometry"/>
+        </mxCell>
+        <mxCell id="ebene1--uhr.tests-tech" value="[C++, Node.js]" style="text;html=1;fontStyle=2;fillColor=none;strokeColor=none;align=center;verticalAlign=middle;movable=1;resizable=1;deletable=1;editable=1;rotatable=1;locked=0;connectable=1;container=0;pointerEvents=0;overflow=hidden;fontColor=#ffffff;fontSize=12;whiteSpace=wrap;" vertex="1" connectable="0" parent="ebene1--uhr.tests">
+          <mxGeometry x="0" y="230.0" width="160" height="20" as="geometry"/>
+        </mxCell>
+        <mxCell id="ebene1--uhr.tests-desc" value="vergleichen Firmware und Simulation" style="text;html=1;fillColor=none;strokeColor=none;align=center;verticalAlign=middle;movable=1;resizable=1;deletable=1;editable=1;rotatable=1;locked=0;connectable=1;container=0;pointerEvents=0;overflow=hidden;fontColor=#ffffff;fontSize=12;whiteSpace=wrap;" vertex="1" connectable="0" parent="ebene1--uhr.tests">
+          <mxGeometry x="0" y="250.0" width="160" height="70" as="geometry"/>
+        </mxCell>
+        <object id="ebene1--uhr.uhrlogik" bausteinsicht_id="uhr.uhrlogik" bausteinsicht_kind="container" technology="C++" tooltip="Automat, Planer, Zeichner" link="data:page/id,view-uhrlogik">
+          <mxCell style="rounded=1;whiteSpace=wrap;html=1;fontColor=#ffffff;arcSize=5;fontSize=13;align=center;verticalAlign=middle;spacing=4;container=1;fillColor=#2A6CB0;strokeColor=#1F5489;" vertex="1" parent="ebene1--uhr">
+            <mxGeometry x="355" y="490" width="180" height="110" as="geometry"/>
+          </mxCell>
+        </object>
+        <mxCell id="ebene1--uhr.uhrlogik-title" value="Uhrlogik" style="text;html=1;fontStyle=1;fillColor=none;strokeColor=none;align=center;verticalAlign=middle;movable=1;resizable=1;deletable=1;editable=1;rotatable=1;locked=0;connectable=1;container=0;pointerEvents=0;overflow=hidden;fontColor=#ffffff;fontSize=15;whiteSpace=wrap;" vertex="1" connectable="0" parent="ebene1--uhr.uhrlogik">
+          <mxGeometry x="0" y="0" width="180" height="30" as="geometry"/>
+        </mxCell>
+        <mxCell id="ebene1--uhr.uhrlogik-tech" value="[C++]" style="text;html=1;fontStyle=2;fillColor=none;strokeColor=none;align=center;verticalAlign=middle;movable=1;resizable=1;deletable=1;editable=1;rotatable=1;locked=0;connectable=1;container=0;pointerEvents=0;overflow=hidden;fontColor=#ffffff;fontSize=12;whiteSpace=wrap;" vertex="1" connectable="0" parent="ebene1--uhr.uhrlogik">
+          <mxGeometry x="0" y="30" width="180" height="20" as="geometry"/>
+        </mxCell>
+        <mxCell id="ebene1--uhr.uhrlogik-desc" value="Automat, Planer, Zeichner" style="text;html=1;fillColor=none;strokeColor=none;align=center;verticalAlign=middle;movable=1;resizable=1;deletable=1;editable=1;rotatable=1;locked=0;connectable=1;container=0;pointerEvents=0;overflow=hidden;fontColor=#ffffff;fontSize=12;whiteSpace=wrap;" vertex="1" connectable="0" parent="ebene1--uhr.uhrlogik">
+          <mxGeometry x="0" y="50" width="180" height="55" as="geometry"/>
+        </mxCell>
+        <object id="ebene1--uhr.zeigerlogik" bausteinsicht_id="uhr.zeigerlogik" bausteinsicht_kind="container" technology="C++" tooltip="Bewegung, Tasten, Lage, Kopplungsregel">
+          <mxCell style="rounded=1;whiteSpace=wrap;html=1;fontColor=#ffffff;arcSize=5;fontSize=13;align=center;verticalAlign=middle;spacing=4;container=1;fillColor=#2A6CB0;strokeColor=#1F5489;" vertex="1" parent="ebene1--uhr">
+            <mxGeometry x="355" y="290" width="180" height="110" as="geometry"/>
+          </mxCell>
+        </object>
+        <mxCell id="ebene1--uhr.zeigerlogik-title" value="Pointer-Logik" style="text;html=1;fontStyle=1;fillColor=none;strokeColor=none;align=center;verticalAlign=middle;movable=1;resizable=1;deletable=1;editable=1;rotatable=1;locked=0;connectable=1;container=0;pointerEvents=0;overflow=hidden;fontColor=#ffffff;fontSize=15;whiteSpace=wrap;" vertex="1" connectable="0" parent="ebene1--uhr.zeigerlogik">
+          <mxGeometry x="0" y="0" width="180" height="30" as="geometry"/>
+        </mxCell>
+        <mxCell id="ebene1--uhr.zeigerlogik-tech" value="[C++]" style="text;html=1;fontStyle=2;fillColor=none;strokeColor=none;align=center;verticalAlign=middle;movable=1;resizable=1;deletable=1;editable=1;rotatable=1;locked=0;connectable=1;container=0;pointerEvents=0;overflow=hidden;fontColor=#ffffff;fontSize=12;whiteSpace=wrap;" vertex="1" connectable="0" parent="ebene1--uhr.zeigerlogik">
+          <mxGeometry x="0" y="30" width="180" height="20" as="geometry"/>
+        </mxCell>
+        <mxCell id="ebene1--uhr.zeigerlogik-desc" value="Bewegung, Tasten, Lage, Kopplungsregel" style="text;html=1;fillColor=none;strokeColor=none;align=center;verticalAlign=middle;movable=1;resizable=1;deletable=1;editable=1;rotatable=1;locked=0;connectable=1;container=0;pointerEvents=0;overflow=hidden;fontColor=#ffffff;fontSize=12;whiteSpace=wrap;" vertex="1" connectable="0" parent="ebene1--uhr.zeigerlogik">
+          <mxGeometry x="0" y="50" width="180" height="55" as="geometry"/>
+        </mxCell>
+        <object id="ebene1--werkbank" bausteinsicht_id="werkbank" bausteinsicht_kind="external_system" tooltip="Browser, PlatformIO, serielle Konsole">
+          <mxCell style="rounded=1;whiteSpace=wrap;html=1;fontColor=#ffffff;arcSize=5;fontSize=13;align=center;verticalAlign=middle;spacing=4;container=1;movable=1;resizable=1;rotatable=1;deletable=1;editable=1;locked=0;connectable=1;fillColor=#5F6368;strokeColor=#4A4D51;" vertex="1" parent="1">
+            <mxGeometry x="720" y="1060" width="200" height="110" as="geometry"/>
+          </mxCell>
+        </object>
+        <mxCell id="ebene1--werkbank-title" value="Entwicklungsrechner" style="text;html=1;fontStyle=1;fillColor=none;strokeColor=none;align=center;verticalAlign=middle;movable=1;resizable=1;deletable=1;editable=1;rotatable=1;locked=0;connectable=1;pointerEvents=0;overflow=hidden;fontColor=#ffffff;fontSize=15;" vertex="1" connectable="0" parent="ebene1--werkbank">
+          <mxGeometry x="0" y="0" width="200" height="30" as="geometry"/>
+        </mxCell>
+        <mxCell id="ebene1--werkbank-desc" value="Browser, PlatformIO, serielle Konsole" style="text;html=1;fillColor=none;strokeColor=none;align=center;verticalAlign=middle;movable=1;resizable=1;deletable=1;editable=1;rotatable=1;locked=0;connectable=1;pointerEvents=0;overflow=hidden;fontColor=#ffffff;fontSize=12;whiteSpace=wrap;" vertex="1" connectable="0" parent="ebene1--werkbank">
+          <mxGeometry x="0" y="50" width="200" height="55" as="geometry"/>
+        </mxCell>
+        <mxCell id="rel-ebene1--uhr.geraet-ebene1--uhr.uhrlogik-8" value="stellt, zeichnet" style="edgeStyle=none;rounded=1;html=1;endArrow=block;endFill=1;strokeWidth=1.5;exitX=1;exitY=0.8922;exitDx=0;exitDy=0;entryX=0;entryY=0.5;entryDx=0;entryDy=0;fontSize=12;fontColor=#222222;strokeColor=#555555;labelBackgroundColor=#ffffff;" edge="1" source="ebene1--uhr.geraet" target="ebene1--uhr.uhrlogik" parent="1">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="rel-ebene1--werkbank-ebene1--uhr.geraet-2" value="spielt auf, stellt, prüft" style="edgeStyle=none;rounded=1;html=1;endArrow=block;endFill=1;strokeWidth=1.5;exitX=0;exitY=0.5;exitDx=0;exitDy=0;entryX=0.5;entryY=1;entryDx=0;entryDy=0;fontSize=12;fontColor=#222222;strokeColor=#555555;labelBackgroundColor=#ffffff;" edge="1" source="ebene1--werkbank" target="ebene1--uhr.geraet" parent="1">
+          <mxGeometry relative="1" as="geometry" x="-0.4">
+            <Array as="points">
+              <mxPoint x="500" y="1115"/>
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="rel-ebene1--uhr.tests-ebene1--uhr.einrichtungslogik-17" value="prüft" style="edgeStyle=none;rounded=1;html=1;endArrow=block;endFill=1;strokeWidth=1.5;exitX=0;exitY=0.1078;exitDx=0;exitDy=0;entryX=1;entryY=0.5;entryDx=0;entryDy=0;fontSize=12;fontColor=#222222;strokeColor=#555555;labelBackgroundColor=#ffffff;" edge="1" source="ebene1--uhr.tests" target="ebene1--uhr.einrichtungslogik" parent="1">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="rel-ebene1--uhr.zeigerlogik-ebene1--uhr.uhrlogik-11" value="Figur, Pinsel" style="edgeStyle=none;rounded=1;html=1;endArrow=block;endFill=1;strokeWidth=1.5;exitX=0.4;exitY=1;exitDx=0;exitDy=0;entryX=0.4;entryY=0;entryDx=0;entryDy=0;fontSize=12;fontColor=#222222;strokeColor=#555555;labelBackgroundColor=#ffffff;" edge="1" source="ebene1--uhr.zeigerlogik" target="ebene1--uhr.uhrlogik" parent="1">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="rel-ebene1--uhr.einrichtungslogik-ebene1--uhr.zeigerlogik-13" value="Touch-Werte" style="edgeStyle=none;rounded=1;html=1;endArrow=block;endFill=1;strokeWidth=1.5;exitX=0.4;exitY=1;exitDx=0;exitDy=0;entryX=0.4;entryY=0;entryDx=0;entryDy=0;fontSize=12;fontColor=#222222;strokeColor=#555555;labelBackgroundColor=#ffffff;" edge="1" source="ebene1--uhr.einrichtungslogik" target="ebene1--uhr.zeigerlogik" parent="1">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="rel-ebene1--uhr.geraet-ebene1--netz-6" value="meldet sich an" style="edgeStyle=none;rounded=1;html=1;endArrow=block;endFill=1;strokeWidth=1.5;exitX=0;exitY=0.6275;exitDx=0;exitDy=0;entryX=1;entryY=0.5;entryDx=0;entryDy=0;fontSize=12;fontColor=#222222;strokeColor=#555555;labelBackgroundColor=#ffffff;" edge="1" source="ebene1--uhr.geraet" target="ebene1--netz" parent="1">
+          <mxGeometry relative="1" as="geometry" x="0.15"/>
+        </mxCell>
+        <mxCell id="rel-ebene1--werkbank-ebene1--uhr.simulation-3" value="zeigt" style="edgeStyle=none;rounded=1;html=1;endArrow=block;endFill=1;strokeWidth=1.5;exitX=0.6;exitY=0;exitDx=0;exitDy=0;entryX=0;entryY=0.5;entryDx=0;entryDy=0;fontSize=12;fontColor=#222222;strokeColor=#555555;labelBackgroundColor=#ffffff;" edge="1" source="ebene1--werkbank" target="ebene1--uhr.simulation" parent="1">
+          <mxGeometry relative="1" as="geometry" x="0.2">
+            <Array as="points">
+              <mxPoint x="840" y="915"/>
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="rel-ebene1--uhr.tests-ebene1--uhr.uhrlogik-15" value="prüft" style="edgeStyle=none;rounded=1;html=1;endArrow=block;endFill=1;strokeWidth=1.5;exitX=0;exitY=0.8922;exitDx=0;exitDy=0;entryX=1;entryY=0.5;entryDx=0;entryDy=0;fontSize=12;fontColor=#222222;strokeColor=#555555;labelBackgroundColor=#ffffff;" edge="1" source="ebene1--uhr.tests" target="ebene1--uhr.uhrlogik" parent="1">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="rel-ebene1--uhr.geraet-ebene1--ntp-7" value="fragt die Uhrzeit" style="edgeStyle=none;rounded=1;html=1;endArrow=block;endFill=1;strokeWidth=1.5;exitX=0;exitY=0.8824;exitDx=0;exitDy=0;entryX=1;entryY=0.5;entryDx=0;entryDy=0;fontSize=12;fontColor=#222222;strokeColor=#555555;labelBackgroundColor=#ffffff;" edge="1" source="ebene1--uhr.geraet" target="ebene1--ntp" parent="1">
+          <mxGeometry relative="1" as="geometry" x="0.15"/>
+        </mxCell>
+        <mxCell id="rel-ebene1--handy-ebene1--uhr.geraet-5" value="schickt Netz und Passwort" style="edgeStyle=none;rounded=1;html=1;endArrow=block;endFill=1;strokeWidth=1.5;exitX=1;exitY=0.5;exitDx=0;exitDy=0;entryX=0;entryY=0.1176;entryDx=0;entryDy=0;fontSize=12;fontColor=#222222;strokeColor=#555555;labelBackgroundColor=#ffffff;" edge="1" source="ebene1--handy" target="ebene1--uhr.geraet" parent="1">
+          <mxGeometry relative="1" as="geometry" x="-0.15"/>
+        </mxCell>
+        <mxCell id="rel-ebene1--uhr.geraet-ebene1--uhr.einrichtungslogik-10" value="Eingaben, Aufträge" style="edgeStyle=none;rounded=1;html=1;endArrow=block;endFill=1;strokeWidth=1.5;exitX=1;exitY=0.1078;exitDx=0;exitDy=0;entryX=0;entryY=0.5;entryDx=0;entryDy=0;fontSize=12;fontColor=#222222;strokeColor=#555555;labelBackgroundColor=#ffffff;" edge="1" source="ebene1--uhr.geraet" target="ebene1--uhr.einrichtungslogik" parent="1">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="rel-ebene1--entwickler-ebene1--werkbank-1" value="arbeitet an" style="edgeStyle=none;rounded=1;html=1;endArrow=block;endFill=1;strokeWidth=1.5;exitX=0;exitY=0.5;exitDx=0;exitDy=0;entryX=1;entryY=0.5;entryDx=0;entryDy=0;fontSize=12;fontColor=#222222;strokeColor=#555555;labelBackgroundColor=#ffffff;" edge="1" source="ebene1--entwickler" target="ebene1--werkbank" parent="1">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="rel-ebene1--nutzer-ebene1--uhr.geraet-0" value="wischt, drückt, dreht" style="edgeStyle=none;rounded=1;html=1;endArrow=block;endFill=1;strokeWidth=1.5;exitX=0.5;exitY=1;exitDx=0;exitDy=0;entryX=0.5;entryY=0;entryDx=0;entryDy=0;fontSize=12;fontColor=#222222;strokeColor=#555555;labelBackgroundColor=#ffffff;" edge="1" source="ebene1--nutzer" target="ebene1--uhr.geraet" parent="1">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="rel-ebene1--uhr.einrichtungslogik-ebene1--uhr.uhrlogik-12" value="Pinsel, Regeln" style="edgeStyle=none;rounded=1;html=1;endArrow=block;endFill=1;strokeWidth=1.5;exitX=1;exitY=0.8;exitDx=0;exitDy=0;entryX=1;entryY=0.25;entryDx=0;entryDy=0;fontSize=12;fontColor=#222222;strokeColor=#555555;labelBackgroundColor=#ffffff;" edge="1" source="ebene1--uhr.einrichtungslogik" target="ebene1--uhr.uhrlogik" parent="1">
+          <mxGeometry relative="1" as="geometry" x="-0.55">
+            <Array as="points">
+              <mxPoint x="965" y="368"/>
+              <mxPoint x="965" y="707.5"/>
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="rel-ebene1--uhr.geraet-ebene1--uhr.zeigerlogik-9" value="Messwerte" style="edgeStyle=none;rounded=1;html=1;endArrow=block;endFill=1;strokeWidth=1.5;exitX=1;exitY=0.5;exitDx=0;exitDy=0;entryX=0;entryY=0.5;entryDx=0;entryDy=0;fontSize=12;fontColor=#222222;strokeColor=#555555;labelBackgroundColor=#ffffff;" edge="1" source="ebene1--uhr.geraet" target="ebene1--uhr.zeigerlogik" parent="1">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="rel-ebene1--uhr.tests-ebene1--uhr.simulation-14" value="holt Referenz" style="edgeStyle=none;rounded=1;html=1;endArrow=block;endFill=1;strokeWidth=1.5;exitX=0.5;exitY=1;exitDx=0;exitDy=0;entryX=0.5;entryY=0;entryDx=0;entryDy=0;fontSize=12;fontColor=#222222;strokeColor=#555555;labelBackgroundColor=#ffffff;" edge="1" source="ebene1--uhr.tests" target="ebene1--uhr.simulation" parent="1">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="rel-ebene1--uhr.tests-ebene1--uhr.zeigerlogik-16" value="prüft" style="edgeStyle=none;rounded=1;html=1;endArrow=block;endFill=1;strokeWidth=1.5;exitX=0;exitY=0.5;exitDx=0;exitDy=0;entryX=1;entryY=0.5;entryDx=0;entryDy=0;fontSize=12;fontColor=#222222;strokeColor=#555555;labelBackgroundColor=#ffffff;" edge="1" source="ebene1--uhr.tests" target="ebene1--uhr.zeigerlogik" parent="1">
+          <mxGeometry relative="1" as="geometry" x="-0.3"/>
+        </mxCell>
+        <mxCell id="rel-ebene1--uhr.geraet-ebene1--rechner-4" value="zeigt, klickt, blättert" style="edgeStyle=none;rounded=1;html=1;endArrow=block;endFill=1;strokeWidth=1.5;exitX=0;exitY=0.3725;exitDx=0;exitDy=0;entryX=1;entryY=0.5;entryDx=0;entryDy=0;fontSize=12;fontColor=#222222;strokeColor=#555555;labelBackgroundColor=#ffffff;" edge="1" source="ebene1--uhr.geraet" target="ebene1--rechner" parent="1">
+          <mxGeometry relative="1" as="geometry" x="0.15"/>
+        </mxCell>
+        <object label="&amp;larr; Fachlicher Kontext" id="nav-back-ebene1" link="data:page/id,view-kontext">
+          <mxCell style="rounded=1;fillColor=#f8cecc;strokeColor=#b85450;html=1;fontSize=10;" vertex="1" parent="1" visible="0">
+            <mxGeometry x="395" y="195" width="40" height="20" as="geometry"/>
+          </mxCell>
+        </object>
+      </root>
+    </mxGraphModel>
+  </diagram>
+  <diagram id="view-geraet" name="Ebene 2: Geräteprogramm">
+    <mxGraphModel dx="1422" dy="794" grid="1" gridSize="10" page="1" pageWidth="1169" pageHeight="827" background="#ffffff">
+      <root>
+        <mxCell id="0"/>
+        <mxCell id="1" parent="0"/>
+        <object label="&lt;b&gt;Geräteprogramm&lt;/b&gt;&lt;br&gt;&lt;font color=&quot;#444444&quot;&gt;&lt;i&gt;[C++, Arduino]&lt;/i&gt;&lt;/font&gt;&lt;br&gt;&lt;font color=&quot;#444444&quot; style=&quot;font-size:11px&quot;&gt;Startablauf, Treiber, Funk, Bildschleife&lt;/font&gt;" id="geraet--uhr.geraet" bausteinsicht_id="uhr.geraet" bausteinsicht_kind="container_boundary" technology="C++, Arduino" tooltip="Startablauf, Treiber, Funk, Bildschleife" link="data:page/id,view-geraet">
+          <mxCell style="swimlane;startSize=60;fillColor=#F0F4FA;strokeColor=#3C7FC0;fontColor=#3C7FC0;fontStyle=1;rounded=1;arcSize=5;whiteSpace=wrap;html=1;container=1;collapsible=0;fontSize=14;" vertex="1" parent="1">
+            <mxGeometry x="0" y="0" width="1040" height="1210" as="geometry"/>
+          </mxCell>
+        </object>
+        <object id="geraet--uhr.geraet.funk" bausteinsicht_id="uhr.geraet.funk" bausteinsicht_kind="component" technology="funk, hid_tabelle" tooltip="Bluetooth-HID und Kopplung">
+          <mxCell style="rounded=1;whiteSpace=wrap;html=1;fillColor=#85BBF0;fontColor=#000000;strokeColor=#78A8D8;arcSize=5;fontSize=13;align=center;verticalAlign=middle;spacing=4;container=1;" vertex="1" parent="geraet--uhr.geraet">
+            <mxGeometry x="370" y="690" width="220" height="100" as="geometry"/>
+          </mxCell>
+        </object>
+        <mxCell id="geraet--uhr.geraet.funk-title" value="Funk" style="text;html=1;fontStyle=1;fillColor=none;strokeColor=none;align=center;verticalAlign=middle;movable=1;resizable=1;deletable=1;editable=1;rotatable=1;locked=0;connectable=1;container=0;pointerEvents=0;overflow=hidden;fontColor=#000000;fontSize=15;" vertex="1" connectable="0" parent="geraet--uhr.geraet.funk">
+          <mxGeometry x="0" y="0" width="220" height="30" as="geometry"/>
+        </mxCell>
+        <mxCell id="geraet--uhr.geraet.funk-tech" value="[funk, hid_tabelle]" style="text;html=1;fontStyle=2;fillColor=none;strokeColor=none;align=center;verticalAlign=middle;movable=1;resizable=1;deletable=1;editable=1;rotatable=1;locked=0;connectable=1;container=0;pointerEvents=0;overflow=hidden;fontColor=#000000;fontSize=12;whiteSpace=wrap;" vertex="1" connectable="0" parent="geraet--uhr.geraet.funk">
+          <mxGeometry x="0" y="30" width="220" height="20" as="geometry"/>
+        </mxCell>
+        <mxCell id="geraet--uhr.geraet.funk-desc" value="Bluetooth-HID und Kopplung" style="text;html=1;fillColor=none;strokeColor=none;align=center;verticalAlign=middle;movable=1;resizable=1;deletable=1;editable=1;rotatable=1;locked=0;connectable=1;container=0;pointerEvents=0;overflow=hidden;fontColor=#000000;fontSize=12;whiteSpace=wrap;" vertex="1" connectable="0" parent="geraet--uhr.geraet.funk">
+          <mxGeometry x="0" y="50" width="220" height="55" as="geometry"/>
+        </mxCell>
+        <object id="geraet--uhr.geraet.haupt" bausteinsicht_id="uhr.geraet.haupt" bausteinsicht_kind="component" technology="main, bildstatistik, zeitbasis" tooltip="Start, Zeitquelle, Konsole, Bildschleife">
+          <mxCell style="rounded=1;whiteSpace=wrap;html=1;fillColor=#85BBF0;fontColor=#000000;strokeColor=#78A8D8;arcSize=5;fontSize=13;align=center;verticalAlign=middle;spacing=4;container=1;" vertex="1" parent="geraet--uhr.geraet">
+            <mxGeometry x="30" y="90" width="180" height="1090" as="geometry"/>
+          </mxCell>
+        </object>
+        <mxCell id="geraet--uhr.geraet.haupt-title" value="Hauptprogramm" style="text;html=1;fontStyle=1;fillColor=none;strokeColor=none;align=center;verticalAlign=middle;movable=1;resizable=1;deletable=1;editable=1;rotatable=1;locked=0;connectable=1;container=0;fontColor=#000000;fontSize=15;whiteSpace=wrap;pointerEvents=0;overflow=hidden;" vertex="1" connectable="0" parent="geraet--uhr.geraet.haupt">
+          <mxGeometry x="0" y="335.0" width="180" height="30" as="geometry"/>
+        </mxCell>
+        <mxCell id="geraet--uhr.geraet.haupt-tech" value="[main, bildstatistik, zeitbasis]" style="text;html=1;fontStyle=2;fillColor=none;strokeColor=none;align=center;verticalAlign=middle;movable=1;resizable=1;deletable=1;editable=1;rotatable=1;locked=0;connectable=1;container=0;fontColor=#000000;fontSize=12;whiteSpace=wrap;pointerEvents=0;overflow=hidden;" vertex="1" connectable="0" parent="geraet--uhr.geraet.haupt">
+          <mxGeometry x="0" y="365.0" width="180" height="20" as="geometry"/>
+        </mxCell>
+        <mxCell id="geraet--uhr.geraet.haupt-desc" value="Start, Zeitquelle, Konsole, Bildschleife" style="text;html=1;fillColor=none;strokeColor=none;align=center;verticalAlign=middle;movable=1;resizable=1;deletable=1;editable=1;rotatable=1;locked=0;connectable=1;container=0;fontColor=#000000;fontSize=12;whiteSpace=wrap;pointerEvents=0;overflow=hidden;" vertex="1" connectable="0" parent="geraet--uhr.geraet.haupt">
+          <mxGeometry x="0" y="385.0" width="180" height="70" as="geometry"/>
+        </mxCell>
+        <object id="geraet--uhr.geraet.netzzeit" bausteinsicht_id="uhr.geraet.netzzeit" bausteinsicht_kind="component" technology="netzzeit, netzsuche, netzspeicher" tooltip="Uhrzeit über ein bekanntes WLAN">
+          <mxCell style="rounded=1;whiteSpace=wrap;html=1;fillColor=#85BBF0;fontColor=#000000;strokeColor=#78A8D8;arcSize=5;fontSize=13;align=center;verticalAlign=middle;spacing=4;container=1;" vertex="1" parent="geraet--uhr.geraet">
+            <mxGeometry x="370" y="90" width="220" height="100" as="geometry"/>
+          </mxCell>
+        </object>
+        <mxCell id="geraet--uhr.geraet.netzzeit-title" value="Netzzeit" style="text;html=1;fontStyle=1;fillColor=none;strokeColor=none;align=center;verticalAlign=middle;movable=1;resizable=1;deletable=1;editable=1;rotatable=1;locked=0;connectable=1;container=0;pointerEvents=0;overflow=hidden;fontColor=#000000;fontSize=15;" vertex="1" connectable="0" parent="geraet--uhr.geraet.netzzeit">
+          <mxGeometry x="0" y="0" width="220" height="30" as="geometry"/>
+        </mxCell>
+        <mxCell id="geraet--uhr.geraet.netzzeit-tech" value="[netzzeit, netzsuche, netzspeicher]" style="text;html=1;fontStyle=2;fillColor=none;strokeColor=none;align=center;verticalAlign=middle;movable=1;resizable=1;deletable=1;editable=1;rotatable=1;locked=0;connectable=1;container=0;pointerEvents=0;overflow=hidden;fontColor=#000000;fontSize=12;whiteSpace=wrap;" vertex="1" connectable="0" parent="geraet--uhr.geraet.netzzeit">
+          <mxGeometry x="0" y="30" width="220" height="20" as="geometry"/>
+        </mxCell>
+        <mxCell id="geraet--uhr.geraet.netzzeit-desc" value="Uhrzeit über ein bekanntes WLAN" style="text;html=1;fillColor=none;strokeColor=none;align=center;verticalAlign=middle;movable=1;resizable=1;deletable=1;editable=1;rotatable=1;locked=0;connectable=1;container=0;pointerEvents=0;overflow=hidden;fontColor=#000000;fontSize=12;whiteSpace=wrap;" vertex="1" connectable="0" parent="geraet--uhr.geraet.netzzeit">
+          <mxGeometry x="0" y="50" width="220" height="55" as="geometry"/>
+        </mxCell>
+        <object id="geraet--uhr.geraet.portal" bausteinsicht_id="uhr.geraet.portal" bausteinsicht_kind="component" technology="einrichtung, portal" tooltip="Zugangspunkt, Webserver">
+          <mxCell style="rounded=1;whiteSpace=wrap;html=1;fillColor=#85BBF0;fontColor=#000000;strokeColor=#78A8D8;arcSize=5;fontSize=13;align=center;verticalAlign=middle;spacing=4;container=1;" vertex="1" parent="geraet--uhr.geraet">
+            <mxGeometry x="370" y="240" width="220" height="100" as="geometry"/>
+          </mxCell>
+        </object>
+        <mxCell id="geraet--uhr.geraet.portal-title" value="Einrichtung und Portal" style="text;html=1;fontStyle=1;fillColor=none;strokeColor=none;align=center;verticalAlign=middle;movable=1;resizable=1;deletable=1;editable=1;rotatable=1;locked=0;connectable=1;container=0;pointerEvents=0;overflow=hidden;fontColor=#000000;fontSize=15;" vertex="1" connectable="0" parent="geraet--uhr.geraet.portal">
+          <mxGeometry x="0" y="0" width="220" height="30" as="geometry"/>
+        </mxCell>
+        <mxCell id="geraet--uhr.geraet.portal-tech" value="[einrichtung, portal]" style="text;html=1;fontStyle=2;fillColor=none;strokeColor=none;align=center;verticalAlign=middle;movable=1;resizable=1;deletable=1;editable=1;rotatable=1;locked=0;connectable=1;container=0;pointerEvents=0;overflow=hidden;fontColor=#000000;fontSize=12;whiteSpace=wrap;" vertex="1" connectable="0" parent="geraet--uhr.geraet.portal">
+          <mxGeometry x="0" y="30" width="220" height="20" as="geometry"/>
+        </mxCell>
+        <mxCell id="geraet--uhr.geraet.portal-desc" value="Zugangspunkt, Webserver" style="text;html=1;fillColor=none;strokeColor=none;align=center;verticalAlign=middle;movable=1;resizable=1;deletable=1;editable=1;rotatable=1;locked=0;connectable=1;container=0;pointerEvents=0;overflow=hidden;fontColor=#000000;fontSize=12;whiteSpace=wrap;" vertex="1" connectable="0" parent="geraet--uhr.geraet.portal">
+          <mxGeometry x="0" y="50" width="220" height="55" as="geometry"/>
+        </mxCell>
+        <object id="geraet--uhr.geraet.steuerung" bausteinsicht_id="uhr.geraet.steuerung" bausteinsicht_kind="component" technology="bildlage, dunkeln, figurwahl" tooltip="Drehung, Abdunkeln, Figur">
+          <mxCell style="rounded=1;whiteSpace=wrap;html=1;fillColor=#85BBF0;fontColor=#000000;strokeColor=#78A8D8;arcSize=5;fontSize=13;align=center;verticalAlign=middle;spacing=4;container=1;" vertex="1" parent="geraet--uhr.geraet">
+            <mxGeometry x="370" y="390" width="220" height="100" as="geometry"/>
+          </mxCell>
+        </object>
+        <mxCell id="geraet--uhr.geraet.steuerung-title" value="Uhrsteuerung" style="text;html=1;fontStyle=1;fillColor=none;strokeColor=none;align=center;verticalAlign=middle;movable=1;resizable=1;deletable=1;editable=1;rotatable=1;locked=0;connectable=1;container=0;pointerEvents=0;overflow=hidden;fontColor=#000000;fontSize=15;" vertex="1" connectable="0" parent="geraet--uhr.geraet.steuerung">
+          <mxGeometry x="0" y="0" width="220" height="30" as="geometry"/>
+        </mxCell>
+        <mxCell id="geraet--uhr.geraet.steuerung-tech" value="[bildlage, dunkeln, figurwahl]" style="text;html=1;fontStyle=2;fillColor=none;strokeColor=none;align=center;verticalAlign=middle;movable=1;resizable=1;deletable=1;editable=1;rotatable=1;locked=0;connectable=1;container=0;pointerEvents=0;overflow=hidden;fontColor=#000000;fontSize=12;whiteSpace=wrap;" vertex="1" connectable="0" parent="geraet--uhr.geraet.steuerung">
+          <mxGeometry x="0" y="30" width="220" height="20" as="geometry"/>
+        </mxCell>
+        <mxCell id="geraet--uhr.geraet.steuerung-desc" value="Drehung, Abdunkeln, Figur" style="text;html=1;fillColor=none;strokeColor=none;align=center;verticalAlign=middle;movable=1;resizable=1;deletable=1;editable=1;rotatable=1;locked=0;connectable=1;container=0;pointerEvents=0;overflow=hidden;fontColor=#000000;fontSize=12;whiteSpace=wrap;" vertex="1" connectable="0" parent="geraet--uhr.geraet.steuerung">
+          <mxGeometry x="0" y="50" width="220" height="55" as="geometry"/>
+        </mxCell>
+        <object id="geraet--uhr.geraet.treiber" bausteinsicht_id="uhr.geraet.treiber" bausteinsicht_kind="component" technology="platine, anzeige u. a." tooltip="I2C, Display, Sensor, Touch, RTC, NVS">
+          <mxCell style="rounded=1;whiteSpace=wrap;html=1;fillColor=#85BBF0;fontColor=#000000;strokeColor=#78A8D8;arcSize=5;fontSize=13;align=center;verticalAlign=middle;spacing=4;container=1;" vertex="1" parent="geraet--uhr.geraet">
+            <mxGeometry x="830" y="90" width="180" height="1090" as="geometry"/>
+          </mxCell>
+        </object>
+        <mxCell id="geraet--uhr.geraet.treiber-title" value="Treiber" style="text;html=1;fontStyle=1;fillColor=none;strokeColor=none;align=center;verticalAlign=middle;movable=1;resizable=1;deletable=1;editable=1;rotatable=1;locked=0;connectable=1;container=0;pointerEvents=0;overflow=hidden;fontColor=#000000;fontSize=15;whiteSpace=wrap;" vertex="1" connectable="0" parent="geraet--uhr.geraet.treiber">
+          <mxGeometry x="0" y="335.0" width="180" height="30" as="geometry"/>
+        </mxCell>
+        <mxCell id="geraet--uhr.geraet.treiber-tech" value="[platine, anzeige u. a.]" style="text;html=1;fontStyle=2;fillColor=none;strokeColor=none;align=center;verticalAlign=middle;movable=1;resizable=1;deletable=1;editable=1;rotatable=1;locked=0;connectable=1;container=0;pointerEvents=0;overflow=hidden;fontColor=#000000;fontSize=12;whiteSpace=wrap;" vertex="1" connectable="0" parent="geraet--uhr.geraet.treiber">
+          <mxGeometry x="0" y="365.0" width="180" height="20" as="geometry"/>
+        </mxCell>
+        <mxCell id="geraet--uhr.geraet.treiber-desc" value="I2C, Display, Sensor, Touch, RTC, NVS" style="text;html=1;fillColor=none;strokeColor=none;align=center;verticalAlign=middle;movable=1;resizable=1;deletable=1;editable=1;rotatable=1;locked=0;connectable=1;container=0;pointerEvents=0;overflow=hidden;fontColor=#000000;fontSize=12;whiteSpace=wrap;" vertex="1" connectable="0" parent="geraet--uhr.geraet.treiber">
+          <mxGeometry x="0" y="385.0" width="180" height="70" as="geometry"/>
+        </mxCell>
+        <object id="geraet--uhr.geraet.zeigertask" bausteinsicht_id="uhr.geraet.zeigertask" bausteinsicht_kind="component" technology="zeiger" tooltip="Tasten alle 8 ms, dazu Touch und Sensor">
+          <mxCell style="rounded=1;whiteSpace=wrap;html=1;fillColor=#85BBF0;fontColor=#000000;strokeColor=#78A8D8;arcSize=5;fontSize=13;align=center;verticalAlign=middle;spacing=4;container=1;" vertex="1" parent="geraet--uhr.geraet">
+            <mxGeometry x="370" y="540" width="220" height="100" as="geometry"/>
+          </mxCell>
+        </object>
+        <mxCell id="geraet--uhr.geraet.zeigertask-title" value="Zeigertask" style="text;html=1;fontStyle=1;fillColor=none;strokeColor=none;align=center;verticalAlign=middle;movable=1;resizable=1;deletable=1;editable=1;rotatable=1;locked=0;connectable=1;container=0;pointerEvents=0;overflow=hidden;fontColor=#000000;fontSize=15;" vertex="1" connectable="0" parent="geraet--uhr.geraet.zeigertask">
+          <mxGeometry x="0" y="0" width="220" height="30" as="geometry"/>
+        </mxCell>
+        <mxCell id="geraet--uhr.geraet.zeigertask-tech" value="[zeiger]" style="text;html=1;fontStyle=2;fillColor=none;strokeColor=none;align=center;verticalAlign=middle;movable=1;resizable=1;deletable=1;editable=1;rotatable=1;locked=0;connectable=1;container=0;pointerEvents=0;overflow=hidden;fontColor=#000000;fontSize=12;whiteSpace=wrap;" vertex="1" connectable="0" parent="geraet--uhr.geraet.zeigertask">
+          <mxGeometry x="0" y="30" width="220" height="20" as="geometry"/>
+        </mxCell>
+        <mxCell id="geraet--uhr.geraet.zeigertask-desc" value="Tasten alle 8 ms, dazu Touch und Sensor" style="text;html=1;fillColor=none;strokeColor=none;align=center;verticalAlign=middle;movable=1;resizable=1;deletable=1;editable=1;rotatable=1;locked=0;connectable=1;container=0;pointerEvents=0;overflow=hidden;fontColor=#000000;fontSize=12;whiteSpace=wrap;" vertex="1" connectable="0" parent="geraet--uhr.geraet.zeigertask">
+          <mxGeometry x="0" y="50" width="220" height="55" as="geometry"/>
+        </mxCell>
+        <mxCell id="rel-geraet--uhr.geraet.haupt-geraet--uhr.geraet.treiber-23" value="Bild, RTC" style="edgeStyle=none;rounded=1;html=1;endArrow=block;endFill=1;strokeWidth=1.5;exitX=1;exitY=0.9633;exitDx=0;exitDy=0;entryX=0;entryY=0.9633;entryDx=0;entryDy=0;fontSize=12;fontColor=#222222;strokeColor=#555555;labelBackgroundColor=#ffffff;" edge="1" source="geraet--uhr.geraet.haupt" target="geraet--uhr.geraet.treiber" parent="1">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="rel-geraet--uhr.geraet.portal-geraet--uhr.geraet.treiber-29" value="NVS" style="edgeStyle=none;rounded=1;html=1;endArrow=block;endFill=1;strokeWidth=1.5;exitX=1;exitY=0.22;exitDx=0;exitDy=0;entryX=0;entryY=0.1578;entryDx=0;entryDy=0;fontSize=12;fontColor=#222222;strokeColor=#555555;labelBackgroundColor=#ffffff;" edge="1" source="geraet--uhr.geraet.portal" target="geraet--uhr.geraet.treiber" parent="1">
+          <mxGeometry relative="1" as="geometry" x="0.6"/>
+        </mxCell>
+        <mxCell id="rel-geraet--uhr.geraet.haupt-geraet--uhr.geraet.steuerung-18" value="ruft je Bild" style="edgeStyle=none;rounded=1;html=1;endArrow=block;endFill=1;strokeWidth=1.5;exitX=1;exitY=0.3211;exitDx=0;exitDy=0;entryX=0;entryY=0.5;entryDx=0;entryDy=0;fontSize=12;fontColor=#222222;strokeColor=#555555;labelBackgroundColor=#ffffff;" edge="1" source="geraet--uhr.geraet.haupt" target="geraet--uhr.geraet.steuerung" parent="1">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="rel-geraet--uhr.geraet.portal-geraet--uhr.geraet.netzzeit-27" value="prüft Zugang" style="edgeStyle=none;rounded=1;html=1;endArrow=block;endFill=1;strokeWidth=1.5;exitX=0.5;exitY=0;exitDx=0;exitDy=0;entryX=0.5;entryY=1;entryDx=0;entryDy=0;fontSize=12;fontColor=#222222;strokeColor=#555555;labelBackgroundColor=#ffffff;" edge="1" source="geraet--uhr.geraet.portal" target="geraet--uhr.geraet.netzzeit" parent="1">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="rel-geraet--uhr.geraet.zeigertask-geraet--uhr.geraet.treiber-32" value="Sensor, Touch" style="edgeStyle=none;rounded=1;html=1;endArrow=block;endFill=1;strokeWidth=1.5;exitX=1;exitY=0.6;exitDx=0;exitDy=0;entryX=0;entryY=0.4679;entryDx=0;entryDy=0;fontSize=12;fontColor=#222222;strokeColor=#555555;labelBackgroundColor=#ffffff;" edge="1" source="geraet--uhr.geraet.zeigertask" target="geraet--uhr.geraet.treiber" parent="1">
+          <mxGeometry relative="1" as="geometry" x="0.6"/>
+        </mxCell>
+        <mxCell id="rel-geraet--uhr.geraet.steuerung-geraet--uhr.geraet.zeigertask-24" value="holt Wische" style="edgeStyle=none;rounded=1;html=1;endArrow=block;endFill=1;strokeWidth=1.5;exitX=0.5;exitY=1;exitDx=0;exitDy=0;entryX=0.5;entryY=0;entryDx=0;entryDy=0;fontSize=12;fontColor=#222222;strokeColor=#555555;labelBackgroundColor=#ffffff;" edge="1" source="geraet--uhr.geraet.steuerung" target="geraet--uhr.geraet.zeigertask" parent="1">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="rel-geraet--uhr.geraet.haupt-geraet--uhr.geraet.funk-22" value="holt Meldungen" style="edgeStyle=none;rounded=1;html=1;endArrow=block;endFill=1;strokeWidth=1.5;exitX=1;exitY=0.5963;exitDx=0;exitDy=0;entryX=0;entryY=0.5;entryDx=0;entryDy=0;fontSize=12;fontColor=#222222;strokeColor=#555555;labelBackgroundColor=#ffffff;" edge="1" source="geraet--uhr.geraet.haupt" target="geraet--uhr.geraet.funk" parent="1">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="rel-geraet--uhr.geraet.haupt-geraet--uhr.geraet.portal-20" value="startet, malt" style="edgeStyle=none;rounded=1;html=1;endArrow=block;endFill=1;strokeWidth=1.5;exitX=1;exitY=0.1835;exitDx=0;exitDy=0;entryX=0;entryY=0.5;entryDx=0;entryDy=0;fontSize=12;fontColor=#222222;strokeColor=#555555;labelBackgroundColor=#ffffff;" edge="1" source="geraet--uhr.geraet.haupt" target="geraet--uhr.geraet.portal" parent="1">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="rel-geraet--uhr.geraet.steuerung-geraet--uhr.geraet.treiber-26" value="Lage, NVS" style="edgeStyle=none;rounded=1;html=1;endArrow=block;endFill=1;strokeWidth=1.5;exitX=1;exitY=0.5;exitDx=0;exitDy=0;entryX=0;entryY=0.3211;entryDx=0;entryDy=0;fontSize=12;fontColor=#222222;strokeColor=#555555;labelBackgroundColor=#ffffff;" edge="1" source="geraet--uhr.geraet.steuerung" target="geraet--uhr.geraet.treiber" parent="1">
+          <mxGeometry relative="1" as="geometry" x="0.6"/>
+        </mxCell>
+        <mxCell id="rel-geraet--uhr.geraet.netzzeit-geraet--uhr.geraet.treiber-30" value="NVS" style="edgeStyle=none;rounded=1;html=1;endArrow=block;endFill=1;strokeWidth=1.5;exitX=1;exitY=0.5;exitDx=0;exitDy=0;entryX=0;entryY=0.0459;entryDx=0;entryDy=0;fontSize=12;fontColor=#222222;strokeColor=#555555;labelBackgroundColor=#ffffff;" edge="1" source="geraet--uhr.geraet.netzzeit" target="geraet--uhr.geraet.treiber" parent="1">
+          <mxGeometry relative="1" as="geometry" x="0.6"/>
+        </mxCell>
+        <mxCell id="rel-geraet--uhr.geraet.haupt-geraet--uhr.geraet.netzzeit-21" value="startet, pflegt" style="edgeStyle=none;rounded=1;html=1;endArrow=block;endFill=1;strokeWidth=1.5;exitX=1;exitY=0.0459;exitDx=0;exitDy=0;entryX=0;entryY=0.5;entryDx=0;entryDy=0;fontSize=12;fontColor=#222222;strokeColor=#555555;labelBackgroundColor=#ffffff;" edge="1" source="geraet--uhr.geraet.haupt" target="geraet--uhr.geraet.netzzeit" parent="1">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="rel-geraet--uhr.geraet.zeigertask-geraet--uhr.geraet.funk-31" value="schickt Berichte" style="edgeStyle=none;rounded=1;html=1;endArrow=block;endFill=1;strokeWidth=1.5;exitX=0.5;exitY=1;exitDx=0;exitDy=0;entryX=0.5;entryY=0;entryDx=0;entryDy=0;fontSize=12;fontColor=#222222;strokeColor=#555555;labelBackgroundColor=#ffffff;" edge="1" source="geraet--uhr.geraet.zeigertask" target="geraet--uhr.geraet.funk" parent="1">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="rel-geraet--uhr.geraet.portal-geraet--uhr.geraet.zeigertask-28" value="holt Eingaben" style="edgeStyle=none;rounded=1;html=1;endArrow=block;endFill=1;strokeWidth=1.5;exitX=1;exitY=0.85;exitDx=0;exitDy=0;entryX=1;entryY=0.2;entryDx=0;entryDy=0;fontSize=12;fontColor=#222222;strokeColor=#555555;labelBackgroundColor=#ffffff;" edge="1" source="geraet--uhr.geraet.portal" target="geraet--uhr.geraet.zeigertask" parent="1">
+          <mxGeometry relative="1" as="geometry" x="-0.35">
+            <Array as="points">
+              <mxPoint x="635" y="325"/>
+              <mxPoint x="635" y="560"/>
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="rel-geraet--uhr.geraet.haupt-geraet--uhr.geraet.zeigertask-19" value="fragt Wünsche ab" style="edgeStyle=none;rounded=1;html=1;endArrow=block;endFill=1;strokeWidth=1.5;exitX=1;exitY=0.4587;exitDx=0;exitDy=0;entryX=0;entryY=0.5;entryDx=0;entryDy=0;fontSize=12;fontColor=#222222;strokeColor=#555555;labelBackgroundColor=#ffffff;" edge="1" source="geraet--uhr.geraet.haupt" target="geraet--uhr.geraet.zeigertask" parent="1">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="rel-geraet--uhr.geraet.steuerung-geraet--uhr.geraet.portal-25" value="Touch-Abgleich" style="edgeStyle=none;rounded=1;html=1;endArrow=block;endFill=1;strokeWidth=1.5;exitX=0.5;exitY=0;exitDx=0;exitDy=0;entryX=0.5;entryY=1;entryDx=0;entryDy=0;fontSize=12;fontColor=#222222;strokeColor=#555555;labelBackgroundColor=#ffffff;" edge="1" source="geraet--uhr.geraet.steuerung" target="geraet--uhr.geraet.portal" parent="1">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <object label="&amp;larr; Ebene 1: Segment-Uhr und Pointer" id="nav-back-geraet" link="data:page/id,view-ebene1">
+          <mxCell style="rounded=1;fillColor=#f8cecc;strokeColor=#b85450;html=1;fontSize=10;" vertex="1" parent="1" visible="0">
+            <mxGeometry x="5" y="5" width="40" height="20" as="geometry"/>
+          </mxCell>
+        </object>
+        <object id="geraet--uhr.geraet.ton" bausteinsicht_id="uhr.geraet.ton" bausteinsicht_kind="component" technology="ton" tooltip="Weckton über I2S, eigener Task">
+          <mxCell style="rounded=1;whiteSpace=wrap;html=1;fillColor=#85BBF0;fontColor=#000000;strokeColor=#78A8D8;arcSize=5;fontSize=13;align=center;verticalAlign=middle;spacing=4;container=1;" vertex="1" parent="geraet--uhr.geraet">
+            <mxGeometry x="370" y="990" width="220" height="100" as="geometry"/>
+          </mxCell>
+        </object>
+        <mxCell id="geraet--uhr.geraet.ton-title" value="Ton" style="text;html=1;fontStyle=1;fillColor=none;strokeColor=none;align=center;verticalAlign=middle;movable=1;resizable=1;deletable=1;editable=1;rotatable=1;locked=0;connectable=1;container=0;pointerEvents=0;overflow=hidden;fontColor=#000000;fontSize=15;" vertex="1" connectable="0" parent="geraet--uhr.geraet.ton">
+          <mxGeometry x="0" y="0" width="220" height="30" as="geometry"/>
+        </mxCell>
+        <mxCell id="geraet--uhr.geraet.ton-tech" value="[ton]" style="text;html=1;fontStyle=2;fillColor=none;strokeColor=none;align=center;verticalAlign=middle;movable=1;resizable=1;deletable=1;editable=1;rotatable=1;locked=0;connectable=1;container=0;pointerEvents=0;overflow=hidden;fontColor=#000000;fontSize=12;whiteSpace=wrap;" vertex="1" connectable="0" parent="geraet--uhr.geraet.ton">
+          <mxGeometry x="0" y="30" width="220" height="20" as="geometry"/>
+        </mxCell>
+        <mxCell id="geraet--uhr.geraet.ton-desc" value="Weckton über I2S, eigener Task" style="text;html=1;fillColor=none;strokeColor=none;align=center;verticalAlign=middle;movable=1;resizable=1;deletable=1;editable=1;rotatable=1;locked=0;connectable=1;container=0;pointerEvents=0;overflow=hidden;fontColor=#000000;fontSize=12;whiteSpace=wrap;" vertex="1" connectable="0" parent="geraet--uhr.geraet.ton">
+          <mxGeometry x="0" y="50" width="220" height="55" as="geometry"/>
+        </mxCell>
+        <object id="geraet--uhr.geraet.weckruf" bausteinsicht_id="uhr.geraet.weckruf" bausteinsicht_kind="component" technology="weckruf" tooltip="Wecker und Stellmenü am Gerät">
+          <mxCell style="rounded=1;whiteSpace=wrap;html=1;fillColor=#85BBF0;fontColor=#000000;strokeColor=#78A8D8;arcSize=5;fontSize=13;align=center;verticalAlign=middle;spacing=4;container=1;" vertex="1" parent="geraet--uhr.geraet">
+            <mxGeometry x="370" y="840" width="220" height="100" as="geometry"/>
+          </mxCell>
+        </object>
+        <mxCell id="geraet--uhr.geraet.weckruf-title" value="Weckruf" style="text;html=1;fontStyle=1;fillColor=none;strokeColor=none;align=center;verticalAlign=middle;movable=1;resizable=1;deletable=1;editable=1;rotatable=1;locked=0;connectable=1;container=0;pointerEvents=0;overflow=hidden;fontColor=#000000;fontSize=15;" vertex="1" connectable="0" parent="geraet--uhr.geraet.weckruf">
+          <mxGeometry x="0" y="0" width="220" height="30" as="geometry"/>
+        </mxCell>
+        <mxCell id="geraet--uhr.geraet.weckruf-tech" value="[weckruf]" style="text;html=1;fontStyle=2;fillColor=none;strokeColor=none;align=center;verticalAlign=middle;movable=1;resizable=1;deletable=1;editable=1;rotatable=1;locked=0;connectable=1;container=0;pointerEvents=0;overflow=hidden;fontColor=#000000;fontSize=12;whiteSpace=wrap;" vertex="1" connectable="0" parent="geraet--uhr.geraet.weckruf">
+          <mxGeometry x="0" y="30" width="220" height="20" as="geometry"/>
+        </mxCell>
+        <mxCell id="geraet--uhr.geraet.weckruf-desc" value="Wecker und Stellmenü am Gerät" style="text;html=1;fillColor=none;strokeColor=none;align=center;verticalAlign=middle;movable=1;resizable=1;deletable=1;editable=1;rotatable=1;locked=0;connectable=1;container=0;pointerEvents=0;overflow=hidden;fontColor=#000000;fontSize=12;whiteSpace=wrap;" vertex="1" connectable="0" parent="geraet--uhr.geraet.weckruf">
+          <mxGeometry x="0" y="50" width="220" height="55" as="geometry"/>
+        </mxCell>
+        <mxCell id="rel-geraet--uhr.geraet.haupt-geraet--uhr.geraet.weckruf-33" value="Uhrzeit, malt" style="edgeStyle=none;rounded=1;html=1;endArrow=block;endFill=1;strokeWidth=1.5;exitX=1;exitY=0.7339;exitDx=0;exitDy=0;entryX=0;entryY=0.5;entryDx=0;entryDy=0;fontSize=12;fontColor=#222222;strokeColor=#555555;labelBackgroundColor=#ffffff;" edge="1" source="geraet--uhr.geraet.haupt" target="geraet--uhr.geraet.weckruf" parent="1">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="rel-geraet--uhr.geraet.weckruf-geraet--uhr.geraet.portal-35" value="Touch-Abgleich" style="edgeStyle=none;rounded=1;html=1;endArrow=block;endFill=1;strokeWidth=1.5;exitX=1;exitY=0.45;exitDx=0;exitDy=0;entryX=1;entryY=0.53;entryDx=0;entryDy=0;fontSize=12;fontColor=#222222;strokeColor=#555555;labelBackgroundColor=#ffffff;" edge="1" source="geraet--uhr.geraet.weckruf" target="geraet--uhr.geraet.portal" parent="1">
+          <mxGeometry relative="1" as="geometry" x="-0.5">
+            <Array as="points">
+              <mxPoint x="710" y="885"/>
+              <mxPoint x="710" y="293"/>
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="rel-geraet--uhr.geraet.weckruf-geraet--uhr.geraet.ton-36" value="Lautstärke" style="edgeStyle=none;rounded=1;html=1;endArrow=block;endFill=1;strokeWidth=1.5;exitX=0.5;exitY=1;exitDx=0;exitDy=0;entryX=0.5;entryY=0;entryDx=0;entryDy=0;fontSize=12;fontColor=#222222;strokeColor=#555555;labelBackgroundColor=#ffffff;" edge="1" source="geraet--uhr.geraet.weckruf" target="geraet--uhr.geraet.ton" parent="1">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="rel-geraet--uhr.geraet.weckruf-geraet--uhr.geraet.treiber-37" value="RTC, NVS" style="edgeStyle=none;rounded=1;html=1;endArrow=block;endFill=1;strokeWidth=1.5;exitX=1;exitY=0.8;exitDx=0;exitDy=0;entryX=0;entryY=0.7615;entryDx=0;entryDy=0;fontSize=12;fontColor=#222222;strokeColor=#555555;labelBackgroundColor=#ffffff;" edge="1" source="geraet--uhr.geraet.weckruf" target="geraet--uhr.geraet.treiber" parent="1">
+          <mxGeometry relative="1" as="geometry" x="0.6"/>
+        </mxCell>
+        <mxCell id="rel-geraet--uhr.geraet.weckruf-geraet--uhr.geraet.zeigertask-34" value="holt Eingaben" style="edgeStyle=none;rounded=1;html=1;endArrow=block;endFill=1;strokeWidth=1.5;exitX=1;exitY=0.15;exitDx=0;exitDy=0;entryX=1;entryY=0.88;entryDx=0;entryDy=0;fontSize=12;fontColor=#222222;strokeColor=#555555;labelBackgroundColor=#ffffff;" edge="1" source="geraet--uhr.geraet.weckruf" target="geraet--uhr.geraet.zeigertask" parent="1">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="635" y="855"/>
+              <mxPoint x="635" y="628"/>
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="rel-geraet--uhr.geraet.ton-geraet--uhr.geraet.treiber-38" value="I2C, Verstärker" style="edgeStyle=none;rounded=1;html=1;endArrow=block;endFill=1;strokeWidth=1.5;exitX=1;exitY=0.5;exitDx=0;exitDy=0;entryX=0;entryY=0.8716;entryDx=0;entryDy=0;fontSize=12;fontColor=#222222;strokeColor=#555555;labelBackgroundColor=#ffffff;" edge="1" source="geraet--uhr.geraet.ton" target="geraet--uhr.geraet.treiber" parent="1">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+  <diagram id="view-uhrlogik" name="Ebene 2: Uhrlogik">
+    <mxGraphModel dx="1422" dy="794" grid="1" gridSize="10" page="1" pageWidth="1169" pageHeight="827" background="#ffffff">
+      <root>
+        <mxCell id="0"/>
+        <mxCell id="1" parent="0"/>
+        <object label="&lt;b&gt;Uhrlogik&lt;/b&gt;&lt;br&gt;&lt;font color=&quot;#444444&quot;&gt;&lt;i&gt;[C++]&lt;/i&gt;&lt;/font&gt;&lt;br&gt;&lt;font color=&quot;#444444&quot; style=&quot;font-size:11px&quot;&gt;Automat, Planer, Zeichner&lt;/font&gt;" id="uhrlogik--uhr.uhrlogik" bausteinsicht_id="uhr.uhrlogik" bausteinsicht_kind="container_boundary" technology="C++" tooltip="Automat, Planer, Zeichner" link="data:page/id,view-uhrlogik">
+          <mxCell style="swimlane;startSize=60;fillColor=#F0F4FA;strokeColor=#3C7FC0;fontColor=#3C7FC0;fontStyle=1;rounded=1;arcSize=5;whiteSpace=wrap;html=1;container=1;collapsible=0;fontSize=14;" vertex="1" parent="1">
+            <mxGeometry x="270" y="0" width="600" height="700" as="geometry"/>
+          </mxCell>
+        </object>
+        <object id="uhrlogik--uhr.geraet.haupt" bausteinsicht_id="uhr.geraet.haupt" bausteinsicht_kind="component" technology="main, bildstatistik, zeitbasis" tooltip="Start, Zeitquelle, Konsole, Bildschleife">
+          <mxCell style="rounded=1;whiteSpace=wrap;html=1;fillColor=#85BBF0;fontColor=#000000;strokeColor=#78A8D8;arcSize=5;fontSize=13;align=center;verticalAlign=middle;spacing=4;container=1;" vertex="1" parent="1">
+            <mxGeometry x="0" y="90" width="160" height="690" as="geometry"/>
+          </mxCell>
+        </object>
+        <mxCell id="uhrlogik--uhr.geraet.haupt-title" value="Hauptprogramm" style="text;html=1;fontStyle=1;fillColor=none;strokeColor=none;align=center;verticalAlign=middle;movable=1;resizable=1;deletable=1;editable=1;rotatable=1;locked=0;connectable=1;container=0;fontColor=#000000;fontSize=15;whiteSpace=wrap;pointerEvents=0;overflow=hidden;" vertex="1" connectable="0" parent="uhrlogik--uhr.geraet.haupt">
+          <mxGeometry x="0" y="290.0" width="160" height="30" as="geometry"/>
+        </mxCell>
+        <mxCell id="uhrlogik--uhr.geraet.haupt-tech" value="[main, bildstatistik, zeitbasis]" style="text;html=1;fontStyle=2;fillColor=none;strokeColor=none;align=center;verticalAlign=middle;movable=1;resizable=1;deletable=1;editable=1;rotatable=1;locked=0;connectable=1;container=0;fontColor=#000000;fontSize=12;whiteSpace=wrap;pointerEvents=0;overflow=hidden;" vertex="1" connectable="0" parent="uhrlogik--uhr.geraet.haupt">
+          <mxGeometry x="0" y="320.0" width="160" height="20" as="geometry"/>
+        </mxCell>
+        <mxCell id="uhrlogik--uhr.geraet.haupt-desc" value="Start, Zeitquelle, Konsole, Bildschleife" style="text;html=1;fillColor=none;strokeColor=none;align=center;verticalAlign=middle;movable=1;resizable=1;deletable=1;editable=1;rotatable=1;locked=0;connectable=1;container=0;fontColor=#000000;fontSize=12;whiteSpace=wrap;pointerEvents=0;overflow=hidden;" vertex="1" connectable="0" parent="uhrlogik--uhr.geraet.haupt">
+          <mxGeometry x="0" y="340.0" width="160" height="70" as="geometry"/>
+        </mxCell>
+        <object id="uhrlogik--uhr.geraet.steuerung" bausteinsicht_id="uhr.geraet.steuerung" bausteinsicht_kind="component" technology="bildlage, dunkeln, figurwahl" tooltip="Drehung, Abdunkeln, Figur">
+          <mxCell style="rounded=1;whiteSpace=wrap;html=1;fillColor=#85BBF0;fontColor=#000000;strokeColor=#78A8D8;arcSize=5;fontSize=13;align=center;verticalAlign=middle;spacing=4;container=1;" vertex="1" parent="1">
+            <mxGeometry x="980" y="90" width="160" height="420" as="geometry"/>
+          </mxCell>
+        </object>
+        <mxCell id="uhrlogik--uhr.geraet.steuerung-title" value="Uhrsteuerung" style="text;html=1;fontStyle=1;fillColor=none;strokeColor=none;align=center;verticalAlign=middle;movable=1;resizable=1;deletable=1;editable=1;rotatable=1;locked=0;connectable=1;container=0;pointerEvents=0;overflow=hidden;fontColor=#000000;fontSize=15;whiteSpace=wrap;" vertex="1" connectable="0" parent="uhrlogik--uhr.geraet.steuerung">
+          <mxGeometry x="0" y="290.0" width="160" height="30" as="geometry"/>
+        </mxCell>
+        <mxCell id="uhrlogik--uhr.geraet.steuerung-tech" value="[bildlage, dunkeln, figurwahl]" style="text;html=1;fontStyle=2;fillColor=none;strokeColor=none;align=center;verticalAlign=middle;movable=1;resizable=1;deletable=1;editable=1;rotatable=1;locked=0;connectable=1;container=0;pointerEvents=0;overflow=hidden;fontColor=#000000;fontSize=12;whiteSpace=wrap;" vertex="1" connectable="0" parent="uhrlogik--uhr.geraet.steuerung">
+          <mxGeometry x="0" y="320.0" width="160" height="20" as="geometry"/>
+        </mxCell>
+        <mxCell id="uhrlogik--uhr.geraet.steuerung-desc" value="Drehung, Abdunkeln, Figur" style="text;html=1;fillColor=none;strokeColor=none;align=center;verticalAlign=middle;movable=1;resizable=1;deletable=1;editable=1;rotatable=1;locked=0;connectable=1;container=0;pointerEvents=0;overflow=hidden;fontColor=#000000;fontSize=12;whiteSpace=wrap;" vertex="1" connectable="0" parent="uhrlogik--uhr.geraet.steuerung">
+          <mxGeometry x="0" y="340.0" width="160" height="70" as="geometry"/>
+        </mxCell>
+        <object id="uhrlogik--uhr.uhrlogik.automat" bausteinsicht_id="uhr.uhrlogik.automat" bausteinsicht_kind="component" technology="automat, zustand, wagen u. a." tooltip="Phasen, Figuren, dunkle Segmente">
+          <mxCell style="rounded=1;whiteSpace=wrap;html=1;fillColor=#85BBF0;fontColor=#000000;strokeColor=#78A8D8;arcSize=5;fontSize=13;align=center;verticalAlign=middle;spacing=4;container=1;" vertex="1" parent="uhrlogik--uhr.uhrlogik">
+            <mxGeometry x="380" y="250" width="190" height="100" as="geometry"/>
+          </mxCell>
+        </object>
+        <mxCell id="uhrlogik--uhr.uhrlogik.automat-title" value="Automat" style="text;html=1;fontStyle=1;fillColor=none;strokeColor=none;align=center;verticalAlign=middle;movable=1;resizable=1;deletable=1;editable=1;rotatable=1;locked=0;connectable=1;container=0;pointerEvents=0;overflow=hidden;fontColor=#000000;fontSize=15;" vertex="1" connectable="0" parent="uhrlogik--uhr.uhrlogik.automat">
+          <mxGeometry x="0" y="0" width="190" height="30" as="geometry"/>
+        </mxCell>
+        <mxCell id="uhrlogik--uhr.uhrlogik.automat-tech" value="[automat, zustand, wagen u. a.]" style="text;html=1;fontStyle=2;fillColor=none;strokeColor=none;align=center;verticalAlign=middle;movable=1;resizable=1;deletable=1;editable=1;rotatable=1;locked=0;connectable=1;container=0;pointerEvents=0;overflow=hidden;fontColor=#000000;fontSize=12;whiteSpace=wrap;" vertex="1" connectable="0" parent="uhrlogik--uhr.uhrlogik.automat">
+          <mxGeometry x="0" y="30" width="190" height="20" as="geometry"/>
+        </mxCell>
+        <mxCell id="uhrlogik--uhr.uhrlogik.automat-desc" value="Phasen, Figuren, dunkle Segmente" style="text;html=1;fillColor=none;strokeColor=none;align=center;verticalAlign=middle;movable=1;resizable=1;deletable=1;editable=1;rotatable=1;locked=0;connectable=1;container=0;pointerEvents=0;overflow=hidden;fontColor=#000000;fontSize=12;whiteSpace=wrap;" vertex="1" connectable="0" parent="uhrlogik--uhr.uhrlogik.automat">
+          <mxGeometry x="0" y="50" width="190" height="55" as="geometry"/>
+        </mxCell>
+        <object id="uhrlogik--uhr.uhrlogik.befehl" bausteinsicht_id="uhr.uhrlogik.befehl" bausteinsicht_kind="component" technology="befehl" tooltip="Konsolenzeile zu Befehl">
+          <mxCell style="rounded=1;whiteSpace=wrap;html=1;fillColor=#85BBF0;fontColor=#000000;strokeColor=#78A8D8;arcSize=5;fontSize=13;align=center;verticalAlign=middle;spacing=4;container=1;" vertex="1" parent="uhrlogik--uhr.uhrlogik">
+            <mxGeometry x="30" y="90" width="190" height="100" as="geometry"/>
+          </mxCell>
+        </object>
+        <mxCell id="uhrlogik--uhr.uhrlogik.befehl-title" value="Befehlsleser" style="text;html=1;fontStyle=1;fillColor=none;strokeColor=none;align=center;verticalAlign=middle;movable=1;resizable=1;deletable=1;editable=1;rotatable=1;locked=0;connectable=1;container=0;pointerEvents=0;overflow=hidden;fontColor=#000000;fontSize=15;" vertex="1" connectable="0" parent="uhrlogik--uhr.uhrlogik.befehl">
+          <mxGeometry x="0" y="0" width="190" height="30" as="geometry"/>
+        </mxCell>
+        <mxCell id="uhrlogik--uhr.uhrlogik.befehl-tech" value="[befehl]" style="text;html=1;fontStyle=2;fillColor=none;strokeColor=none;align=center;verticalAlign=middle;movable=1;resizable=1;deletable=1;editable=1;rotatable=1;locked=0;connectable=1;container=0;pointerEvents=0;overflow=hidden;fontColor=#000000;fontSize=12;whiteSpace=wrap;" vertex="1" connectable="0" parent="uhrlogik--uhr.uhrlogik.befehl">
+          <mxGeometry x="0" y="30" width="190" height="20" as="geometry"/>
+        </mxCell>
+        <mxCell id="uhrlogik--uhr.uhrlogik.befehl-desc" value="Konsolenzeile zu Befehl" style="text;html=1;fillColor=none;strokeColor=none;align=center;verticalAlign=middle;movable=1;resizable=1;deletable=1;editable=1;rotatable=1;locked=0;connectable=1;container=0;pointerEvents=0;overflow=hidden;fontColor=#000000;fontSize=12;whiteSpace=wrap;" vertex="1" connectable="0" parent="uhrlogik--uhr.uhrlogik.befehl">
+          <mxGeometry x="0" y="50" width="190" height="55" as="geometry"/>
+        </mxCell>
+        <object id="uhrlogik--uhr.uhrlogik.figurensatz" bausteinsicht_id="uhr.uhrlogik.figurensatz" bausteinsicht_kind="component" technology="figurensatz und Zeichenteile" tooltip="Zauberer, Bauarbeiter, Wechsel">
+          <mxCell style="rounded=1;whiteSpace=wrap;html=1;fillColor=#85BBF0;fontColor=#000000;strokeColor=#78A8D8;arcSize=5;fontSize=13;align=center;verticalAlign=middle;spacing=4;container=1;" vertex="1" parent="uhrlogik--uhr.uhrlogik">
+            <mxGeometry x="380" y="410" width="190" height="100" as="geometry"/>
+          </mxCell>
+        </object>
+        <mxCell id="uhrlogik--uhr.uhrlogik.figurensatz-title" value="Figurensätze" style="text;html=1;fontStyle=1;fillColor=none;strokeColor=none;align=center;verticalAlign=middle;movable=1;resizable=1;deletable=1;editable=1;rotatable=1;locked=0;connectable=1;container=0;pointerEvents=0;overflow=hidden;fontColor=#000000;fontSize=15;" vertex="1" connectable="0" parent="uhrlogik--uhr.uhrlogik.figurensatz">
+          <mxGeometry x="0" y="0" width="190" height="30" as="geometry"/>
+        </mxCell>
+        <mxCell id="uhrlogik--uhr.uhrlogik.figurensatz-tech" value="[figurensatz und Zeichenteile]" style="text;html=1;fontStyle=2;fillColor=none;strokeColor=none;align=center;verticalAlign=middle;movable=1;resizable=1;deletable=1;editable=1;rotatable=1;locked=0;connectable=1;container=0;pointerEvents=0;overflow=hidden;fontColor=#000000;fontSize=12;whiteSpace=wrap;" vertex="1" connectable="0" parent="uhrlogik--uhr.uhrlogik.figurensatz">
+          <mxGeometry x="0" y="30" width="190" height="20" as="geometry"/>
+        </mxCell>
+        <mxCell id="uhrlogik--uhr.uhrlogik.figurensatz-desc" value="Zauberer, Bauarbeiter, Wechsel" style="text;html=1;fillColor=none;strokeColor=none;align=center;verticalAlign=middle;movable=1;resizable=1;deletable=1;editable=1;rotatable=1;locked=0;connectable=1;container=0;pointerEvents=0;overflow=hidden;fontColor=#000000;fontSize=12;whiteSpace=wrap;" vertex="1" connectable="0" parent="uhrlogik--uhr.uhrlogik.figurensatz">
+          <mxGeometry x="0" y="50" width="190" height="55" as="geometry"/>
+        </mxCell>
+        <object id="uhrlogik--uhr.uhrlogik.licht" bausteinsicht_id="uhr.uhrlogik.licht" bausteinsicht_kind="component" technology="licht, lichtlauf, himmel" tooltip="Hintergrund nach Tageszeit">
+          <mxCell style="rounded=1;whiteSpace=wrap;html=1;fillColor=#85BBF0;fontColor=#000000;strokeColor=#78A8D8;arcSize=5;fontSize=13;align=center;verticalAlign=middle;spacing=4;container=1;" vertex="1" parent="uhrlogik--uhr.uhrlogik">
+            <mxGeometry x="30" y="570" width="190" height="100" as="geometry"/>
+          </mxCell>
+        </object>
+        <mxCell id="uhrlogik--uhr.uhrlogik.licht-title" value="Licht und Himmel" style="text;html=1;fontStyle=1;fillColor=none;strokeColor=none;align=center;verticalAlign=middle;movable=1;resizable=1;deletable=1;editable=1;rotatable=1;locked=0;connectable=1;container=0;pointerEvents=0;overflow=hidden;fontColor=#000000;fontSize=15;" vertex="1" connectable="0" parent="uhrlogik--uhr.uhrlogik.licht">
+          <mxGeometry x="0" y="0" width="190" height="30" as="geometry"/>
+        </mxCell>
+        <mxCell id="uhrlogik--uhr.uhrlogik.licht-tech" value="[licht, lichtlauf, himmel]" style="text;html=1;fontStyle=2;fillColor=none;strokeColor=none;align=center;verticalAlign=middle;movable=1;resizable=1;deletable=1;editable=1;rotatable=1;locked=0;connectable=1;container=0;pointerEvents=0;overflow=hidden;fontColor=#000000;fontSize=12;whiteSpace=wrap;" vertex="1" connectable="0" parent="uhrlogik--uhr.uhrlogik.licht">
+          <mxGeometry x="0" y="30" width="190" height="20" as="geometry"/>
+        </mxCell>
+        <mxCell id="uhrlogik--uhr.uhrlogik.licht-desc" value="Hintergrund nach Tageszeit" style="text;html=1;fillColor=none;strokeColor=none;align=center;verticalAlign=middle;movable=1;resizable=1;deletable=1;editable=1;rotatable=1;locked=0;connectable=1;container=0;pointerEvents=0;overflow=hidden;fontColor=#000000;fontSize=12;whiteSpace=wrap;" vertex="1" connectable="0" parent="uhrlogik--uhr.uhrlogik.licht">
+          <mxGeometry x="0" y="50" width="190" height="55" as="geometry"/>
+        </mxCell>
+        <object id="uhrlogik--uhr.uhrlogik.planer" bausteinsicht_id="uhr.uhrlogik.planer" bausteinsicht_kind="component" technology="planer, tausch, bahn u. a." tooltip="Flugpläne ohne Zusammenstöße">
+          <mxCell style="rounded=1;whiteSpace=wrap;html=1;fillColor=#85BBF0;fontColor=#000000;strokeColor=#78A8D8;arcSize=5;fontSize=13;align=center;verticalAlign=middle;spacing=4;container=1;" vertex="1" parent="uhrlogik--uhr.uhrlogik">
+            <mxGeometry x="380" y="90" width="190" height="100" as="geometry"/>
+          </mxCell>
+        </object>
+        <mxCell id="uhrlogik--uhr.uhrlogik.planer-title" value="Planer" style="text;html=1;fontStyle=1;fillColor=none;strokeColor=none;align=center;verticalAlign=middle;movable=1;resizable=1;deletable=1;editable=1;rotatable=1;locked=0;connectable=1;container=0;pointerEvents=0;overflow=hidden;fontColor=#000000;fontSize=15;" vertex="1" connectable="0" parent="uhrlogik--uhr.uhrlogik.planer">
+          <mxGeometry x="0" y="0" width="190" height="30" as="geometry"/>
+        </mxCell>
+        <mxCell id="uhrlogik--uhr.uhrlogik.planer-tech" value="[planer, tausch, bahn u. a.]" style="text;html=1;fontStyle=2;fillColor=none;strokeColor=none;align=center;verticalAlign=middle;movable=1;resizable=1;deletable=1;editable=1;rotatable=1;locked=0;connectable=1;container=0;pointerEvents=0;overflow=hidden;fontColor=#000000;fontSize=12;whiteSpace=wrap;" vertex="1" connectable="0" parent="uhrlogik--uhr.uhrlogik.planer">
+          <mxGeometry x="0" y="30" width="190" height="20" as="geometry"/>
+        </mxCell>
+        <mxCell id="uhrlogik--uhr.uhrlogik.planer-desc" value="Flugpläne ohne Zusammenstöße" style="text;html=1;fillColor=none;strokeColor=none;align=center;verticalAlign=middle;movable=1;resizable=1;deletable=1;editable=1;rotatable=1;locked=0;connectable=1;container=0;pointerEvents=0;overflow=hidden;fontColor=#000000;fontSize=12;whiteSpace=wrap;" vertex="1" connectable="0" parent="uhrlogik--uhr.uhrlogik.planer">
+          <mxGeometry x="0" y="50" width="190" height="55" as="geometry"/>
+        </mxCell>
+        <object id="uhrlogik--uhr.uhrlogik.uhrwerk" bausteinsicht_id="uhr.uhrlogik.uhrwerk" bausteinsicht_kind="component" technology="uhrwerk" tooltip="Uhrzeit zu Takten von 20 ms">
+          <mxCell style="rounded=1;whiteSpace=wrap;html=1;fillColor=#85BBF0;fontColor=#000000;strokeColor=#78A8D8;arcSize=5;fontSize=13;align=center;verticalAlign=middle;spacing=4;container=1;" vertex="1" parent="uhrlogik--uhr.uhrlogik">
+            <mxGeometry x="30" y="250" width="190" height="100" as="geometry"/>
+          </mxCell>
+        </object>
+        <mxCell id="uhrlogik--uhr.uhrlogik.uhrwerk-title" value="Uhrwerk" style="text;html=1;fontStyle=1;fillColor=none;strokeColor=none;align=center;verticalAlign=middle;movable=1;resizable=1;deletable=1;editable=1;rotatable=1;locked=0;connectable=1;container=0;pointerEvents=0;overflow=hidden;fontColor=#000000;fontSize=15;" vertex="1" connectable="0" parent="uhrlogik--uhr.uhrlogik.uhrwerk">
+          <mxGeometry x="0" y="0" width="190" height="30" as="geometry"/>
+        </mxCell>
+        <mxCell id="uhrlogik--uhr.uhrlogik.uhrwerk-tech" value="[uhrwerk]" style="text;html=1;fontStyle=2;fillColor=none;strokeColor=none;align=center;verticalAlign=middle;movable=1;resizable=1;deletable=1;editable=1;rotatable=1;locked=0;connectable=1;container=0;pointerEvents=0;overflow=hidden;fontColor=#000000;fontSize=12;whiteSpace=wrap;" vertex="1" connectable="0" parent="uhrlogik--uhr.uhrlogik.uhrwerk">
+          <mxGeometry x="0" y="30" width="190" height="20" as="geometry"/>
+        </mxCell>
+        <mxCell id="uhrlogik--uhr.uhrlogik.uhrwerk-desc" value="Uhrzeit zu Takten von 20 ms" style="text;html=1;fillColor=none;strokeColor=none;align=center;verticalAlign=middle;movable=1;resizable=1;deletable=1;editable=1;rotatable=1;locked=0;connectable=1;container=0;pointerEvents=0;overflow=hidden;fontColor=#000000;fontSize=12;whiteSpace=wrap;" vertex="1" connectable="0" parent="uhrlogik--uhr.uhrlogik.uhrwerk">
+          <mxGeometry x="0" y="50" width="190" height="55" as="geometry"/>
+        </mxCell>
+        <object id="uhrlogik--uhr.uhrlogik.zeichner" bausteinsicht_id="uhr.uhrlogik.zeichner" bausteinsicht_kind="component" technology="zeichner, szene, pinsel, figur" tooltip="Zustand zu Bild">
+          <mxCell style="rounded=1;whiteSpace=wrap;html=1;fillColor=#85BBF0;fontColor=#000000;strokeColor=#78A8D8;arcSize=5;fontSize=13;align=center;verticalAlign=middle;spacing=4;container=1;" vertex="1" parent="uhrlogik--uhr.uhrlogik">
+            <mxGeometry x="30" y="410" width="190" height="100" as="geometry"/>
+          </mxCell>
+        </object>
+        <mxCell id="uhrlogik--uhr.uhrlogik.zeichner-title" value="Zeichner" style="text;html=1;fontStyle=1;fillColor=none;strokeColor=none;align=center;verticalAlign=middle;movable=1;resizable=1;deletable=1;editable=1;rotatable=1;locked=0;connectable=1;container=0;pointerEvents=0;overflow=hidden;fontColor=#000000;fontSize=15;" vertex="1" connectable="0" parent="uhrlogik--uhr.uhrlogik.zeichner">
+          <mxGeometry x="0" y="0" width="190" height="30" as="geometry"/>
+        </mxCell>
+        <mxCell id="uhrlogik--uhr.uhrlogik.zeichner-tech" value="[zeichner, szene, pinsel, figur]" style="text;html=1;fontStyle=2;fillColor=none;strokeColor=none;align=center;verticalAlign=middle;movable=1;resizable=1;deletable=1;editable=1;rotatable=1;locked=0;connectable=1;container=0;pointerEvents=0;overflow=hidden;fontColor=#000000;fontSize=12;whiteSpace=wrap;" vertex="1" connectable="0" parent="uhrlogik--uhr.uhrlogik.zeichner">
+          <mxGeometry x="0" y="30" width="190" height="20" as="geometry"/>
+        </mxCell>
+        <mxCell id="uhrlogik--uhr.uhrlogik.zeichner-desc" value="Zustand zu Bild" style="text;html=1;fillColor=none;strokeColor=none;align=center;verticalAlign=middle;movable=1;resizable=1;deletable=1;editable=1;rotatable=1;locked=0;connectable=1;container=0;pointerEvents=0;overflow=hidden;fontColor=#000000;fontSize=12;whiteSpace=wrap;" vertex="1" connectable="0" parent="uhrlogik--uhr.uhrlogik.zeichner">
+          <mxGeometry x="0" y="50" width="190" height="55" as="geometry"/>
+        </mxCell>
+        <mxCell id="rel-uhrlogik--uhr.geraet.haupt-uhrlogik--uhr.geraet.steuerung-18" value="ruft je Bild" style="edgeStyle=none;rounded=1;html=1;endArrow=block;endFill=1;strokeWidth=1.5;exitX=0.5;exitY=0;exitDx=0;exitDy=0;entryX=0.5;entryY=0;entryDx=0;entryDy=0;fontSize=12;fontColor=#222222;strokeColor=#555555;labelBackgroundColor=#ffffff;" edge="1" source="uhrlogik--uhr.geraet.haupt" target="uhrlogik--uhr.geraet.steuerung" parent="1">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="80" y="-35"/>
+              <mxPoint x="1060" y="-35"/>
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <object label="&amp;larr; Ebene 1: Segment-Uhr und Pointer" id="nav-back-uhrlogik" link="data:page/id,view-ebene1">
+          <mxCell style="rounded=1;fillColor=#f8cecc;strokeColor=#b85450;html=1;fontSize=10;" vertex="1" parent="1" visible="0">
+            <mxGeometry x="275" y="5" width="40" height="20" as="geometry"/>
+          </mxCell>
+        </object>
+        <object id="uhrlogik--uhr.uhrlogik.wecker" bausteinsicht_id="uhr.uhrlogik.wecker" bausteinsicht_kind="component" technology="wecker, weckton, weckbild" tooltip="Weckregeln, Tonfolge, Klingelbild">
+          <mxCell style="rounded=1;whiteSpace=wrap;html=1;fillColor=#85BBF0;fontColor=#000000;strokeColor=#78A8D8;arcSize=5;fontSize=13;align=center;verticalAlign=middle;spacing=4;container=1;" vertex="1" parent="uhrlogik--uhr.uhrlogik">
+            <mxGeometry x="380" y="570" width="190" height="100" as="geometry"/>
+          </mxCell>
+        </object>
+        <mxCell id="uhrlogik--uhr.uhrlogik.wecker-title" value="Wecker" style="text;html=1;fontStyle=1;fillColor=none;strokeColor=none;align=center;verticalAlign=middle;movable=1;resizable=1;deletable=1;editable=1;rotatable=1;locked=0;connectable=1;container=0;pointerEvents=0;overflow=hidden;fontColor=#000000;fontSize=15;" vertex="1" connectable="0" parent="uhrlogik--uhr.uhrlogik.wecker">
+          <mxGeometry x="0" y="0" width="190" height="30" as="geometry"/>
+        </mxCell>
+        <mxCell id="uhrlogik--uhr.uhrlogik.wecker-tech" value="[wecker, weckton, weckbild]" style="text;html=1;fontStyle=2;fillColor=none;strokeColor=none;align=center;verticalAlign=middle;movable=1;resizable=1;deletable=1;editable=1;rotatable=1;locked=0;connectable=1;container=0;pointerEvents=0;overflow=hidden;fontColor=#000000;fontSize=12;whiteSpace=wrap;" vertex="1" connectable="0" parent="uhrlogik--uhr.uhrlogik.wecker">
+          <mxGeometry x="0" y="30" width="190" height="20" as="geometry"/>
+        </mxCell>
+        <mxCell id="uhrlogik--uhr.uhrlogik.wecker-desc" value="Weckregeln, Tonfolge, Klingelbild" style="text;html=1;fillColor=none;strokeColor=none;align=center;verticalAlign=middle;movable=1;resizable=1;deletable=1;editable=1;rotatable=1;locked=0;connectable=1;container=0;pointerEvents=0;overflow=hidden;fontColor=#000000;fontSize=12;whiteSpace=wrap;" vertex="1" connectable="0" parent="uhrlogik--uhr.uhrlogik.wecker">
+          <mxGeometry x="0" y="50" width="190" height="55" as="geometry"/>
+        </mxCell>
+        <object id="uhrlogik--uhr.geraet.weckruf" bausteinsicht_id="uhr.geraet.weckruf" bausteinsicht_kind="component" technology="weckruf" tooltip="Wecker und Stellmenü am Gerät">
+          <mxCell style="rounded=1;whiteSpace=wrap;html=1;fillColor=#85BBF0;fontColor=#000000;strokeColor=#78A8D8;arcSize=5;fontSize=13;align=center;verticalAlign=middle;spacing=4;container=1;" vertex="1" parent="1">
+            <mxGeometry x="980" y="570" width="160" height="210" as="geometry"/>
+          </mxCell>
+        </object>
+        <mxCell id="uhrlogik--uhr.geraet.weckruf-title" value="Weckruf" style="text;html=1;fontStyle=1;fillColor=none;strokeColor=none;align=center;verticalAlign=middle;movable=1;resizable=1;deletable=1;editable=1;rotatable=1;locked=0;connectable=1;container=0;pointerEvents=0;overflow=hidden;fontColor=#000000;fontSize=15;" vertex="1" connectable="0" parent="uhrlogik--uhr.geraet.weckruf">
+          <mxGeometry x="0" y="0" width="160" height="30" as="geometry"/>
+        </mxCell>
+        <mxCell id="uhrlogik--uhr.geraet.weckruf-tech" value="[weckruf]" style="text;html=1;fontStyle=2;fillColor=none;strokeColor=none;align=center;verticalAlign=middle;movable=1;resizable=1;deletable=1;editable=1;rotatable=1;locked=0;connectable=1;container=0;pointerEvents=0;overflow=hidden;fontColor=#000000;fontSize=12;whiteSpace=wrap;" vertex="1" connectable="0" parent="uhrlogik--uhr.geraet.weckruf">
+          <mxGeometry x="0" y="30" width="160" height="20" as="geometry"/>
+        </mxCell>
+        <mxCell id="uhrlogik--uhr.geraet.weckruf-desc" value="Wecker und Stellmenü am Gerät" style="text;html=1;fillColor=none;strokeColor=none;align=center;verticalAlign=middle;movable=1;resizable=1;deletable=1;editable=1;rotatable=1;locked=0;connectable=1;container=0;pointerEvents=0;overflow=hidden;fontColor=#000000;fontSize=12;whiteSpace=wrap;" vertex="1" connectable="0" parent="uhrlogik--uhr.geraet.weckruf">
+          <mxGeometry x="0" y="50" width="160" height="55" as="geometry"/>
+        </mxCell>
+        <mxCell id="rel-uhrlogik--uhr.geraet.haupt-uhrlogik--uhr.geraet.weckruf-33" value="Uhrzeit, malt" style="edgeStyle=none;rounded=1;html=1;endArrow=block;endFill=1;strokeWidth=1.5;exitX=1;exitY=0.9493;exitDx=0;exitDy=0;entryX=0;entryY=0.8333;entryDx=0;entryDy=0;fontSize=12;fontColor=#222222;strokeColor=#555555;labelBackgroundColor=#ffffff;" edge="1" source="uhrlogik--uhr.geraet.haupt" target="uhrlogik--uhr.geraet.weckruf" parent="1">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="rel-uhrlogik--uhr.uhrlogik.zeichner-uhrlogik--uhr.uhrlogik.licht-48" value="kopiert Himmel" style="edgeStyle=none;rounded=1;html=1;endArrow=block;endFill=1;strokeWidth=1.5;exitX=0.5;exitY=1;exitDx=0;exitDy=0;entryX=0.5;entryY=0;entryDx=0;entryDy=0;fontSize=12;fontColor=#222222;strokeColor=#555555;labelBackgroundColor=#ffffff;" edge="1" source="uhrlogik--uhr.uhrlogik.zeichner" target="uhrlogik--uhr.uhrlogik.licht" parent="1">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="rel-uhrlogik--uhr.geraet.steuerung-uhrlogik--uhr.uhrlogik.figurensatz-55" value="wechselt" style="edgeStyle=none;rounded=1;html=1;endArrow=block;endFill=1;strokeWidth=1.5;exitX=0;exitY=0.881;exitDx=0;exitDy=0;entryX=1;entryY=0.5;entryDx=0;entryDy=0;fontSize=12;fontColor=#222222;strokeColor=#555555;labelBackgroundColor=#ffffff;" edge="1" source="uhrlogik--uhr.geraet.steuerung" target="uhrlogik--uhr.uhrlogik.figurensatz" parent="1">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="rel-uhrlogik--uhr.uhrlogik.zeichner-uhrlogik--uhr.uhrlogik.figurensatz-47" value="malt Figuren" style="edgeStyle=none;rounded=1;html=1;endArrow=block;endFill=1;strokeWidth=1.5;exitX=1;exitY=0.6;exitDx=0;exitDy=0;entryX=0;entryY=0.6;entryDx=0;entryDy=0;fontSize=12;fontColor=#222222;strokeColor=#555555;labelBackgroundColor=#ffffff;" edge="1" source="uhrlogik--uhr.uhrlogik.zeichner" target="uhrlogik--uhr.uhrlogik.figurensatz" parent="1">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="rel-uhrlogik--uhr.uhrlogik.zeichner-uhrlogik--uhr.uhrlogik.wecker-41" value="malt Glocke" style="edgeStyle=none;rounded=1;html=1;endArrow=block;endFill=1;strokeWidth=1.5;exitX=1;exitY=0.88;exitDx=0;exitDy=0;entryX=0;entryY=0.15;entryDx=0;entryDy=0;fontSize=12;fontColor=#222222;strokeColor=#555555;labelBackgroundColor=#ffffff;" edge="1" source="uhrlogik--uhr.uhrlogik.zeichner" target="uhrlogik--uhr.uhrlogik.wecker" parent="1">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="rel-uhrlogik--uhr.geraet.haupt-uhrlogik--uhr.uhrlogik.uhrwerk-51" value="Uhrzeit" style="edgeStyle=none;rounded=1;html=1;endArrow=block;endFill=1;strokeWidth=1.5;exitX=1;exitY=0.3043;exitDx=0;exitDy=0;entryX=0;entryY=0.5;entryDx=0;entryDy=0;fontSize=12;fontColor=#222222;strokeColor=#555555;labelBackgroundColor=#ffffff;" edge="1" source="uhrlogik--uhr.geraet.haupt" target="uhrlogik--uhr.uhrlogik.uhrwerk" parent="1">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="rel-uhrlogik--uhr.geraet.weckruf-uhrlogik--uhr.uhrlogik.wecker-39" value="stellt, malt" style="edgeStyle=none;rounded=1;html=1;endArrow=block;endFill=1;strokeWidth=1.5;exitX=0;exitY=0.2381;exitDx=0;exitDy=0;entryX=1;entryY=0.5;entryDx=0;entryDy=0;fontSize=12;fontColor=#222222;strokeColor=#555555;labelBackgroundColor=#ffffff;" edge="1" source="uhrlogik--uhr.geraet.weckruf" target="uhrlogik--uhr.uhrlogik.wecker" parent="1">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="rel-uhrlogik--uhr.uhrlogik.wecker-uhrlogik--uhr.uhrlogik.licht-43" value="kopiert Himmel" style="edgeStyle=none;rounded=1;html=1;endArrow=block;endFill=1;strokeWidth=1.5;exitX=0;exitY=0.7;exitDx=0;exitDy=0;entryX=1;entryY=0.7;entryDx=0;entryDy=0;fontSize=12;fontColor=#222222;strokeColor=#555555;labelBackgroundColor=#ffffff;" edge="1" source="uhrlogik--uhr.uhrlogik.wecker" target="uhrlogik--uhr.uhrlogik.licht" parent="1">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="rel-uhrlogik--uhr.geraet.haupt-uhrlogik--uhr.uhrlogik.licht-53" value="Lichtminute" style="edgeStyle=none;rounded=1;html=1;endArrow=block;endFill=1;strokeWidth=1.5;exitX=1;exitY=0.7681;exitDx=0;exitDy=0;entryX=0;entryY=0.5;entryDx=0;entryDy=0;fontSize=12;fontColor=#222222;strokeColor=#555555;labelBackgroundColor=#ffffff;" edge="1" source="uhrlogik--uhr.geraet.haupt" target="uhrlogik--uhr.uhrlogik.licht" parent="1">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="rel-uhrlogik--uhr.geraet.haupt-uhrlogik--uhr.uhrlogik.befehl-50" value="Zeile" style="edgeStyle=none;rounded=1;html=1;endArrow=block;endFill=1;strokeWidth=1.5;exitX=1;exitY=0.0725;exitDx=0;exitDy=0;entryX=0;entryY=0.5;entryDx=0;entryDy=0;fontSize=12;fontColor=#222222;strokeColor=#555555;labelBackgroundColor=#ffffff;" edge="1" source="uhrlogik--uhr.geraet.haupt" target="uhrlogik--uhr.uhrlogik.befehl" parent="1">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="rel-uhrlogik--uhr.uhrlogik.figurensatz-uhrlogik--uhr.uhrlogik.automat-49" value="liest Zustand" style="edgeStyle=none;rounded=1;html=1;endArrow=block;endFill=1;strokeWidth=1.5;exitX=0.5;exitY=0;exitDx=0;exitDy=0;entryX=0.5;entryY=1;entryDx=0;entryDy=0;fontSize=12;fontColor=#222222;strokeColor=#555555;labelBackgroundColor=#ffffff;" edge="1" source="uhrlogik--uhr.uhrlogik.figurensatz" target="uhrlogik--uhr.uhrlogik.automat" parent="1">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="rel-uhrlogik--uhr.uhrlogik.wecker-uhrlogik--uhr.uhrlogik.figurensatz-42" value="malt Figur" style="edgeStyle=none;rounded=1;html=1;endArrow=block;endFill=1;strokeWidth=1.5;exitX=0.5;exitY=0;exitDx=0;exitDy=0;entryX=0.5;entryY=1;entryDx=0;entryDy=0;fontSize=12;fontColor=#222222;strokeColor=#555555;labelBackgroundColor=#ffffff;" edge="1" source="uhrlogik--uhr.uhrlogik.wecker" target="uhrlogik--uhr.uhrlogik.figurensatz" parent="1">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="rel-uhrlogik--uhr.uhrlogik.zeichner-uhrlogik--uhr.uhrlogik.automat-46" value="liest Zustand" style="edgeStyle=none;rounded=1;html=1;endArrow=block;endFill=1;strokeWidth=1.5;exitX=1;exitY=0.15;exitDx=0;exitDy=0;entryX=0;entryY=0.85;entryDx=0;entryDy=0;fontSize=12;fontColor=#222222;strokeColor=#555555;labelBackgroundColor=#ffffff;" edge="1" source="uhrlogik--uhr.uhrlogik.zeichner" target="uhrlogik--uhr.uhrlogik.automat" parent="1">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="rel-uhrlogik--uhr.geraet.haupt-uhrlogik--uhr.uhrlogik.zeichner-52" value="fordert Bild an" style="edgeStyle=none;rounded=1;html=1;endArrow=block;endFill=1;strokeWidth=1.5;exitX=1;exitY=0.5362;exitDx=0;exitDy=0;entryX=0;entryY=0.5;entryDx=0;entryDy=0;fontSize=12;fontColor=#222222;strokeColor=#555555;labelBackgroundColor=#ffffff;" edge="1" source="uhrlogik--uhr.geraet.haupt" target="uhrlogik--uhr.uhrlogik.zeichner" parent="1">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="rel-uhrlogik--uhr.geraet.steuerung-uhrlogik--uhr.uhrlogik.planer-54" value="plant voraus" style="edgeStyle=none;rounded=1;html=1;endArrow=block;endFill=1;strokeWidth=1.5;exitX=0;exitY=0.119;exitDx=0;exitDy=0;entryX=1;entryY=0.5;entryDx=0;entryDy=0;fontSize=12;fontColor=#222222;strokeColor=#555555;labelBackgroundColor=#ffffff;" edge="1" source="uhrlogik--uhr.geraet.steuerung" target="uhrlogik--uhr.uhrlogik.planer" parent="1">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="rel-uhrlogik--uhr.uhrlogik.automat-uhrlogik--uhr.uhrlogik.planer-45" value="holt Plan" style="edgeStyle=none;rounded=1;html=1;endArrow=block;endFill=1;strokeWidth=1.5;exitX=0.5;exitY=0;exitDx=0;exitDy=0;entryX=0.5;entryY=1;entryDx=0;entryDy=0;fontSize=12;fontColor=#222222;strokeColor=#555555;labelBackgroundColor=#ffffff;" edge="1" source="uhrlogik--uhr.uhrlogik.automat" target="uhrlogik--uhr.uhrlogik.planer" parent="1">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="rel-uhrlogik--uhr.uhrlogik.uhrwerk-uhrlogik--uhr.uhrlogik.automat-44" value="Takt, Ziel" style="edgeStyle=none;rounded=1;html=1;endArrow=block;endFill=1;strokeWidth=1.5;exitX=1;exitY=0.4;exitDx=0;exitDy=0;entryX=0;entryY=0.4;entryDx=0;entryDy=0;fontSize=12;fontColor=#222222;strokeColor=#555555;labelBackgroundColor=#ffffff;" edge="1" source="uhrlogik--uhr.uhrlogik.uhrwerk" target="uhrlogik--uhr.uhrlogik.automat" parent="1">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>

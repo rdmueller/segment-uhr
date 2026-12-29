@@ -1,0 +1,914 @@
+<!doctype html>
+<html lang="de">
+<head>
+    
+    <!-- sourceuri: spec/chapters/11_szenarien_wlan_strom.html -->
+    <meta content="text/html; charset=UTF-8" http-equiv="Content-Type">
+    <!-- Zwei Stylesheets des Themes laden Schriften von cdnjs und jsdelivr nach. Diese Regel verhindert das: nichts von fremden Servern. -->
+    <meta http-equiv="Content-Security-Policy" content="default-src 'self' file: data: 'unsafe-inline'">
+
+    <meta content="width=device-width, initial-scale=1, shrink-to-fit=no" name="viewport">
+    <meta content="jbake" name="generator">
+    <meta content="INDEX, FOLLOW" name="ROBOTS">
+
+    <title>Szenarien: WLAN, Strom, Simulation</title>
+    <meta content="Szenarien: WLAN, Strom, Simulation" property="og:title">
+    <meta content="Eine Uhr, die eine kleine Figur jede Minute umbaut, und ein Bluetooth-Pointer für Vorträge. Simulation, Firmware und Architektur." property="og:description">
+    <meta content="website" property="og:type">
+    <meta content="Segment-Uhr und Pointer" property="og:site_name">
+    <meta content="Segment-Uhr und Pointer" itemprop="name">
+    <meta content="Eine Uhr, die eine kleine Figur jede Minute umbaut, und ein Bluetooth-Pointer für Vorträge. Simulation, Firmware und Architektur." itemprop="description">
+    <meta content="summary" name="twitter:card">
+    <meta content="Szenarien: WLAN, Strom, Simulation" name="twitter:title">
+    <meta content="Eine Uhr, die eine kleine Figur jede Minute umbaut, und ein Bluetooth-Pointer für Vorträge. Simulation, Firmware und Architektur." name="twitter:description">
+
+    <link as="style"
+        href="../../css/main.min.881fe5f7b53609f55ebfb496c7097c3b30b2e8ceb20a54bc6a48350ded67224f.css"
+        rel="preload">
+    <link href="../../css/main.min.881fe5f7b53609f55ebfb496c7097c3b30b2e8ceb20a54bc6a48350ded67224f.css"
+        integrity=""
+        rel="stylesheet">
+    <link href="../../css/asciidoctor.css" rel="stylesheet">
+    <link href="../../css/prettify.css" rel="stylesheet">
+    <link href="../../css/theme-v4.css" rel="stylesheet">
+
+    <meta content="Eine Uhr, die eine kleine Figur jede Minute umbaut, und ein Bluetooth-Pointer für Vorträge. Simulation, Firmware und Architektur." name="description">
+
+    <!-- favicon generated with https://www.favicon-generator.org/ -->
+    <link rel="shortcut icon" href="../../favicon.ico">
+    <link rel="apple-touch-icon" sizes="57x57" href="../../apple-icon-57x57.png">
+    <link rel="apple-touch-icon" sizes="60x60" href="../../apple-icon-60x60.png">
+    <link rel="apple-touch-icon" sizes="72x72" href="../../apple-icon-72x72.png">
+    <link rel="apple-touch-icon" sizes="76x76" href="../../apple-icon-76x76.png">
+    <link rel="apple-touch-icon" sizes="114x114" href="../../apple-icon-114x114.png">
+    <link rel="apple-touch-icon" sizes="120x120" href="../../apple-icon-120x120.png">
+    <link rel="apple-touch-icon" sizes="144x144" href="../../apple-icon-144x144.png">
+    <link rel="apple-touch-icon" sizes="152x152" href="../../apple-icon-152x152.png">
+    <link rel="apple-touch-icon" sizes="180x180" href="../../apple-icon-180x180.png">
+    <link rel="icon" type="image/png" sizes="192x192" href="../../android-icon-192x192.png">
+    <link rel="icon" type="image/png" sizes="32x32" href="../../favicon-32x32.png">
+    <link rel="icon" type="image/png" sizes="96x96" href="../../favicon-96x96.png">
+    <link rel="icon" type="image/png" sizes="16x16" href="../../favicon-16x16.png">
+    <link rel="manifest" href="../../manifest.json">
+    <meta name="msapplication-TileColor" content="#ffffff">
+    <meta name="msapplication-TileImage" content="../../ms-icon-144x144.png">
+    <meta name="theme-color" content="#ffffff">
+
+    <script src="../../js/jquery-3.5.1.min.js"></script>
+    <style>
+    div.bg-light {
+        background-color: rgba(127, 180, 224, 0.3) !important;
+    }
+
+    /* for blog posts */
+    span.blogtag {
+        border-radius: 10px;
+        background-color: #30638E;
+        color: white;
+        padding: 5px 10px;
+    }
+
+    span.blogblogtag a {
+        color: white;
+        padding: 0
+    }
+
+    span.blogtag span {
+        margin-left: 10px;
+        border-radius: 10px;
+        background-color: white;
+        color: #30638E;
+    }
+
+    div.td-toc {
+        height: calc(100vh - 5rem) !important;
+    }
+
+    div#toctitle {
+        display: none
+    }
+
+    #td-section-nav {
+        max-height: calc(100vh - 4rem);
+        font-size: smaller;
+        line-height: 1.1;
+    }
+
+    .td-page-meta {
+        font-size: smaller;
+        line-height: 1.1;
+    }
+
+    #td-section-nav ul.td-sidebar-nav__section {
+        padding-left: 0;
+    }
+
+    span.navbar-logo {
+        padding-right: 1.5em;
+    }
+
+    .match {
+        font-size: smaller;
+    }
+
+    .admonitionblock td.icon .fa:before {
+        font-size: xxx-large;
+    }
+    </style>
+
+    <style>
+    div.openblock.primary div.content, div.openblock.secondary div.content {
+        border: 1px solid #7a2518;
+        padding: 5px;
+    }
+
+    div.openblock.primary div.content div.content, div.openblock.secondary div.content div.content {
+        border: 0 solid #7a2518;
+        padding: 0;
+    }
+
+    .hidden {
+        display: none;
+    }
+
+    .switch {
+        border-width: 1px 1px 0 1px;
+        border-style: solid;
+        border-color: #7a2518;
+        display: inline-block;
+    }
+
+    .switch--item {
+        padding: 2px 10px;
+        background-color: #ffffff;
+        color: #7a2518;
+        display: inline-block;
+        cursor: pointer;
+    }
+
+    .switch--item:not(:first-child) {
+        border-width: 0 0 0 1px;
+        border-style: solid;
+        border-color: #7a2518;
+    }
+
+    .switch--item.selected {
+        background-color: #7a2519;
+        color: #ffffff;
+    }
+    </style>
+
+    <!-- copy-n-paste.js -->
+    <style>
+        div.listingblock {
+            position: relative;
+        }
+        div.listingblock > span.icon {
+            position: absolute;
+            top: 2px;
+            right: 6px;
+            visibility: hidden;
+            z-index: 2;
+            cursor: pointer;
+        }
+        div.listingblock:hover > span.icon {
+            visibility: visible;
+        }
+        div.listingblock div.content pre {
+            margin: 0;
+        }
+    </style>
+    <style>
+        .td-sidebar-nav__section {
+            padding-left: 9px;
+        }
+        details {
+            margin-left: 10px;
+        }
+        summary {
+            cursor: pointer;
+            padding-left: 10px; /* Erhöhter linker Padding für den Pfeil */
+            list-style: none;
+            position: relative; /* Für absolute Positionierung des Pfeils */
+        }
+        summary::before {
+            content: '>';
+            position: absolute;
+            left: 10px; /* Position des Pfeils */
+            top: 50%;
+            transform: translateY(-50%) translateX(-120%);
+            transition: transform 0.3s;
+        }
+        details[open] > summary::before {
+            transform: translateY(-50%) translateX(-120%) rotate(90deg);
+        }
+    </style>
+
+    <!-- docToolchain v4 theme overlay — self-hosted fonts (no Google CDN) -->
+    <link href="../../css/fonts.css" rel="stylesheet">
+    <link href="../../css/doctoolchain-v4.css" rel="stylesheet">
+
+    <style>.td-navbar .td-search-input::placeholder { color: var(--dtc-muted) !important; opacity: 1; }</style>
+
+    <!-- brand customization from docToolchainConfig.groovy (microsite.color* / microsite.font*) -->
+    <!-- dtc:theme-config:start -->
+    
+    
+    <!-- dtc:theme-config:end -->
+    <script>
+        // apply persisted colour scheme before first paint (no flash)
+        (function () {
+            try {
+                var t = localStorage.getItem('dtc-theme');
+                if (!t) {
+                    t = window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
+                }
+                document.documentElement.setAttribute('data-theme', t);
+            } catch (e) {}
+        })();
+    </script>
+</head>
+
+<body onload="prettyPrint()" class="td-section">
+<header>
+	
+<nav class="js-navbar-scroll navbar navbar-expand navbar-dark flex-column flex-md-row td-navbar">
+    <a class="navbar-brand" href="../../index.html">
+        <span class="navbar-logo"><img src="../../images/doctoolchain-logo-blue.png" alt="Segment-Uhr und Pointer" width="32px" /></span><span
+            class="font-weight-bold">Segment-Uhr und Pointer</span>
+    </a>
+    <div class="td-navbar-nav-scroll ml-md-auto" id="main_navbar">
+        <ul class="navbar-nav mt-2 mt-lg-0">
+    <li class="nav-item mr-4 mb-2 mb-lg-0"><!--img src="../../images/status.png" alt="status" width="16" height="16" onerror="this.style.display='none'"--></li>
+
+            <li class="nav-item mr-4 mb-2 mb-lg-0">
+                <a class="nav-link " href="../../handbuch/handbuch.html"><span>Handbuch</span></a>
+            </li>
+
+            <li class="nav-item mr-4 mb-2 mb-lg-0">
+                <a class="nav-link active" href="../../spec/chapters/01_ueberblick.html"><span>Spezifikation</span></a>
+            </li>
+
+            <li class="nav-item mr-4 mb-2 mb-lg-0">
+                <a class="nav-link " href="../../arc42/chapters/01_introduction_and_goals.html"><span>Architektur (arc42)</span></a>
+            </li>
+
+        </ul>
+    </div>
+    <div class="navbar-nav d-none d-lg-block" >
+    
+        <form action="../../search.html">
+        <input aria-label="Search this site…" autocomplete="off" class="form-control td-search-input"
+               placeholder=" Search this site…" type="search" name="q">
+        </form>
+    
+    </div>
+    <button type="button" class="dtc-theme-toggle" aria-label="Toggle colour scheme" onclick="dtcToggleTheme()">🌙</button>
+</nav>
+
+</header>
+<div class="container-fluid td-outer">
+	<div class="td-main">
+		<div class="row flex-xl-nowrap">
+			<div class="col-12 col-md-3 col-xl-2 td-sidebar d-print-none">
+				<div class="td-sidebar__inner" id="td-sidebar-menu" >
+					
+     
+        <form class="td-sidebar__search d-flex align-items-center d-lg-none" action="../../search.html">
+
+            <input aria-label="Search this site…" name="q" autocomplete="off" class="form-control td-search-input"
+                   placeholder=" Search this site…" type="search">
+
+
+            <button aria-controls="td-docs-nav" aria-expanded="false"
+                    aria-label="Toggle section navigation" class="btn btn-link td-sidebar__toggle d-md-none p-0 ml-3 fas fa-bars" data-target="#td-section-nav"
+                    data-toggle="collapse" type="button">
+            </button>
+        </form>
+    
+
+
+        <nav aria-label="Submenu" class="collapse td-sidebar-nav" id="td-section-nav" >
+
+            <ul class="td-sidebar-nav__section">
+                <li class="td-sidebar-nav__section-title">
+                    <span class="align-left pl-0 pr-2 pt-2 active td-sidebar-link td-sidebar-link__section">Spezifikation</span>
+                </li>
+                <li>
+                  <ul>
+                      <li class="collapse show" id="docs">
+                          
+                        <ul class="td-sidebar-nav__section ul-0">
+                            <li class="td-sidebar-nav__section-title td-sidebar-nav__section without-child">
+                                <a class="align-left pl-0 pr-2 pt-2 td-sidebar-link td-sidebar-link__section "
+                                   href="../../spec/chapters/01_ueberblick.html" title="Überblick"><span class="arc42-num">01</span> Überblick</a>
+                                
+                            </li>
+                            <li class="td-sidebar-nav__section-title td-sidebar-nav__section without-child">
+                                <a class="align-left pl-0 pr-2 pt-2 td-sidebar-link td-sidebar-link__section "
+                                   href="../../spec/chapters/02_anwendungsfaelle_uhr.html" title="Anwendungsfälle: Uhr"><span class="arc42-num">02</span> Anwendungsfälle: Uhr</a>
+                                
+                            </li>
+                            <li class="td-sidebar-nav__section-title td-sidebar-nav__section without-child">
+                                <a class="align-left pl-0 pr-2 pt-2 td-sidebar-link td-sidebar-link__section "
+                                   href="../../spec/chapters/03_anwendungsfaelle_geraet.html" title="Anwendungsfälle: Pointer, Gerät"><span class="arc42-num">03</span> Anwendungsfälle: Pointer, Gerät</a>
+                                
+                            </li>
+                            <li class="td-sidebar-nav__section-title td-sidebar-nav__section without-child">
+                                <a class="align-left pl-0 pr-2 pt-2 td-sidebar-link td-sidebar-link__section "
+                                   href="../../spec/chapters/04_regeln_uhr.html" title="Regeln: Uhr und Wecker"><span class="arc42-num">04</span> Regeln: Uhr und Wecker</a>
+                                
+                            </li>
+                            <li class="td-sidebar-nav__section-title td-sidebar-nav__section without-child">
+                                <a class="align-left pl-0 pr-2 pt-2 td-sidebar-link td-sidebar-link__section "
+                                   href="../../spec/chapters/05_regeln_geraet.html" title="Regeln: Pointer, WLAN, Gerät"><span class="arc42-num">05</span> Regeln: Pointer, WLAN, Gerät</a>
+                                
+                            </li>
+                            <li class="td-sidebar-nav__section-title td-sidebar-nav__section without-child">
+                                <a class="align-left pl-0 pr-2 pt-2 td-sidebar-link td-sidebar-link__section "
+                                   href="../../spec/chapters/06_schnittstellen_bedienung.html" title="Schnittstellen: Bedienung"><span class="arc42-num">06</span> Schnittstellen: Bedienung</a>
+                                
+                            </li>
+                            <li class="td-sidebar-nav__section-title td-sidebar-nav__section without-child">
+                                <a class="align-left pl-0 pr-2 pt-2 td-sidebar-link td-sidebar-link__section "
+                                   href="../../spec/chapters/07_schnittstellen_funk_daten.html" title="Schnittstellen: Funk, Daten"><span class="arc42-num">07</span> Schnittstellen: Funk, Daten</a>
+                                
+                            </li>
+                            <li class="td-sidebar-nav__section-title td-sidebar-nav__section without-child">
+                                <a class="align-left pl-0 pr-2 pt-2 td-sidebar-link td-sidebar-link__section "
+                                   href="../../spec/chapters/08_daten_zustaende.html" title="Daten und Zustände"><span class="arc42-num">08</span> Daten und Zustände</a>
+                                
+                            </li>
+                            <li class="td-sidebar-nav__section-title td-sidebar-nav__section without-child">
+                                <a class="align-left pl-0 pr-2 pt-2 td-sidebar-link td-sidebar-link__section "
+                                   href="../../spec/chapters/09_szenarien_uhr.html" title="Szenarien: Uhr"><span class="arc42-num">09</span> Szenarien: Uhr</a>
+                                
+                            </li>
+                            <li class="td-sidebar-nav__section-title td-sidebar-nav__section without-child">
+                                <a class="align-left pl-0 pr-2 pt-2 td-sidebar-link td-sidebar-link__section "
+                                   href="../../spec/chapters/10_szenarien_wecker_pointer.html" title="Szenarien: Wecker, Pointer"><span class="arc42-num">10</span> Szenarien: Wecker, Pointer</a>
+                                
+                            </li>
+                            <li class="td-sidebar-nav__section-title td-sidebar-nav__section without-child">
+                                <a class="align-left pl-0 pr-2 pt-2 td-sidebar-link td-sidebar-link__section active"
+                                   href="../../spec/chapters/11_szenarien_wlan_strom.html" title="Szenarien: WLAN, Strom, Simulation"><span class="arc42-num">11</span> Szenarien: WLAN, Strom, Simulation</a>
+                                
+                            </li>
+                            <li class="td-sidebar-nav__section-title td-sidebar-nav__section without-child">
+                                <a class="align-left pl-0 pr-2 pt-2 td-sidebar-link td-sidebar-link__section "
+                                   href="../../spec/chapters/12_rueckverfolgbarkeit.html" title="Rückverfolgbarkeit"><span class="arc42-num">12</span> Rückverfolgbarkeit</a>
+                                
+                            </li>
+                            <li class="td-sidebar-nav__section-title td-sidebar-nav__section without-child">
+                                <a class="align-left pl-0 pr-2 pt-2 td-sidebar-link td-sidebar-link__section "
+                                   href="../../spec/chapters/13_offene_fragen.html" title="Offene Fragen"><span class="arc42-num">13</span> Offene Fragen</a>
+                                
+                            </li>
+                        </ul>
+                      </li>
+                  </ul>
+                <li>
+        </nav>
+
+				</div>
+			</div>
+			<div class="d-none d-xl-block col-xl-2 td-toc d-print-none">
+				<div class="td-page-meta ml-2 pb-1 pt-2 mb-0">
+					
+
+
+        
+
+        <hr />
+
+        <div id="toc" class="toc">
+<div id="toctitle">Table of Contents</div>
+<ul class="sectlevel1">
+<li><a href="#szenarien-wlan">Szenarien für WLAN, Strom und Simulation</a>
+<ul class="sectlevel2">
+<li><a href="#_uc_5_wlan_einrichten">UC-5: WLAN einrichten</a></li>
+<li><a href="#_uc_8_vom_akku_betreiben">UC-8: Vom Akku betreiben</a></li>
+<li><a href="#_uc_10_uhr_im_browser_ansehen">UC-10: Uhr im Browser ansehen</a></li>
+</ul>
+</li>
+</ul>
+</div>
+
+
+
+
+
+				</div>
+			</div>
+			<main class="col-12 col-md-9 col-xl-8 pl-md-5" role="main">
+				    <nav aria-label="breadcrumb" class="d-none d-md-block d-print-none">
+        <ol class="breadcrumb spb-1">
+            <!--li aria-current="page" class="breadcrumb-item active">
+                <a href="https://example.docsy.dev/docs/">Documentation</a>
+            </li-->
+
+        </ol>
+    </nav>
+
+
+    <div class="td-content">
+        <p>
+            
+<div class="sect1">
+<h2 id="szenarien-wlan">Szenarien für WLAN, Strom und Simulation</h2>
+<div class="sectionbody">
+<div class="sect2">
+<h3 id="_uc_5_wlan_einrichten">UC-5: WLAN einrichten</h3>
+<div id="sz-5-1" class="paragraph">
+<p><strong>SZ-5-1: Per Handy, alles klappt</strong><br>
+Belegt <a href="05_regeln_geraet.html#br-601">BR-601</a>, <a href="05_regeln_geraet.html#br-606">BR-606</a>, <a href="05_regeln_geraet.html#br-608">BR-608</a>, <a href="05_regeln_geraet.html#br-609">BR-609</a>, <a href="05_regeln_geraet.html#br-614">BR-614</a>. Ablauf von <a href="03_anwendungsfaelle_geraet.html#uc-5">UC-5</a>.</p>
+</div>
+<div class="listingblock">
+<div class="content">
+<pre class="prettyprint highlight"><code data-lang="gherkin">Szenario: Per Handy, alles klappt
+  Angenommen die Uhr ist im Bild und der Touch ist abgeglichen
+  Wenn der Nutzer BOOT und PWR 2 s hält und „Per Handy oder Laptop“ wählt
+  Dann startet ein WPA2-Zugangspunkt mit neuem Namen und neuem Passwort
+  Wenn er auf der Seite ein Netz wählt, das Passwort eingibt und prüfen lässt
+  Und das Netz die Uhrzeit liefert
+  Dann ist das Netz gespeichert
+  Und nach 8 s sind Zugangspunkt und Einrichtung aus und das Passwort aus dem Arbeitsspeicher gelöscht</code></pre>
+</div>
+</div>
+<div id="sz-5-2" class="paragraph">
+<p><strong>SZ-5-2: Erster Start mit Kreuzen</strong><br>
+Belegt <a href="05_regeln_geraet.html#br-602">BR-602</a>. Erweiterung <a href="03_anwendungsfaelle_geraet.html#uc-5-1a">UC-5-1a</a>.</p>
+</div>
+<div class="listingblock">
+<div class="content">
+<pre class="prettyprint highlight"><code data-lang="gherkin">Szenario: Erster Start mit Kreuzen
+  Angenommen Touch und Bild sind noch nie abgeglichen
+  Wenn der Nutzer die Einrichtung öffnet
+  Dann erscheint das erste Kreuz
+  Wenn er zweimal auf dieselbe Stelle tippt
+  Dann beginnt der Abgleich von vorn
+  Wenn er beide Kreuze trifft
+  Dann erscheint das Menü</code></pre>
+</div>
+</div>
+<div id="sz-5-3" class="paragraph">
+<p><strong>SZ-5-3: Netz löschen</strong><br>
+Belegt <a href="05_regeln_geraet.html#br-615">BR-615</a>. Erweiterung <a href="03_anwendungsfaelle_geraet.html#uc-5-2a">UC-5-2a</a>.</p>
+</div>
+<div class="listingblock">
+<div class="content">
+<pre class="prettyprint highlight"><code data-lang="gherkin">Szenario: Netz löschen
+  Angenommen das Netz „alt“ ist gespeichert
+  Wenn der Nutzer es unter „Gespeicherte Netze“ wählt
+  Dann fragt das Gerät nach und „Behalten“ ist vorausgewählt
+  Wenn er „Löschen“ wählt
+  Dann sind Name und Passwort gelöscht</code></pre>
+</div>
+</div>
+<div id="sz-5-4" class="paragraph">
+<p><strong>SZ-5-4: Zugangspunkt startet nicht</strong><br>
+Belegt <a href="05_regeln_geraet.html#br-614">BR-614</a>. Erweiterung <a href="03_anwendungsfaelle_geraet.html#uc-5-3a">UC-5-3a</a>.</p>
+</div>
+<div class="listingblock">
+<div class="content">
+<pre class="prettyprint highlight"><code data-lang="gherkin">Szenario: Zugangspunkt startet nicht
+  Angenommen das WLAN-Modul verweigert den Zugangspunkt
+  Wenn der Nutzer „Per Handy oder Laptop“ wählt
+  Dann erscheint „Der Zugangspunkt startet nicht“
+  Und der Funk ist aus</code></pre>
+</div>
+</div>
+<div id="sz-5-5" class="paragraph">
+<p><strong>SZ-5-5: Nur brauchbare Netze zur Auswahl</strong><br>
+Belegt <a href="04_regeln_uhr.html#br-311">BR-311</a>, <a href="05_regeln_geraet.html#br-604">BR-604</a>. Ablauf von <a href="03_anwendungsfaelle_geraet.html#uc-5">UC-5</a>.</p>
+</div>
+<div class="listingblock">
+<div class="content">
+<pre class="prettyprint highlight"><code data-lang="gherkin">Szenario: Nur brauchbare Netze zur Auswahl
+  Angenommen in Reichweite sind ein offenes Netz, ein WPA2-Netz und dasselbe WPA2-Netz über einen zweiten Sender
+  Wenn der Nutzer „Am Display“ wählt
+  Dann zeigt die Liste nur das WPA2-Netz, einmal und mit der stärkeren Angabe</code></pre>
+</div>
+</div>
+<div id="sz-5-6" class="paragraph">
+<p><strong>SZ-5-6: Ungültige Eingaben auf der Seite</strong><br>
+Belegt <a href="05_regeln_geraet.html#br-605">BR-605</a>, <a href="05_regeln_geraet.html#br-620">BR-620</a>. Erweiterung <a href="03_anwendungsfaelle_geraet.html#uc-5-5a">UC-5-5a</a>.</p>
+</div>
+<div class="listingblock">
+<div class="content">
+<pre class="prettyprint highlight"><code data-lang="gherkin">Szenario: Ungültige Eingaben auf der Seite
+  Angenommen der Zugangspunkt läuft
+  Wenn die Seite ein Passwort mit vier Zeichen schickt
+  Dann antwortet das Gerät mit Status 400 und dem Grund
+  Und keine Prüfung beginnt
+  Angenommen eine Prüfung läuft
+  Wenn die Seite ein weiteres Netz schickt
+  Dann antwortet das Gerät mit Status 400</code></pre>
+</div>
+</div>
+<div id="sz-5-7" class="paragraph">
+<p><strong>SZ-5-7: Liste ist voll</strong><br>
+Belegt <a href="05_regeln_geraet.html#br-603">BR-603</a>. Erweiterung <a href="03_anwendungsfaelle_geraet.html#uc-5-5b">UC-5-5b</a>.</p>
+</div>
+<div class="listingblock">
+<div class="content">
+<pre class="prettyprint highlight"><code data-lang="gherkin">Szenario: Liste ist voll
+  Angenommen fünf Netze sind gespeichert
+  Wenn der Nutzer ein sechstes wählt
+  Dann erscheint „Fünf Netze gespeichert, bitte erst eines löschen“</code></pre>
+</div>
+</div>
+<div id="sz-5-8" class="paragraph">
+<p><strong>SZ-5-8: Hotspot desselben Handys</strong><br>
+Belegt <a href="05_regeln_geraet.html#br-606">BR-606</a>. Erweiterung <a href="03_anwendungsfaelle_geraet.html#uc-5-5c">UC-5-5c</a>.</p>
+</div>
+<div class="listingblock">
+<div class="content">
+<pre class="prettyprint highlight"><code data-lang="gherkin">Szenario: Hotspot desselben Handys
+  Angenommen der Zugangspunkt läuft
+  Wenn der Nutzer Name und Passwort seines Hotspots eingibt und „Ohne Prüfung speichern“ wählt
+  Dann ist das Netz gespeichert, obwohl niemand es geprüft hat</code></pre>
+</div>
+</div>
+<div id="sz-5-9" class="paragraph">
+<p><strong>SZ-5-9: Fremde Anfrage</strong><br>
+Belegt <a href="05_regeln_geraet.html#br-610">BR-610</a>, <a href="05_regeln_geraet.html#br-611">BR-611</a>, <a href="05_regeln_geraet.html#br-612">BR-612</a>. Erweiterung <a href="03_anwendungsfaelle_geraet.html#uc-5-5d">UC-5-5d</a>.</p>
+</div>
+<div class="listingblock">
+<div class="content">
+<pre class="prettyprint highlight"><code data-lang="gherkin">Szenario: Fremde Anfrage
+  Angenommen der Zugangspunkt läuft und das Handy ist verbunden
+  Wenn eine fremde Webseite ein Formular ohne gültiges Token an /netz schickt
+  Dann antwortet das Gerät mit Status 403
+  Wenn eine Anfrage den Host-Namen example.com trägt
+  Dann leitet das Gerät sie mit Status 302 zur eigenen Adresse
+  Und kein Netz hat sich geändert</code></pre>
+</div>
+</div>
+<div id="sz-5-10" class="paragraph">
+<p><strong>SZ-5-10: Falsches Passwort</strong><br>
+Belegt <a href="05_regeln_geraet.html#br-607">BR-607</a>, <a href="05_regeln_geraet.html#br-613">BR-613</a>. Erweiterung <a href="03_anwendungsfaelle_geraet.html#uc-5-6a">UC-5-6a</a>.</p>
+</div>
+<div class="listingblock">
+<div class="content">
+<pre class="prettyprint highlight"><code data-lang="gherkin">Szenario: Falsches Passwort
+  Angenommen der Nutzer hat am Display ein falsches Passwort eingegeben
+  Wenn das Netz es zweimal ablehnt
+  Dann zeigt das Display „Passwort wahrscheinlich falsch“ und „Trotzdem speichern“
+  Wenn der Nutzer „Passwort ändern“ wählt
+  Dann steht seine Eingabe noch da
+  Und das Passwort erscheint weder auf der Konsole noch auf der Seite</code></pre>
+</div>
+</div>
+<div id="sz-5-11" class="paragraph">
+<p><strong>SZ-5-11: Speichern scheitert</strong><br>
+Belegt <a href="05_regeln_geraet.html#br-607">BR-607</a>. Erweiterung <a href="03_anwendungsfaelle_geraet.html#uc-5-7a">UC-5-7a</a>.</p>
+</div>
+<div class="listingblock">
+<div class="content">
+<pre class="prettyprint highlight"><code data-lang="gherkin">Szenario: Speichern scheitert
+  Angenommen der Flash nimmt keine Daten an
+  Wenn eine Prüfung gelingt
+  Dann erscheint „Speichern im Flash fehlgeschlagen“
+  Und „Trotzdem speichern“ versucht es noch einmal</code></pre>
+</div>
+</div>
+<div id="sz-5-12" class="paragraph">
+<p><strong>SZ-5-12: Fünf Minuten um</strong><br>
+Belegt <a href="05_regeln_geraet.html#br-609">BR-609</a>. Erweiterung <a href="03_anwendungsfaelle_geraet.html#uc-5-xa">UC-5-*a</a>.</p>
+</div>
+<div class="listingblock">
+<div class="content">
+<pre class="prettyprint highlight"><code data-lang="gherkin">Szenario: Fünf Minuten um
+  Angenommen der Zugangspunkt läuft
+  Wenn 5 min vergehen
+  Dann ist er aus
+  Und das Display zeigt „Fünf Minuten um, der Zugangspunkt ist aus“</code></pre>
+</div>
+</div>
+<div id="sz-5-13" class="paragraph">
+<p><strong>SZ-5-13: Einrichtung vergessen</strong><br>
+Belegt <a href="05_regeln_geraet.html#br-616">BR-616</a>. Erweiterung <a href="03_anwendungsfaelle_geraet.html#uc-5-xb">UC-5-*b</a>.</p>
+</div>
+<div class="listingblock">
+<div class="content">
+<pre class="prettyprint highlight"><code data-lang="gherkin">Szenario: Einrichtung vergessen
+  Angenommen die Einrichtung zeigt das Menü und kein Zugangspunkt läuft
+  Wenn 3 min ohne Eingabe vergehen
+  Dann ist die Uhr im Bild</code></pre>
+</div>
+</div>
+<div id="sz-5-14" class="paragraph">
+<p><strong>SZ-5-14: Nur mit Tasten</strong><br>
+Belegt <a href="05_regeln_geraet.html#br-609">BR-609</a>, <a href="05_regeln_geraet.html#br-618">BR-618</a>. Erweiterung <a href="03_anwendungsfaelle_geraet.html#uc-5-xc">UC-5-*c</a>.</p>
+</div>
+<div class="listingblock">
+<div class="content">
+<pre class="prettyprint highlight"><code data-lang="gherkin">Szenario: Nur mit Tasten
+  Angenommen die Einrichtung zeigt den QR-Code
+  Wenn der Nutzer BOOT 0,8 s hält
+  Dann ist der Zugangspunkt aus und das Menü im Bild
+  Wenn er mit BOOT weitergeht und mit PWR wählt
+  Dann erreicht er jeden Knopf ohne Touch</code></pre>
+</div>
+</div>
+<div id="sz-5-15" class="paragraph">
+<p><strong>SZ-5-15: Zugang des Werksprogramms</strong><br>
+Belegt <a href="05_regeln_geraet.html#br-619">BR-619</a>. Ablauf von <a href="03_anwendungsfaelle_geraet.html#uc-5">UC-5</a>.</p>
+</div>
+<div class="listingblock">
+<div class="content">
+<pre class="prettyprint highlight"><code data-lang="gherkin">Szenario: Zugang des Werksprogramms
+  Angenommen das Werksprogramm hat einen Zugang hinterlassen
+  Wenn das Gerät zum ersten Mal die Netze lädt
+  Dann steht dieser Zugang in der Liste
+  Wenn der Nutzer ihn löscht und das Gerät neu startet
+  Dann bleibt er gelöscht</code></pre>
+</div>
+</div>
+<div id="sz-5-16" class="paragraph">
+<p><strong>SZ-5-16: Tasten beim Einstieg</strong><br>
+Belegt <a href="05_regeln_geraet.html#br-711">BR-711</a>, <a href="05_regeln_geraet.html#br-712">BR-712</a>. Ablauf von <a href="03_anwendungsfaelle_geraet.html#uc-5">UC-5</a>.</p>
+</div>
+<div class="listingblock">
+<div class="content">
+<pre class="prettyprint highlight"><code data-lang="gherkin">Szenario: Tasten beim Einstieg
+  Angenommen die Uhr ist im Bild
+  Wenn der Nutzer BOOT und PWR zusammen 1 s hält und PWR danach 3 s allein
+  Dann öffnet sich keine Einrichtung
+  Und das Gerät bleibt an</code></pre>
+</div>
+</div>
+</div>
+<div class="sect2">
+<h3 id="_uc_8_vom_akku_betreiben">UC-8: Vom Akku betreiben</h3>
+<div id="sz-8-1" class="paragraph">
+<p><strong>SZ-8-1: Einschalten mit gehaltener Taste</strong><br>
+Belegt <a href="05_regeln_geraet.html#br-701">BR-701</a>, <a href="05_regeln_geraet.html#br-704">BR-704</a>, <a href="05_regeln_geraet.html#br-708">BR-708</a>. Erweiterung <a href="03_anwendungsfaelle_geraet.html#uc-8-1a">UC-8-1a</a>.</p>
+</div>
+<div class="listingblock">
+<div class="content">
+<pre class="prettyprint highlight"><code data-lang="gherkin">Szenario: Einschalten mit gehaltener Taste
+  Angenommen das Gerät ist aus und läuft am Akku
+  Wenn der Nutzer PWR 3 s hält
+  Dann hält das Gerät den Akkustrom, bevor es etwas anderes tut
+  Und zeigt mindestens 2 s das Startbild mit der Version
+  Und schaltet sich nicht wieder aus</code></pre>
+</div>
+</div>
+<div id="sz-8-2" class="paragraph">
+<p><strong>SZ-8-2: Ein Baustein fehlt</strong><br>
+Belegt <a href="05_regeln_geraet.html#br-709">BR-709</a>, <a href="05_regeln_geraet.html#br-715">BR-715</a>. Erweiterung <a href="03_anwendungsfaelle_geraet.html#uc-8-2a">UC-8-2a</a>.</p>
+</div>
+<div class="listingblock">
+<div class="content">
+<pre class="prettyprint highlight"><code data-lang="gherkin">Szenario: Ein Baustein fehlt
+  Angenommen die RTC antwortet nicht und nichts ist gespeichert
+  Wenn das Gerät startet
+  Dann nennt der Startbericht die RTC mit [FEHLER]
+  Und Uhr, Tasten und Konsole laufen mit den Vorgaben</code></pre>
+</div>
+</div>
+<div id="sz-8-3" class="paragraph">
+<p><strong>SZ-8-3: Akku wird leer</strong><br>
+Belegt <a href="05_regeln_geraet.html#br-705">BR-705</a>, <a href="05_regeln_geraet.html#br-707">BR-707</a>. Erweiterung <a href="03_anwendungsfaelle_geraet.html#uc-8-3a">UC-8-3a</a>.</p>
+</div>
+<div class="listingblock">
+<div class="content">
+<pre class="prettyprint highlight"><code data-lang="gherkin">Szenario: Akku wird leer
+  Angenommen die Akkuspannung liegt bei 3,6 V
+  Wenn sie auf 3,39 V fällt
+  Dann warnt das Display in Uhr und Pointer
+  Wenn sie auf 3,45 V steigt
+  Dann warnt es weiter
+  Wenn sie 3,5 V erreicht
+  Dann endet die Warnung
+  Und der Rechner kann den Akkustand als Prozentwert lesen</code></pre>
+</div>
+</div>
+<div id="sz-8-4" class="paragraph">
+<p><strong>SZ-8-4: Kein Akku</strong><br>
+Belegt <a href="05_regeln_geraet.html#br-706">BR-706</a>. Erweiterung <a href="03_anwendungsfaelle_geraet.html#uc-8-3b">UC-8-3b</a>.</p>
+</div>
+<div class="listingblock">
+<div class="content">
+<pre class="prettyprint highlight"><code data-lang="gherkin">Szenario: Kein Akku
+  Angenommen es ist keine Akkuspannung messbar
+  Wenn das Gerät an USB läuft
+  Dann warnt die Uhr nicht
+  Und der Pointer zeigt „KEIN AKKU“</code></pre>
+</div>
+</div>
+<div id="sz-8-5" class="paragraph">
+<p><strong>SZ-8-5: Display fällt aus</strong><br>
+Belegt <a href="05_regeln_geraet.html#br-710">BR-710</a>. Erweiterung <a href="03_anwendungsfaelle_geraet.html#uc-8-3c">UC-8-3c</a>.</p>
+</div>
+<div class="listingblock">
+<div class="content">
+<pre class="prettyprint highlight"><code data-lang="gherkin">Szenario: Display fällt aus
+  Angenommen die Uhr läuft
+  Wenn die Übertragung zum Display scheitert
+  Dann laufen Uhrzeit, Wecker, Tasten und Konsole weiter
+  Und die Konsole nennt den Fehler alle 5 s</code></pre>
+</div>
+</div>
+<div id="sz-8-6" class="paragraph">
+<p><strong>SZ-8-6: Ausschalten an USB</strong><br>
+Belegt <a href="05_regeln_geraet.html#br-702">BR-702</a>, <a href="05_regeln_geraet.html#br-703">BR-703</a>. Erweiterung <a href="03_anwendungsfaelle_geraet.html#uc-8-4a">UC-8-4a</a>.</p>
+</div>
+<div class="listingblock">
+<div class="content">
+<pre class="prettyprint highlight"><code data-lang="gherkin">Szenario: Ausschalten an USB
+  Angenommen das Gerät hängt an USB
+  Wenn der Nutzer PWR 2 s hält und loslässt
+  Dann ist das Display dunkel
+  Wenn er PWR wieder drückt
+  Dann startet das Gerät neu</code></pre>
+</div>
+</div>
+</div>
+<div class="sect2">
+<h3 id="_uc_10_uhr_im_browser_ansehen">UC-10: Uhr im Browser ansehen</h3>
+<div id="sz-10-1" class="paragraph">
+<p><strong>SZ-10-1: Szenario und Standbild</strong><br>
+Belegt <a href="05_regeln_geraet.html#br-802">BR-802</a>, <a href="05_regeln_geraet.html#br-804">BR-804</a>, <a href="05_regeln_geraet.html#br-805">BR-805</a>, <a href="05_regeln_geraet.html#br-806">BR-806</a>. Erweiterung <a href="03_anwendungsfaelle_geraet.html#uc-10-1a">UC-10-1a</a>.</p>
+</div>
+<div class="listingblock">
+<div class="content">
+<pre class="prettyprint highlight"><code data-lang="gherkin">Szenario: Szenario und Standbild
+  Angenommen die Simulation liegt als lokale Datei vor
+  Wenn der Nachbauer index.html?szenario=09:59&amp;nach=9000&amp;nur-uhr öffnet
+  Dann zeigt die Seite ein Standbild 9 s nach dem Beginn
+  Und außer Uhr und Figurwahl ist nichts zu sehen</code></pre>
+</div>
+</div>
+<div id="sz-10-2" class="paragraph">
+<p><strong>SZ-10-2: Unbekannte Figur</strong><br>
+Belegt <a href="05_regeln_geraet.html#br-807">BR-807</a>. Erweiterung <a href="03_anwendungsfaelle_geraet.html#uc-10-1b">UC-10-1b</a>.</p>
+</div>
+<div class="listingblock">
+<div class="content">
+<pre class="prettyprint highlight"><code data-lang="gherkin">Szenario: Unbekannte Figur
+  Angenommen der Browser hat nichts gespeichert
+  Wenn der Nachbauer index.html?figur=quatsch öffnet
+  Dann ist Magister Nibble im Bild</code></pre>
+</div>
+</div>
+<div id="sz-10-3" class="paragraph">
+<p><strong>SZ-10-3: Browser speichert nicht</strong><br>
+Belegt <a href="05_regeln_geraet.html#br-803">BR-803</a>. Erweiterung <a href="03_anwendungsfaelle_geraet.html#uc-10-3a">UC-10-3a</a>.</p>
+</div>
+<div class="listingblock">
+<div class="content">
+<pre class="prettyprint highlight"><code data-lang="gherkin">Szenario: Browser speichert nicht
+  Angenommen der Browser sperrt den lokalen Speicher
+  Wenn der Nachbauer die Figur wechselt
+  Dann wechselt sie
+  Und nach dem Neuladen ist wieder Magister Nibble im Bild</code></pre>
+</div>
+</div>
+<div id="sz-10-4" class="paragraph">
+<p><strong>SZ-10-4: Ton erst nach einem Klick</strong><br>
+Belegt <a href="05_regeln_geraet.html#br-808">BR-808</a>. Erweiterung <a href="03_anwendungsfaelle_geraet.html#uc-10-3b">UC-10-3b</a>.</p>
+</div>
+<div class="listingblock">
+<div class="content">
+<pre class="prettyprint highlight"><code data-lang="gherkin">Szenario: Ton erst nach einem Klick
+  Angenommen der Nachbauer hat die Seite geladen und nichts angeklickt
+  Wenn der Wecker klingelt
+  Dann ist nur das Klingelbild da</code></pre>
+</div>
+</div>
+<div id="sz-10-5" class="paragraph">
+<p><strong>SZ-10-5: Simulation und Firmware weichen ab</strong><br>
+Belegt <a href="05_regeln_geraet.html#br-801">BR-801</a>. Erweiterung <a href="03_anwendungsfaelle_geraet.html#uc-10-4a">UC-10-4a</a>.</p>
+</div>
+<div class="listingblock">
+<div class="content">
+<pre class="prettyprint highlight"><code data-lang="gherkin">Szenario: Simulation und Firmware weichen ab
+  Angenommen ein Bildpunkt der Firmware unterscheidet sich von der Simulation
+  Wenn der Nachbauer firmware/test_host/test.sh startet
+  Dann nennt der Test die Stelle und endet mit einem Fehler</code></pre>
+</div>
+</div>
+<div id="sz-10-6" class="paragraph">
+<p><strong>SZ-10-6: Uhr vor dem Stellen</strong><br>
+Belegt <a href="05_regeln_geraet.html#br-809">BR-809</a>. Erweiterung <a href="03_anwendungsfaelle_geraet.html#uc-10-1a">UC-10-1a</a>.</p>
+</div>
+<div class="listingblock">
+<div class="content">
+<pre class="prettyprint highlight"><code data-lang="gherkin">Szenario: Uhr vor dem Stellen
+  Angenommen der Nachbauer öffnet index.html?ungestellt
+  Dann steht auf der Tafel „UHR STELLEN“
+  Wenn er die Uhr im Menü stellt
+  Dann zeigt die Tafel diese Uhrzeit</code></pre>
+</div>
+</div>
+<div id="sz-10-7" class="paragraph">
+<p><strong>SZ-10-7: Simulation ausschalten</strong><br>
+Belegt <a href="05_regeln_geraet.html#br-810">BR-810</a>. Ablauf von <a href="03_anwendungsfaelle_geraet.html#uc-10">UC-10</a>.</p>
+</div>
+<div class="listingblock">
+<div class="content">
+<pre class="prettyprint highlight"><code data-lang="gherkin">Szenario: Simulation ausschalten
+  Angenommen in der Simulation ist der Wecker an
+  Wenn der Nachbauer „PWR 2 s halten“ anklickt
+  Dann steht 2,5 s lang der Hinweis da und danach ist das Display schwarz
+  Wenn er PWR kurz anklickt
+  Dann läuft die Uhr wieder</code></pre>
+</div>
+</div>
+</div>
+</div>
+</div>
+        </p>
+
+        <!-- Rückmeldung abgeschaltet: Ohne öffentliches Repository führten die Links des Themes ins Leere. -->
+
+
+        <br>
+
+        <!--div class="text-muted mt-5 pt-3 border-top">Last modified July 3, 2019: <a
+                href="https://github.com/google/docsy-example/commit/d6aa89c8b24089d7e6741030864eff209465e896">Added
+            links to user guide repo (d6aa89c)</a>
+        </div-->
+    </div>
+
+
+			</main>
+
+		</div>
+	</div>
+
+
+	
+    <footer class="bg-dark py-5 row d-print-none">
+        <div class="container-fluid mx-sm-5">
+            <div class="row">
+                <div class="col-6 col-sm-4 text-xs-center order-sm-2">
+
+
+                    <ul class="list-inline mb-0">
+                        
+                        
+                        
+                    </ul>
+
+
+                </div>
+                <div class="col-6 col-sm-4 text-right text-xs-center order-sm-3">
+
+
+                    <ul class="list-inline mb-0">
+
+                        
+
+                        
+
+
+                    </ul>
+
+
+                </div>
+                <div class="col-12 col-sm-4 text-center py-2 order-sm-2">
+
+                        [<small class="text-white">Gebaut mit <a href="https://doctoolchain.org">docToolchain</a> und <a href="https://asciidoctor.org">Asciidoctor</a>, Vorlage: <a href="https://arc42.org">arc42</a></small>]
+
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <script src="../../js/popper.min.js"></script>
+    <script src="../../js/bootstrap.min.js"></script>
+
+
+    <script src="../../js/main.min.b5fc1b29d2465835844254bd4d804738eaf24c0cec53009b4c6899989be55a47.js"></script>
+    <script src="../../js/blocks.js" ></script>
+    <script src="../../js/prettify.js"></script>
+    <script src="../../js/copy-n-paste.js"></script>
+    <script src="../../js/submenucollapse.js"></script>
+
+    <!-- docToolchain v4 — colour-scheme toggle -->
+    <script>
+        function dtcToggleTheme() {
+            var root = document.documentElement;
+            var next = root.getAttribute('data-theme') === 'dark' ? 'light' : 'dark';
+            root.setAttribute('data-theme', next);
+            try { localStorage.setItem('dtc-theme', next); } catch (e) {}
+            document.querySelectorAll('.dtc-theme-toggle').forEach(function (b) {
+                b.textContent = next === 'dark' ? '☀️' : '🌙';
+            });
+        }
+        // sync icon with the theme applied in <head>
+        document.addEventListener('DOMContentLoaded', function () {
+            var dark = document.documentElement.getAttribute('data-theme') === 'dark';
+            document.querySelectorAll('.dtc-theme-toggle').forEach(function (b) {
+                b.textContent = dark ? '☀️' : '🌙';
+            });
+        });
+    </script>
+
+
+</body>
+</html>

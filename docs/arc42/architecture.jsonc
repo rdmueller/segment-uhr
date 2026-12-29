@@ -1,0 +1,132 @@
+{
+  "$schema": "https://raw.githubusercontent.com/docToolchain/Bausteinsicht/v1.1.0/schemas/bausteinsicht.schema.json",
+  // Einzige Quelle für Kontext (Kapitel 3) und Bausteinsicht (Kapitel 5).
+  // Ablauf nach einer Änderung: siehe Kapitel 7, "Bauen und aufspielen".
+  "config": { "metadata": false, "legend": false },
+  "specification": {
+    "elements": {
+      "actor": { "notation": "Actor", "description": "Mensch, der mit dem System umgeht" },
+      "system": { "notation": "Software System", "description": "Uhr samt Platine, Simulation und Host-Tests", "container": true },
+      "external_system": { "notation": "External System", "description": "Nachbarsystem außerhalb unserer Kontrolle" },
+      "container": { "notation": "Container", "description": "Baustein der Ebene 1", "container": true },
+      "component": { "notation": "Component", "description": "Baustein der Ebene 2" }
+    },
+    "relationships": {
+      "uses": { "notation": "nutzt" }
+    }
+  },
+  "model": {
+    "nutzer": { "kind": "actor", "title": "Nutzer", "description": "liest die Uhrzeit, hält Vorträge" },
+    "entwickler": { "kind": "actor", "title": "Entwickler", "description": "baut Figuren und Firmware" },
+    "werkbank": { "kind": "external_system", "title": "Entwicklungsrechner", "description": "Browser, PlatformIO, serielle Konsole" },
+    "rechner": { "kind": "external_system", "title": "Präsentationsrechner", "description": "zeigt die Folien" },
+    "handy": { "kind": "external_system", "title": "Handy oder Laptop", "description": "Browser für die WLAN-Einrichtung" },
+    "netz": { "kind": "external_system", "title": "WLAN-Router oder Hotspot", "description": "Weg ins Internet" },
+    "ntp": { "kind": "external_system", "title": "Zeitserver", "description": "liefert die Uhrzeit" },
+    "uhr": {
+      "kind": "system", "title": "Segment-Uhr und Pointer",
+      "description": "Uhr mit bauender Figur, Bluetooth-Maus und Simulation",
+      "children": {
+        "simulation": { "kind": "container", "title": "Simulation", "technology": "JavaScript", "description": "Vorlage für Ablauf und Bild der Uhr" },
+        "tests": { "kind": "container", "title": "Host-Tests", "technology": "C++, Node.js", "description": "vergleichen Firmware und Simulation" },
+        "geraet": {
+          "kind": "container", "title": "Geräteprogramm", "technology": "C++, Arduino", "description": "Startablauf, Treiber, Funk, Bildschleife",
+          "children": {
+            "haupt": { "kind": "component", "title": "Hauptprogramm", "technology": "main, bildstatistik, zeitbasis", "description": "Start, Zeitquelle, Konsole, Bildschleife" },
+            "steuerung": { "kind": "component", "title": "Uhrsteuerung", "technology": "bildlage, dunkeln, figurwahl", "description": "Drehung, Abdunkeln, Figur" },
+            "zeigertask": { "kind": "component", "title": "Zeigertask", "technology": "zeiger", "description": "Tasten alle 8 ms, dazu Touch und Sensor" },
+            "portal": { "kind": "component", "title": "Einrichtung und Portal", "technology": "einrichtung, portal", "description": "Zugangspunkt, Webserver" },
+            "netzzeit": { "kind": "component", "title": "Netzzeit", "technology": "netzzeit, netzsuche, netzspeicher", "description": "Uhrzeit über ein bekanntes WLAN" },
+            "funk": { "kind": "component", "title": "Funk", "technology": "funk, hid_tabelle", "description": "Bluetooth-HID und Kopplung" },
+            "weckruf": { "kind": "component", "title": "Weckruf", "technology": "weckruf", "description": "Wecker und Stellmenü am Gerät" },
+            "ton": { "kind": "component", "title": "Ton", "technology": "ton", "description": "Weckton über I2S, eigener Task" },
+            "treiber": { "kind": "component", "title": "Treiber", "technology": "platine, anzeige u. a.", "description": "I2C, Display, Sensor, Touch, RTC, NVS" }
+          }
+        },
+        "uhrlogik": {
+          "kind": "container", "title": "Uhrlogik", "technology": "C++", "description": "Automat, Planer, Zeichner",
+          "children": {
+            "befehl": { "kind": "component", "title": "Befehlsleser", "technology": "befehl", "description": "Konsolenzeile zu Befehl" },
+            "uhrwerk": { "kind": "component", "title": "Uhrwerk", "technology": "uhrwerk", "description": "Uhrzeit zu Takten von 20 ms" },
+            "automat": { "kind": "component", "title": "Automat", "technology": "automat, zustand, wagen u. a.", "description": "Phasen, Figuren, dunkle Segmente" },
+            "planer": { "kind": "component", "title": "Planer", "technology": "planer, tausch, bahn u. a.", "description": "Flugpläne ohne Zusammenstöße" },
+            "zeichner": { "kind": "component", "title": "Zeichner", "technology": "zeichner, szene, pinsel, figur", "description": "Zustand zu Bild" },
+            "figurensatz": { "kind": "component", "title": "Figurensätze", "technology": "figurensatz und Zeichenteile", "description": "Zauberer, Bauarbeiter, Wechsel" },
+            "licht": { "kind": "component", "title": "Licht und Himmel", "technology": "licht, lichtlauf, himmel", "description": "Hintergrund nach Tageszeit" },
+            "wecker": { "kind": "component", "title": "Wecker", "technology": "wecker, weckton, weckbild", "description": "Weckregeln, Tonfolge, Klingelbild" }
+          }
+        },
+        "zeigerlogik": { "kind": "container", "title": "Pointer-Logik", "technology": "C++", "description": "Bewegung, Tasten, Lage, Kopplungsregel" },
+        "einrichtungslogik": { "kind": "container", "title": "Einrichtungslogik", "technology": "C++", "description": "WLAN-Ablauf, Stellmenü, Netzliste, HTML" }
+      }
+    }
+  },
+  "relationships": [
+    // Nachbarn
+    { "from": "nutzer", "to": "uhr.geraet", "label": "wischt, drückt, dreht", "kind": "uses" },
+    { "from": "entwickler", "to": "werkbank", "label": "arbeitet an", "kind": "uses" },
+    { "from": "werkbank", "to": "uhr.geraet", "label": "spielt auf, stellt, prüft", "kind": "uses" },
+    { "from": "werkbank", "to": "uhr.simulation", "label": "zeigt", "kind": "uses" },
+    { "from": "uhr.geraet", "to": "rechner", "label": "zeigt, klickt, blättert", "kind": "uses" },
+    { "from": "handy", "to": "uhr.geraet", "label": "schickt Netz und Passwort", "kind": "uses" },
+    { "from": "uhr.geraet", "to": "netz", "label": "meldet sich an", "kind": "uses" },
+    { "from": "uhr.geraet", "to": "ntp", "label": "fragt die Uhrzeit", "kind": "uses" },
+    // Ebene 1
+    { "from": "uhr.geraet", "to": "uhr.uhrlogik", "label": "stellt, zeichnet", "kind": "uses" },
+    { "from": "uhr.geraet", "to": "uhr.zeigerlogik", "label": "Messwerte", "kind": "uses" },
+    { "from": "uhr.geraet", "to": "uhr.einrichtungslogik", "label": "Eingaben, Aufträge", "kind": "uses" },
+    { "from": "uhr.zeigerlogik", "to": "uhr.uhrlogik", "label": "Figur, Pinsel", "kind": "uses" },
+    { "from": "uhr.einrichtungslogik", "to": "uhr.uhrlogik", "label": "Pinsel, Regeln", "kind": "uses" },
+    { "from": "uhr.einrichtungslogik", "to": "uhr.zeigerlogik", "label": "Touch-Werte", "kind": "uses" },
+    { "from": "uhr.tests", "to": "uhr.simulation", "label": "holt Referenz", "kind": "uses" },
+    { "from": "uhr.tests", "to": "uhr.uhrlogik", "label": "prüft", "kind": "uses" },
+    { "from": "uhr.tests", "to": "uhr.zeigerlogik", "label": "prüft", "kind": "uses" },
+    { "from": "uhr.tests", "to": "uhr.einrichtungslogik", "label": "prüft", "kind": "uses" },
+    // Ebene 2: Geräteprogramm
+    { "from": "uhr.geraet.haupt", "to": "uhr.geraet.steuerung", "label": "ruft je Bild", "kind": "uses" },
+    { "from": "uhr.geraet.haupt", "to": "uhr.geraet.zeigertask", "label": "fragt Wünsche ab", "kind": "uses" },
+    { "from": "uhr.geraet.haupt", "to": "uhr.geraet.portal", "label": "startet, malt", "kind": "uses" },
+    { "from": "uhr.geraet.haupt", "to": "uhr.geraet.netzzeit", "label": "startet, pflegt", "kind": "uses" },
+    { "from": "uhr.geraet.haupt", "to": "uhr.geraet.funk", "label": "holt Meldungen", "kind": "uses" },
+    { "from": "uhr.geraet.haupt", "to": "uhr.geraet.treiber", "label": "Bild, RTC", "kind": "uses" },
+    { "from": "uhr.geraet.steuerung", "to": "uhr.geraet.zeigertask", "label": "holt Wische", "kind": "uses" },
+    { "from": "uhr.geraet.steuerung", "to": "uhr.geraet.portal", "label": "Touch-Abgleich", "kind": "uses" },
+    { "from": "uhr.geraet.steuerung", "to": "uhr.geraet.treiber", "label": "Lage, NVS", "kind": "uses" },
+    { "from": "uhr.geraet.portal", "to": "uhr.geraet.netzzeit", "label": "prüft Zugang", "kind": "uses" },
+    { "from": "uhr.geraet.portal", "to": "uhr.geraet.zeigertask", "label": "holt Eingaben", "kind": "uses" },
+    { "from": "uhr.geraet.portal", "to": "uhr.geraet.treiber", "label": "NVS", "kind": "uses" },
+    { "from": "uhr.geraet.netzzeit", "to": "uhr.geraet.treiber", "label": "NVS", "kind": "uses" },
+    { "from": "uhr.geraet.zeigertask", "to": "uhr.geraet.funk", "label": "schickt Berichte", "kind": "uses" },
+    { "from": "uhr.geraet.zeigertask", "to": "uhr.geraet.treiber", "label": "Sensor, Touch", "kind": "uses" },
+    { "from": "uhr.geraet.haupt", "to": "uhr.geraet.weckruf", "label": "Uhrzeit, malt", "kind": "uses" },
+    { "from": "uhr.geraet.weckruf", "to": "uhr.geraet.zeigertask", "label": "holt Eingaben", "kind": "uses" },
+    { "from": "uhr.geraet.weckruf", "to": "uhr.geraet.portal", "label": "Touch-Abgleich", "kind": "uses" },
+    { "from": "uhr.geraet.weckruf", "to": "uhr.geraet.ton", "label": "Lautstärke", "kind": "uses" },
+    { "from": "uhr.geraet.weckruf", "to": "uhr.geraet.treiber", "label": "RTC, NVS", "kind": "uses" },
+    { "from": "uhr.geraet.ton", "to": "uhr.geraet.treiber", "label": "I2C, Verstärker", "kind": "uses" },
+    // Ebene 2: Uhrlogik
+    { "from": "uhr.geraet.weckruf", "to": "uhr.uhrlogik.wecker", "label": "stellt, malt", "kind": "uses" },
+    { "from": "uhr.geraet.ton", "to": "uhr.uhrlogik.wecker", "label": "Tonfolge", "kind": "uses" },
+    { "from": "uhr.uhrlogik.zeichner", "to": "uhr.uhrlogik.wecker", "label": "malt Glocke", "kind": "uses" },
+    { "from": "uhr.uhrlogik.wecker", "to": "uhr.uhrlogik.figurensatz", "label": "malt Figur", "kind": "uses" },
+    { "from": "uhr.uhrlogik.wecker", "to": "uhr.uhrlogik.licht", "label": "kopiert Himmel", "kind": "uses" },
+    { "from": "uhr.uhrlogik.uhrwerk", "to": "uhr.uhrlogik.automat", "label": "Takt, Ziel", "kind": "uses" },
+    { "from": "uhr.uhrlogik.automat", "to": "uhr.uhrlogik.planer", "label": "holt Plan", "kind": "uses" },
+    { "from": "uhr.uhrlogik.zeichner", "to": "uhr.uhrlogik.automat", "label": "liest Zustand", "kind": "uses" },
+    { "from": "uhr.uhrlogik.zeichner", "to": "uhr.uhrlogik.figurensatz", "label": "malt Figuren", "kind": "uses" },
+    { "from": "uhr.uhrlogik.zeichner", "to": "uhr.uhrlogik.licht", "label": "kopiert Himmel", "kind": "uses" },
+    { "from": "uhr.uhrlogik.figurensatz", "to": "uhr.uhrlogik.automat", "label": "liest Zustand", "kind": "uses" },
+    { "from": "uhr.geraet.haupt", "to": "uhr.uhrlogik.befehl", "label": "Zeile", "kind": "uses" },
+    { "from": "uhr.geraet.haupt", "to": "uhr.uhrlogik.uhrwerk", "label": "Uhrzeit", "kind": "uses" },
+    { "from": "uhr.geraet.haupt", "to": "uhr.uhrlogik.zeichner", "label": "fordert Bild an", "kind": "uses" },
+    { "from": "uhr.geraet.haupt", "to": "uhr.uhrlogik.licht", "label": "Lichtminute", "kind": "uses" },
+    { "from": "uhr.geraet.steuerung", "to": "uhr.uhrlogik.planer", "label": "plant voraus", "kind": "uses" },
+    { "from": "uhr.geraet.steuerung", "to": "uhr.uhrlogik.figurensatz", "label": "wechselt", "kind": "uses" }
+  ],
+  "views": {
+    "kontext": { "title": "Fachlicher Kontext", "include": ["nutzer", "entwickler", "uhr", "werkbank", "rechner", "handy", "netz", "ntp"], "description": "Das System und seine Nachbarn" },
+    "ebene1": { "title": "Ebene 1: Segment-Uhr und Pointer", "scope": "uhr", "include": ["nutzer", "entwickler", "werkbank", "rechner", "handy", "netz", "ntp", "uhr.*"], "description": "Bausteine der Ebene 1" },
+    "geraet": { "title": "Ebene 2: Geräteprogramm", "scope": "uhr.geraet", "include": ["uhr.geraet.*"], "description": "Bausteine in firmware/src" },
+    "uhrlogik": { "title": "Ebene 2: Uhrlogik", "scope": "uhr.uhrlogik", "include": ["uhr.uhrlogik.*", "uhr.geraet.haupt", "uhr.geraet.steuerung", "uhr.geraet.weckruf"], "description": "Bausteine in firmware/lib/uhr" }
+  }
+}
