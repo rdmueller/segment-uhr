@@ -246,6 +246,10 @@
             </li>
 
             <li class="nav-item mr-4 mb-2 mb-lg-0">
+                <a class="nav-link " href="../prd/prd.html"><span>PRD</span></a>
+            </li>
+
+            <li class="nav-item mr-4 mb-2 mb-lg-0">
                 <a class="nav-link " href="../spec/chapters/01_ueberblick.html"><span>Spezifikation</span></a>
             </li>
 
@@ -367,7 +371,7 @@
 <h2 id="_handbuch_segment_uhr_und_pointer">Handbuch: Segment-Uhr und Pointer</h2>
 <div class="sectionbody">
 <div class="paragraph">
-<p>Für das Waveshare ESP32-S3-Touch-LCD-3.49 (Fassung V2) mit der Firmware 0.13.0. Die Seite lässt sich drucken, sie passt auf zwei Blätter A4.</p>
+<p>Für das Waveshare ESP32-S3-Touch-LCD-3.49 (Fassung V2) mit der Firmware 0.14.0. Die Seite lässt sich drucken, sie passt auf zwei Blätter A4.</p>
 </div>
 <div class="sect2">
 <h3 id="tasten">Tasten auf einen Blick</h3>
@@ -395,7 +399,7 @@
 <tbody>
 <tr>
 <td class="tableblock halign-left valign-top"><p class="tableblock">Finger 1 Sekunde ruhig auflegen</p></td>
-<td class="tableblock halign-left valign-top"><p class="tableblock">Uhr und Wecker stellen</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Uhr, Datum, Wecker und Ort stellen</p></td>
 <td class="tableblock halign-left valign-top"><p class="tableblock">–</p></td>
 </tr>
 <tr>
@@ -489,9 +493,15 @@
 <div class="paragraph">
 <p>„Abbrechen“ ändert nichts. Nach 30 Sekunden ohne Eingabe schließt sich das Menü von selbst.</p>
 </div>
+<div class="paragraph">
+<p><strong>Datum:</strong> Im selben Menü stellen Sie unter „Datum“ Tag, Monat und Jahr. Mit WLAN kommt es von selbst.</p>
+</div>
+<div class="paragraph">
+<p><strong>Ort:</strong> Wählen Sie unter „Ort“ eine Stadt in Ihrer Nähe. Dann geht die Sonne auf dem Display auf und unter wie draußen. Der Mond zeigt die Phase des Tages. Beides braucht das Datum.</p>
+</div>
 <div class="imageblock schirm">
 <div class="content">
-<img src="../images/stellen-uhr.png" alt="Menü Uhr stellen: Stunde 12, Minute 34, daneben Minus und Plus, rechts OK und Abbrechen">
+<img src="../images/stellen-datum.png" alt="Menü Datum stellen: 29. 12. 2026, ein Dienstag, unter jeder Zahl Minus und Plus, rechts OK und Abbrechen">
 </div>
 </div>
 </div>
@@ -554,7 +564,7 @@
 <p>Ist der Wecker an, zeigt die Uhr eine kleine Glocke mit der Weckzeit. Zum Ausschalten tippen Sie im selben Menü auf „Wecker an“, dann auf „OK“.</p>
 </div>
 <div class="paragraph">
-<p>„Mo bis Fr“ gibt es erst, wenn die Uhr die Zeit einmal über WLAN geholt hat. Vorher kennt sie den Wochentag nicht.</p>
+<p>„Mo bis Fr“ gibt es erst, wenn die Uhr das Datum kennt.</p>
 </div>
 <div class="imageblock schirm">
 <div class="content">
@@ -703,7 +713,7 @@
 <p>Ohne Strom vergisst die Uhr die Zeit, laut Schaltplan auch, wenn sie am Akku ausgeschaltet ist. Am Gerät ist das nicht geprüft. Weckzeit und WLAN bleiben gespeichert.</p>
 </li>
 <li>
-<p>Danach kennt sie den Wochentag nicht mehr. „Mo bis Fr“ klingelt dann jeden Tag, bis die Uhr die Zeit wieder über WLAN geholt hat.</p>
+<p>Danach kennt sie den Wochentag nicht mehr. „Mo bis Fr“ klingelt dann jeden Tag, bis das Datum wieder gestellt ist, von Hand oder über WLAN.</p>
 </li>
 <li>
 <p>Das WLAN muss mit 2,4 GHz funken und mindestens WPA2 nutzen. Offene Netze und Netze mit Anmeldeseite gehen nicht.</p>

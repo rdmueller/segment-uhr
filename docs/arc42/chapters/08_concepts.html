@@ -246,6 +246,10 @@
             </li>
 
             <li class="nav-item mr-4 mb-2 mb-lg-0">
+                <a class="nav-link " href="../../prd/prd.html"><span>PRD</span></a>
+            </li>
+
+            <li class="nav-item mr-4 mb-2 mb-lg-0">
                 <a class="nav-link " href="../../spec/chapters/01_ueberblick.html"><span>Spezifikation</span></a>
             </li>
 
@@ -427,7 +431,7 @@
 </div>
 <div class="imageblock">
 <div class="content">
-<img src="../../images/08-domaene.svg" alt="08 domaene" width="669" height="475">
+<img src="../../images/08-domaene.svg" alt="08 domaene" width="1040" height="608">
 </div>
 </div>
 <table class="tableblock frame-all grid-all stretch">
@@ -509,6 +513,10 @@
 <tr>
 <td class="tableblock halign-left valign-top"><p class="tableblock">Der Figurensatz ändert das Aussehen, nie den Ablauf.</p></td>
 <td class="tableblock halign-left valign-top"><p class="tableblock"><code>zustand.h</code> (<code>satz</code>), <code>testAblauf</code></p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Sonne und Mond richten sich nach Datum und Ort. Ist das Datum unbekannt, gelten feste Zeiten.</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>licht.cpp</code> (<code>himmelstag</code>), <code>tageslicht.cpp</code></p></td>
 </tr>
 <tr>
 <td class="tableblock halign-left valign-top"><p class="tableblock">Es gibt einen Wecker. Er richtet sich nach der echten Uhrzeit, nicht nach Demo oder Zeitraffer; ohne gestellte Uhr klingelt er nicht.</p></td>
@@ -801,6 +809,11 @@
 <td class="tableblock halign-left valign-top"><p class="tableblock">ja, bis 0.13.0</p></td>
 </tr>
 <tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><a href="01_introduction_and_goals.html#uc-1">UC-1</a>, Sonne und Mond</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>himmelslauf.test.js</code> gegen 108 Sonnenzeiten und 149 Mondphasen des US Naval Observatory; <code>test_himmelstag.cpp</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><strong>nein</strong></p></td>
+</tr>
+<tr>
 <td class="tableblock halign-left valign-top"><p class="tableblock"><a href="01_introduction_and_goals.html#uc-2">UC-2</a></p></td>
 <td class="tableblock halign-left valign-top"><p class="tableblock"><code>test_wechsel.cpp</code>, <code>wischen.test.js</code></p></td>
 <td class="tableblock halign-left valign-top"><p class="tableblock">ja, 0.12.0</p></td>
@@ -822,8 +835,8 @@
 </tr>
 <tr>
 <td class="tableblock halign-left valign-top"><p class="tableblock"><a href="01_introduction_and_goals.html#uc-6">UC-6</a></p></td>
-<td class="tableblock halign-left valign-top"><p class="tableblock"><code>testBefehle</code>, <code>testNetzliste</code>, <code>testMenue</code>, <code>test_zeit.cpp</code> (ohne Funk)</p></td>
-<td class="tableblock halign-left valign-top"><p class="tableblock">ja, 0.13.0: Abruf mit <code>W</code>, RTC gestellt, Wochentag stimmt. Der nächtliche Abruf <strong>nein</strong></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>testBefehle</code>, <code>testNetzliste</code>, <code>testMenue</code>, <code>testDatumslauf</code>, <code>test_zeit.cpp</code> (ohne Funk)</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">ja, 0.13.0: Abruf mit <code>W</code>, RTC gestellt, Wochentag stimmt. Der nächtliche Abruf, Datum und Ort <strong>nein</strong></p></td>
 </tr>
 <tr>
 <td class="tableblock halign-left valign-top"><p class="tableblock"><a href="01_introduction_and_goals.html#uc-7">UC-7</a></p></td>
@@ -842,7 +855,7 @@
 </tr>
 <tr>
 <td class="tableblock halign-left valign-top"><p class="tableblock"><a href="01_introduction_and_goals.html#qz-4">QZ-4</a></p></td>
-<td class="tableblock halign-left valign-top"><p class="tableblock"><code>testReferenz</code> in drei Dateien</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>testReferenz</code> in vier Dateien</p></td>
 <td class="tableblock halign-left valign-top"><p class="tableblock">entfällt</p></td>
 </tr>
 </tbody>
@@ -968,7 +981,7 @@
 <tr>
 <td class="tableblock halign-left valign-top"><p class="tableblock">Ersatz</p></td>
 <td class="tableblock halign-left valign-top"><p class="tableblock">Datum unbekannt</p></td>
-<td class="tableblock halign-left valign-top"><p class="tableblock">„Mo bis Fr“ klingelt jeden Tag statt gar nicht</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">„Mo bis Fr“ klingelt jeden Tag statt gar nicht; die Sonne scheint fest von 6:45 bis 19:45 Uhr (<code>FESTER_TAG</code>)</p></td>
 </tr>
 <tr>
 <td class="tableblock halign-left valign-top"><p class="tableblock">Ersatz</p></td>
@@ -1039,6 +1052,11 @@
 <td class="tableblock halign-left valign-top"><p class="tableblock"><code>wecker</code></p></td>
 <td class="tableblock halign-left valign-top"><p class="tableblock"><code>minute</code>, <code>art</code> (0 einmal, 1 täglich, 2 Mo bis Fr), <code>an</code></p></td>
 <td class="tableblock halign-left valign-top"><p class="tableblock"><code>weckruf.cpp</code></p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>ort</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>name</code> der Stadt, damit die Liste wachsen kann</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>tageslicht.cpp</code></p></td>
 </tr>
 <tr>
 <td class="tableblock halign-left valign-top"><p class="tableblock"><code>s35_wifi</code></p></td>
@@ -1119,6 +1137,11 @@
 <td class="tableblock halign-left valign-top"><p class="tableblock">nicht gemessen</p></td>
 <td class="tableblock halign-left valign-top"><p class="tableblock">eigener Task</p></td>
 </tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">0.14.0</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">nicht gemessen</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Sonne und Mond entstehen einmal je Tag neu, der Himmel weiter einmal je Minute</p></td>
+</tr>
 </tbody>
 </table>
 <div class="paragraph">
@@ -1144,7 +1167,7 @@
 </ul>
 </div>
 <div class="paragraph">
-<p>Beide Seiten müssen gleich runden, die Simulation teilt deshalb mit <code>Math.trunc</code>. Gleitkomma gibt es nur dort, wo kein Gegenstück im Browser existiert: Zeigerbewegung, Lagewahl und Touch-Abgleich.</p>
+<p>Beide Seiten müssen gleich runden, die Simulation teilt deshalb mit <code>Math.trunc</code>. Gleitkomma gibt es nur dort, wo kein Gegenstück im Browser existiert: Zeigerbewegung, Lagewahl und Touch-Abgleich. Die einzige Ausnahme sind Auf- und Untergang der Sonne: Beide Seiten rechnen sie mit <code>double</code> und runden auf ganze Minuten (<a href="09_architecture_decisions.html#adr-012">ADR-012</a>).</p>
 </div>
 </div>
 <div class="sect2">
@@ -1153,7 +1176,7 @@
 <p>Führend ist die Laufzeit des Chips plus ein Versatz. Den Versatz setzt beim Start die RTC, später ein Zeitserver, das Menü am Display oder der Befehl <code>T</code>. Einmal je Minute vergleicht die Uhr mit der RTC und korrigiert Abweichungen über 1,5 s, solange die RTC die zuletzt gestellte Zeit angenommen hat (<code>rtcabgleich.h</code>).</p>
 </div>
 <div class="paragraph">
-<p>Die RTC speichert Stunde, Minute und Sekunde in Ortszeit. Nach einem Abruf über WLAN steht dort auch das Datum, und ein Merker im freien Byte <code>0x03</code> sagt, dass es stimmt (<code>platine.cpp</code>). Der Wecker liest daraus den Wochentag. Die Umstellung auf Sommer- oder Winterzeit rechnet die Firmware daraus nicht, sie kennt nur der Abruf. Deshalb holt die gestellte Uhr ihn seit 0.13.0 einmal je Nacht von selbst nach, zwischen 3 und 4 Uhr (<a href="06_runtime_view.html#ls-9">LS-9</a>). Ohne bekanntes Netz bleibt <a href="11_technical_risks.html#r-004">R-004</a>.</p>
+<p>Die RTC speichert Stunde, Minute und Sekunde in Ortszeit. Ist das Datum bekannt, durch einen Abruf oder von Hand gestellt, steht es auch dort, und ein Merker im freien Byte <code>0x03</code> sagt, dass es stimmt (<code>platine.cpp</code>). Die Uhr liest es nur beim Start und zählt dann selbst weiter (<code>datumslauf.h</code>): Die laufende Zeit läuft über Mitternacht hinaus, jeder volle Tag ist ein Datum weiter. Wecker, Sonne und Mond fragen <code>heute()</code>. So stimmt das Datum auch, wenn jemand die Uhr über Mitternacht stellt oder die RTC fehlt. Die Umstellung auf Sommer- oder Winterzeit rechnet die Firmware daraus nicht, sie kennt nur der Abruf. Deshalb holt die gestellte Uhr ihn seit 0.13.0 einmal je Nacht von selbst nach, zwischen 3 und 4 Uhr (<a href="06_runtime_view.html#ls-9">LS-9</a>). Ohne bekanntes Netz bleibt <a href="11_technical_risks.html#r-004">R-004</a>.</p>
 </div>
 </div>
 <div class="sect2">

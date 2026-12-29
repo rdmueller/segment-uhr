@@ -2,22 +2,17 @@
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://www.sitemaps.org/schemas/sitemap/0.9 http://www.sitemaps.org/schemas/sitemap/0.9/sitemap.xsd">
 
     <url>
-    	<loc>https://rdmueller.github.io/segment-uhr/spec/spec.html</loc>
-    	<lastmod>2026-12-29</lastmod>
-    </url>
-
-    <url>
     	<loc>https://rdmueller.github.io/segment-uhr/handbuch/handbuch.html</loc>
     	<lastmod>2026-12-29</lastmod>
     </url>
 
     <url>
-    	<loc>https://rdmueller.github.io/segment-uhr/spec/chapters/08_daten_zustaende.html</loc>
+    	<loc>https://rdmueller.github.io/segment-uhr/spec/spec.html</loc>
     	<lastmod>2026-12-29</lastmod>
     </url>
 
     <url>
-    	<loc>https://rdmueller.github.io/segment-uhr/spec/chapters/05_regeln_geraet.html</loc>
+    	<loc>https://rdmueller.github.io/segment-uhr/spec/chapters/08_daten_zustaende.html</loc>
     	<lastmod>2026-12-29</lastmod>
     </url>
 
@@ -33,6 +28,11 @@
 
     <url>
     	<loc>https://rdmueller.github.io/segment-uhr/spec/chapters/12_rueckverfolgbarkeit.html</loc>
+    	<lastmod>2026-12-29</lastmod>
+    </url>
+
+    <url>
+    	<loc>https://rdmueller.github.io/segment-uhr/spec/chapters/05_regeln_geraet.html</loc>
     	<lastmod>2026-12-29</lastmod>
     </url>
 
@@ -77,7 +77,17 @@
     </url>
 
     <url>
+    	<loc>https://rdmueller.github.io/segment-uhr/prd/prd.html</loc>
+    	<lastmod>2026-12-29</lastmod>
+    </url>
+
+    <url>
     	<loc>https://rdmueller.github.io/segment-uhr/arc42/chapters/11_technical_risks.html</loc>
+    	<lastmod>2026-12-29</lastmod>
+    </url>
+
+    <url>
+    	<loc>https://rdmueller.github.io/segment-uhr/arc42/chapters/02_architecture_constraints.html</loc>
     	<lastmod>2026-12-29</lastmod>
     </url>
 
@@ -87,17 +97,7 @@
     </url>
 
     <url>
-    	<loc>https://rdmueller.github.io/segment-uhr/arc42/chapters/05_building_block_view.html</loc>
-    	<lastmod>2026-12-29</lastmod>
-    </url>
-
-    <url>
     	<loc>https://rdmueller.github.io/segment-uhr/arc42/chapters/04_solution_strategy.html</loc>
-    	<lastmod>2026-12-29</lastmod>
-    </url>
-
-    <url>
-    	<loc>https://rdmueller.github.io/segment-uhr/arc42/chapters/02_architecture_constraints.html</loc>
     	<lastmod>2026-12-29</lastmod>
     </url>
 
@@ -112,6 +112,11 @@
     </url>
 
     <url>
+    	<loc>https://rdmueller.github.io/segment-uhr/arc42/chapters/05_building_block_view.html</loc>
+    	<lastmod>2026-12-29</lastmod>
+    </url>
+
+    <url>
     	<loc>https://rdmueller.github.io/segment-uhr/arc42/chapters/12_glossary.html</loc>
     	<lastmod>2026-12-29</lastmod>
     </url>
@@ -122,12 +127,12 @@
     </url>
 
     <url>
-    	<loc>https://rdmueller.github.io/segment-uhr/arc42/chapters/07_deployment_view.html</loc>
+    	<loc>https://rdmueller.github.io/segment-uhr/arc42/chapters/10_quality_requirements.html</loc>
     	<lastmod>2026-12-29</lastmod>
     </url>
 
     <url>
-    	<loc>https://rdmueller.github.io/segment-uhr/arc42/chapters/10_quality_requirements.html</loc>
+    	<loc>https://rdmueller.github.io/segment-uhr/arc42/chapters/07_deployment_view.html</loc>
     	<lastmod>2026-12-29</lastmod>
     </url>
 

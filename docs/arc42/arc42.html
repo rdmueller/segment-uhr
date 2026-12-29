@@ -246,6 +246,10 @@
             </li>
 
             <li class="nav-item mr-4 mb-2 mb-lg-0">
+                <a class="nav-link " href="../prd/prd.html"><span>PRD</span></a>
+            </li>
+
+            <li class="nav-item mr-4 mb-2 mb-lg-0">
                 <a class="nav-link " href="../spec/chapters/01_ueberblick.html"><span>Spezifikation</span></a>
             </li>
 
@@ -409,6 +413,7 @@
 <li><a href="#adr-009">9.9. ADR-009: Das Bild der Uhr folgt der Schwerkraft, das des Pointers nicht</a></li>
 <li><a href="#adr-010">9.10. ADR-010: Der Tausch wird in kleinen Schritten vorausgeplant</a></li>
 <li><a href="#adr-011">9.11. ADR-011: Kontext und Bausteine mit Bausteinsicht modellieren</a></li>
+<li><a href="#adr-012">9.12. ADR-012: Der Sonnenstand entsteht am Gerät, Gleitkomma nur für zwei Minuten je Tag</a></li>
 </ul>
 </li>
 <li><a href="#section-quality-scenarios">10. Qualitätsanforderungen</a>
@@ -488,7 +493,7 @@ Created, maintained and &#169; by Dr. Peter Hruschka, Dr. Gernot Starke and cont
 <p>Die Kennungen UC, QZ, QS, T, M, R und TS vergibt erst diese Dokumentation. Im Code kommen sie nicht vor.</p>
 </li>
 <li>
-<p>Stand ist Firmware 0.13.0 (<code>2083c87</code>) mit Simulation 0.11.0. Am Gerät gemessen sind 0.12.0 und 0.13.0 am 29.12.2026.</p>
+<p>Stand ist Firmware 0.14.0 mit Simulation 0.12.0. Am Gerät gemessen sind 0.12.0 und 0.13.0 am 29.12.2026, 0.14.0 noch nicht.</p>
 </li>
 </ul>
 </div>
@@ -528,7 +533,7 @@ Created, maintained and &#169; by Dr. Peter Hruschka, Dr. Gernot Starke and cont
 <tr>
 <td class="tableblock halign-left valign-top"><p class="tableblock"><a id="uc-1"></a>UC-1</p></td>
 <td class="tableblock halign-left valign-top"><p class="tableblock">Uhrzeit ablesen</p></td>
-<td class="tableblock halign-left valign-top"><p class="tableblock">Die Ziffern zeigen die Zeit, die Figur baut sie um, das Licht folgt der Tageszeit.</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Die Ziffern zeigen die Zeit, die Figur baut sie um. Das Licht folgt der Sonne am gewählten Ort, der Mond zeigt seine Phase.</p></td>
 </tr>
 <tr>
 <td class="tableblock halign-left valign-top"><p class="tableblock"><a id="uc-2"></a>UC-2</p></td>
@@ -552,8 +557,8 @@ Created, maintained and &#169; by Dr. Peter Hruschka, Dr. Gernot Starke and cont
 </tr>
 <tr>
 <td class="tableblock halign-left valign-top"><p class="tableblock"><a id="uc-6"></a>UC-6</p></td>
-<td class="tableblock halign-left valign-top"><p class="tableblock">Uhrzeit stellen</p></td>
-<td class="tableblock halign-left valign-top"><p class="tableblock">Über WLAN und einen Zeitserver, auf Wunsch und nachts von selbst, von Hand am Display oder auf der Konsole.</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Uhrzeit, Datum und Ort stellen</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Zeit und Datum über WLAN und einen Zeitserver, auf Wunsch und nachts von selbst, oder von Hand am Display oder auf der Konsole. Der Ort kommt aus einer Liste.</p></td>
 </tr>
 <tr>
 <td class="tableblock halign-left valign-top"><p class="tableblock"><a id="uc-7"></a>UC-7</p></td>
@@ -1067,7 +1072,7 @@ Created, maintained and &#169; by Dr. Peter Hruschka, Dr. Gernot Starke and cont
 </tr>
 <tr>
 <td class="tableblock halign-left valign-top"><p class="tableblock"><a id="b-einrichtung"></a>Einrichtungslogik</p></td>
-<td class="tableblock halign-left valign-top"><p class="tableblock">Führt durch die WLAN-Einrichtung, prüft Eingaben, verwaltet die Netzliste, baut Bild und Webseite. Führt auch durch das Menü für Uhr und Wecker (<code>stellen.*</code>) und malt es (<code>stellbild.*</code>).</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Führt durch die WLAN-Einrichtung, prüft Eingaben, verwaltet die Netzliste, baut Bild und Webseite. Führt auch durch das Menü für Uhr, Datum, Wecker und Ort (<code>stellen.*</code>) und malt es (<code>stellbild.*</code>).</p></td>
 <td class="tableblock halign-left valign-top"><p class="tableblock"><code>Ablauf</code> mit Eingaben, <code>nimmAuftrag</code> und Antworten; <code>Netzliste</code>; <code>startseite</code>, <code>ergebnisseite</code>; <code>Stellen</code> mit <code>nimmErgebnis</code>, <code>zeichneStellen</code>, <code>zeichneAus</code></p></td>
 <td class="tableblock halign-left valign-top"><p class="tableblock"><code>firmware/lib/einrichtung/</code></p></td>
 </tr>
@@ -1102,9 +1107,9 @@ Created, maintained and &#169; by Dr. Peter Hruschka, Dr. Gernot Starke and cont
 <tbody>
 <tr>
 <td class="tableblock halign-left valign-top"><p class="tableblock"><a id="b-haupt"></a>Hauptprogramm</p></td>
-<td class="tableblock halign-left valign-top"><p class="tableblock">Startet alles in fester Reihenfolge, wählt die Zeitquelle (RTC, Demo, Zeitraffer), rechnet aus der Laufzeit die Uhrzeit (<code>zeitbasis.h</code>), gleicht sie mit der RTC ab (<code>echtzeit</code>), führt Konsolenbefehle aus und treibt die Bildschleife.</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Startet alles in fester Reihenfolge, wählt die Zeitquelle (RTC, Demo, Zeitraffer), rechnet aus der Laufzeit die Uhrzeit (<code>zeitbasis.h</code>), gleicht sie mit der RTC ab und führt das Datum (<code>echtzeit</code>), rechnet beim Wechsel von Datum oder Ort Sonne und Mond neu (<code>tageslicht</code>), führt Konsolenbefehle aus und treibt die Bildschleife.</p></td>
 <td class="tableblock halign-left valign-top"><p class="tableblock"><code>setup()</code>, <code>loop()</code>, Konsolenbefehle; Statistikzeile alle 5 s</p></td>
-<td class="tableblock halign-left valign-top"><p class="tableblock"><code>main.cpp</code>, <code>echtzeit.*</code>, <code>bildstatistik.*</code>, <code>zeitbasis.h</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>main.cpp</code>, <code>echtzeit.*</code>, <code>tageslicht.*</code>, <code>bildstatistik.*</code>, <code>zeitbasis.h</code></p></td>
 </tr>
 <tr>
 <td class="tableblock halign-left valign-top"><p class="tableblock"><a id="b-weckruf"></a>Weckruf</p></td>
@@ -1189,9 +1194,9 @@ Created, maintained and &#169; by Dr. Peter Hruschka, Dr. Gernot Starke and cont
 </tr>
 <tr>
 <td class="tableblock halign-left valign-top"><p class="tableblock"><a id="b-uhrwerk"></a>Uhrwerk</p></td>
-<td class="tableblock halign-left valign-top"><p class="tableblock">Übersetzt vergangene Zeit in Takte, holt Lücken bis 120 s nach, legt die Mitte des Umbaus auf den Minutenwechsel. Daneben die Regeln der Zeitquelle: wann nachts ein Abruf fällig ist (<code>netzplan</code>) und wann die Uhr der RTC folgt (<code>rtcabgleich</code>).</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Übersetzt vergangene Zeit in Takte, holt Lücken bis 120 s nach, legt die Mitte des Umbaus auf den Minutenwechsel. Daneben die Regeln der Zeitquelle: wann nachts ein Abruf fällig ist (<code>netzplan</code>), wann die Uhr der RTC folgt (<code>rtcabgleich</code>) und wie das Datum mitläuft (<code>kalender</code>, <code>datumslauf</code>).</p></td>
 <td class="tableblock halign-left valign-top"><p class="tableblock"><code>erzeugeUhrwerk</code>, <code>stelle</code>; <code>Netzplan::faellig</code>, <code>Rtcabgleich::korrektur</code></p></td>
-<td class="tableblock halign-left valign-top"><p class="tableblock"><code>uhrwerk.*</code>, <code>netzplan.*</code>, <code>rtcabgleich.h</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>uhrwerk.*</code>, <code>netzplan.*</code>, <code>rtcabgleich.h</code>, <code>kalender.*</code>, <code>datumslauf.h</code></p></td>
 </tr>
 <tr>
 <td class="tableblock halign-left valign-top"><p class="tableblock"><a id="b-automat"></a>Automat</p></td>
@@ -1219,9 +1224,9 @@ Created, maintained and &#169; by Dr. Peter Hruschka, Dr. Gernot Starke and cont
 </tr>
 <tr>
 <td class="tableblock halign-left valign-top"><p class="tableblock"><a id="b-licht"></a>Licht und Himmel</p></td>
-<td class="tableblock halign-left valign-top"><p class="tableblock">Bestimmt Farben, Sonne und Mond zu jeder Minute und malt daraus den Hintergrund.</p></td>
-<td class="tableblock halign-left valign-top"><p class="tableblock"><code>lichtFuer</code>, <code>Lichtlauf::stelle</code>, <code>frischeAuf</code></p></td>
-<td class="tableblock halign-left valign-top"><p class="tableblock"><code>licht.*</code>, <code>lichtlauf.*</code>, <code>himmel.*</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Bestimmt Farben, Sonne und Mond zu jeder Minute und malt daraus den Hintergrund. Rechnet aus Datum und Ort Auf- und Untergang der Sonne (<code>sonne</code>) und den Winkel des Mondes (<code>mond</code>), daraus die Lichtstufen des Tages (<code>Himmelstag</code>).</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>sonnenzeiten</code>, <code>mondwinkel</code>, <code>himmelstag</code>, <code>lichtFuer</code>, <code>Lichtlauf::stelle</code>, <code>frischeAuf</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>licht.*</code>, <code>lichtlauf.*</code>, <code>himmel.*</code>, <code>sonne.*</code>, <code>mond.*</code>, <code>orte.*</code></p></td>
 </tr>
 <tr>
 <td class="tableblock halign-left valign-top"><p class="tableblock"><a id="b-wecker"></a>Wecker</p></td>
@@ -1811,7 +1816,7 @@ bausteinsicht export --model $M --image-format svg --output src/docs/images</cod
 </div>
 <div class="imageblock">
 <div class="content">
-<img src="../images/08-domaene.svg" alt="08 domaene" width="669" height="475">
+<img src="../images/08-domaene.svg" alt="08 domaene" width="1040" height="608">
 </div>
 </div>
 <table class="tableblock frame-all grid-all stretch">
@@ -1893,6 +1898,10 @@ bausteinsicht export --model $M --image-format svg --output src/docs/images</cod
 <tr>
 <td class="tableblock halign-left valign-top"><p class="tableblock">Der Figurensatz ändert das Aussehen, nie den Ablauf.</p></td>
 <td class="tableblock halign-left valign-top"><p class="tableblock"><code>zustand.h</code> (<code>satz</code>), <code>testAblauf</code></p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Sonne und Mond richten sich nach Datum und Ort. Ist das Datum unbekannt, gelten feste Zeiten.</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>licht.cpp</code> (<code>himmelstag</code>), <code>tageslicht.cpp</code></p></td>
 </tr>
 <tr>
 <td class="tableblock halign-left valign-top"><p class="tableblock">Es gibt einen Wecker. Er richtet sich nach der echten Uhrzeit, nicht nach Demo oder Zeitraffer; ohne gestellte Uhr klingelt er nicht.</p></td>
@@ -2185,6 +2194,11 @@ bausteinsicht export --model $M --image-format svg --output src/docs/images</cod
 <td class="tableblock halign-left valign-top"><p class="tableblock">ja, bis 0.13.0</p></td>
 </tr>
 <tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><a href="#uc-1">UC-1</a>, Sonne und Mond</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>himmelslauf.test.js</code> gegen 108 Sonnenzeiten und 149 Mondphasen des US Naval Observatory; <code>test_himmelstag.cpp</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><strong>nein</strong></p></td>
+</tr>
+<tr>
 <td class="tableblock halign-left valign-top"><p class="tableblock"><a href="#uc-2">UC-2</a></p></td>
 <td class="tableblock halign-left valign-top"><p class="tableblock"><code>test_wechsel.cpp</code>, <code>wischen.test.js</code></p></td>
 <td class="tableblock halign-left valign-top"><p class="tableblock">ja, 0.12.0</p></td>
@@ -2206,8 +2220,8 @@ bausteinsicht export --model $M --image-format svg --output src/docs/images</cod
 </tr>
 <tr>
 <td class="tableblock halign-left valign-top"><p class="tableblock"><a href="#uc-6">UC-6</a></p></td>
-<td class="tableblock halign-left valign-top"><p class="tableblock"><code>testBefehle</code>, <code>testNetzliste</code>, <code>testMenue</code>, <code>test_zeit.cpp</code> (ohne Funk)</p></td>
-<td class="tableblock halign-left valign-top"><p class="tableblock">ja, 0.13.0: Abruf mit <code>W</code>, RTC gestellt, Wochentag stimmt. Der nächtliche Abruf <strong>nein</strong></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>testBefehle</code>, <code>testNetzliste</code>, <code>testMenue</code>, <code>testDatumslauf</code>, <code>test_zeit.cpp</code> (ohne Funk)</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">ja, 0.13.0: Abruf mit <code>W</code>, RTC gestellt, Wochentag stimmt. Der nächtliche Abruf, Datum und Ort <strong>nein</strong></p></td>
 </tr>
 <tr>
 <td class="tableblock halign-left valign-top"><p class="tableblock"><a href="#uc-7">UC-7</a></p></td>
@@ -2226,7 +2240,7 @@ bausteinsicht export --model $M --image-format svg --output src/docs/images</cod
 </tr>
 <tr>
 <td class="tableblock halign-left valign-top"><p class="tableblock"><a href="#qz-4">QZ-4</a></p></td>
-<td class="tableblock halign-left valign-top"><p class="tableblock"><code>testReferenz</code> in drei Dateien</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>testReferenz</code> in vier Dateien</p></td>
 <td class="tableblock halign-left valign-top"><p class="tableblock">entfällt</p></td>
 </tr>
 </tbody>
@@ -2352,7 +2366,7 @@ bausteinsicht export --model $M --image-format svg --output src/docs/images</cod
 <tr>
 <td class="tableblock halign-left valign-top"><p class="tableblock">Ersatz</p></td>
 <td class="tableblock halign-left valign-top"><p class="tableblock">Datum unbekannt</p></td>
-<td class="tableblock halign-left valign-top"><p class="tableblock">„Mo bis Fr“ klingelt jeden Tag statt gar nicht</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">„Mo bis Fr“ klingelt jeden Tag statt gar nicht; die Sonne scheint fest von 6:45 bis 19:45 Uhr (<code>FESTER_TAG</code>)</p></td>
 </tr>
 <tr>
 <td class="tableblock halign-left valign-top"><p class="tableblock">Ersatz</p></td>
@@ -2423,6 +2437,11 @@ bausteinsicht export --model $M --image-format svg --output src/docs/images</cod
 <td class="tableblock halign-left valign-top"><p class="tableblock"><code>wecker</code></p></td>
 <td class="tableblock halign-left valign-top"><p class="tableblock"><code>minute</code>, <code>art</code> (0 einmal, 1 täglich, 2 Mo bis Fr), <code>an</code></p></td>
 <td class="tableblock halign-left valign-top"><p class="tableblock"><code>weckruf.cpp</code></p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>ort</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>name</code> der Stadt, damit die Liste wachsen kann</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>tageslicht.cpp</code></p></td>
 </tr>
 <tr>
 <td class="tableblock halign-left valign-top"><p class="tableblock"><code>s35_wifi</code></p></td>
@@ -2503,6 +2522,11 @@ bausteinsicht export --model $M --image-format svg --output src/docs/images</cod
 <td class="tableblock halign-left valign-top"><p class="tableblock">nicht gemessen</p></td>
 <td class="tableblock halign-left valign-top"><p class="tableblock">eigener Task</p></td>
 </tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">0.14.0</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">nicht gemessen</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Sonne und Mond entstehen einmal je Tag neu, der Himmel weiter einmal je Minute</p></td>
+</tr>
 </tbody>
 </table>
 <div class="paragraph">
@@ -2528,7 +2552,7 @@ bausteinsicht export --model $M --image-format svg --output src/docs/images</cod
 </ul>
 </div>
 <div class="paragraph">
-<p>Beide Seiten müssen gleich runden, die Simulation teilt deshalb mit <code>Math.trunc</code>. Gleitkomma gibt es nur dort, wo kein Gegenstück im Browser existiert: Zeigerbewegung, Lagewahl und Touch-Abgleich.</p>
+<p>Beide Seiten müssen gleich runden, die Simulation teilt deshalb mit <code>Math.trunc</code>. Gleitkomma gibt es nur dort, wo kein Gegenstück im Browser existiert: Zeigerbewegung, Lagewahl und Touch-Abgleich. Die einzige Ausnahme sind Auf- und Untergang der Sonne: Beide Seiten rechnen sie mit <code>double</code> und runden auf ganze Minuten (<a href="#adr-012">ADR-012</a>).</p>
 </div>
 </div>
 <div class="sect2">
@@ -2537,7 +2561,7 @@ bausteinsicht export --model $M --image-format svg --output src/docs/images</cod
 <p>Führend ist die Laufzeit des Chips plus ein Versatz. Den Versatz setzt beim Start die RTC, später ein Zeitserver, das Menü am Display oder der Befehl <code>T</code>. Einmal je Minute vergleicht die Uhr mit der RTC und korrigiert Abweichungen über 1,5 s, solange die RTC die zuletzt gestellte Zeit angenommen hat (<code>rtcabgleich.h</code>).</p>
 </div>
 <div class="paragraph">
-<p>Die RTC speichert Stunde, Minute und Sekunde in Ortszeit. Nach einem Abruf über WLAN steht dort auch das Datum, und ein Merker im freien Byte <code>0x03</code> sagt, dass es stimmt (<code>platine.cpp</code>). Der Wecker liest daraus den Wochentag. Die Umstellung auf Sommer- oder Winterzeit rechnet die Firmware daraus nicht, sie kennt nur der Abruf. Deshalb holt die gestellte Uhr ihn seit 0.13.0 einmal je Nacht von selbst nach, zwischen 3 und 4 Uhr (<a href="#ls-9">LS-9</a>). Ohne bekanntes Netz bleibt <a href="#r-004">R-004</a>.</p>
+<p>Die RTC speichert Stunde, Minute und Sekunde in Ortszeit. Ist das Datum bekannt, durch einen Abruf oder von Hand gestellt, steht es auch dort, und ein Merker im freien Byte <code>0x03</code> sagt, dass es stimmt (<code>platine.cpp</code>). Die Uhr liest es nur beim Start und zählt dann selbst weiter (<code>datumslauf.h</code>): Die laufende Zeit läuft über Mitternacht hinaus, jeder volle Tag ist ein Datum weiter. Wecker, Sonne und Mond fragen <code>heute()</code>. So stimmt das Datum auch, wenn jemand die Uhr über Mitternacht stellt oder die RTC fehlt. Die Umstellung auf Sommer- oder Winterzeit rechnet die Firmware daraus nicht, sie kennt nur der Abruf. Deshalb holt die gestellte Uhr ihn seit 0.13.0 einmal je Nacht von selbst nach, zwischen 3 und 4 Uhr (<a href="#ls-9">LS-9</a>). Ohne bekanntes Netz bleibt <a href="#r-004">R-004</a>.</p>
 </div>
 </div>
 <div class="sect2">
@@ -2628,6 +2652,11 @@ bausteinsicht export --model $M --image-format svg --output src/docs/images</cod
 <tr>
 <td class="tableblock halign-left valign-top"><p class="tableblock"><a href="#adr-011">ADR-011</a></p></td>
 <td class="tableblock halign-left valign-top"><p class="tableblock">Kontext und Bausteine mit Bausteinsicht modellieren</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Accepted</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><a href="#adr-012">ADR-012</a></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Sonnenstand am Gerät rechnen, Gleitkomma nur für zwei Minuten je Tag</p></td>
 <td class="tableblock halign-left valign-top"><p class="tableblock">Accepted</p></td>
 </tr>
 </tbody>
@@ -2930,7 +2959,7 @@ bausteinsicht export --model $M --image-format svg --output src/docs/images</cod
 <div class="sect3">
 <h4 id="_entscheidung_3">9.3.3. Entscheidung</h4>
 <div class="paragraph">
-<p>Alles, was Simulation und Firmware gemeinsam haben, rechnet mit ganzen Zahlen und festem Nenner. Gleitkomma bleibt erlaubt, wo es kein Gegenstück im Browser gibt: Zeigerbewegung, Lagewahl, Touch-Abgleich.</p>
+<p>Alles, was Simulation und Firmware gemeinsam haben, rechnet mit ganzen Zahlen und festem Nenner. Gleitkomma bleibt erlaubt, wo es kein Gegenstück im Browser gibt: Zeigerbewegung, Lagewahl, Touch-Abgleich. Eine eng begrenzte Ausnahme macht <a href="#adr-012">ADR-012: Der Sonnenstand entsteht am Gerät, Gleitkomma nur für zwei Minuten je Tag</a>.</p>
 </div>
 </div>
 <div class="sect3">
@@ -3791,6 +3820,131 @@ bausteinsicht export --model $M --image-format svg --output src/docs/images</cod
 </li>
 </ul>
 </div>
+</div>
+</div>
+<div class="sect2">
+<h3 id="adr-012">9.12. ADR-012: Der Sonnenstand entsteht am Gerät, Gleitkomma nur für zwei Minuten je Tag</h3>
+<table class="tableblock frame-all grid-all stretch">
+<colgroup>
+<col style="width: 20%;">
+<col style="width: 80%;">
+</colgroup>
+<tbody>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Status</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Accepted</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Datum</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">29.12.2026</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Quelle</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Auftrag vom 29.12.2026, <code>sonne.cpp</code>, <code>mond.cpp</code>, <code>himmelslauf.test.js</code></p></td>
+</tr>
+</tbody>
+</table>
+<div class="sect3">
+<h4 id="_kontext_12">9.12.1. Kontext</h4>
+<div class="paragraph">
+<p>Morgengrauen, goldene und blaue Stunde sollen zur wirklichen Sonne passen, auch ohne WLAN. Auf- und Untergang hängen von Datum, Breite und Länge ab und brauchen Winkelfunktionen. Simulation und Firmware müssen trotzdem dieselben Punkte treffen (<a href="#adr-001">ADR-001: Simulation zuerst, dann punktgleich portieren</a>, <a href="#adr-003">ADR-003: Uhrlogik und Figuren rechnen mit ganzen Zahlen</a>).</p>
+</div>
+</div>
+<div class="sect3">
+<h4 id="_bewertung_12">9.12.2. Bewertung</h4>
+<table class="tableblock frame-all grid-all stretch">
+<colgroup>
+<col style="width: 33.3333%;">
+<col style="width: 16.6666%;">
+<col style="width: 16.6666%;">
+<col style="width: 16.6666%;">
+<col style="width: 16.6669%;">
+</colgroup>
+<thead>
+<tr>
+<th class="tableblock halign-left valign-top">Kriterium</th>
+<th class="tableblock halign-left valign-top">A: Formel mit <code>double</code>, auf Minuten gerundet</th>
+<th class="tableblock halign-left valign-top">B: Formel mit ganzen Zahlen</th>
+<th class="tableblock halign-left valign-top">C: Tabelle je Stadt und Tag</th>
+<th class="tableblock halign-left valign-top">D: feste Zeiten (Referenz)</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Licht passt zur Sonne</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">+1</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">+1</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">+1</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">0</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Gleiche Punkte in JavaScript und C&#43;&#43; (QZ-4)</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">0</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">0</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">0</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">0</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Rechenzeit am Gerät (QZ-2)</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">-1</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">0</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">0</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">0</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Bekannte Formel, gegen Tabellen prüfbar</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">+1</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">-1</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">0</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">0</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Neue Stadt kostet eine Zeile</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">+1</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">+1</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">-1</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">0</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><strong>Summe</strong></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><strong>+2</strong></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><strong>+1</strong></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><strong>0</strong></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><strong>0</strong></p></td>
+</tr>
+</tbody>
+</table>
+</div>
+<div class="sect3">
+<h4 id="_entscheidung_12">9.12.3. Entscheidung</h4>
+<div class="paragraph">
+<p>Das Gerät rechnet nach dem Verfahren des <a href="https://gml.noaa.gov/grad/solcalc/calcdetails.html">NOAA Solar Calculator</a> (Jean Meeus, Astronomical Algorithms) mit <code>double</code>, aber nur zwei Werte: Aufgang und Untergang, gerundet auf Minuten. Das geschieht einmal je Tag und beim Wechsel von Datum oder Ort. Lichtstufen, Bahn der Sonne und Mondphase rechnen mit ganzen Zahlen weiter.</p>
+</div>
+<div class="paragraph">
+<p>Der Mond zeigt nur seine Phase richtig. Er geht immer bei Sonnenuntergang auf und bei Sonnenaufgang unter und steht dazwischen in den Lücken neben den Ziffern, damit man die Phase sieht.</p>
+</div>
+</div>
+<div class="sect3">
+<h4 id="_folgen_12">9.12.4. Folgen</h4>
+<div class="ulist">
+<ul>
+<li>
+<p>An 108 veröffentlichten Werten weicht die Rechnung höchstens 1 min ab, 149 Mondphasen von 2026 bis 2028 liegen am richtigen Tag.</p>
+</li>
+<li>
+<p>Rundet eine Seite anders, sind die Zeiten verschieden. Über alle Städte und Tage von 2024 bis 2099 liegt kein Wert näher als 0,0000005 min an einer Rundungsgrenze, die Ungenauigkeit von <code>double</code> ist weit kleiner. <code>testReferenz</code> vergleicht jeden dieser Tage.</p>
+</li>
+<li>
+<p>Die Sonne steht mittags zu jeder Jahreszeit gleich hoch, nur ihre Zeiten ändern sich.</p>
+</li>
+<li>
+<p>In der Nacht der Zeitumstellung rechnet der Himmel ab Mitternacht mit der neuen Zeit, der Mond steht bis zur Umstellung bis zu einer Stunde versetzt.</p>
+</li>
+<li>
+<p><a href="#r-021">R-021</a>: Wie lange die Rechnung am Gerät dauert, ist nicht gemessen.</p>
+</li>
+</ul>
+</div>
 <div style="page-break-after: always;"></div>
 </div>
 </div>
@@ -4011,7 +4165,7 @@ bausteinsicht export --model $M --image-format svg --output src/docs/images</cod
 </tr>
 <tr>
 <td class="tableblock halign-left valign-top"><p class="tableblock">Maß</p></td>
-<td class="tableblock halign-left valign-top"><p class="tableblock"><strong>Vorschlag, nicht bestätigt:</strong> im Mittel mindestens 50 Bilder/s, längstes Bild höchstens 50 ms. Firmware 0.13.0 erfüllt in der Uhr beides (57,9 bis 58,2 Bilder/s, längstes Bild 36 ms; gemessen am 29.12.2026). Während eines Abrufs mit <code>W</code> verfehlt sie das zweite mit 64 und 82 ms (<a href="#ts-7">TS-7</a>). Im Menü waren es mit 0.12.0 36 Bilder/s, dort bewegt sich nichts. Der nächtliche Abruf ist nicht gemessen.</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><strong>Vorschlag, nicht bestätigt:</strong> im Mittel mindestens 50 Bilder/s, längstes Bild höchstens 50 ms. Firmware 0.13.0 erfüllt in der Uhr beides (57,9 bis 58,2 Bilder/s, längstes Bild 36 ms; gemessen am 29.12.2026). Während eines Abrufs mit <code>W</code> verfehlt sie das zweite mit 64 und 82 ms (<a href="#ts-7">TS-7</a>). Im Menü waren es mit 0.12.0 36 Bilder/s, dort bewegt sich nichts. Der nächtliche Abruf und Firmware 0.14.0 sind nicht gemessen.</p></td>
 </tr>
 </tbody>
 </table>
@@ -4128,7 +4282,7 @@ bausteinsicht export --model $M --image-format svg --output src/docs/images</cod
 </tr>
 <tr>
 <td class="tableblock halign-left valign-top"><p class="tableblock">Maß</p></td>
-<td class="tableblock halign-left valign-top"><p class="tableblock">0 abweichende Bilder unter 51.548 verglichenen (Firmware 0.13.0 gegen Simulation 0.11.0), darunter 1.200 Klingelbilder, 9.000 Menübilder und 462 Bilder der nicht gestellten Uhr; die erste Abweichung bricht den Test ab.</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">0 abweichende Bilder unter 59.548 verglichenen (Firmware 0.14.0 gegen Simulation 0.12.0), darunter 1.200 Klingelbilder, 14.000 Menübilder, 3.000 Bilder an verschiedenen Tagen und Orten und 462 Bilder der nicht gestellten Uhr; dazu Auf- und Untergang der Sonne in 22 Städten und Mondphase an jedem Tag von 2024 bis 2099; die erste Abweichung bricht den Test ab.</p></td>
 </tr>
 </tbody>
 </table>
@@ -4347,7 +4501,7 @@ bausteinsicht export --model $M --image-format svg --output src/docs/images</cod
 </tr>
 <tr>
 <td class="tableblock halign-left valign-top"><p class="tableblock"><a id="r-004"></a>R-004</p></td>
-<td class="tableblock halign-left valign-top"><p class="tableblock"><strong>Die Uhr geht nach der Zeitumstellung eine Stunde falsch.</strong> Seit 0.13.0 holt sie die Zeit einmal je Nacht nach. Das hilft nur mit einem bekannten, erreichbaren WLAN, und erst zwischen 3 und 4 Uhr: Bis dahin geht sie falsch, eine Weckzeit kurz davor klingelt im Herbst eine Stunde zu früh, im Frühjahr bis zu einer Stunde zu spät. Am Gerät ist der Abruf nicht erprobt.</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><strong>Die Uhr geht nach der Zeitumstellung eine Stunde falsch.</strong> Seit 0.13.0 holt sie die Zeit einmal je Nacht nach. Das hilft nur mit einem bekannten, erreichbaren WLAN, und erst zwischen 3 und 4 Uhr: Bis dahin geht sie falsch, der Sonnenstand passt eine Stunde lang nicht zur Anzeige, eine Weckzeit kurz davor klingelt im Herbst eine Stunde zu früh, im Frühjahr bis zu einer Stunde zu spät. Am Gerät ist der Abruf nicht erprobt.</p></td>
 <td class="tableblock halign-left valign-top"><p class="tableblock">2</p></td>
 <td class="tableblock halign-left valign-top"><p class="tableblock">2</p></td>
 <td class="tableblock halign-left valign-top"><p class="tableblock">mittel</p></td>
@@ -4481,6 +4635,14 @@ bausteinsicht export --model $M --image-format svg --output src/docs/images</cod
 <td class="tableblock halign-left valign-top"><p class="tableblock">mittel</p></td>
 <td class="tableblock halign-left valign-top"><p class="tableblock">Nach dem Zusammenbau <code>WECKER TEST</code> senden; der Wecker ist immer auch zu sehen</p></td>
 </tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><a id="r-021"></a>R-021</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><strong>Der Tageswechsel stockt.</strong> Auf- und Untergang rechnet die Firmware mit <code>double</code> in Software, einmal je Tag in einem Bild. Wie lange das am Gerät dauert, ist nicht gemessen; dasselbe gilt für jeden Schritt im Menü „Ort“.</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">1</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">1</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">gering</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Um Mitternacht die Bildstatistik ansehen (<a href="#adr-012">ADR-012</a>)</p></td>
+</tr>
 </tbody>
 </table>
 </div>
@@ -4504,7 +4666,7 @@ bausteinsicht export --model $M --image-format svg --output src/docs/images</cod
 <tbody>
 <tr>
 <td class="tableblock halign-left valign-top"><p class="tableblock"><a id="ts-1"></a>TS-1</p></td>
-<td class="tableblock halign-left valign-top"><p class="tableblock"><code>main.cpp</code> hat 498 Zeilen, die Grenze liegt bei 500. Die gestellte Zeit ist seit 0.13.0 ausgelagert (<code>echtzeit</code>). Demo, Konsole und Bildschleife stehen in einer Datei.</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>main.cpp</code> hat 490 Zeilen, die Grenze liegt bei 500. Ausgelagert sind die gestellte Zeit (<code>echtzeit</code>, 0.13.0) und das Licht (<code>tageslicht</code>, 0.14.0). Demo, Konsole und Bildschleife stehen in einer Datei.</p></td>
 <td class="tableblock halign-left valign-top"><p class="tableblock"><a href="#b-haupt">Hauptprogramm</a></p></td>
 <td class="tableblock halign-left valign-top"><p class="tableblock">Konsole auslagern</p></td>
 </tr>
@@ -4602,6 +4764,10 @@ bausteinsicht export --model $M --image-format svg --output src/docs/images</cod
 <td class="tableblock halign-left valign-top"><p class="tableblock">Human Interface Device, die Bluetooth- und USB-Klasse für Mäuse und Tastaturen.</p></td>
 </tr>
 <tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Himmelstag</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Was das Licht vom Tag weiß: Auf- und Untergang der Sonne, Beginn der Lichtstufen, Winkel des Mondes (<code>licht.h</code>).</p></td>
+</tr>
+<tr>
 <td class="tableblock halign-left valign-top"><p class="tableblock">Klon</p></td>
 <td class="tableblock halign-left valign-top"><p class="tableblock">Zweite bis vierte Figur; je geänderter Ziffer arbeitet eine. Beim Bauarbeiter heißen sie Kollegen.</p></td>
 </tr>
@@ -4618,8 +4784,16 @@ bausteinsicht export --model $M --image-format svg --output src/docs/images</cod
 <td class="tableblock halign-left valign-top"><p class="tableblock">Entscheidet aus der Schwerkraft, wie herum das Bild steht.</p></td>
 </tr>
 <tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Lichtstufe</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Farben eines Tagesabschnitts, etwa „Goldene Stunde“. Dazwischen mischt die Uhr weich.</p></td>
+</tr>
+<tr>
 <td class="tableblock halign-left valign-top"><p class="tableblock">Magister Nibble</p></td>
 <td class="tableblock halign-left valign-top"><p class="tableblock">Die erste Figur, ein Bauzauberer.</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Mondwinkel</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Abstand des Mondes von der Sonne in Grad: 0 Neumond, 90 erstes Viertel, 180 Vollmond.</p></td>
 </tr>
 <tr>
 <td class="tableblock halign-left valign-top"><p class="tableblock">MITM</p></td>
@@ -4667,7 +4841,7 @@ bausteinsicht export --model $M --image-format svg --output src/docs/images</cod
 </tr>
 <tr>
 <td class="tableblock halign-left valign-top"><p class="tableblock">Stellmenü</p></td>
-<td class="tableblock halign-left valign-top"><p class="tableblock">Bildschirmseiten, auf denen man Uhr und Wecker stellt (<code>stellen.h</code>).</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Bildschirmseiten, auf denen man Uhr, Datum, Wecker und Ort stellt (<code>stellen.h</code>).</p></td>
 </tr>
 <tr>
 <td class="tableblock halign-left valign-top"><p class="tableblock">Takt</p></td>

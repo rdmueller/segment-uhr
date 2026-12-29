@@ -246,6 +246,10 @@
             </li>
 
             <li class="nav-item mr-4 mb-2 mb-lg-0">
+                <a class="nav-link " href="../prd/prd.html"><span>PRD</span></a>
+            </li>
+
+            <li class="nav-item mr-4 mb-2 mb-lg-0">
                 <a class="nav-link " href="../spec/chapters/01_ueberblick.html"><span>Spezifikation</span></a>
             </li>
 
@@ -355,7 +359,7 @@
 <li><a href="#uc-1">2.1. UC-1: Uhrzeit ablesen</a></li>
 <li><a href="#uc-2">2.2. UC-2: Figur wechseln</a></li>
 <li><a href="#uc-7">2.3. UC-7: Bild richtig herum sehen</a></li>
-<li><a href="#uc-6">2.4. UC-6: Uhrzeit stellen</a></li>
+<li><a href="#uc-6">2.4. UC-6: Uhrzeit, Datum und Ort stellen</a></li>
 <li><a href="#uc-9">2.5. UC-9: Wecken lassen</a></li>
 </ul>
 </li>
@@ -424,7 +428,7 @@
 <li><a href="#_uc_1_uhrzeit_ablesen">9.1. UC-1: Uhrzeit ablesen</a></li>
 <li><a href="#_uc_2_figur_wechseln">9.2. UC-2: Figur wechseln</a></li>
 <li><a href="#_uc_7_bild_richtig_herum_sehen">9.3. UC-7: Bild richtig herum sehen</a></li>
-<li><a href="#_uc_6_uhrzeit_stellen">9.4. UC-6: Uhrzeit stellen</a></li>
+<li><a href="#_uc_6_uhrzeit_datum_und_ort_stellen">9.4. UC-6: Uhrzeit, Datum und Ort stellen</a></li>
 </ul>
 </li>
 <li><a href="#szenarien-wecker">10. Szenarien für Wecker und Pointer</a>
@@ -505,7 +509,7 @@
 <td class="content">
 <div class="title">Wie diese Spezifikation entstanden ist</div>
 <div class="paragraph">
-<p>Der Code war zuerst da. Jede Regel ist deshalb aus Firmware 0.13.0, Simulation 0.11.0, ihren Tests oder einer Vorgabe des Auftraggebers abgelesen und nennt ihre Quelle. Zeilennummern gelten für Commit <code>2083c87</code>, die der README-Dateien für <code>20bf883</code>.</p>
+<p>Der Code war zuerst da. Jede Regel ist deshalb aus Firmware 0.14.0, Simulation 0.12.0, ihren Tests oder einer Vorgabe des Auftraggebers abgelesen und nennt ihre Quelle. Zeilennummern gelten für Commit <code>2083c87</code> (Firmware 0.13.0), die der README-Dateien für <code>20bf883</code>. Was mit 0.14.0 dazukam oder sich änderte, nennt nur die Datei.</p>
 </div>
 <div class="paragraph">
 <p>Was der Code tut, aber vielleicht niemand so wollte, steht nicht als Regel hier, sondern als <a href="#offene-fragen">offene Frage</a>. Fünf davon hat der Auftraggeber entschieden, diese Regeln tragen als Quelle „Vorgabe vom 29.12.2026“. Die übrigen Regeln hat er noch nicht bestätigt.</p>
@@ -599,7 +603,7 @@
 <h3 id="_anwendungsfälle">1.3. Anwendungsfälle</h3>
 <div class="imageblock">
 <div class="content">
-<img src="../images/spec-anwendungsfaelle.svg" alt="spec anwendungsfaelle" width="433" height="915">
+<img src="../images/spec-anwendungsfaelle.svg" alt="spec anwendungsfaelle" width="465" height="937">
 </div>
 </div>
 </div>
@@ -615,6 +619,12 @@
 </li>
 <li>
 <p>Mehrere Wecker, eigene Wecktöne</p>
+</li>
+<li>
+<p>Auf- und Untergang des Mondes: Nur seine Phase stimmt (<a href="#br-124">BR-124</a>).</p>
+</li>
+<li>
+<p>Orte außerhalb der Liste (<a href="#br-330">BR-330</a>)</p>
 </li>
 <li>
 <p>Rechte Maustaste und Mausrad. Die HID-Beschreibung nennt beide, das Gerät sendet sie nie.</p>
@@ -686,7 +696,7 @@
 </tr>
 <tr>
 <td class="tableblock halign-left valign-top"><p class="tableblock">Regeln</p></td>
-<td class="tableblock halign-left valign-top"><p class="tableblock"><a href="#br-101">BR-101</a> bis <a href="#br-120">BR-120</a></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><a href="#br-101">BR-101</a> bis <a href="#br-125">BR-125</a></p></td>
 </tr>
 </tbody>
 </table>
@@ -731,6 +741,11 @@
 <td class="tableblock halign-left valign-top"><p class="tableblock"><a id="uc-1-1a"></a>UC-1-1a</p></td>
 <td class="tableblock halign-left valign-top"><p class="tableblock">Die Uhr ist nicht gestellt.</p></td>
 <td class="tableblock halign-left valign-top"><p class="tableblock">Sie zeigt die Demo ab 09:59:35 mit grauen Ziffern, auf der Tafel steht „UHR STELLEN“, das Licht bleibt neutral. Weiter mit <a href="#uc-6">UC-6</a>.</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><a id="uc-1-1b"></a>UC-1-1b</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Die Uhr ist gestellt, das Datum unbekannt.</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Die Sonne scheint fest von 6:45 bis 19:45 Uhr, nachts steht der Vollmond am Himmel.</p></td>
 </tr>
 <tr>
 <td class="tableblock halign-left valign-top"><p class="tableblock"><a id="uc-1-3a"></a>UC-1-3a</p></td>
@@ -960,7 +975,7 @@
 </div>
 </div>
 <div class="sect2">
-<h3 id="uc-6">2.4. UC-6: Uhrzeit stellen</h3>
+<h3 id="uc-6">2.4. UC-6: Uhrzeit, Datum und Ort stellen</h3>
 <table class="tableblock frame-all grid-all stretch">
 <colgroup>
 <col style="width: 20%;">
@@ -973,7 +988,7 @@
 </tr>
 <tr>
 <td class="tableblock halign-left valign-top"><p class="tableblock">Auslöser</p></td>
-<td class="tableblock halign-left valign-top"><p class="tableblock">Die Uhr geht falsch oder ist nicht gestellt.</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Die Uhr geht falsch oder ist nicht gestellt, das Datum fehlt, oder Sonne und Mond sollen zum Ort passen.</p></td>
 </tr>
 <tr>
 <td class="tableblock halign-left valign-top"><p class="tableblock">Vorbedingung</p></td>
@@ -985,11 +1000,11 @@
 </tr>
 <tr>
 <td class="tableblock halign-left valign-top"><p class="tableblock">Nachbedingung</p></td>
-<td class="tableblock halign-left valign-top"><p class="tableblock">Die Uhr zeigt die neue Zeit, die RTC führt sie weiter. Der Wecker klingelt durch das Stellen nicht.</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Die Uhr zeigt die neue Zeit, die RTC führt Zeit und Datum weiter, der Ort ist gespeichert. Der Wecker klingelt durch das Stellen nicht.</p></td>
 </tr>
 <tr>
 <td class="tableblock halign-left valign-top"><p class="tableblock">Regeln</p></td>
-<td class="tableblock halign-left valign-top"><p class="tableblock"><a href="#br-301">BR-301</a> bis <a href="#br-324">BR-324</a>, <a href="#br-409">BR-409</a>, <a href="#br-410">BR-410</a>, <a href="#br-426">BR-426</a></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><a href="#br-301">BR-301</a> bis <a href="#br-330">BR-330</a>, <a href="#br-409">BR-409</a>, <a href="#br-410">BR-410</a>, <a href="#br-426">BR-426</a></p></td>
 </tr>
 </tbody>
 </table>
@@ -1047,6 +1062,21 @@
 <td class="tableblock halign-left valign-top"><p class="tableblock">Das Gerät stellt die Uhr auf die Sekunde genau. Eine ungültige Zeit ändert nichts.</p></td>
 </tr>
 <tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><a id="uc-6-1b"></a>UC-6-1b</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Der Nachbauer sendet <code>DATUM JJJJ-MM-TT</code> oder <code>ORT Name</code>.</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Das Gerät übernimmt beides sofort. Ein ungültiges Datum oder ein unbekannter Ort ändert nichts.</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><a id="uc-6-2a"></a>UC-6-2a</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Der Nutzer wählt „Datum“.</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Er stellt Tag, Monat und Jahr mit Plus und Minus und wählt OK. Danach richten sich Sonne, Mond und „Mo bis Fr“ danach.</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><a id="uc-6-2b"></a>UC-6-2b</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Der Nutzer wählt „Ort“.</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Er blättert mit Plus und Minus durch die Städte, sieht die Sonnenzeiten und wählt OK.</p></td>
+</tr>
+<tr>
 <td class="tableblock halign-left valign-top"><p class="tableblock"><a id="uc-6-3a"></a>UC-6-3a</p></td>
 <td class="tableblock halign-left valign-top"><p class="tableblock">Der Finger bleibt auf Plus oder Minus liegen.</p></td>
 <td class="tableblock halign-left valign-top"><p class="tableblock">Der Wert zählt weiter, immer schneller.</p></td>
@@ -1060,6 +1090,16 @@
 <td class="tableblock halign-left valign-top"><p class="tableblock"><a id="uc-6-4a"></a>UC-6-4a</p></td>
 <td class="tableblock halign-left valign-top"><p class="tableblock">Die RTC nimmt die Zeit nicht an.</p></td>
 <td class="tableblock halign-left valign-top"><p class="tableblock">Die Uhr zeigt die neue Zeit und bleibt dabei, die Konsole warnt.</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><a id="uc-6-4b"></a>UC-6-4b</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Das Stellen führt in kleinem Schritt über Mitternacht.</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Das Datum geht mit.</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><a id="uc-6-4c"></a>UC-6-4c</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Das Datum ist gestellt, die Uhrzeit nicht.</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Das Datum gilt, sobald die Uhrzeit gestellt ist.</p></td>
 </tr>
 <tr>
 <td class="tableblock halign-left valign-top"><p class="tableblock"><a id="uc-6-n1a"></a>UC-6-N1a</p></td>
@@ -1090,7 +1130,7 @@
 </table>
 <div class="imageblock">
 <div class="content">
-<img src="../images/spec-uc6-stellen.svg" alt="spec uc6 stellen" width="722" height="1111">
+<img src="../images/spec-uc6-stellen.svg" alt="spec uc6 stellen" width="763" height="1224">
 </div>
 </div>
 <div class="imageblock">
@@ -2038,14 +2078,14 @@
 <td class="tableblock halign-left valign-top"><p class="tableblock"><a id="br-117"></a>BR-117</p></td>
 <td class="tableblock halign-left valign-top"><p class="tableblock">Zustand</p></td>
 <td class="tableblock halign-left valign-top"><p class="tableblock">Solange die Uhr gestellt ist und keine Lichtprobe läuft, müssen Himmel, Sonne, Mond, Sterne und der Farbton der Figuren der echten Uhrzeit folgen, auch während der Demo.</p></td>
-<td class="tableblock halign-left valign-top"><p class="tableblock"><code>main.cpp:392-398</code>, Commit <code>9649f6e</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>tageslicht.cpp</code>, Commit <code>9649f6e</code></p></td>
 <td class="tableblock halign-left valign-top"><p class="tableblock"><a href="#uc-1">UC-1</a></p></td>
 </tr>
 <tr>
 <td class="tableblock halign-left valign-top"><p class="tableblock"><a id="br-118"></a>BR-118</p></td>
 <td class="tableblock halign-left valign-top"><p class="tableblock">Fehler</p></td>
 <td class="tableblock halign-left valign-top"><p class="tableblock">Falls die Uhr nicht gestellt ist, dann muss das Licht neutral dunkel bleiben. Nach dem Stellen blendet es in 2 s ein.</p></td>
-<td class="tableblock halign-left valign-top"><p class="tableblock"><code>main.cpp:396</code>, <code>lichtlauf.cpp:6, 24-26</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>tageslicht.cpp</code>, <code>lichtlauf.cpp:6, 24-26</code></p></td>
 <td class="tableblock halign-left valign-top"><p class="tableblock"><a href="#uc-1">UC-1</a>, <a href="#uc-6">UC-6</a></p></td>
 </tr>
 <tr>
@@ -2068,6 +2108,34 @@
 <td class="tableblock halign-left valign-top"><p class="tableblock">Solange die Uhr nicht gestellt ist, muss auf der Tafel „UHR STELLEN“ stehen und darf dort keine Uhrzeit stehen; darunter wechseln „FINGER 1 S HALTEN“ und „NUR EINE DEMO“.</p></td>
 <td class="tableblock halign-left valign-top"><p class="tableblock"><code>zeichner.cpp:11-15, 87-92</code>, Vorgabe vom 29.12.2026</p></td>
 <td class="tableblock halign-left valign-top"><p class="tableblock"><a href="#uc-1">UC-1</a>, <a href="#uc-6">UC-6</a></p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><a id="br-122"></a>BR-122</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Zustand</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Solange das Datum bekannt ist, müssen Sonne und Lichtstufen dem Auf- und Untergang der Sonne an diesem Tag am gewählten Ort folgen, höchstens 2 min neben den Tabellen des US Naval Observatory. Der Mittag liegt am höchsten Stand, keine Stufe überholt eine andere.</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>sonne.cpp</code>, <code>licht.cpp</code> (<code>himmelstag</code>), Vorgabe vom 29.12.2026</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><a href="#uc-1">UC-1</a></p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><a id="br-123"></a>BR-123</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Zustand</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Solange das Datum unbekannt ist, muss die Sonne von 6:45 bis 19:45 Uhr scheinen und nachts der Vollmond.</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>licht.cpp</code> (<code>FESTER_TAG</code>), Vorgabe vom 29.12.2026</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><a href="#uc-1">UC-1</a></p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><a id="br-124"></a>BR-124</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Zustand</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Solange das Datum bekannt ist, muss der Mond die Phase dieses Tages zeigen, höchstens einen Tag neben der wirklichen: zunehmend rechts hell, abnehmend links, bei Neumond nur als Hauch. Er geht vereinfacht immer bei Sonnenuntergang auf und bei Sonnenaufgang unter.</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>mond.cpp</code>, <code>himmel.cpp</code>, Vorgabe vom 29.12.2026</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><a href="#uc-1">UC-1</a></p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><a id="br-125"></a>BR-125</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Zustand</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Solange der Mond am Himmel steht und nichts umgebaut wird, dürfen Ziffern, Tafel, Glocke, Lager und Figur höchstens 10 % seiner Scheibe verdecken, ausgenommen je 40 min nach dem Auf- und vor dem Untergang.</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>licht.cpp</code> (<code>setzeMond</code>), Vorgabe vom 29.12.2026</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><a href="#uc-1">UC-1</a></p></td>
 </tr>
 </tbody>
 </table>
@@ -2244,8 +2312,8 @@
 <tr>
 <td class="tableblock halign-left valign-top"><p class="tableblock"><a id="br-303"></a>BR-303</p></td>
 <td class="tableblock halign-left valign-top"><p class="tableblock">Ereignis</p></td>
-<td class="tableblock halign-left valign-top"><p class="tableblock">Wenn der Nutzer unter „Uhr stellen“ OK wählt, muss die Uhr mit Sekunde 0 der gewählten Minute weiterlaufen und die Zeit in die RTC schreiben. Das Datum bleibt.</p></td>
-<td class="tableblock halign-left valign-top"><p class="tableblock"><code>main.cpp:474-475</code>, <code>stellen.cpp:76-79</code>, <code>platine.cpp:88-95</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Wenn der Nutzer unter „Uhr stellen“ OK wählt, muss die Uhr mit Sekunde 0 der gewählten Minute weiterlaufen und die Zeit in die RTC schreiben. Für das Datum gilt <a href="#br-328">BR-328</a>.</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>main.cpp</code>, <code>stellen.cpp</code>, <code>echtzeit.cpp</code></p></td>
 <td class="tableblock halign-left valign-top"><p class="tableblock"><a href="#uc-6">UC-6</a></p></td>
 </tr>
 <tr>
@@ -2395,6 +2463,48 @@
 <td class="tableblock halign-left valign-top"><p class="tableblock"><code>nachtzeit.cpp:39-44, 71</code>, <code>main.cpp:334</code>, Vorgabe vom 29.12.2026</p></td>
 <td class="tableblock halign-left valign-top"><p class="tableblock"><a href="#uc-6">UC-6</a></p></td>
 </tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><a id="br-325"></a>BR-325</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Ereignis</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Wenn der Nutzer unter „Datum stellen“ OK wählt oder <code>DATUM JJJJ-MM-TT</code> sendet, muss das Datum in Uhr und RTC gelten.</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>stellen.cpp</code>, <code>weckruf.cpp</code>, <code>echtzeit.cpp</code>, Vorgabe vom 29.12.2026</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><a href="#uc-6">UC-6</a></p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><a id="br-326"></a>BR-326</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">immer</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Als Datum darf nur ein Tag gelten, den es gibt, vom 1.1.2024 bis zum 31.12.2099. Plus und Minus überspringen andere; wechselt der Monat oder das Jahr, wird ein zu großer Tag zum letzten des Monats.</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>kalender.cpp</code>, <code>stellen.cpp</code>, Vorgabe vom 29.12.2026</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><a href="#uc-6">UC-6</a></p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><a id="br-327"></a>BR-327</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Zustand</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Solange die Uhr läuft und das Datum bekannt ist, muss es um Mitternacht weiterzählen.</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>datumslauf.h</code>, Vorgabe vom 29.12.2026</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><a href="#uc-1">UC-1</a>, <a href="#uc-6">UC-6</a></p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><a id="br-328"></a>BR-328</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Ereignis</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Wenn jemand die Uhr von Hand um höchstens 2 h verstellt und dabei Mitternacht überschreitet, muss das Datum einen Tag mitgehen. Bei größeren Schritten bleibt es.</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>kalender.cpp</code> (<code>tageswechsel</code>), Vorgabe vom 29.12.2026</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><a href="#uc-6">UC-6</a></p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><a id="br-329"></a>BR-329</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Fehler</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Falls das Datum gestellt wird, solange die Uhr nicht gestellt ist, dann muss es ab dem Stellen der Uhrzeit gelten.</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>echtzeit.cpp</code>, <code>datumslauf.h</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><a href="#uc-6">UC-6</a></p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><a id="br-330"></a>BR-330</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Ereignis</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Wenn der Nutzer unter „Ort“ OK wählt oder <code>ORT Name</code> sendet, muss das Gerät den Ort dauerhaft speichern und Sonne und Mond sofort danach zeigen. Zur Wahl stehen 22 Städte in Deutschland, Österreich und der Schweiz, ab Werk gilt Kassel.</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>orte.cpp</code>, <code>tageslicht.cpp</code>, Vorgabe vom 29.12.2026</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><a href="#uc-6">UC-6</a></p></td>
+</tr>
 </tbody>
 </table>
 </div>
@@ -2464,14 +2574,14 @@
 <td class="tableblock halign-left valign-top"><p class="tableblock"><a id="br-407"></a>BR-407</p></td>
 <td class="tableblock halign-left valign-top"><p class="tableblock">Fehler</p></td>
 <td class="tableblock halign-left valign-top"><p class="tableblock">Falls „Mo bis Fr“ gewählt, das Datum aber unbekannt ist, dann muss der Wecker jeden Tag klingeln und die Konsole den Grund nennen.</p></td>
-<td class="tableblock halign-left valign-top"><p class="tableblock"><code>wecker.cpp:48</code>, <code>weckruf.cpp:111</code>, <code>firmware/README.md:70-71</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>wecker.cpp:48</code>, <code>weckruf.cpp</code>, <code>firmware/README.md:70-71</code></p></td>
 <td class="tableblock halign-left valign-top"><p class="tableblock"><a href="#uc-9">UC-9</a></p></td>
 </tr>
 <tr>
 <td class="tableblock halign-left valign-top"><p class="tableblock"><a id="br-408"></a>BR-408</p></td>
 <td class="tableblock halign-left valign-top"><p class="tableblock">Zustand</p></td>
 <td class="tableblock halign-left valign-top"><p class="tableblock">Solange das Datum unbekannt ist, darf der Knopf für die Wiederholung „Mo bis Fr“ nicht anbieten. Eine schon gespeicherte Wahl bleibt bestehen.</p></td>
-<td class="tableblock halign-left valign-top"><p class="tableblock"><code>stellen.cpp:67, 73-75</code>, <code>weckruf.cpp:131</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>stellen.cpp</code>, <code>weckruf.cpp</code></p></td>
 <td class="tableblock halign-left valign-top"><p class="tableblock"><a href="#uc-9">UC-9</a></p></td>
 </tr>
 <tr>
@@ -3435,6 +3545,18 @@
 <td class="tableblock halign-left valign-top"><p class="tableblock"><a href="#br-301">BR-301</a></p></td>
 </tr>
 <tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>DATUM JJJJ-MM-TT</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Datum stellen</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">überall</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><a href="#br-325">BR-325</a>, <a href="#br-326">BR-326</a></p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>ORT</code>, <code>ORT Name</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Städte auflisten, eine wählen; <code>Muenchen</code> geht wie <code>München</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">überall</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><a href="#br-330">BR-330</a></p></td>
+</tr>
+<tr>
 <td class="tableblock halign-left valign-top"><p class="tableblock"><code>W</code></p></td>
 <td class="tableblock halign-left valign-top"><p class="tableblock">Uhrzeit über WLAN holen</p></td>
 <td class="tableblock halign-left valign-top"><p class="tableblock">Uhr</p></td>
@@ -3538,7 +3660,7 @@
 </tr>
 <tr>
 <td class="tableblock halign-left valign-top"><p class="tableblock"><code>I</code></p></td>
-<td class="tableblock halign-left valign-top"><p class="tableblock">Startbericht, Zeit, Einstellungen, Hilfe</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Startbericht, Zeit, Datum, Ort, Auf- und Untergang, Mondphase, Einstellungen, Hilfe</p></td>
 <td class="tableblock halign-left valign-top"><p class="tableblock">überall</p></td>
 <td class="tableblock halign-left valign-top"><p class="tableblock"><a href="#br-709">BR-709</a></p></td>
 </tr>
@@ -3998,6 +4120,12 @@
 <td class="tableblock halign-left valign-top"><p class="tableblock">jeder Änderung, auch wenn „einmal“ sich mit dem ersten Klingeln ausschaltet</p></td>
 </tr>
 <tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>ort</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>name</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Kassel</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">jeder Wahl eines anderen Ortes</p></td>
+</tr>
+<tr>
 <td class="tableblock halign-left valign-top"><p class="tableblock"><code>touch</code></p></td>
 <td class="tableblock halign-left valign-top"><p class="tableblock"><code>abgleich</code></p></td>
 <td class="tableblock halign-left valign-top"><p class="tableblock">Vorgabe des Herstellers</p></td>
@@ -4031,15 +4159,15 @@
 <tbody>
 <tr>
 <td class="tableblock halign-left valign-top"><p class="tableblock">Lesen</p></td>
-<td class="tableblock halign-left valign-top"><p class="tableblock">beim Start und einmal je Minute, solange sie die zuletzt gestellte Zeit angenommen hat: Stunde, Minute, Sekunde in Ortszeit. Je Minute einmal der Wochentag für den Wecker.</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">beim Start und einmal je Minute, solange sie die zuletzt gestellte Zeit angenommen hat: Stunde, Minute, Sekunde in Ortszeit. Das Datum nur beim Start, danach zählt die Uhr selbst weiter (<a href="#br-327">BR-327</a>).</p></td>
 </tr>
 <tr>
 <td class="tableblock halign-left valign-top"><p class="tableblock">Schreiben</p></td>
-<td class="tableblock halign-left valign-top"><p class="tableblock">Uhrzeit bei jedem Stellen, mit Kontrolle durch Zurücklesen. Datum nur mit der Netzzeit (<a href="#of-4">OF-4</a>).</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Bei jedem Stellen Uhrzeit und, falls bekannt, Datum in einem Zug. Die Uhrzeit wird zur Kontrolle zurückgelesen.</p></td>
 </tr>
 <tr>
 <td class="tableblock halign-left valign-top"><p class="tableblock">Gültigkeit</p></td>
-<td class="tableblock halign-left valign-top"><p class="tableblock">Uhrzeit: nur, wenn die RTC seit dem letzten Stellen Strom hatte. Datum: nur, wenn seither auch eine Netzzeit kam.</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Uhrzeit: nur, wenn die RTC seit dem letzten Stellen Strom hatte. Datum: nur, wenn es seither auch gestellt wurde, von Hand oder durch die Netzzeit, und zwischen 2024 und 2099 liegt.</p></td>
 </tr>
 <tr>
 <td class="tableblock halign-left valign-top"><p class="tableblock">Fehler</p></td>
@@ -4130,8 +4258,20 @@
 <td class="tableblock halign-left valign-top"><p class="tableblock">ja</p></td>
 </tr>
 <tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>datum</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>JJJJ-MM-TT</code>; leer oder ungültig: unbekannt</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Datum der Uhr, sonst das des Rechners (<a href="#br-122">BR-122</a>)</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">nein</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>ort</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Name einer Stadt</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Ort für Sonne und Mond; geht dem gemerkten vor</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">nein</p></td>
+</tr>
+<tr>
 <td class="tableblock halign-left valign-top"><p class="tableblock"><code>menue</code></p></td>
-<td class="tableblock halign-left valign-top"><p class="tableblock"><code>uhr</code>, <code>wecker</code>, sonst das Menü selbst</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>uhr</code>, <code>datum</code>, <code>wecker</code>, <code>ort</code>, sonst das Menü selbst</p></td>
 <td class="tableblock halign-left valign-top"><p class="tableblock">öffnet die Einstellungen</p></td>
 <td class="tableblock halign-left valign-top"><p class="tableblock">ja</p></td>
 </tr>
@@ -4150,7 +4290,7 @@
 </tbody>
 </table>
 <div class="paragraph">
-<p><strong>Fehler:</strong> Außer bei <code>figur</code> und <code>menue</code> prüft die Simulation die Werte nicht (<a href="#of-10">OF-10</a>).</p>
+<p><strong>Fehler:</strong> Außer bei <code>figur</code>, <code>menue</code>, <code>datum</code> und <code>ort</code> prüft die Simulation die Werte nicht (<a href="#of-10">OF-10</a>).</p>
 </div>
 <div style="page-break-after: always;"></div>
 </div>
@@ -4166,7 +4306,7 @@
 </div>
 <div class="imageblock">
 <div class="content">
-<img src="../images/spec-entitaeten.svg" alt="spec entitaeten" width="1258" height="616">
+<img src="../images/spec-entitaeten.svg" alt="spec entitaeten" width="1258" height="632">
 </div>
 </div>
 <div class="paragraph">
@@ -4199,7 +4339,7 @@
 <h3 id="_einstellungen_am_display">8.4. Einstellungen am Display</h3>
 <div class="imageblock">
 <div class="content">
-<img src="../images/spec-zustand-einstellungen.svg" alt="spec zustand einstellungen" width="815" height="422">
+<img src="../images/spec-zustand-einstellungen.svg" alt="spec zustand einstellungen" width="1392" height="422">
 </div>
 </div>
 </div>
@@ -4272,6 +4412,24 @@
 <td class="tableblock halign-left valign-top"><p class="tableblock"><a href="#br-714">BR-714</a></p></td>
 </tr>
 <tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Datum auf der Konsole</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>JJJJ-MM-TT</code>, ein Tag, den es gibt, 2024-01-01 bis 2099-12-31</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">„Unbekannt“, nichts geändert</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><a href="#br-326">BR-326</a></p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Ort auf der Konsole</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Name aus der Liste, Groß- und Kleinschreibung egal, Umlaute auch als ae, oe, ue</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">„Unbekannt“, nichts geändert</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><a href="#br-330">BR-330</a></p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Gespeicherter Ort</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Name aus der Liste</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Kassel</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><a href="#br-330">BR-330</a></p></td>
+</tr>
+<tr>
 <td class="tableblock halign-left valign-top"><p class="tableblock">Tempo des Zeigers</p></td>
 <td class="tableblock halign-left valign-top"><p class="tableblock">1 bis 200 Bildpunkte je Grad</p></td>
 <td class="tableblock halign-left valign-top"><p class="tableblock">„Unbekannt“, nichts geändert</p></td>
@@ -4321,7 +4479,7 @@
 </tr>
 <tr>
 <td class="tableblock halign-left valign-top"><p class="tableblock">Datum der RTC</p></td>
-<td class="tableblock halign-left valign-top"><p class="tableblock">nur nach einer Netzzeit seit dem letzten Stromausfall</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">nur, wenn es seit dem letzten Stromausfall gestellt wurde, 2024 bis 2099</p></td>
 <td class="tableblock halign-left valign-top"><p class="tableblock">Wochentag unbekannt</p></td>
 <td class="tableblock halign-left valign-top"><p class="tableblock"><a href="#br-407">BR-407</a></p></td>
 </tr>
@@ -4502,6 +4660,49 @@ Belegt <a href="#br-317">BR-317</a>, <a href="#br-717">BR-717</a>. Ablauf von <a
   Und die Chance zum Abdunkeln steht wieder auf 10 %</code></pre>
 </div>
 </div>
+<div id="sz-1-12" class="paragraph">
+<p><strong>SZ-1-12: Kurzer Wintertag</strong><br>
+Belegt <a href="#br-122">BR-122</a>, <a href="#br-327">BR-327</a>. Ablauf von <a href="#uc-1">UC-1</a>.</p>
+</div>
+<div class="listingblock">
+<div class="content">
+<pre class="prettyprint highlight"><code data-lang="gherkin">Szenario: Kurzer Wintertag
+  Angenommen das Datum ist der 21.12.2026 und der Ort Kassel
+  Wenn es 08:24 wird
+  Dann geht die Sonne auf
+  Wenn es 16:16 wird
+  Dann geht sie unter
+  Und dazwischen lagen Vormittag, Mittag, Nachmittag und goldene Stunde in dieser Reihenfolge</code></pre>
+</div>
+</div>
+<div id="sz-1-13" class="paragraph">
+<p><strong>SZ-1-13: Licht ohne Datum</strong><br>
+Belegt <a href="#br-123">BR-123</a>. Erweiterung <a href="#uc-1-1b">UC-1-1B</a>.</p>
+</div>
+<div class="listingblock">
+<div class="content">
+<pre class="prettyprint highlight"><code data-lang="gherkin">Szenario: Licht ohne Datum
+  Angenommen die Uhr ist gestellt und das Datum unbekannt
+  Wenn es 06:45 wird
+  Dann geht die Sonne auf
+  Und nachts steht der Vollmond am Himmel</code></pre>
+</div>
+</div>
+<div id="sz-1-14" class="paragraph">
+<p><strong>SZ-1-14: Mondphase ablesen</strong><br>
+Belegt <a href="#br-124">BR-124</a>, <a href="#br-125">BR-125</a>. Ablauf von <a href="#uc-1">UC-1</a>.</p>
+</div>
+<div class="listingblock">
+<div class="content">
+<pre class="prettyprint highlight"><code data-lang="gherkin">Szenario: Mondphase ablesen
+  Angenommen das Datum ist der 15.01.2027, das erste Viertel
+  Wenn der Nutzer um 20:00 auf die Uhr sieht
+  Dann ist die rechte Hälfte des Mondes hell
+  Und keine Ziffer verdeckt ihn
+  Wenn das Datum der 22.01.2027 ist
+  Dann ist der ganze Mond hell</code></pre>
+</div>
+</div>
 </div>
 <div class="sect2">
 <h3 id="_uc_2_figur_wechseln">9.2. UC-2: Figur wechseln</h3>
@@ -4680,7 +4881,7 @@ Belegt <a href="#br-218">BR-218</a>. Ablauf von <a href="#uc-7">UC-7</a>.</p>
 </div>
 </div>
 <div class="sect2">
-<h3 id="_uc_6_uhrzeit_stellen">9.4. UC-6: Uhrzeit stellen</h3>
+<h3 id="_uc_6_uhrzeit_datum_und_ort_stellen">9.4. UC-6: Uhrzeit, Datum und Ort stellen</h3>
 <div id="sz-6-1" class="paragraph">
 <p><strong>SZ-6-1: Am Display stellen</strong><br>
 Belegt <a href="#br-302">BR-302</a>, <a href="#br-303">BR-303</a>, <a href="#br-305">BR-305</a>. Ablauf von <a href="#uc-6">UC-6</a>.</p>
@@ -4879,6 +5080,82 @@ Belegt <a href="#br-321">BR-321</a>, <a href="#br-426">BR-426</a>. Erweiterung <
   Und wenn sie wieder 03:20 zeigt, folgt kein zweiter Abruf</code></pre>
 </div>
 </div>
+<div id="sz-6-15" class="paragraph">
+<p><strong>SZ-6-15: Datum am Display stellen</strong><br>
+Belegt <a href="#br-325">BR-325</a>, <a href="#br-326">BR-326</a>. Erweiterung <a href="#uc-6-2a">UC-6-2A</a>.</p>
+</div>
+<div class="listingblock">
+<div class="content">
+<pre class="prettyprint highlight"><code data-lang="gherkin">Szenario: Datum am Display stellen
+  Angenommen „Datum stellen“ zeigt den 31.01.2027
+  Wenn der Nutzer einmal Monat Plus drückt
+  Dann steht dort der 28.02.2027, ein Sonntag
+  Wenn er OK wählt
+  Dann führen Uhr und RTC dieses Datum
+  Und der Wecker bietet „Mo bis Fr“ an</code></pre>
+</div>
+</div>
+<div id="sz-6-16" class="paragraph">
+<p><strong>SZ-6-16: Ort wählen</strong><br>
+Belegt <a href="#br-330">BR-330</a>. Erweiterung <a href="#uc-6-2b">UC-6-2B</a>.</p>
+</div>
+<div class="listingblock">
+<div class="content">
+<pre class="prettyprint highlight"><code data-lang="gherkin">Szenario: Ort wählen
+  Angenommen das Datum ist bekannt und der Ort ist Kassel
+  Wenn der Nutzer „Ort“ öffnet und einmal Plus drückt
+  Dann steht dort Kiel mit Auf- und Untergang der Sonne
+  Wenn er OK wählt
+  Dann richtet sich das Licht sofort danach
+  Und nach einem Neustart gilt Kiel noch immer</code></pre>
+</div>
+</div>
+<div id="sz-6-17" class="paragraph">
+<p><strong>SZ-6-17: Datum und Ort auf der Konsole</strong><br>
+Belegt <a href="#br-325">BR-325</a>, <a href="#br-326">BR-326</a>, <a href="#br-330">BR-330</a>. Erweiterung <a href="#uc-6-1b">UC-6-1B</a>.</p>
+</div>
+<div class="listingblock">
+<div class="content">
+<pre class="prettyprint highlight"><code data-lang="gherkin">Szenario: Datum und Ort auf der Konsole
+  Angenommen die Uhr ist gestellt
+  Wenn der Nachbauer „DATUM 2028-02-29“ und „ort muenchen“ sendet
+  Dann nennt die Konsole Dienstag, München, die Sonnenzeiten und die Mondphase
+  Wenn er „DATUM 2027-02-29“ oder „ORT Atlantis“ sendet
+  Dann antwortet die Konsole „Unbekannt“
+  Und nichts hat sich geändert</code></pre>
+</div>
+</div>
+<div id="sz-6-18" class="paragraph">
+<p><strong>SZ-6-18: Zurück über Mitternacht</strong><br>
+Belegt <a href="#br-327">BR-327</a>, <a href="#br-328">BR-328</a>. Erweiterung <a href="#uc-6-4b">UC-6-4B</a>.</p>
+</div>
+<div class="listingblock">
+<div class="content">
+<pre class="prettyprint highlight"><code data-lang="gherkin">Szenario: Zurück über Mitternacht
+  Angenommen es ist der 01.01.2028 um 00:05
+  Wenn der Nutzer die Uhr auf 23:55 stellt
+  Dann ist es der 31.12.2027
+  Wenn fünf Minuten vergehen
+  Dann ist es der 01.01.2028
+  Wenn der Nutzer die Uhr auf 22:00 stellt
+  Dann geht das Datum wieder auf den 31.12.2027
+  Wenn der Nutzer die Uhr auf 12:00 stellt
+  Dann bleibt es der 31.12.2027</code></pre>
+</div>
+</div>
+<div id="sz-6-19" class="paragraph">
+<p><strong>SZ-6-19: Erst das Datum, dann die Uhrzeit</strong><br>
+Belegt <a href="#br-329">BR-329</a>. Erweiterung <a href="#uc-6-4c">UC-6-4C</a>.</p>
+</div>
+<div class="listingblock">
+<div class="content">
+<pre class="prettyprint highlight"><code data-lang="gherkin">Szenario: Erst das Datum, dann die Uhrzeit
+  Angenommen die Uhr ist nicht gestellt
+  Wenn der Nutzer das Datum auf den 29.12.2026 und danach die Uhr auf 23:50 stellt
+  Dann ist es der 29.12.2026
+  Und zehn Minuten später der 30.12.2026</code></pre>
+</div>
+</div>
 <div style="page-break-after: always;"></div>
 </div>
 </div>
@@ -4912,7 +5189,7 @@ Belegt <a href="#br-401">BR-401</a>, <a href="#br-408">BR-408</a>. Erweiterung <
 <div class="listingblock">
 <div class="content">
 <pre class="prettyprint highlight"><code data-lang="gherkin">Szenario: Datum unbekannt im Menü
-  Angenommen das Gerät ist neu und hat nie eine Netzzeit geholt
+  Angenommen das Gerät ist neu, und niemand hat das Datum gestellt oder eine Netzzeit geholt
   Wenn der Nutzer den Wecker öffnet
   Dann stehen dort 07:00, „Wecker aus“ und „täglich“
   Wenn er die Wiederholung mehrmals antippt
@@ -5817,12 +6094,12 @@ Belegt <a href="#br-810">BR-810</a>. Ablauf von <a href="#uc-10">UC-10</a>.</p>
 <tbody>
 <tr>
 <td class="tableblock halign-left valign-top"><p class="tableblock">ganz</p></td>
-<td class="tableblock halign-left valign-top"><p class="tableblock">42</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">47</p></td>
 <td class="tableblock halign-left valign-top"><p class="tableblock">Ein automatischer Test prüft, was die Regel verlangt, am PC und ohne Gerät.</p></td>
 </tr>
 <tr>
 <td class="tableblock halign-left valign-top"><p class="tableblock">teilweise</p></td>
-<td class="tableblock halign-left valign-top"><p class="tableblock">83</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">88</p></td>
 <td class="tableblock halign-left valign-top"><p class="tableblock">Geprüft ist nur die Logik, oder nur ein Teil der Regel. Verdrahtung, Speicher, Funk, Ton oder Anzeige am Gerät prüft kein Test.</p></td>
 </tr>
 <tr>
@@ -5833,7 +6110,7 @@ Belegt <a href="#br-810">BR-810</a>. Ablauf von <a href="#uc-10">UC-10</a>.</p>
 </tbody>
 </table>
 <div class="paragraph">
-<p>Von 160 Regeln sind 35 ohne Test. Das betrifft vor allem Funk, Speichern und Strom, denn dieser Code läuft nur am Gerät. Was dort von Hand geprüft ist, steht in <a href="../arc42/arc42.html#konzept-test">arc42 Kapitel 8</a>.</p>
+<p>Von 170 Regeln sind 35 ohne Test. Das betrifft vor allem Funk, Speichern und Strom, denn dieser Code läuft nur am Gerät. Was dort von Hand geprüft ist, steht in <a href="../arc42/arc42.html#konzept-test">arc42 Kapitel 8</a>.</p>
 </div>
 <div class="paragraph">
 <p>Tests aus <code>simulation/test/</code> stehen mit dem Anfang ihres Titels, Tests aus <code>firmware/test_host/</code> mit ihrem Funktionsnamen.</p>
@@ -5980,6 +6257,30 @@ Belegt <a href="#br-810">BR-810</a>. Ablauf von <a href="#uc-10">UC-10</a>.</p>
 <td class="tableblock halign-left valign-top"><p class="tableblock"><a href="#br-121">BR-121</a></p></td>
 <td class="tableblock halign-left valign-top"><p class="tableblock"><a href="#sz-1-3">SZ-1-3</a></p></td>
 <td class="tableblock halign-left valign-top"><p class="tableblock"><code>testUngestellt</code> (<code>test_wecker.cpp</code>), „Ohne gestellte Uhr steht …“ (<code>zeichner.test.js</code>)</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">ganz</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><a href="#br-122">BR-122</a></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><a href="#sz-1-12">SZ-1-12</a></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">„Sonnenzeiten …“ (<code>himmelslauf.test.js</code>), „Lichtstufen an jedem Tag …“ (<code>himmelslauf.test.js</code>), <code>testReferenz</code> (<code>test_himmelstag.cpp</code>)</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">ganz</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><a href="#br-123">BR-123</a></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><a href="#sz-1-13">SZ-1-13</a></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">„Ohne Datum gelten …“ (<code>himmelslauf.test.js</code>), <code>testReferenz</code> (<code>test_uhr.cpp</code>)</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">ganz</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><a href="#br-124">BR-124</a></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><a href="#sz-1-14">SZ-1-14</a></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">„Mondphasen …“ (<code>himmelslauf.test.js</code>), „Der Mond leuchtet …“ (<code>himmelslauf.test.js</code>), <code>testReferenz</code> (<code>test_himmelstag.cpp</code>)</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">ganz</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><a href="#br-125">BR-125</a></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><a href="#sz-1-14">SZ-1-14</a></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">„Nachts sind immer …“ (<code>himmelslauf.test.js</code>)</p></td>
 <td class="tableblock halign-left valign-top"><p class="tableblock">ganz</p></td>
 </tr>
 </tbody>
@@ -6264,6 +6565,42 @@ Belegt <a href="#br-810">BR-810</a>. Ablauf von <a href="#uc-10">UC-10</a>.</p>
 <td class="tableblock halign-left valign-top"><p class="tableblock">–</p></td>
 <td class="tableblock halign-left valign-top"><p class="tableblock"><strong>kein Test</strong></p></td>
 </tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><a href="#br-325">BR-325</a></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><a href="#sz-6-15">SZ-6-15</a>, <a href="#sz-6-17">SZ-6-17</a></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">„Datum stellen: beginnt …“ (<code>stellen.test.js</code>), <code>testMenue</code> (<code>test_wecker.cpp</code>), <code>testBefehle</code> (<code>test_himmelstag.cpp</code>)</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">teilweise</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><a href="#br-326">BR-326</a></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><a href="#sz-6-15">SZ-6-15</a>, <a href="#sz-6-17">SZ-6-17</a></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">„Datum stellen: Mit jeder Folge …“ (<code>stellen.test.js</code>), „Kalender …“ (<code>himmelslauf.test.js</code>), <code>testBefehle</code> (<code>test_himmelstag.cpp</code>)</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">ganz</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><a href="#br-327">BR-327</a></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><a href="#sz-1-12">SZ-1-12</a>, <a href="#sz-6-18">SZ-6-18</a></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>testDatumslauf</code> (<code>test_himmelstag.cpp</code>)</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">teilweise</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><a href="#br-328">BR-328</a></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><a href="#sz-6-18">SZ-6-18</a></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>testDatumslauf</code>, <code>testTageswechsel</code> (<code>test_himmelstag.cpp</code>), „Uhr stellen über Mitternacht …“ (<code>himmelslauf.test.js</code>)</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">teilweise</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><a href="#br-329">BR-329</a></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><a href="#sz-6-19">SZ-6-19</a></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>testDatumslauf</code> (<code>test_himmelstag.cpp</code>)</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">teilweise</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><a href="#br-330">BR-330</a></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><a href="#sz-6-16">SZ-6-16</a>, <a href="#sz-6-17">SZ-6-17</a></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">„Ort wählen …“ (<code>stellen.test.js</code>), „Städte …“ (<code>himmelslauf.test.js</code>), <code>testBefehle</code> (<code>test_himmelstag.cpp</code>)</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">teilweise</p></td>
+</tr>
 </tbody>
 </table>
 </div>
@@ -6318,7 +6655,7 @@ Belegt <a href="#br-810">BR-810</a>. Ablauf von <a href="#uc-10">UC-10</a>.</p>
 <tr>
 <td class="tableblock halign-left valign-top"><p class="tableblock"><a href="#br-406">BR-406</a></p></td>
 <td class="tableblock halign-left valign-top"><p class="tableblock"><a href="#sz-9-4">SZ-9-4</a></p></td>
-<td class="tableblock halign-left valign-top"><p class="tableblock">„Montag bis Freitag …“ (<code>wecker.test.js</code>), <code>testWochentag</code> (<code>test_wecker.cpp</code>)</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">„Montag bis Freitag …“ (<code>wecker.test.js</code>), <code>testReferenz</code> (<code>test_himmelstag.cpp</code>)</p></td>
 <td class="tableblock halign-left valign-top"><p class="tableblock">ganz</p></td>
 </tr>
 <tr>
@@ -6992,12 +7329,6 @@ Belegt <a href="#br-810">BR-810</a>. Ablauf von <a href="#uc-10">UC-10</a>.</p>
 </thead>
 <tbody>
 <tr>
-<td class="tableblock halign-left valign-top"><p class="tableblock"><a id="of-4"></a>OF-4</p></td>
-<td class="tableblock halign-left valign-top"><p class="tableblock"><strong>Datum beim Stellen von Hand.</strong> „Uhr stellen“ und <code>T</code> ändern nur die Uhrzeit, das Datum bleibt (<code>platine.cpp:88-95</code>).</p></td>
-<td class="tableblock halign-left valign-top"><p class="tableblock">Wer kurz nach Mitternacht auf 23:55 zurückstellt, dessen Datum springt beim nächsten Mitternachtswechsel ein zweites Mal weiter. „Mo bis Fr“ ist dann um einen Tag verschoben, bis die Netzzeit kommt.</p></td>
-<td class="tableblock halign-left valign-top"><p class="tableblock">Beim Stellen über Mitternacht den kürzeren Weg annehmen und das Datum mitführen oder es als unbekannt merken.</p></td>
-</tr>
-<tr>
 <td class="tableblock halign-left valign-top"><p class="tableblock"><a id="of-6"></a>OF-6</p></td>
 <td class="tableblock halign-left valign-top"><p class="tableblock"><strong>Zweiten Rechner koppeln.</strong> <code>KOPPELN</code> und <code>LOESCHEN</code> gibt es nur auf der Konsole.</p></td>
 <td class="tableblock halign-left valign-top"><p class="tableblock">Auf der Bühne mit neuem Rechner hilft nur ein USB-Kabel.</p></td>
@@ -7050,7 +7381,7 @@ Belegt <a href="#br-810">BR-810</a>. Ablauf von <a href="#uc-10">UC-10</a>.</p>
 <div class="sect2">
 <h3 id="_entschieden">13.1. Entschieden</h3>
 <div class="paragraph">
-<p>Diese Fragen hat der Auftraggeber am 29.12.2026 entschieden. Umgesetzt sind sie in Firmware 0.13.0 und Simulation 0.11.0.</p>
+<p>Diese Fragen hat der Auftraggeber am 29.12.2026 entschieden. Umgesetzt sind sie in Firmware 0.13.0 und Simulation 0.11.0, OF-4 in 0.14.0 und 0.12.0.</p>
 </div>
 <table class="tableblock frame-all grid-all stretch">
 <colgroup>
@@ -7085,6 +7416,12 @@ Belegt <a href="#br-810">BR-810</a>. Ablauf von <a href="#uc-10">UC-10</a>.</p>
 <td class="tableblock halign-left valign-top"><p class="tableblock"><strong>„einmal“ überlebte einen Neustart</strong> während des Klingelns oder Schlummerns und klingelte am nächsten Tag noch einmal.</p></td>
 <td class="tableblock halign-left valign-top"><p class="tableblock">Mit dem ersten Klingeln ist „einmal“ erledigt und so gespeichert.</p></td>
 <td class="tableblock halign-left valign-top"><p class="tableblock"><a href="#br-416">BR-416</a></p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><a id="of-4"></a>OF-4</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><strong>Datum beim Stellen von Hand.</strong> Wer kurz nach Mitternacht auf 23:55 zurückstellte, dessen Datum sprang zweimal weiter, „Mo bis Fr“ war um einen Tag verschoben.</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Das Datum lässt sich am Gerät stellen. Bei Schritten bis 2 h geht es über Mitternacht mit; die Grenze von 2 h hat die Umsetzung gesetzt.</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><a href="#br-325">BR-325</a> bis <a href="#br-329">BR-329</a></p></td>
 </tr>
 <tr>
 <td class="tableblock halign-left valign-top"><p class="tableblock"><a id="of-5"></a>OF-5</p></td>

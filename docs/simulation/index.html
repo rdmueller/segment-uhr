@@ -19,7 +19,7 @@
   button[aria-pressed="true"] { background: #1d6b4a; border-color: #3df2a0; }
   p { max-width: 75ch; color: #b7c0d0; }
   form.bedienung { align-items: end; gap: 12px; }
-  input[type=time] { font: inherit; padding: 4px 8px; }
+  input[type=time], input[type=date], select { font: inherit; padding: 4px 8px; }
   input[type=range] { width: 100%; }
   /* index.html?nur-uhr: nur Uhr und Figurwahl, zum Einbetten in die Landing-Page */
   .nur-uhr body { padding: 0; }
@@ -30,7 +30,7 @@
 </head>
 <body>
 <main>
-  <h1>Segment-Uhr <small>Simulation, Version 0.11.0</small></h1>
+  <h1>Segment-Uhr <small>Simulation, Version 0.12.0</small></h1>
   <canvas id="display" width="640" height="172" role="img" aria-label="Digitaluhr, deren Segmente ein kleiner Bauzauberer oder ein Bauarbeiter umbaut"></canvas>
   <div class="bedienung">
     <fieldset>
@@ -38,7 +38,7 @@
       <button type="button" id="figur">Figur wechseln</button>
     </fieldset>
     <fieldset>
-      <legend>Uhr und Wecker stellen (oder die Uhr eine Sekunde lang gedrückt halten)</legend>
+      <legend>Uhr, Datum, Wecker und Ort stellen (oder die Uhr eine Sekunde lang gedrückt halten)</legend>
       <button type="button" id="menue">Menü öffnen</button>
       <button type="button" id="wecker-probe">Wecker testen, mit Ton</button>
     </fieldset>
@@ -76,12 +76,26 @@
       <label>Bemerkt Stufe 2 <input id="merk-2" type="range" min="0" max="100" value="90" style="width:120px;vertical-align:middle"> <span id="merk-wert-2"></span></label>
     </fieldset>
   </div>
+  <div class="bedienung">
+    <fieldset>
+      <legend>Datum und Ort: Danach richten sich Sonne und Mond</legend>
+      <label>Datum <input id="datum" type="date" min="2024-01-01" max="2099-12-31"></label>
+      <label>Ort <select id="ort"></select></label>
+      <button type="button" data-datum="heute">Heute</button>
+      <button type="button" data-datum="2027-06-21">21. Juni 2027</button>
+      <button type="button" data-datum="2026-12-21">21. Dezember 2026</button>
+      <button type="button" data-datum="2027-01-22">Vollmond, 22. Januar 2027</button>
+      <button type="button" data-datum="2027-01-11">Sichel, 11. Januar 2027</button>
+      <button type="button" data-datum="">Datum unbekannt</button>
+    </fieldset>
+  </div>
+  <p id="himmelsstand"></p>
   <p id="wecker-stand"></p>
   <p id="schwach-stand"></p>
   <p id="stufe"></p>
   <div class="bedienung">
     <fieldset>
-      <legend>Lichtstufen</legend>
+      <legend>Uhrzeiten zum Ansehen (Namen der Lichtstufen ohne Datum)</legend>
       <button type="button" data-zu="02:00">02:00 Nacht</button>
       <button type="button" data-zu="06:15">06:15 Morgengrauen</button>
       <button type="button" data-zu="07:15">07:15 Sonnenaufgang</button>
@@ -105,13 +119,20 @@
     Gebaut wird mit 26 Segmenten: So viele braucht 08:08, dann ist das Lager rechts leer.</p>
   <p>Wer auf der Uhr wischt, holt Polier Byte: Er arbeitet auf einer fahrbaren Hebebühne, versetzt die Segmente mit
     Fernbedienung und Magnetkran und ruft Kollegen über Funk, die ein Transporter bringt.</p>
-  <p>Wer die Uhr eine Sekunde lang gedrückt hält, stellt Uhrzeit und Wecker. Klingelt er, heißt Tippen fünf Minuten
+  <p>Wer die Uhr eine Sekunde lang gedrückt hält, stellt Uhrzeit, Datum, Wecker und Ort. Klingelt er, heißt Tippen fünf Minuten
     schlummern, Halten oder PWR stellt ihn ab. Nach zehn Minuten schweigt er von selbst.</p>
-  <p>Himmel, Sonne, Mond und Sterne folgen der Uhrzeit.</p>
+  <p>Himmel, Sonne und Sterne folgen der Uhrzeit und dem echten Auf- und Untergang der Sonne an Tag und Ort. Der Mond zeigt
+    die richtige Phase, steht aber vereinfacht die ganze Nacht am Himmel.</p>
   <p>Grüne Ziffern stimmen, gelbe sind Baustelle. Die Tafel oben rechts zeigt immer die richtige Zeit, auch die Sekunden.</p>
   <noscript><p>Die Animation braucht JavaScript.</p></noscript>
 </main>
 <script src="js/geometrie.js"></script>
+<script src="js/kalender.js"></script>
+<script src="js/orte.js"></script>
+<script src="js/sonne.js"></script>
+<script src="js/mond.js"></script>
+<script src="js/licht.js"></script>
+<script src="js/lichtlauf.js"></script>
 <script src="js/bahn.js"></script>
 <script src="js/reihe.js"></script>
 <script src="js/schwaeche.js"></script>
@@ -132,8 +153,6 @@
 <script src="js/pinsel.js"></script>
 <script src="js/schrift.js"></script>
 <script src="js/stellbild.js"></script>
-<script src="js/licht.js"></script>
-<script src="js/lichtlauf.js"></script>
 <script src="js/magier.js"></script>
 <script src="js/pflege.js"></script>
 <script src="js/gesten.js"></script>

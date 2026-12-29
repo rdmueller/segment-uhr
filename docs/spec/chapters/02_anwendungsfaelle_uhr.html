@@ -246,6 +246,10 @@
             </li>
 
             <li class="nav-item mr-4 mb-2 mb-lg-0">
+                <a class="nav-link " href="../../prd/prd.html"><span>PRD</span></a>
+            </li>
+
+            <li class="nav-item mr-4 mb-2 mb-lg-0">
                 <a class="nav-link active" href="../../spec/chapters/01_ueberblick.html"><span>Spezifikation</span></a>
             </li>
 
@@ -389,7 +393,7 @@
 <li><a href="#uc-1">UC-1: Uhrzeit ablesen</a></li>
 <li><a href="#uc-2">UC-2: Figur wechseln</a></li>
 <li><a href="#uc-7">UC-7: Bild richtig herum sehen</a></li>
-<li><a href="#uc-6">UC-6: Uhrzeit stellen</a></li>
+<li><a href="#uc-6">UC-6: Uhrzeit, Datum und Ort stellen</a></li>
 <li><a href="#uc-9">UC-9: Wecken lassen</a></li>
 </ul>
 </li>
@@ -452,7 +456,7 @@
 </tr>
 <tr>
 <td class="tableblock halign-left valign-top"><p class="tableblock">Regeln</p></td>
-<td class="tableblock halign-left valign-top"><p class="tableblock"><a href="04_regeln_uhr.html#br-101">BR-101</a> bis <a href="04_regeln_uhr.html#br-120">BR-120</a></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><a href="04_regeln_uhr.html#br-101">BR-101</a> bis <a href="04_regeln_uhr.html#br-125">BR-125</a></p></td>
 </tr>
 </tbody>
 </table>
@@ -497,6 +501,11 @@
 <td class="tableblock halign-left valign-top"><p class="tableblock"><a id="uc-1-1a"></a>UC-1-1a</p></td>
 <td class="tableblock halign-left valign-top"><p class="tableblock">Die Uhr ist nicht gestellt.</p></td>
 <td class="tableblock halign-left valign-top"><p class="tableblock">Sie zeigt die Demo ab 09:59:35 mit grauen Ziffern, auf der Tafel steht „UHR STELLEN“, das Licht bleibt neutral. Weiter mit <a href="02_anwendungsfaelle_uhr.html#uc-6">UC-6</a>.</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><a id="uc-1-1b"></a>UC-1-1b</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Die Uhr ist gestellt, das Datum unbekannt.</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Die Sonne scheint fest von 6:45 bis 19:45 Uhr, nachts steht der Vollmond am Himmel.</p></td>
 </tr>
 <tr>
 <td class="tableblock halign-left valign-top"><p class="tableblock"><a id="uc-1-3a"></a>UC-1-3a</p></td>
@@ -726,7 +735,7 @@
 </div>
 </div>
 <div class="sect2">
-<h3 id="uc-6">UC-6: Uhrzeit stellen</h3>
+<h3 id="uc-6">UC-6: Uhrzeit, Datum und Ort stellen</h3>
 <table class="tableblock frame-all grid-all stretch">
 <colgroup>
 <col style="width: 20%;">
@@ -739,7 +748,7 @@
 </tr>
 <tr>
 <td class="tableblock halign-left valign-top"><p class="tableblock">Auslöser</p></td>
-<td class="tableblock halign-left valign-top"><p class="tableblock">Die Uhr geht falsch oder ist nicht gestellt.</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Die Uhr geht falsch oder ist nicht gestellt, das Datum fehlt, oder Sonne und Mond sollen zum Ort passen.</p></td>
 </tr>
 <tr>
 <td class="tableblock halign-left valign-top"><p class="tableblock">Vorbedingung</p></td>
@@ -751,11 +760,11 @@
 </tr>
 <tr>
 <td class="tableblock halign-left valign-top"><p class="tableblock">Nachbedingung</p></td>
-<td class="tableblock halign-left valign-top"><p class="tableblock">Die Uhr zeigt die neue Zeit, die RTC führt sie weiter. Der Wecker klingelt durch das Stellen nicht.</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Die Uhr zeigt die neue Zeit, die RTC führt Zeit und Datum weiter, der Ort ist gespeichert. Der Wecker klingelt durch das Stellen nicht.</p></td>
 </tr>
 <tr>
 <td class="tableblock halign-left valign-top"><p class="tableblock">Regeln</p></td>
-<td class="tableblock halign-left valign-top"><p class="tableblock"><a href="04_regeln_uhr.html#br-301">BR-301</a> bis <a href="04_regeln_uhr.html#br-324">BR-324</a>, <a href="04_regeln_uhr.html#br-409">BR-409</a>, <a href="04_regeln_uhr.html#br-410">BR-410</a>, <a href="04_regeln_uhr.html#br-426">BR-426</a></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><a href="04_regeln_uhr.html#br-301">BR-301</a> bis <a href="04_regeln_uhr.html#br-330">BR-330</a>, <a href="04_regeln_uhr.html#br-409">BR-409</a>, <a href="04_regeln_uhr.html#br-410">BR-410</a>, <a href="04_regeln_uhr.html#br-426">BR-426</a></p></td>
 </tr>
 </tbody>
 </table>
@@ -813,6 +822,21 @@
 <td class="tableblock halign-left valign-top"><p class="tableblock">Das Gerät stellt die Uhr auf die Sekunde genau. Eine ungültige Zeit ändert nichts.</p></td>
 </tr>
 <tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><a id="uc-6-1b"></a>UC-6-1b</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Der Nachbauer sendet <code>DATUM JJJJ-MM-TT</code> oder <code>ORT Name</code>.</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Das Gerät übernimmt beides sofort. Ein ungültiges Datum oder ein unbekannter Ort ändert nichts.</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><a id="uc-6-2a"></a>UC-6-2a</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Der Nutzer wählt „Datum“.</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Er stellt Tag, Monat und Jahr mit Plus und Minus und wählt OK. Danach richten sich Sonne, Mond und „Mo bis Fr“ danach.</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><a id="uc-6-2b"></a>UC-6-2b</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Der Nutzer wählt „Ort“.</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Er blättert mit Plus und Minus durch die Städte, sieht die Sonnenzeiten und wählt OK.</p></td>
+</tr>
+<tr>
 <td class="tableblock halign-left valign-top"><p class="tableblock"><a id="uc-6-3a"></a>UC-6-3a</p></td>
 <td class="tableblock halign-left valign-top"><p class="tableblock">Der Finger bleibt auf Plus oder Minus liegen.</p></td>
 <td class="tableblock halign-left valign-top"><p class="tableblock">Der Wert zählt weiter, immer schneller.</p></td>
@@ -826,6 +850,16 @@
 <td class="tableblock halign-left valign-top"><p class="tableblock"><a id="uc-6-4a"></a>UC-6-4a</p></td>
 <td class="tableblock halign-left valign-top"><p class="tableblock">Die RTC nimmt die Zeit nicht an.</p></td>
 <td class="tableblock halign-left valign-top"><p class="tableblock">Die Uhr zeigt die neue Zeit und bleibt dabei, die Konsole warnt.</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><a id="uc-6-4b"></a>UC-6-4b</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Das Stellen führt in kleinem Schritt über Mitternacht.</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Das Datum geht mit.</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><a id="uc-6-4c"></a>UC-6-4c</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Das Datum ist gestellt, die Uhrzeit nicht.</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Das Datum gilt, sobald die Uhrzeit gestellt ist.</p></td>
 </tr>
 <tr>
 <td class="tableblock halign-left valign-top"><p class="tableblock"><a id="uc-6-n1a"></a>UC-6-N1a</p></td>
@@ -856,7 +890,7 @@
 </table>
 <div class="imageblock">
 <div class="content">
-<img src="../../images/spec-uc6-stellen.svg" alt="spec uc6 stellen" width="722" height="1111">
+<img src="../../images/spec-uc6-stellen.svg" alt="spec uc6 stellen" width="763" height="1224">
 </div>
 </div>
 <div class="imageblock">

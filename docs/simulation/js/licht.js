@@ -3,11 +3,11 @@
 (function (root) {
   'use strict';
   const knoten = typeof module !== 'undefined';
-  const G = knoten ? require('./geometrie.js') : root.SegmentUhr.geometrie;
+  const G = knoten ? require('./geometrie.js') : root.SegmentUhr.geometrie, Mond = knoten ? require('./mond.js') : root.SegmentUhr.mond;
 
   /** ton = Farbe des Lichts, kraft = Tönung der Figuren, bahn und staerke = Lichtbahnen. */
   const NACHT = { name: 'Nacht', oben: '#04060f', unten: '#0b1228', boden: '#141a2b', kante: '#2b3654', leer: '#10172a', lager: '#4d5872', ton: '#20306a', kraft: 340, bahn: '#5a78c0', staerke: 90, sterne: 1000 };
-  /** Stufen mit Beginn in Minuten. Dazwischen wird weich gemischt. */
+  /** Stufen mit Beginn in Minuten, solange das Datum unbekannt ist. Dazwischen wird weich gemischt. */
   const STUFEN = [
     { ab: 0, ...NACHT },
     { ab: 300, ...NACHT },
@@ -24,13 +24,23 @@
   /** Solange die Uhr nicht gestellt ist: ruhiger dunkler Grund ohne Gestirne und ohne Tönung. */
   const NEUTRAL = { oben: '#0a0d14', unten: '#0a0d14', boden: '#2a3140', kante: '#4a566c', leer: '#171c27', lager: '#7c8798', ton: '#000000', kraft: 0, bahn: '#0a0d14', staerke: 0, sterne: 0 };
 
-  const TAG = 1440, AUF = 405, UNTER = 1185, BAND = 8;
+  const TAG = 1440, BAND = 8;
   /** In den ersten und letzten Minuten steht das Gestirn hinter dem Boden, damit Sonne und Mond nicht hereinspringen. */
   const SINK_MIN = 20, SINK_PX = 32;
 
   const teile = (a, b) => Math.trunc(a / b);
   /** Wert zwischen a und b beim Anteil p von n, gerundet. */
   const zwischen = (a, b, p, n) => teile(a * (n - p) + b * p + teile(n, 2), n);
+  /** Später beginnt die Nacht nicht, damit auch an langen Junitagen alles vor Mitternacht Platz hat. */
+  const NACHT_BIS = 1410;
+  /** Was das Licht vom Tag wissen muss: Auf- und Untergang der Sonne, Beginn der Stufen, Winkel des Mondes (180 = Vollmond) */
+  const FEST = { auf: 405, unter: 1185, mond: 180, ab: STUFEN.map((s) => s.ab) };
+  /** Stufen zum echten Sonnenstand: Dämmerung und goldene Stunde hängen an Auf- und Untergang, der Mittag an der Mitte. */
+  function himmelstag(auf, unter, mond) {
+    const mitte = teile(auf + unter, 2), gold = unter - 65;
+    return { auf, unter, mond, ab: [0, auf - 100, auf - 30, auf + 20, auf + 110, mitte, teile(mitte + gold, 2), gold, unter - 15, unter + 35, Math.min(unter + 125, NACHT_BIS)] };
+  }
+
   const speicher = new Map();
   /** Mischt zwei Farben; p von n Teilen kommen aus b. */
   function mische(a, b, p, n = 1000) {
@@ -47,30 +57,65 @@
   const mischeWert = (a, b, p, n) => (typeof a === 'number' ? zwischen(a, b, p, n) : mische(a, b, p, n));
 
   /** Farben zu einer ganzen Minute des Tages. grau = Anteil der neutralen Stufe, 1000 = Uhr nicht gestellt. */
-  function fuer(minute, grau = 0) {
+  function fuer(minute, grau = 0, tag = FEST) {
+    const { ab } = tag;
     let i = STUFEN.length - 1;
-    while (STUFEN[i].ab > minute) i--;
-    const a = STUFEN[i], b = STUFEN[(i + 1) % STUFEN.length], n = (b.ab || TAG) - a.ab, p = minute - a.ab;
-    const l = { minute, grau, name: grau >= 500 ? 'Neutral' : (p * 2 < n ? a : b).name };
+    while (ab[i] > minute) i--;
+    const a = STUFEN[i], b = STUFEN[(i + 1) % STUFEN.length], n = (ab[i + 1] || TAG) - ab[i], p = minute - ab[i];
+    const l = { minute, grau, tag, name: grau >= 500 ? 'Neutral' : (p * 2 < n ? a : b).name };
     for (const k of Object.keys(NEUTRAL)) l[k] = mischeWert(mischeWert(a[k], b[k], p, n), NEUTRAL[k], grau, 1000);
     return l;
   }
 
   /**
-   * Sonne zieht tagsüber, der Mond nachts in einem Bogen von links nach rechts. rand = 0 beim Auf- und Untergang, bald
-   * danach 1000; (lauf, dauer) = zurückgelegter Teil des Bogens; hoehe = Sinus des Bogens in Promille
+   * Der Mond steht nur, wo ihn keine Ziffer verdeckt: Er rückt von Lücke zu Lücke, das letzte Drittel zieht er zwischen Tafel und
+   * Lager entlang. mitte = Mitte der Lücken neben den Ziffern, ab = ab hier ist rechts frei, y = Höhe dort
    */
-  function gestirn(minute) {
-    const tag = minute >= AUF && minute < UNTER, dauer = tag ? UNTER - AUF : TAG - UNTER + AUF;
-    const lauf = tag ? minute - AUF : (minute - UNTER + TAG) % TAG, k = lauf * (dauer - lauf);
+  const MOND_WEG = { mitte: G.PLATZ_X, ab: 461, y: 57, sinkMin: 40, sinkPx: 133 };
+  function mondort(bogen, rest) {
+    const { mitte, ab, y, sinkMin, sinkPx } = MOND_WEG, n = mitte.length;
+    if (2 * bogen.x >= mitte[n - 1] + ab) return { x: Math.max(ab, bogen.x), y: y + teile(Math.max(0, sinkMin - rest) * sinkPx, sinkMin) };
+    let i = 0;
+    while (i < n - 1 && 2 * bogen.x >= mitte[i] + mitte[i + 1]) i++;
+    return { x: mitte[i], y: bogen.y };
+  }
+
+  /**
+   * Sonne zieht tagsüber, der Mond nachts in einem Bogen von links nach rechts. rand = Kraft der Lichtbahnen, 0 beim Auf- und
+   * Untergang, bald danach 1000, beim Mond je nach Phase weniger; (lauf, dauer) = zurückgelegter Teil des Bogens; hoehe =
+   * Sinus des Bogens in Promille. lichtX, lichtY = Anfang der Lichtbahnen: Sie
+   * wandern stetig, auch wenn der Mond springt. Der Mond geht vereinfacht immer mit der Sonne unter und auf.
+   */
+  function gestirn(minute, { auf, unter, mond } = FEST) {
+    const tag = minute >= auf && minute < unter, dauer = tag ? unter - auf : TAG - unter + auf;
+    const lauf = tag ? minute - auf : (minute - unter + TAG) % TAG, k = lauf * (dauer - lauf);
     const hoehe = teile(16000 * k, 5 * dauer * dauer - 4 * k); // Sinus nach Bhaskara, auf 0,2 % genau
     const vomRand = Math.min(lauf, dauer - lauf), sinkt = Math.max(0, SINK_MIN - vomRand);
-    return {
-      tag, lauf, dauer, hoehe,
+    const bogen = {
       x: 45 + teile(lauf * 550 + teile(dauer, 2), dauer),
       y: 158 - teile((tag ? 128 : 122) * hoehe + 500, 1000) + teile(sinkt * SINK_PX, SINK_MIN),
-      rand: Math.min(1000, teile(vomRand * 14000, dauer)),
     };
+    return {
+      tag, lauf, dauer, hoehe, lichtX: bogen.x, lichtY: bogen.y, ...(tag ? bogen : mondort(bogen, dauer - lauf)),
+      rand: teile(Math.min(1000, teile(vomRand * 14000, dauer)) * (tag ? 1000 : mondschein(mond)), 1000),
+    };
+  }
+
+  /** Beleuchteter Anteil des Mondes in Promille */
+  const mondschein = (winkel) => teile(10000 - Mond.kosinus(winkel * 1000), 20);
+  /** Halbe Breite eines Kreises mit Halbmesser r in den Zeilen dy und dy + 1. */
+  function halb(r, dy) {
+    const n = r * r - (dy + 1) * (dy + 1);
+    let k = 0;
+    while ((2 * k + 1) * (2 * k + 1) <= n) k++;
+    return 2 * k;
+  }
+  const MOND_R = 13, HOF_R = 18;
+  /** Beleuchtetes Stück der Mondzeile dy als [von, bis) ab der Mitte. Zunehmend ist rechts hell, wie auf der Nordhalbkugel. */
+  function mondzeile(winkel, dy) {
+    const b = halb(MOND_R, dy), kante = teile(b * Math.abs(Mond.kosinus(winkel * 1000)) + 5000, 10000);
+    const innen = winkel < 90 || winkel > 270 ? kante : -kante; // vor der Mitte als Sichel, dahinter als Bauch
+    return winkel <= 180 ? [innen, b] : [-b, -innen];
   }
 
   /** Himmelsfarbe in der Zeile y (0 bis zum Boden). */
@@ -99,7 +144,7 @@
     return mische(h, energie, (punkt ? 420 : 170) + teile(helligkeit(h) * (punkt ? 80 : 50), 100));
   }
 
-  const api = { STUFEN, AUF, UNTER, BAND, mische, fuer, gestirn, himmel, streifen, ziffer, grund, strom, helligkeit };
+  const api = { STUFEN, FEST, BAND, MOND_R, HOF_R, himmelstag, mondschein, halb, mondzeile, mische, fuer, gestirn, himmel, streifen, ziffer, grund, strom, helligkeit };
   if (knoten) module.exports = api;
   else root.SegmentUhr.licht = api;
 })(typeof window !== 'undefined' ? window : globalThis);

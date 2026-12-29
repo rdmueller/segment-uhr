@@ -246,6 +246,10 @@
             </li>
 
             <li class="nav-item mr-4 mb-2 mb-lg-0">
+                <a class="nav-link " href="../../prd/prd.html"><span>PRD</span></a>
+            </li>
+
+            <li class="nav-item mr-4 mb-2 mb-lg-0">
                 <a class="nav-link active" href="../../spec/chapters/01_ueberblick.html"><span>Spezifikation</span></a>
             </li>
 
@@ -441,12 +445,12 @@
 <tbody>
 <tr>
 <td class="tableblock halign-left valign-top"><p class="tableblock">ganz</p></td>
-<td class="tableblock halign-left valign-top"><p class="tableblock">42</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">47</p></td>
 <td class="tableblock halign-left valign-top"><p class="tableblock">Ein automatischer Test prüft, was die Regel verlangt, am PC und ohne Gerät.</p></td>
 </tr>
 <tr>
 <td class="tableblock halign-left valign-top"><p class="tableblock">teilweise</p></td>
-<td class="tableblock halign-left valign-top"><p class="tableblock">83</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">88</p></td>
 <td class="tableblock halign-left valign-top"><p class="tableblock">Geprüft ist nur die Logik, oder nur ein Teil der Regel. Verdrahtung, Speicher, Funk, Ton oder Anzeige am Gerät prüft kein Test.</p></td>
 </tr>
 <tr>
@@ -457,7 +461,7 @@
 </tbody>
 </table>
 <div class="paragraph">
-<p>Von 160 Regeln sind 35 ohne Test. Das betrifft vor allem Funk, Speichern und Strom, denn dieser Code läuft nur am Gerät. Was dort von Hand geprüft ist, steht in <a href="../../arc42/chapters/08_concepts.html#konzept-test">arc42 Kapitel 8</a>.</p>
+<p>Von 170 Regeln sind 35 ohne Test. Das betrifft vor allem Funk, Speichern und Strom, denn dieser Code läuft nur am Gerät. Was dort von Hand geprüft ist, steht in <a href="../../arc42/chapters/08_concepts.html#konzept-test">arc42 Kapitel 8</a>.</p>
 </div>
 <div class="paragraph">
 <p>Tests aus <code>simulation/test/</code> stehen mit dem Anfang ihres Titels, Tests aus <code>firmware/test_host/</code> mit ihrem Funktionsnamen.</p>
@@ -604,6 +608,30 @@
 <td class="tableblock halign-left valign-top"><p class="tableblock"><a href="04_regeln_uhr.html#br-121">BR-121</a></p></td>
 <td class="tableblock halign-left valign-top"><p class="tableblock"><a href="09_szenarien_uhr.html#sz-1-3">SZ-1-3</a></p></td>
 <td class="tableblock halign-left valign-top"><p class="tableblock"><code>testUngestellt</code> (<code>test_wecker.cpp</code>), „Ohne gestellte Uhr steht …“ (<code>zeichner.test.js</code>)</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">ganz</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><a href="04_regeln_uhr.html#br-122">BR-122</a></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><a href="09_szenarien_uhr.html#sz-1-12">SZ-1-12</a></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">„Sonnenzeiten …“ (<code>himmelslauf.test.js</code>), „Lichtstufen an jedem Tag …“ (<code>himmelslauf.test.js</code>), <code>testReferenz</code> (<code>test_himmelstag.cpp</code>)</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">ganz</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><a href="04_regeln_uhr.html#br-123">BR-123</a></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><a href="09_szenarien_uhr.html#sz-1-13">SZ-1-13</a></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">„Ohne Datum gelten …“ (<code>himmelslauf.test.js</code>), <code>testReferenz</code> (<code>test_uhr.cpp</code>)</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">ganz</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><a href="04_regeln_uhr.html#br-124">BR-124</a></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><a href="09_szenarien_uhr.html#sz-1-14">SZ-1-14</a></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">„Mondphasen …“ (<code>himmelslauf.test.js</code>), „Der Mond leuchtet …“ (<code>himmelslauf.test.js</code>), <code>testReferenz</code> (<code>test_himmelstag.cpp</code>)</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">ganz</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><a href="04_regeln_uhr.html#br-125">BR-125</a></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><a href="09_szenarien_uhr.html#sz-1-14">SZ-1-14</a></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">„Nachts sind immer …“ (<code>himmelslauf.test.js</code>)</p></td>
 <td class="tableblock halign-left valign-top"><p class="tableblock">ganz</p></td>
 </tr>
 </tbody>
@@ -888,6 +916,42 @@
 <td class="tableblock halign-left valign-top"><p class="tableblock">–</p></td>
 <td class="tableblock halign-left valign-top"><p class="tableblock"><strong>kein Test</strong></p></td>
 </tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><a href="04_regeln_uhr.html#br-325">BR-325</a></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><a href="09_szenarien_uhr.html#sz-6-15">SZ-6-15</a>, <a href="09_szenarien_uhr.html#sz-6-17">SZ-6-17</a></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">„Datum stellen: beginnt …“ (<code>stellen.test.js</code>), <code>testMenue</code> (<code>test_wecker.cpp</code>), <code>testBefehle</code> (<code>test_himmelstag.cpp</code>)</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">teilweise</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><a href="04_regeln_uhr.html#br-326">BR-326</a></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><a href="09_szenarien_uhr.html#sz-6-15">SZ-6-15</a>, <a href="09_szenarien_uhr.html#sz-6-17">SZ-6-17</a></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">„Datum stellen: Mit jeder Folge …“ (<code>stellen.test.js</code>), „Kalender …“ (<code>himmelslauf.test.js</code>), <code>testBefehle</code> (<code>test_himmelstag.cpp</code>)</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">ganz</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><a href="04_regeln_uhr.html#br-327">BR-327</a></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><a href="09_szenarien_uhr.html#sz-1-12">SZ-1-12</a>, <a href="09_szenarien_uhr.html#sz-6-18">SZ-6-18</a></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>testDatumslauf</code> (<code>test_himmelstag.cpp</code>)</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">teilweise</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><a href="04_regeln_uhr.html#br-328">BR-328</a></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><a href="09_szenarien_uhr.html#sz-6-18">SZ-6-18</a></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>testDatumslauf</code>, <code>testTageswechsel</code> (<code>test_himmelstag.cpp</code>), „Uhr stellen über Mitternacht …“ (<code>himmelslauf.test.js</code>)</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">teilweise</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><a href="04_regeln_uhr.html#br-329">BR-329</a></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><a href="09_szenarien_uhr.html#sz-6-19">SZ-6-19</a></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>testDatumslauf</code> (<code>test_himmelstag.cpp</code>)</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">teilweise</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><a href="04_regeln_uhr.html#br-330">BR-330</a></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><a href="09_szenarien_uhr.html#sz-6-16">SZ-6-16</a>, <a href="09_szenarien_uhr.html#sz-6-17">SZ-6-17</a></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">„Ort wählen …“ (<code>stellen.test.js</code>), „Städte …“ (<code>himmelslauf.test.js</code>), <code>testBefehle</code> (<code>test_himmelstag.cpp</code>)</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">teilweise</p></td>
+</tr>
 </tbody>
 </table>
 </div>
@@ -942,7 +1006,7 @@
 <tr>
 <td class="tableblock halign-left valign-top"><p class="tableblock"><a href="04_regeln_uhr.html#br-406">BR-406</a></p></td>
 <td class="tableblock halign-left valign-top"><p class="tableblock"><a href="10_szenarien_wecker_pointer.html#sz-9-4">SZ-9-4</a></p></td>
-<td class="tableblock halign-left valign-top"><p class="tableblock">„Montag bis Freitag …“ (<code>wecker.test.js</code>), <code>testWochentag</code> (<code>test_wecker.cpp</code>)</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">„Montag bis Freitag …“ (<code>wecker.test.js</code>), <code>testReferenz</code> (<code>test_himmelstag.cpp</code>)</p></td>
 <td class="tableblock halign-left valign-top"><p class="tableblock">ganz</p></td>
 </tr>
 <tr>

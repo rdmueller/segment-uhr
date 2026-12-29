@@ -246,6 +246,10 @@
             </li>
 
             <li class="nav-item mr-4 mb-2 mb-lg-0">
+                <a class="nav-link " href="../../prd/prd.html"><span>PRD</span></a>
+            </li>
+
+            <li class="nav-item mr-4 mb-2 mb-lg-0">
                 <a class="nav-link active" href="../../spec/chapters/01_ueberblick.html"><span>Spezifikation</span></a>
             </li>
 
@@ -435,12 +439,6 @@
 </thead>
 <tbody>
 <tr>
-<td class="tableblock halign-left valign-top"><p class="tableblock"><a id="of-4"></a>OF-4</p></td>
-<td class="tableblock halign-left valign-top"><p class="tableblock"><strong>Datum beim Stellen von Hand.</strong> „Uhr stellen“ und <code>T</code> ändern nur die Uhrzeit, das Datum bleibt (<code>platine.cpp:88-95</code>).</p></td>
-<td class="tableblock halign-left valign-top"><p class="tableblock">Wer kurz nach Mitternacht auf 23:55 zurückstellt, dessen Datum springt beim nächsten Mitternachtswechsel ein zweites Mal weiter. „Mo bis Fr“ ist dann um einen Tag verschoben, bis die Netzzeit kommt.</p></td>
-<td class="tableblock halign-left valign-top"><p class="tableblock">Beim Stellen über Mitternacht den kürzeren Weg annehmen und das Datum mitführen oder es als unbekannt merken.</p></td>
-</tr>
-<tr>
 <td class="tableblock halign-left valign-top"><p class="tableblock"><a id="of-6"></a>OF-6</p></td>
 <td class="tableblock halign-left valign-top"><p class="tableblock"><strong>Zweiten Rechner koppeln.</strong> <code>KOPPELN</code> und <code>LOESCHEN</code> gibt es nur auf der Konsole.</p></td>
 <td class="tableblock halign-left valign-top"><p class="tableblock">Auf der Bühne mit neuem Rechner hilft nur ein USB-Kabel.</p></td>
@@ -493,7 +491,7 @@
 <div class="sect2">
 <h3 id="_entschieden">Entschieden</h3>
 <div class="paragraph">
-<p>Diese Fragen hat der Auftraggeber am 29.12.2026 entschieden. Umgesetzt sind sie in Firmware 0.13.0 und Simulation 0.11.0.</p>
+<p>Diese Fragen hat der Auftraggeber am 29.12.2026 entschieden. Umgesetzt sind sie in Firmware 0.13.0 und Simulation 0.11.0, OF-4 in 0.14.0 und 0.12.0.</p>
 </div>
 <table class="tableblock frame-all grid-all stretch">
 <colgroup>
@@ -528,6 +526,12 @@
 <td class="tableblock halign-left valign-top"><p class="tableblock"><strong>„einmal“ überlebte einen Neustart</strong> während des Klingelns oder Schlummerns und klingelte am nächsten Tag noch einmal.</p></td>
 <td class="tableblock halign-left valign-top"><p class="tableblock">Mit dem ersten Klingeln ist „einmal“ erledigt und so gespeichert.</p></td>
 <td class="tableblock halign-left valign-top"><p class="tableblock"><a href="04_regeln_uhr.html#br-416">BR-416</a></p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><a id="of-4"></a>OF-4</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><strong>Datum beim Stellen von Hand.</strong> Wer kurz nach Mitternacht auf 23:55 zurückstellte, dessen Datum sprang zweimal weiter, „Mo bis Fr“ war um einen Tag verschoben.</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Das Datum lässt sich am Gerät stellen. Bei Schritten bis 2 h geht es über Mitternacht mit; die Grenze von 2 h hat die Umsetzung gesetzt.</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><a href="04_regeln_uhr.html#br-325">BR-325</a> bis <a href="04_regeln_uhr.html#br-329">BR-329</a></p></td>
 </tr>
 <tr>
 <td class="tableblock halign-left valign-top"><p class="tableblock"><a id="of-5"></a>OF-5</p></td>

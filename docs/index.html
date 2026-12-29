@@ -246,6 +246,10 @@
             </li>
 
             <li class="nav-item mr-4 mb-2 mb-lg-0">
+                <a class="nav-link " href="prd/prd.html"><span>PRD</span></a>
+            </li>
+
+            <li class="nav-item mr-4 mb-2 mb-lg-0">
                 <a class="nav-link " href="spec/chapters/01_ueberblick.html"><span>Spezifikation</span></a>
             </li>
 
@@ -287,7 +291,7 @@
             <a class="btn btn-outline-secondary" href="handbuch/handbuch.html">Handbuch</a>
             <a class="btn btn-outline-secondary" href="praesentation/deck.html">Pr&auml;sentation ansehen</a>
         </p>
-        <p class="start-hinweis">L&auml;uft im Browser, ohne Ger&auml;t. Wischen auf der Uhr wechselt die Figur, eine Sekunde Halten &ouml;ffnet Uhr und Wecker.</p>
+        <p class="start-hinweis">L&auml;uft im Browser, ohne Ger&auml;t. Wischen auf der Uhr wechselt die Figur, eine Sekunde Halten &ouml;ffnet das Men&uuml; f&uuml;r Uhr, Datum, Wecker und Ort.</p>
         <p class="start-hinweis">Die Pr&auml;sentation erkl&auml;rt in elf Minuten, wie die Uhr aufgebaut ist und warum. Sie l&auml;uft auch ohne Ton;
             die Stimme ist KI-generiert (Ralf ex Machina, ElevenLabs).</p>
         <p>Entstanden auf dem 40. Chaos Communication Congress (40C3) im Dezember 2026. Die Idee stammt von der
@@ -306,13 +310,15 @@
                 <figcaption><strong>Polier Byte</strong> arbeitet mit Hebeb&uuml;hne und Magnetkran. Ein Transporter bringt seine Kollegen.</figcaption>
             </figure>
         </div>
-        <h3>Das Licht folgt der Uhrzeit</h3>
+        <h3>Das Licht folgt der Sonne, der Mond zeigt seine Phase</h3>
         <div class="start-licht">
-            <figure><img src="images/licht-0715.png" width="640" height="172" loading="lazy" alt="Uhr um 07:15 vor rotem Himmel mit tief stehender Sonne."><figcaption>07:15 Sonnenaufgang</figcaption></figure>
-            <figure><img src="images/licht-1200.png" width="640" height="172" loading="lazy" alt="Uhr um 12:00 vor blauem Himmel mit hoher Sonne."><figcaption>12:00 Mittag</figcaption></figure>
-            <figure><img src="images/licht-1730.png" width="640" height="172" loading="lazy" alt="Uhr um 17:30 vor braun-goldenem Himmel."><figcaption>17:30 Goldene Stunde</figcaption></figure>
-            <figure><img src="images/licht-2300.png" width="640" height="172" loading="lazy" alt="Uhr um 23:00 mit gedimmten Ziffern, Mond und Sternen."><figcaption>23:00 Nacht</figcaption></figure>
+            <figure><img src="images/licht-juni.png" width="640" height="172" loading="lazy" alt="Uhr um 21:15 vor rotem Abendhimmel, Magister Nibble schl&auml;ft im Sessel."><figcaption>21. Juni, 21:15: Die Sonne geht erst unter.</figcaption></figure>
+            <figure><img src="images/licht-dezember.png" width="640" height="172" loading="lazy" alt="Uhr um 15:45 vor rotem Abendhimmel mit tief stehender Sonne hinter dem Lager."><figcaption>21. Dezember, 15:45: schon so weit</figcaption></figure>
+            <figure><img src="images/licht-vollmond.png" width="640" height="172" loading="lazy" alt="Uhr um 23:20 mit gedimmten Ziffern, Vollmond neben dem Doppelpunkt und Sternen."><figcaption>22. Januar 2027: Vollmond</figcaption></figure>
+            <figure><img src="images/licht-sichel.png" width="640" height="172" loading="lazy" alt="Uhr um 19:05 in der Nacht, zwischen den ersten Ziffern eine schmale Mondsichel, rechts hell."><figcaption>12. Januar 2027: zunehmende Sichel</figcaption></figure>
         </div>
+        <p>Auf- und Untergang rechnet die Uhr selbst, aus dem Datum und einer von 22 St&auml;dten, ohne Internet. Der Mond steht
+            vereinfacht die ganze Nacht am Himmel, nur seine Phase stimmt.</p>
     </section>
 
     <section>
@@ -337,7 +343,8 @@
                 <h3>Uhr</h3>
                 <ul>
                     <li>Umbau um jeden Minutenwechsel, nur mit den 26 Segmenten, die es gibt</li>
-                    <li>Uhrzeit &uuml;ber WLAN, auch nachts von selbst, oder am Display gestellt</li>
+                    <li>Uhrzeit und Datum &uuml;ber WLAN, auch nachts von selbst, oder am Display gestellt</li>
+                    <li>Sonnenauf- und -untergang f&uuml;r 22 St&auml;dte in Deutschland, &Ouml;sterreich und der Schweiz, dazu die Mondphase</li>
                     <li>Wecker mit Bild und Ton</li>
                     <li>Das Bild dreht sich mit, wenn das Ger&auml;t auf der anderen langen Kante steht.</li>
                 </ul>
@@ -378,7 +385,7 @@ pio run -t upload</code></pre>
             <li><a href="arc42/chapters/01_introduction_and_goals.html">Aufgabe und Ziele</a></li>
             <li><a href="arc42/chapters/04_solution_strategy.html">L&ouml;sungsstrategie</a></li>
             <li><a href="arc42/chapters/05_building_block_view.html">Bausteine</a></li>
-            <li><a href="arc42/chapters/09_architecture_decisions.html">Entscheidungen (elf ADRs)</a></li>
+            <li><a href="arc42/chapters/09_architecture_decisions.html">Entscheidungen (zw&ouml;lf ADRs)</a></li>
             <li><a href="arc42/chapters/11_technical_risks.html">Risiken und technische Schulden</a></li>
         </ul>
     </section>
@@ -399,12 +406,13 @@ pio run -t upload</code></pre>
 
     <section>
         <h2>Stand</h2>
-        <p>Firmware 0.13.0, Simulation 0.11.0, 29.12.2026. Tests auf dem PC vergleichen beide Bild f&uuml;r Bild.
-            Gemessen am Ger&auml;t: rund 58 Bilder je Sekunde, l&auml;ngstes Bild in der Uhr 36&nbsp;ms. Erprobt sind dort auch
+        <p>Firmware 0.14.0, Simulation 0.12.0, 29.12.2026. Tests auf dem PC vergleichen beide Bild f&uuml;r Bild.
+            Gemessen am Ger&auml;t mit 0.13.0: rund 58 Bilder je Sekunde, l&auml;ngstes Bild in der Uhr 36&nbsp;ms. Erprobt sind dort auch
             beide Figuren, Wischen, Wecker stellen, Ton, Schlummern, Bilddrehung und die Uhrzeit &uuml;ber WLAN. Am Ger&auml;t noch nicht gepr&uuml;ft:</p>
         <ul>
             <li>WLAN-Einrichtung, am Display und per Handy</li>
             <li>Betrieb am Akku und Ausschalten</li>
+            <li>Neues aus 0.14.0: Datum und Ort am Display, Sonnenstand, Mondphase</li>
             <li>Neues aus 0.13.0: Uhrzeit nachts von selbst, &bdquo;UHR STELLEN&ldquo;, Hinweis beim Ausschalten</li>
         </ul>
     </section>

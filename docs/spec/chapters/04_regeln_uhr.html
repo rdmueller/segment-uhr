@@ -246,6 +246,10 @@
             </li>
 
             <li class="nav-item mr-4 mb-2 mb-lg-0">
+                <a class="nav-link " href="../../prd/prd.html"><span>PRD</span></a>
+            </li>
+
+            <li class="nav-item mr-4 mb-2 mb-lg-0">
                 <a class="nav-link active" href="../../spec/chapters/01_ueberblick.html"><span>Spezifikation</span></a>
             </li>
 
@@ -597,14 +601,14 @@
 <td class="tableblock halign-left valign-top"><p class="tableblock"><a id="br-117"></a>BR-117</p></td>
 <td class="tableblock halign-left valign-top"><p class="tableblock">Zustand</p></td>
 <td class="tableblock halign-left valign-top"><p class="tableblock">Solange die Uhr gestellt ist und keine Lichtprobe läuft, müssen Himmel, Sonne, Mond, Sterne und der Farbton der Figuren der echten Uhrzeit folgen, auch während der Demo.</p></td>
-<td class="tableblock halign-left valign-top"><p class="tableblock"><code>main.cpp:392-398</code>, Commit <code>9649f6e</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>tageslicht.cpp</code>, Commit <code>9649f6e</code></p></td>
 <td class="tableblock halign-left valign-top"><p class="tableblock"><a href="02_anwendungsfaelle_uhr.html#uc-1">UC-1</a></p></td>
 </tr>
 <tr>
 <td class="tableblock halign-left valign-top"><p class="tableblock"><a id="br-118"></a>BR-118</p></td>
 <td class="tableblock halign-left valign-top"><p class="tableblock">Fehler</p></td>
 <td class="tableblock halign-left valign-top"><p class="tableblock">Falls die Uhr nicht gestellt ist, dann muss das Licht neutral dunkel bleiben. Nach dem Stellen blendet es in 2 s ein.</p></td>
-<td class="tableblock halign-left valign-top"><p class="tableblock"><code>main.cpp:396</code>, <code>lichtlauf.cpp:6, 24-26</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>tageslicht.cpp</code>, <code>lichtlauf.cpp:6, 24-26</code></p></td>
 <td class="tableblock halign-left valign-top"><p class="tableblock"><a href="02_anwendungsfaelle_uhr.html#uc-1">UC-1</a>, <a href="02_anwendungsfaelle_uhr.html#uc-6">UC-6</a></p></td>
 </tr>
 <tr>
@@ -627,6 +631,34 @@
 <td class="tableblock halign-left valign-top"><p class="tableblock">Solange die Uhr nicht gestellt ist, muss auf der Tafel „UHR STELLEN“ stehen und darf dort keine Uhrzeit stehen; darunter wechseln „FINGER 1 S HALTEN“ und „NUR EINE DEMO“.</p></td>
 <td class="tableblock halign-left valign-top"><p class="tableblock"><code>zeichner.cpp:11-15, 87-92</code>, Vorgabe vom 29.12.2026</p></td>
 <td class="tableblock halign-left valign-top"><p class="tableblock"><a href="02_anwendungsfaelle_uhr.html#uc-1">UC-1</a>, <a href="02_anwendungsfaelle_uhr.html#uc-6">UC-6</a></p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><a id="br-122"></a>BR-122</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Zustand</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Solange das Datum bekannt ist, müssen Sonne und Lichtstufen dem Auf- und Untergang der Sonne an diesem Tag am gewählten Ort folgen, höchstens 2 min neben den Tabellen des US Naval Observatory. Der Mittag liegt am höchsten Stand, keine Stufe überholt eine andere.</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>sonne.cpp</code>, <code>licht.cpp</code> (<code>himmelstag</code>), Vorgabe vom 29.12.2026</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><a href="02_anwendungsfaelle_uhr.html#uc-1">UC-1</a></p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><a id="br-123"></a>BR-123</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Zustand</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Solange das Datum unbekannt ist, muss die Sonne von 6:45 bis 19:45 Uhr scheinen und nachts der Vollmond.</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>licht.cpp</code> (<code>FESTER_TAG</code>), Vorgabe vom 29.12.2026</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><a href="02_anwendungsfaelle_uhr.html#uc-1">UC-1</a></p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><a id="br-124"></a>BR-124</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Zustand</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Solange das Datum bekannt ist, muss der Mond die Phase dieses Tages zeigen, höchstens einen Tag neben der wirklichen: zunehmend rechts hell, abnehmend links, bei Neumond nur als Hauch. Er geht vereinfacht immer bei Sonnenuntergang auf und bei Sonnenaufgang unter.</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>mond.cpp</code>, <code>himmel.cpp</code>, Vorgabe vom 29.12.2026</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><a href="02_anwendungsfaelle_uhr.html#uc-1">UC-1</a></p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><a id="br-125"></a>BR-125</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Zustand</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Solange der Mond am Himmel steht und nichts umgebaut wird, dürfen Ziffern, Tafel, Glocke, Lager und Figur höchstens 10 % seiner Scheibe verdecken, ausgenommen je 40 min nach dem Auf- und vor dem Untergang.</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>licht.cpp</code> (<code>setzeMond</code>), Vorgabe vom 29.12.2026</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><a href="02_anwendungsfaelle_uhr.html#uc-1">UC-1</a></p></td>
 </tr>
 </tbody>
 </table>
@@ -803,8 +835,8 @@
 <tr>
 <td class="tableblock halign-left valign-top"><p class="tableblock"><a id="br-303"></a>BR-303</p></td>
 <td class="tableblock halign-left valign-top"><p class="tableblock">Ereignis</p></td>
-<td class="tableblock halign-left valign-top"><p class="tableblock">Wenn der Nutzer unter „Uhr stellen“ OK wählt, muss die Uhr mit Sekunde 0 der gewählten Minute weiterlaufen und die Zeit in die RTC schreiben. Das Datum bleibt.</p></td>
-<td class="tableblock halign-left valign-top"><p class="tableblock"><code>main.cpp:474-475</code>, <code>stellen.cpp:76-79</code>, <code>platine.cpp:88-95</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Wenn der Nutzer unter „Uhr stellen“ OK wählt, muss die Uhr mit Sekunde 0 der gewählten Minute weiterlaufen und die Zeit in die RTC schreiben. Für das Datum gilt <a href="04_regeln_uhr.html#br-328">BR-328</a>.</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>main.cpp</code>, <code>stellen.cpp</code>, <code>echtzeit.cpp</code></p></td>
 <td class="tableblock halign-left valign-top"><p class="tableblock"><a href="02_anwendungsfaelle_uhr.html#uc-6">UC-6</a></p></td>
 </tr>
 <tr>
@@ -954,6 +986,48 @@
 <td class="tableblock halign-left valign-top"><p class="tableblock"><code>nachtzeit.cpp:39-44, 71</code>, <code>main.cpp:334</code>, Vorgabe vom 29.12.2026</p></td>
 <td class="tableblock halign-left valign-top"><p class="tableblock"><a href="02_anwendungsfaelle_uhr.html#uc-6">UC-6</a></p></td>
 </tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><a id="br-325"></a>BR-325</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Ereignis</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Wenn der Nutzer unter „Datum stellen“ OK wählt oder <code>DATUM JJJJ-MM-TT</code> sendet, muss das Datum in Uhr und RTC gelten.</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>stellen.cpp</code>, <code>weckruf.cpp</code>, <code>echtzeit.cpp</code>, Vorgabe vom 29.12.2026</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><a href="02_anwendungsfaelle_uhr.html#uc-6">UC-6</a></p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><a id="br-326"></a>BR-326</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">immer</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Als Datum darf nur ein Tag gelten, den es gibt, vom 1.1.2024 bis zum 31.12.2099. Plus und Minus überspringen andere; wechselt der Monat oder das Jahr, wird ein zu großer Tag zum letzten des Monats.</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>kalender.cpp</code>, <code>stellen.cpp</code>, Vorgabe vom 29.12.2026</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><a href="02_anwendungsfaelle_uhr.html#uc-6">UC-6</a></p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><a id="br-327"></a>BR-327</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Zustand</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Solange die Uhr läuft und das Datum bekannt ist, muss es um Mitternacht weiterzählen.</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>datumslauf.h</code>, Vorgabe vom 29.12.2026</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><a href="02_anwendungsfaelle_uhr.html#uc-1">UC-1</a>, <a href="02_anwendungsfaelle_uhr.html#uc-6">UC-6</a></p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><a id="br-328"></a>BR-328</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Ereignis</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Wenn jemand die Uhr von Hand um höchstens 2 h verstellt und dabei Mitternacht überschreitet, muss das Datum einen Tag mitgehen. Bei größeren Schritten bleibt es.</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>kalender.cpp</code> (<code>tageswechsel</code>), Vorgabe vom 29.12.2026</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><a href="02_anwendungsfaelle_uhr.html#uc-6">UC-6</a></p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><a id="br-329"></a>BR-329</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Fehler</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Falls das Datum gestellt wird, solange die Uhr nicht gestellt ist, dann muss es ab dem Stellen der Uhrzeit gelten.</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>echtzeit.cpp</code>, <code>datumslauf.h</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><a href="02_anwendungsfaelle_uhr.html#uc-6">UC-6</a></p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><a id="br-330"></a>BR-330</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Ereignis</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Wenn der Nutzer unter „Ort“ OK wählt oder <code>ORT Name</code> sendet, muss das Gerät den Ort dauerhaft speichern und Sonne und Mond sofort danach zeigen. Zur Wahl stehen 22 Städte in Deutschland, Österreich und der Schweiz, ab Werk gilt Kassel.</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>orte.cpp</code>, <code>tageslicht.cpp</code>, Vorgabe vom 29.12.2026</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><a href="02_anwendungsfaelle_uhr.html#uc-6">UC-6</a></p></td>
+</tr>
 </tbody>
 </table>
 </div>
@@ -1023,14 +1097,14 @@
 <td class="tableblock halign-left valign-top"><p class="tableblock"><a id="br-407"></a>BR-407</p></td>
 <td class="tableblock halign-left valign-top"><p class="tableblock">Fehler</p></td>
 <td class="tableblock halign-left valign-top"><p class="tableblock">Falls „Mo bis Fr“ gewählt, das Datum aber unbekannt ist, dann muss der Wecker jeden Tag klingeln und die Konsole den Grund nennen.</p></td>
-<td class="tableblock halign-left valign-top"><p class="tableblock"><code>wecker.cpp:48</code>, <code>weckruf.cpp:111</code>, <code>firmware/README.md:70-71</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>wecker.cpp:48</code>, <code>weckruf.cpp</code>, <code>firmware/README.md:70-71</code></p></td>
 <td class="tableblock halign-left valign-top"><p class="tableblock"><a href="02_anwendungsfaelle_uhr.html#uc-9">UC-9</a></p></td>
 </tr>
 <tr>
 <td class="tableblock halign-left valign-top"><p class="tableblock"><a id="br-408"></a>BR-408</p></td>
 <td class="tableblock halign-left valign-top"><p class="tableblock">Zustand</p></td>
 <td class="tableblock halign-left valign-top"><p class="tableblock">Solange das Datum unbekannt ist, darf der Knopf für die Wiederholung „Mo bis Fr“ nicht anbieten. Eine schon gespeicherte Wahl bleibt bestehen.</p></td>
-<td class="tableblock halign-left valign-top"><p class="tableblock"><code>stellen.cpp:67, 73-75</code>, <code>weckruf.cpp:131</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>stellen.cpp</code>, <code>weckruf.cpp</code></p></td>
 <td class="tableblock halign-left valign-top"><p class="tableblock"><a href="02_anwendungsfaelle_uhr.html#uc-9">UC-9</a></p></td>
 </tr>
 <tr>

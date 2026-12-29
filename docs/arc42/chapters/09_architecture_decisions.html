@@ -246,6 +246,10 @@
             </li>
 
             <li class="nav-item mr-4 mb-2 mb-lg-0">
+                <a class="nav-link " href="../../prd/prd.html"><span>PRD</span></a>
+            </li>
+
+            <li class="nav-item mr-4 mb-2 mb-lg-0">
                 <a class="nav-link " href="../../spec/chapters/01_ueberblick.html"><span>Spezifikation</span></a>
             </li>
 
@@ -392,6 +396,7 @@
 <li><a href="#adr-009">ADR-009: Das Bild der Uhr folgt der Schwerkraft, das des Pointers nicht</a></li>
 <li><a href="#adr-010">ADR-010: Der Tausch wird in kleinen Schritten vorausgeplant</a></li>
 <li><a href="#adr-011">ADR-011: Kontext und Bausteine mit Bausteinsicht modellieren</a></li>
+<li><a href="#adr-012">ADR-012: Der Sonnenstand entsteht am Gerät, Gleitkomma nur für zwei Minuten je Tag</a></li>
 </ul>
 </li>
 </ul>
@@ -493,6 +498,11 @@
 <tr>
 <td class="tableblock halign-left valign-top"><p class="tableblock"><a href="#adr-011">ADR-011</a></p></td>
 <td class="tableblock halign-left valign-top"><p class="tableblock">Kontext und Bausteine mit Bausteinsicht modellieren</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Accepted</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><a href="#adr-012">ADR-012</a></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Sonnenstand am Gerät rechnen, Gleitkomma nur für zwei Minuten je Tag</p></td>
 <td class="tableblock halign-left valign-top"><p class="tableblock">Accepted</p></td>
 </tr>
 </tbody>
@@ -795,7 +805,7 @@
 <div class="sect3">
 <h4 id="_entscheidung_3">Entscheidung</h4>
 <div class="paragraph">
-<p>Alles, was Simulation und Firmware gemeinsam haben, rechnet mit ganzen Zahlen und festem Nenner. Gleitkomma bleibt erlaubt, wo es kein Gegenstück im Browser gibt: Zeigerbewegung, Lagewahl, Touch-Abgleich.</p>
+<p>Alles, was Simulation und Firmware gemeinsam haben, rechnet mit ganzen Zahlen und festem Nenner. Gleitkomma bleibt erlaubt, wo es kein Gegenstück im Browser gibt: Zeigerbewegung, Lagewahl, Touch-Abgleich. Eine eng begrenzte Ausnahme macht <a href="#adr-012">ADR-012: Der Sonnenstand entsteht am Gerät, Gleitkomma nur für zwei Minuten je Tag</a>.</p>
 </div>
 </div>
 <div class="sect3">
@@ -1653,6 +1663,131 @@
 </li>
 <li>
 <p><a href="11_technical_risks.html#r-017">R-017</a>: Bild und Modell laufen auseinander, wenn jemand den Export vergisst.</p>
+</li>
+</ul>
+</div>
+</div>
+</div>
+<div class="sect2">
+<h3 id="adr-012">ADR-012: Der Sonnenstand entsteht am Gerät, Gleitkomma nur für zwei Minuten je Tag</h3>
+<table class="tableblock frame-all grid-all stretch">
+<colgroup>
+<col style="width: 20%;">
+<col style="width: 80%;">
+</colgroup>
+<tbody>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Status</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Accepted</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Datum</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">29.12.2026</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Quelle</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Auftrag vom 29.12.2026, <code>sonne.cpp</code>, <code>mond.cpp</code>, <code>himmelslauf.test.js</code></p></td>
+</tr>
+</tbody>
+</table>
+<div class="sect3">
+<h4 id="_kontext_12">Kontext</h4>
+<div class="paragraph">
+<p>Morgengrauen, goldene und blaue Stunde sollen zur wirklichen Sonne passen, auch ohne WLAN. Auf- und Untergang hängen von Datum, Breite und Länge ab und brauchen Winkelfunktionen. Simulation und Firmware müssen trotzdem dieselben Punkte treffen (<a href="#adr-001">ADR-001: Simulation zuerst, dann punktgleich portieren</a>, <a href="#adr-003">ADR-003: Uhrlogik und Figuren rechnen mit ganzen Zahlen</a>).</p>
+</div>
+</div>
+<div class="sect3">
+<h4 id="_bewertung_12">Bewertung</h4>
+<table class="tableblock frame-all grid-all stretch">
+<colgroup>
+<col style="width: 33.3333%;">
+<col style="width: 16.6666%;">
+<col style="width: 16.6666%;">
+<col style="width: 16.6666%;">
+<col style="width: 16.6669%;">
+</colgroup>
+<thead>
+<tr>
+<th class="tableblock halign-left valign-top">Kriterium</th>
+<th class="tableblock halign-left valign-top">A: Formel mit <code>double</code>, auf Minuten gerundet</th>
+<th class="tableblock halign-left valign-top">B: Formel mit ganzen Zahlen</th>
+<th class="tableblock halign-left valign-top">C: Tabelle je Stadt und Tag</th>
+<th class="tableblock halign-left valign-top">D: feste Zeiten (Referenz)</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Licht passt zur Sonne</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">+1</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">+1</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">+1</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">0</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Gleiche Punkte in JavaScript und C&#43;&#43; (QZ-4)</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">0</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">0</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">0</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">0</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Rechenzeit am Gerät (QZ-2)</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">-1</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">0</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">0</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">0</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Bekannte Formel, gegen Tabellen prüfbar</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">+1</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">-1</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">0</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">0</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Neue Stadt kostet eine Zeile</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">+1</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">+1</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">-1</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">0</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><strong>Summe</strong></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><strong>+2</strong></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><strong>+1</strong></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><strong>0</strong></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><strong>0</strong></p></td>
+</tr>
+</tbody>
+</table>
+</div>
+<div class="sect3">
+<h4 id="_entscheidung_12">Entscheidung</h4>
+<div class="paragraph">
+<p>Das Gerät rechnet nach dem Verfahren des <a href="https://gml.noaa.gov/grad/solcalc/calcdetails.html">NOAA Solar Calculator</a> (Jean Meeus, Astronomical Algorithms) mit <code>double</code>, aber nur zwei Werte: Aufgang und Untergang, gerundet auf Minuten. Das geschieht einmal je Tag und beim Wechsel von Datum oder Ort. Lichtstufen, Bahn der Sonne und Mondphase rechnen mit ganzen Zahlen weiter.</p>
+</div>
+<div class="paragraph">
+<p>Der Mond zeigt nur seine Phase richtig. Er geht immer bei Sonnenuntergang auf und bei Sonnenaufgang unter und steht dazwischen in den Lücken neben den Ziffern, damit man die Phase sieht.</p>
+</div>
+</div>
+<div class="sect3">
+<h4 id="_folgen_12">Folgen</h4>
+<div class="ulist">
+<ul>
+<li>
+<p>An 108 veröffentlichten Werten weicht die Rechnung höchstens 1 min ab, 149 Mondphasen von 2026 bis 2028 liegen am richtigen Tag.</p>
+</li>
+<li>
+<p>Rundet eine Seite anders, sind die Zeiten verschieden. Über alle Städte und Tage von 2024 bis 2099 liegt kein Wert näher als 0,0000005 min an einer Rundungsgrenze, die Ungenauigkeit von <code>double</code> ist weit kleiner. <code>testReferenz</code> vergleicht jeden dieser Tage.</p>
+</li>
+<li>
+<p>Die Sonne steht mittags zu jeder Jahreszeit gleich hoch, nur ihre Zeiten ändern sich.</p>
+</li>
+<li>
+<p>In der Nacht der Zeitumstellung rechnet der Himmel ab Mitternacht mit der neuen Zeit, der Mond steht bis zur Umstellung bis zu einer Stunde versetzt.</p>
+</li>
+<li>
+<p><a href="11_technical_risks.html#r-021">R-021</a>: Wie lange die Rechnung am Gerät dauert, ist nicht gemessen.</p>
 </li>
 </ul>
 </div>

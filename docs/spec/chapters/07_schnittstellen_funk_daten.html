@@ -246,6 +246,10 @@
             </li>
 
             <li class="nav-item mr-4 mb-2 mb-lg-0">
+                <a class="nav-link " href="../../prd/prd.html"><span>PRD</span></a>
+            </li>
+
+            <li class="nav-item mr-4 mb-2 mb-lg-0">
                 <a class="nav-link active" href="../../spec/chapters/01_ueberblick.html"><span>Spezifikation</span></a>
             </li>
 
@@ -724,6 +728,12 @@
 <td class="tableblock halign-left valign-top"><p class="tableblock">jeder Änderung, auch wenn „einmal“ sich mit dem ersten Klingeln ausschaltet</p></td>
 </tr>
 <tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>ort</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>name</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Kassel</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">jeder Wahl eines anderen Ortes</p></td>
+</tr>
+<tr>
 <td class="tableblock halign-left valign-top"><p class="tableblock"><code>touch</code></p></td>
 <td class="tableblock halign-left valign-top"><p class="tableblock"><code>abgleich</code></p></td>
 <td class="tableblock halign-left valign-top"><p class="tableblock">Vorgabe des Herstellers</p></td>
@@ -757,15 +767,15 @@
 <tbody>
 <tr>
 <td class="tableblock halign-left valign-top"><p class="tableblock">Lesen</p></td>
-<td class="tableblock halign-left valign-top"><p class="tableblock">beim Start und einmal je Minute, solange sie die zuletzt gestellte Zeit angenommen hat: Stunde, Minute, Sekunde in Ortszeit. Je Minute einmal der Wochentag für den Wecker.</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">beim Start und einmal je Minute, solange sie die zuletzt gestellte Zeit angenommen hat: Stunde, Minute, Sekunde in Ortszeit. Das Datum nur beim Start, danach zählt die Uhr selbst weiter (<a href="04_regeln_uhr.html#br-327">BR-327</a>).</p></td>
 </tr>
 <tr>
 <td class="tableblock halign-left valign-top"><p class="tableblock">Schreiben</p></td>
-<td class="tableblock halign-left valign-top"><p class="tableblock">Uhrzeit bei jedem Stellen, mit Kontrolle durch Zurücklesen. Datum nur mit der Netzzeit (<a href="13_offene_fragen.html#of-4">OF-4</a>).</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Bei jedem Stellen Uhrzeit und, falls bekannt, Datum in einem Zug. Die Uhrzeit wird zur Kontrolle zurückgelesen.</p></td>
 </tr>
 <tr>
 <td class="tableblock halign-left valign-top"><p class="tableblock">Gültigkeit</p></td>
-<td class="tableblock halign-left valign-top"><p class="tableblock">Uhrzeit: nur, wenn die RTC seit dem letzten Stellen Strom hatte. Datum: nur, wenn seither auch eine Netzzeit kam.</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Uhrzeit: nur, wenn die RTC seit dem letzten Stellen Strom hatte. Datum: nur, wenn es seither auch gestellt wurde, von Hand oder durch die Netzzeit, und zwischen 2024 und 2099 liegt.</p></td>
 </tr>
 <tr>
 <td class="tableblock halign-left valign-top"><p class="tableblock">Fehler</p></td>
@@ -856,8 +866,20 @@
 <td class="tableblock halign-left valign-top"><p class="tableblock">ja</p></td>
 </tr>
 <tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>datum</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>JJJJ-MM-TT</code>; leer oder ungültig: unbekannt</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Datum der Uhr, sonst das des Rechners (<a href="04_regeln_uhr.html#br-122">BR-122</a>)</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">nein</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>ort</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Name einer Stadt</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Ort für Sonne und Mond; geht dem gemerkten vor</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">nein</p></td>
+</tr>
+<tr>
 <td class="tableblock halign-left valign-top"><p class="tableblock"><code>menue</code></p></td>
-<td class="tableblock halign-left valign-top"><p class="tableblock"><code>uhr</code>, <code>wecker</code>, sonst das Menü selbst</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>uhr</code>, <code>datum</code>, <code>wecker</code>, <code>ort</code>, sonst das Menü selbst</p></td>
 <td class="tableblock halign-left valign-top"><p class="tableblock">öffnet die Einstellungen</p></td>
 <td class="tableblock halign-left valign-top"><p class="tableblock">ja</p></td>
 </tr>
@@ -876,7 +898,7 @@
 </tbody>
 </table>
 <div class="paragraph">
-<p><strong>Fehler:</strong> Außer bei <code>figur</code> und <code>menue</code> prüft die Simulation die Werte nicht (<a href="13_offene_fragen.html#of-10">OF-10</a>).</p>
+<p><strong>Fehler:</strong> Außer bei <code>figur</code>, <code>menue</code>, <code>datum</code> und <code>ort</code> prüft die Simulation die Werte nicht (<a href="13_offene_fragen.html#of-10">OF-10</a>).</p>
 </div>
 </div>
 </div>

@@ -246,6 +246,10 @@
             </li>
 
             <li class="nav-item mr-4 mb-2 mb-lg-0">
+                <a class="nav-link " href="../../prd/prd.html"><span>PRD</span></a>
+            </li>
+
+            <li class="nav-item mr-4 mb-2 mb-lg-0">
                 <a class="nav-link " href="../../spec/chapters/01_ueberblick.html"><span>Spezifikation</span></a>
             </li>
 
@@ -471,7 +475,7 @@
 </tr>
 <tr>
 <td class="tableblock halign-left valign-top"><p class="tableblock"><a id="b-einrichtung"></a>Einrichtungslogik</p></td>
-<td class="tableblock halign-left valign-top"><p class="tableblock">Führt durch die WLAN-Einrichtung, prüft Eingaben, verwaltet die Netzliste, baut Bild und Webseite. Führt auch durch das Menü für Uhr und Wecker (<code>stellen.*</code>) und malt es (<code>stellbild.*</code>).</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Führt durch die WLAN-Einrichtung, prüft Eingaben, verwaltet die Netzliste, baut Bild und Webseite. Führt auch durch das Menü für Uhr, Datum, Wecker und Ort (<code>stellen.*</code>) und malt es (<code>stellbild.*</code>).</p></td>
 <td class="tableblock halign-left valign-top"><p class="tableblock"><code>Ablauf</code> mit Eingaben, <code>nimmAuftrag</code> und Antworten; <code>Netzliste</code>; <code>startseite</code>, <code>ergebnisseite</code>; <code>Stellen</code> mit <code>nimmErgebnis</code>, <code>zeichneStellen</code>, <code>zeichneAus</code></p></td>
 <td class="tableblock halign-left valign-top"><p class="tableblock"><code>firmware/lib/einrichtung/</code></p></td>
 </tr>
@@ -506,9 +510,9 @@
 <tbody>
 <tr>
 <td class="tableblock halign-left valign-top"><p class="tableblock"><a id="b-haupt"></a>Hauptprogramm</p></td>
-<td class="tableblock halign-left valign-top"><p class="tableblock">Startet alles in fester Reihenfolge, wählt die Zeitquelle (RTC, Demo, Zeitraffer), rechnet aus der Laufzeit die Uhrzeit (<code>zeitbasis.h</code>), gleicht sie mit der RTC ab (<code>echtzeit</code>), führt Konsolenbefehle aus und treibt die Bildschleife.</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Startet alles in fester Reihenfolge, wählt die Zeitquelle (RTC, Demo, Zeitraffer), rechnet aus der Laufzeit die Uhrzeit (<code>zeitbasis.h</code>), gleicht sie mit der RTC ab und führt das Datum (<code>echtzeit</code>), rechnet beim Wechsel von Datum oder Ort Sonne und Mond neu (<code>tageslicht</code>), führt Konsolenbefehle aus und treibt die Bildschleife.</p></td>
 <td class="tableblock halign-left valign-top"><p class="tableblock"><code>setup()</code>, <code>loop()</code>, Konsolenbefehle; Statistikzeile alle 5 s</p></td>
-<td class="tableblock halign-left valign-top"><p class="tableblock"><code>main.cpp</code>, <code>echtzeit.*</code>, <code>bildstatistik.*</code>, <code>zeitbasis.h</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>main.cpp</code>, <code>echtzeit.*</code>, <code>tageslicht.*</code>, <code>bildstatistik.*</code>, <code>zeitbasis.h</code></p></td>
 </tr>
 <tr>
 <td class="tableblock halign-left valign-top"><p class="tableblock"><a id="b-weckruf"></a>Weckruf</p></td>
@@ -593,9 +597,9 @@
 </tr>
 <tr>
 <td class="tableblock halign-left valign-top"><p class="tableblock"><a id="b-uhrwerk"></a>Uhrwerk</p></td>
-<td class="tableblock halign-left valign-top"><p class="tableblock">Übersetzt vergangene Zeit in Takte, holt Lücken bis 120 s nach, legt die Mitte des Umbaus auf den Minutenwechsel. Daneben die Regeln der Zeitquelle: wann nachts ein Abruf fällig ist (<code>netzplan</code>) und wann die Uhr der RTC folgt (<code>rtcabgleich</code>).</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Übersetzt vergangene Zeit in Takte, holt Lücken bis 120 s nach, legt die Mitte des Umbaus auf den Minutenwechsel. Daneben die Regeln der Zeitquelle: wann nachts ein Abruf fällig ist (<code>netzplan</code>), wann die Uhr der RTC folgt (<code>rtcabgleich</code>) und wie das Datum mitläuft (<code>kalender</code>, <code>datumslauf</code>).</p></td>
 <td class="tableblock halign-left valign-top"><p class="tableblock"><code>erzeugeUhrwerk</code>, <code>stelle</code>; <code>Netzplan::faellig</code>, <code>Rtcabgleich::korrektur</code></p></td>
-<td class="tableblock halign-left valign-top"><p class="tableblock"><code>uhrwerk.*</code>, <code>netzplan.*</code>, <code>rtcabgleich.h</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>uhrwerk.*</code>, <code>netzplan.*</code>, <code>rtcabgleich.h</code>, <code>kalender.*</code>, <code>datumslauf.h</code></p></td>
 </tr>
 <tr>
 <td class="tableblock halign-left valign-top"><p class="tableblock"><a id="b-automat"></a>Automat</p></td>
@@ -623,9 +627,9 @@
 </tr>
 <tr>
 <td class="tableblock halign-left valign-top"><p class="tableblock"><a id="b-licht"></a>Licht und Himmel</p></td>
-<td class="tableblock halign-left valign-top"><p class="tableblock">Bestimmt Farben, Sonne und Mond zu jeder Minute und malt daraus den Hintergrund.</p></td>
-<td class="tableblock halign-left valign-top"><p class="tableblock"><code>lichtFuer</code>, <code>Lichtlauf::stelle</code>, <code>frischeAuf</code></p></td>
-<td class="tableblock halign-left valign-top"><p class="tableblock"><code>licht.*</code>, <code>lichtlauf.*</code>, <code>himmel.*</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Bestimmt Farben, Sonne und Mond zu jeder Minute und malt daraus den Hintergrund. Rechnet aus Datum und Ort Auf- und Untergang der Sonne (<code>sonne</code>) und den Winkel des Mondes (<code>mond</code>), daraus die Lichtstufen des Tages (<code>Himmelstag</code>).</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>sonnenzeiten</code>, <code>mondwinkel</code>, <code>himmelstag</code>, <code>lichtFuer</code>, <code>Lichtlauf::stelle</code>, <code>frischeAuf</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>licht.*</code>, <code>lichtlauf.*</code>, <code>himmel.*</code>, <code>sonne.*</code>, <code>mond.*</code>, <code>orte.*</code></p></td>
 </tr>
 <tr>
 <td class="tableblock halign-left valign-top"><p class="tableblock"><a id="b-wecker"></a>Wecker</p></td>

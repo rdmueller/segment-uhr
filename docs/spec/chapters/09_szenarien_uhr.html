@@ -246,6 +246,10 @@
             </li>
 
             <li class="nav-item mr-4 mb-2 mb-lg-0">
+                <a class="nav-link " href="../../prd/prd.html"><span>PRD</span></a>
+            </li>
+
+            <li class="nav-item mr-4 mb-2 mb-lg-0">
                 <a class="nav-link active" href="../../spec/chapters/01_ueberblick.html"><span>Spezifikation</span></a>
             </li>
 
@@ -389,7 +393,7 @@
 <li><a href="#_uc_1_uhrzeit_ablesen">UC-1: Uhrzeit ablesen</a></li>
 <li><a href="#_uc_2_figur_wechseln">UC-2: Figur wechseln</a></li>
 <li><a href="#_uc_7_bild_richtig_herum_sehen">UC-7: Bild richtig herum sehen</a></li>
-<li><a href="#_uc_6_uhrzeit_stellen">UC-6: Uhrzeit stellen</a></li>
+<li><a href="#_uc_6_uhrzeit_datum_und_ort_stellen">UC-6: Uhrzeit, Datum und Ort stellen</a></li>
 </ul>
 </li>
 </ul>
@@ -580,6 +584,49 @@ Belegt <a href="04_regeln_uhr.html#br-317">BR-317</a>, <a href="05_regeln_geraet
   Und die Chance zum Abdunkeln steht wieder auf 10 %</code></pre>
 </div>
 </div>
+<div id="sz-1-12" class="paragraph">
+<p><strong>SZ-1-12: Kurzer Wintertag</strong><br>
+Belegt <a href="04_regeln_uhr.html#br-122">BR-122</a>, <a href="04_regeln_uhr.html#br-327">BR-327</a>. Ablauf von <a href="02_anwendungsfaelle_uhr.html#uc-1">UC-1</a>.</p>
+</div>
+<div class="listingblock">
+<div class="content">
+<pre class="prettyprint highlight"><code data-lang="gherkin">Szenario: Kurzer Wintertag
+  Angenommen das Datum ist der 21.12.2026 und der Ort Kassel
+  Wenn es 08:24 wird
+  Dann geht die Sonne auf
+  Wenn es 16:16 wird
+  Dann geht sie unter
+  Und dazwischen lagen Vormittag, Mittag, Nachmittag und goldene Stunde in dieser Reihenfolge</code></pre>
+</div>
+</div>
+<div id="sz-1-13" class="paragraph">
+<p><strong>SZ-1-13: Licht ohne Datum</strong><br>
+Belegt <a href="04_regeln_uhr.html#br-123">BR-123</a>. Erweiterung <a href="02_anwendungsfaelle_uhr.html#uc-1-1b">UC-1-1B</a>.</p>
+</div>
+<div class="listingblock">
+<div class="content">
+<pre class="prettyprint highlight"><code data-lang="gherkin">Szenario: Licht ohne Datum
+  Angenommen die Uhr ist gestellt und das Datum unbekannt
+  Wenn es 06:45 wird
+  Dann geht die Sonne auf
+  Und nachts steht der Vollmond am Himmel</code></pre>
+</div>
+</div>
+<div id="sz-1-14" class="paragraph">
+<p><strong>SZ-1-14: Mondphase ablesen</strong><br>
+Belegt <a href="04_regeln_uhr.html#br-124">BR-124</a>, <a href="04_regeln_uhr.html#br-125">BR-125</a>. Ablauf von <a href="02_anwendungsfaelle_uhr.html#uc-1">UC-1</a>.</p>
+</div>
+<div class="listingblock">
+<div class="content">
+<pre class="prettyprint highlight"><code data-lang="gherkin">Szenario: Mondphase ablesen
+  Angenommen das Datum ist der 15.01.2027, das erste Viertel
+  Wenn der Nutzer um 20:00 auf die Uhr sieht
+  Dann ist die rechte Hälfte des Mondes hell
+  Und keine Ziffer verdeckt ihn
+  Wenn das Datum der 22.01.2027 ist
+  Dann ist der ganze Mond hell</code></pre>
+</div>
+</div>
 </div>
 <div class="sect2">
 <h3 id="_uc_2_figur_wechseln">UC-2: Figur wechseln</h3>
@@ -758,7 +805,7 @@ Belegt <a href="04_regeln_uhr.html#br-218">BR-218</a>. Ablauf von <a href="02_an
 </div>
 </div>
 <div class="sect2">
-<h3 id="_uc_6_uhrzeit_stellen">UC-6: Uhrzeit stellen</h3>
+<h3 id="_uc_6_uhrzeit_datum_und_ort_stellen">UC-6: Uhrzeit, Datum und Ort stellen</h3>
 <div id="sz-6-1" class="paragraph">
 <p><strong>SZ-6-1: Am Display stellen</strong><br>
 Belegt <a href="04_regeln_uhr.html#br-302">BR-302</a>, <a href="04_regeln_uhr.html#br-303">BR-303</a>, <a href="04_regeln_uhr.html#br-305">BR-305</a>. Ablauf von <a href="02_anwendungsfaelle_uhr.html#uc-6">UC-6</a>.</p>
@@ -955,6 +1002,82 @@ Belegt <a href="04_regeln_uhr.html#br-321">BR-321</a>, <a href="04_regeln_uhr.ht
   Wenn der nächtliche Abruf gelingt
   Dann zeigt die Uhr 02:20
   Und wenn sie wieder 03:20 zeigt, folgt kein zweiter Abruf</code></pre>
+</div>
+</div>
+<div id="sz-6-15" class="paragraph">
+<p><strong>SZ-6-15: Datum am Display stellen</strong><br>
+Belegt <a href="04_regeln_uhr.html#br-325">BR-325</a>, <a href="04_regeln_uhr.html#br-326">BR-326</a>. Erweiterung <a href="02_anwendungsfaelle_uhr.html#uc-6-2a">UC-6-2A</a>.</p>
+</div>
+<div class="listingblock">
+<div class="content">
+<pre class="prettyprint highlight"><code data-lang="gherkin">Szenario: Datum am Display stellen
+  Angenommen „Datum stellen“ zeigt den 31.01.2027
+  Wenn der Nutzer einmal Monat Plus drückt
+  Dann steht dort der 28.02.2027, ein Sonntag
+  Wenn er OK wählt
+  Dann führen Uhr und RTC dieses Datum
+  Und der Wecker bietet „Mo bis Fr“ an</code></pre>
+</div>
+</div>
+<div id="sz-6-16" class="paragraph">
+<p><strong>SZ-6-16: Ort wählen</strong><br>
+Belegt <a href="04_regeln_uhr.html#br-330">BR-330</a>. Erweiterung <a href="02_anwendungsfaelle_uhr.html#uc-6-2b">UC-6-2B</a>.</p>
+</div>
+<div class="listingblock">
+<div class="content">
+<pre class="prettyprint highlight"><code data-lang="gherkin">Szenario: Ort wählen
+  Angenommen das Datum ist bekannt und der Ort ist Kassel
+  Wenn der Nutzer „Ort“ öffnet und einmal Plus drückt
+  Dann steht dort Kiel mit Auf- und Untergang der Sonne
+  Wenn er OK wählt
+  Dann richtet sich das Licht sofort danach
+  Und nach einem Neustart gilt Kiel noch immer</code></pre>
+</div>
+</div>
+<div id="sz-6-17" class="paragraph">
+<p><strong>SZ-6-17: Datum und Ort auf der Konsole</strong><br>
+Belegt <a href="04_regeln_uhr.html#br-325">BR-325</a>, <a href="04_regeln_uhr.html#br-326">BR-326</a>, <a href="04_regeln_uhr.html#br-330">BR-330</a>. Erweiterung <a href="02_anwendungsfaelle_uhr.html#uc-6-1b">UC-6-1B</a>.</p>
+</div>
+<div class="listingblock">
+<div class="content">
+<pre class="prettyprint highlight"><code data-lang="gherkin">Szenario: Datum und Ort auf der Konsole
+  Angenommen die Uhr ist gestellt
+  Wenn der Nachbauer „DATUM 2028-02-29“ und „ort muenchen“ sendet
+  Dann nennt die Konsole Dienstag, München, die Sonnenzeiten und die Mondphase
+  Wenn er „DATUM 2027-02-29“ oder „ORT Atlantis“ sendet
+  Dann antwortet die Konsole „Unbekannt“
+  Und nichts hat sich geändert</code></pre>
+</div>
+</div>
+<div id="sz-6-18" class="paragraph">
+<p><strong>SZ-6-18: Zurück über Mitternacht</strong><br>
+Belegt <a href="04_regeln_uhr.html#br-327">BR-327</a>, <a href="04_regeln_uhr.html#br-328">BR-328</a>. Erweiterung <a href="02_anwendungsfaelle_uhr.html#uc-6-4b">UC-6-4B</a>.</p>
+</div>
+<div class="listingblock">
+<div class="content">
+<pre class="prettyprint highlight"><code data-lang="gherkin">Szenario: Zurück über Mitternacht
+  Angenommen es ist der 01.01.2028 um 00:05
+  Wenn der Nutzer die Uhr auf 23:55 stellt
+  Dann ist es der 31.12.2027
+  Wenn fünf Minuten vergehen
+  Dann ist es der 01.01.2028
+  Wenn der Nutzer die Uhr auf 22:00 stellt
+  Dann geht das Datum wieder auf den 31.12.2027
+  Wenn der Nutzer die Uhr auf 12:00 stellt
+  Dann bleibt es der 31.12.2027</code></pre>
+</div>
+</div>
+<div id="sz-6-19" class="paragraph">
+<p><strong>SZ-6-19: Erst das Datum, dann die Uhrzeit</strong><br>
+Belegt <a href="04_regeln_uhr.html#br-329">BR-329</a>. Erweiterung <a href="02_anwendungsfaelle_uhr.html#uc-6-4c">UC-6-4C</a>.</p>
+</div>
+<div class="listingblock">
+<div class="content">
+<pre class="prettyprint highlight"><code data-lang="gherkin">Szenario: Erst das Datum, dann die Uhrzeit
+  Angenommen die Uhr ist nicht gestellt
+  Wenn der Nutzer das Datum auf den 29.12.2026 und danach die Uhr auf 23:50 stellt
+  Dann ist es der 29.12.2026
+  Und zehn Minuten später der 30.12.2026</code></pre>
 </div>
 </div>
 </div>

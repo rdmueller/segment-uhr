@@ -34,7 +34,7 @@
     return { gibFrei, stelle };
   }
 
-  /** app: { minute(), gestellt(), stelleUhr(minute), standfeld } */
+  /** app: { minute(), gestellt(), datum(), ort(), stelleUhr(minute), stelleDatum(datum), stelleOrt(nummer), standfeld } */
   function verdrahte(app) {
     const wecker = W.erzeuge(), menue = M.erzeuge(), ton = erzeugeTon(), uhrzeit = () => Math.round(root.performance.now());
     let finger = null, gesperrt = false, aus = null; // aus: ausgeschaltet, { seit, hinweis, zeit }; gesperrt: Der Finger, der das Menü öffnete, muss erst loslassen
@@ -53,7 +53,7 @@
     function oeffne() {
       if (aus) return;
       ton.gibFrei();
-      M.oeffne(menue, uhrzeit(), app.minute(), wecker, app.gestellt(), app.gestellt());
+      M.oeffne(menue, uhrzeit(), app.minute(), wecker, app.datum(), app.gestellt(), app.ort());
     }
 
     /** PWR 2 s: Mit gestelltem Wecker steht kurz da, dass er so nicht klingelt. Aus ist das Gerät in jedem Fall. */
@@ -74,6 +74,10 @@
       if (e.ansicht === M.ANSICHT.UHR) {
         app.stelleUhr(e.minute);
         W.gestellt(wecker, e.minute);
+      } else if (e.ansicht === M.ANSICHT.DATUM) {
+        app.stelleDatum(e.datum);
+      } else if (e.ansicht === M.ANSICHT.ORT) {
+        app.stelleOrt(e.ort);
       } else {
         W.setze(wecker, e.an, e.minute, e.art);
         merke();

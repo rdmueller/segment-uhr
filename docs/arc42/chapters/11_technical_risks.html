@@ -246,6 +246,10 @@
             </li>
 
             <li class="nav-item mr-4 mb-2 mb-lg-0">
+                <a class="nav-link " href="../../prd/prd.html"><span>PRD</span></a>
+            </li>
+
+            <li class="nav-item mr-4 mb-2 mb-lg-0">
                 <a class="nav-link " href="../../spec/chapters/01_ueberblick.html"><span>Spezifikation</span></a>
             </li>
 
@@ -462,7 +466,7 @@
 </tr>
 <tr>
 <td class="tableblock halign-left valign-top"><p class="tableblock"><a id="r-004"></a>R-004</p></td>
-<td class="tableblock halign-left valign-top"><p class="tableblock"><strong>Die Uhr geht nach der Zeitumstellung eine Stunde falsch.</strong> Seit 0.13.0 holt sie die Zeit einmal je Nacht nach. Das hilft nur mit einem bekannten, erreichbaren WLAN, und erst zwischen 3 und 4 Uhr: Bis dahin geht sie falsch, eine Weckzeit kurz davor klingelt im Herbst eine Stunde zu früh, im Frühjahr bis zu einer Stunde zu spät. Am Gerät ist der Abruf nicht erprobt.</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><strong>Die Uhr geht nach der Zeitumstellung eine Stunde falsch.</strong> Seit 0.13.0 holt sie die Zeit einmal je Nacht nach. Das hilft nur mit einem bekannten, erreichbaren WLAN, und erst zwischen 3 und 4 Uhr: Bis dahin geht sie falsch, der Sonnenstand passt eine Stunde lang nicht zur Anzeige, eine Weckzeit kurz davor klingelt im Herbst eine Stunde zu früh, im Frühjahr bis zu einer Stunde zu spät. Am Gerät ist der Abruf nicht erprobt.</p></td>
 <td class="tableblock halign-left valign-top"><p class="tableblock">2</p></td>
 <td class="tableblock halign-left valign-top"><p class="tableblock">2</p></td>
 <td class="tableblock halign-left valign-top"><p class="tableblock">mittel</p></td>
@@ -596,6 +600,14 @@
 <td class="tableblock halign-left valign-top"><p class="tableblock">mittel</p></td>
 <td class="tableblock halign-left valign-top"><p class="tableblock">Nach dem Zusammenbau <code>WECKER TEST</code> senden; der Wecker ist immer auch zu sehen</p></td>
 </tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><a id="r-021"></a>R-021</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><strong>Der Tageswechsel stockt.</strong> Auf- und Untergang rechnet die Firmware mit <code>double</code> in Software, einmal je Tag in einem Bild. Wie lange das am Gerät dauert, ist nicht gemessen; dasselbe gilt für jeden Schritt im Menü „Ort“.</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">1</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">1</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">gering</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Um Mitternacht die Bildstatistik ansehen (<a href="09_architecture_decisions.html#adr-012">ADR-012</a>)</p></td>
+</tr>
 </tbody>
 </table>
 </div>
@@ -619,7 +631,7 @@
 <tbody>
 <tr>
 <td class="tableblock halign-left valign-top"><p class="tableblock"><a id="ts-1"></a>TS-1</p></td>
-<td class="tableblock halign-left valign-top"><p class="tableblock"><code>main.cpp</code> hat 498 Zeilen, die Grenze liegt bei 500. Die gestellte Zeit ist seit 0.13.0 ausgelagert (<code>echtzeit</code>). Demo, Konsole und Bildschleife stehen in einer Datei.</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>main.cpp</code> hat 490 Zeilen, die Grenze liegt bei 500. Ausgelagert sind die gestellte Zeit (<code>echtzeit</code>, 0.13.0) und das Licht (<code>tageslicht</code>, 0.14.0). Demo, Konsole und Bildschleife stehen in einer Datei.</p></td>
 <td class="tableblock halign-left valign-top"><p class="tableblock"><a href="05_building_block_view.html#b-haupt">Hauptprogramm</a></p></td>
 <td class="tableblock halign-left valign-top"><p class="tableblock">Konsole auslagern</p></td>
 </tr>

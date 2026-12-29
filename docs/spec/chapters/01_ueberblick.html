@@ -246,6 +246,10 @@
             </li>
 
             <li class="nav-item mr-4 mb-2 mb-lg-0">
+                <a class="nav-link " href="../../prd/prd.html"><span>PRD</span></a>
+            </li>
+
+            <li class="nav-item mr-4 mb-2 mb-lg-0">
                 <a class="nav-link active" href="../../spec/chapters/01_ueberblick.html"><span>Spezifikation</span></a>
             </li>
 
@@ -434,7 +438,7 @@
 <td class="content">
 <div class="title">Wie diese Spezifikation entstanden ist</div>
 <div class="paragraph">
-<p>Der Code war zuerst da. Jede Regel ist deshalb aus Firmware 0.13.0, Simulation 0.11.0, ihren Tests oder einer Vorgabe des Auftraggebers abgelesen und nennt ihre Quelle. Zeilennummern gelten für Commit <code>2083c87</code>, die der README-Dateien für <code>20bf883</code>.</p>
+<p>Der Code war zuerst da. Jede Regel ist deshalb aus Firmware 0.14.0, Simulation 0.12.0, ihren Tests oder einer Vorgabe des Auftraggebers abgelesen und nennt ihre Quelle. Zeilennummern gelten für Commit <code>2083c87</code> (Firmware 0.13.0), die der README-Dateien für <code>20bf883</code>. Was mit 0.14.0 dazukam oder sich änderte, nennt nur die Datei.</p>
 </div>
 <div class="paragraph">
 <p>Was der Code tut, aber vielleicht niemand so wollte, steht nicht als Regel hier, sondern als <a href="13_offene_fragen.html#offene-fragen">offene Frage</a>. Fünf davon hat der Auftraggeber entschieden, diese Regeln tragen als Quelle „Vorgabe vom 29.12.2026“. Die übrigen Regeln hat er noch nicht bestätigt.</p>
@@ -528,7 +532,7 @@
 <h3 id="_anwendungsfälle">Anwendungsfälle</h3>
 <div class="imageblock">
 <div class="content">
-<img src="../../images/spec-anwendungsfaelle.svg" alt="spec anwendungsfaelle" width="433" height="915">
+<img src="../../images/spec-anwendungsfaelle.svg" alt="spec anwendungsfaelle" width="465" height="937">
 </div>
 </div>
 </div>
@@ -544,6 +548,12 @@
 </li>
 <li>
 <p>Mehrere Wecker, eigene Wecktöne</p>
+</li>
+<li>
+<p>Auf- und Untergang des Mondes: Nur seine Phase stimmt (<a href="04_regeln_uhr.html#br-124">BR-124</a>).</p>
+</li>
+<li>
+<p>Orte außerhalb der Liste (<a href="04_regeln_uhr.html#br-330">BR-330</a>)</p>
 </li>
 <li>
 <p>Rechte Maustaste und Mausrad. Die HID-Beschreibung nennt beide, das Gerät sendet sie nie.</p>
