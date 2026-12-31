@@ -12,6 +12,8 @@
   /** So viel Promille verliert ein Ton, während er klingt. */
   const ABFALL = 450;
   const FEIN = 1024, SINUS = Array.from({ length: FEIN }, (_, i) => Math.floor(Math.sin(2 * Math.PI * i / FEIN) * 32000 + 0.5));
+  /** Schwingung nach so vielen Abtastwerten mal Hertz, -32000 bis 32000 */
+  const sinus = (phase) => SINUS[teile(phase % RATE * FEIN, RATE)];
   const JE_MS = RATE / 1000, N = LAENGE_MS * JE_MS;
 
   /** Abtastwert n, -32000 bis 32000; die Schleife wiederholt sich nach LAENGE_MS. */
@@ -24,8 +26,7 @@
       const huelle = teile(rand * (1000 - teile(k * ABFALL, klang)), 1000);
       let summe = 0;
       for (const [mal, anteil] of TEILTOENE) {
-        const s = SINUS[teile((k * hz * mal) % RATE * FEIN, RATE)];
-        summe += teile(teile(s * huelle, 1000) * anteil, 100);
+        summe += teile(teile(sinus(k * hz * mal) * huelle, 1000) * anteil, 100);
       }
       return summe;
     }
@@ -40,7 +41,7 @@
     return seit;
   }
 
-  const api = { RATE, LAENGE_MS, NOTEN, wert, seitSchlag };
+  const api = { RATE, LAENGE_MS, NOTEN, sinus, wert, seitSchlag };
   if (typeof module !== 'undefined') module.exports = api;
   else root.SegmentUhr.weckton = api;
 })(typeof window !== 'undefined' ? window : globalThis);

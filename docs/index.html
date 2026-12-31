@@ -322,6 +322,30 @@
     </section>
 
     <section>
+        <h2>Pomodoro: Die Baustelle ist der Fortschrittsbalken</h2>
+        <div class="start-paar">
+            <figure>
+                <img src="images/pomodoro-arbeit.png" width="640" height="172" loading="lazy" alt="Baustelle in Runde 2: Die Pfeiler der Br&uuml;cke stehen, die Fahrbahn w&auml;chst von links nach rechts, dar&uuml;ber stehen Runde und Restzeit.">
+                <figcaption>Gebaut wird von links nach rechts. Steht der Trupp in der Mitte, ist die halbe Zeit um.</figcaption>
+            </figure>
+            <figure>
+                <img src="images/pomodoro-pause.png" width="640" height="172" loading="lazy" alt="Pause: Magister Nibble f&auml;hrt mit einer Tasse Tee in einem kleinen Wagen &uuml;ber die Baustelle.">
+                <figcaption>In der Pause gibt es Tee. Nach vier Runden f&auml;hrt ein Zug &uuml;ber das fertige Bauwerk, abwechselnd Br&uuml;cke und Bahnstrecke.</figcaption>
+            </figure>
+        </div>
+    </section>
+
+    <section>
+        <h2>Silvester</h2>
+        <div class="start-paar">
+            <figure>
+                <img src="images/silvester-feuerwerk.png" width="640" height="172" loading="lazy" alt="Feuerwerk, gro&szlig;e Jahreszahl und Frohes neues Jahr, beide Figuren rei&szlig;en die Arme hoch.">
+                <figcaption>Am 31. Dezember z&auml;hlt die Uhr herunter, um Mitternacht feiern beide Figuren.</figcaption>
+            </figure>
+        </div>
+    </section>
+
+    <section>
         <h2>Der Wecker</h2>
         <div class="start-paar">
             <figure>
@@ -406,12 +430,14 @@ pio run -t upload</code></pre>
 
     <section>
         <h2>Stand</h2>
-        <p>Firmware 0.14.0, Simulation 0.12.0, 29.12.2026. Tests auf dem PC vergleichen beide Bild f&uuml;r Bild.
-            Gemessen am Ger&auml;t mit 0.13.0: rund 58 Bilder je Sekunde, l&auml;ngstes Bild in der Uhr 36&nbsp;ms. Erprobt sind dort auch
-            beide Figuren, Wischen, Wecker stellen, Ton, Schlummern, Bilddrehung und die Uhrzeit &uuml;ber WLAN. Am Ger&auml;t noch nicht gepr&uuml;ft:</p>
+        <p>Firmware 0.17.0, Simulation 0.15.0, 31.12.2026. Tests auf dem PC vergleichen beide Bild f&uuml;r Bild.
+            Gemessen am Ger&auml;t mit 0.17.0: rund 55 Bilder je Sekunde in der Uhr, 48 bis 54 in der Pomodoro-Baustelle. Erprobt sind dort auch
+            beide Figuren, Wischen, Wecker stellen, Ton, Schlummern, Bilddrehung, die Pomodoro-Baustelle im Zeitraffer, die Probe des Silvester-Countdowns und die Uhrzeit &uuml;ber WLAN. Am Ger&auml;t noch nicht gepr&uuml;ft:</p>
         <ul>
             <li>WLAN-Einrichtung, am Display und per Handy</li>
-            <li>Betrieb am Akku und Ausschalten</li>
+            <li>Laufzeit am Akku, Erkennen des Ladens und Ausschalten</li>
+            <li>Neues aus 0.16.0: Ab und zu flackert ein Segment, bis die Figur es tauscht</li>
+            <li>Neues aus 0.17.0: der Wechsel des Bauwerks nach einem Neustart</li>
             <li>Neues aus 0.14.0: Datum und Ort am Display, Sonnenstand, Mondphase</li>
             <li>Neues aus 0.13.0: Uhrzeit nachts von selbst, &bdquo;UHR STELLEN&ldquo;, Hinweis beim Ausschalten</li>
         </ul>

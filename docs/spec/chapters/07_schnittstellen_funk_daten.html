@@ -674,7 +674,7 @@
 <tr>
 <td class="tableblock halign-left valign-top"><p class="tableblock">Akkustand</p></td>
 <td class="tableblock halign-left valign-top"><p class="tableblock">0 bis 100 %</p></td>
-<td class="tableblock halign-left valign-top"><p class="tableblock">alle 2 s aktualisiert, linear zwischen 3,3 und 4,15 V (<a href="05_regeln_geraet.html#br-707">BR-707</a>)</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">alle 2 s aktualisiert, dieselbe Zahl wie in Uhr und Pointer (<a href="05_regeln_geraet.html#br-707">BR-707</a>, <a href="05_regeln_geraet.html#br-723">BR-723</a>)</p></td>
 </tr>
 </tbody>
 </table>
@@ -732,6 +732,18 @@
 <td class="tableblock halign-left valign-top"><p class="tableblock"><code>name</code></p></td>
 <td class="tableblock halign-left valign-top"><p class="tableblock">Kassel</p></td>
 <td class="tableblock halign-left valign-top"><p class="tableblock">jeder Wahl eines anderen Ortes</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>pomodoro</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>arbeit</code>, <code>pause</code>, <code>bau</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">25 und 5 Minuten, Brücke</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">„Starten“ mit geänderten Längen; <code>bau</code> beim Ende der langen Pause und bei <code>POMODORO BAU</code></p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>silvester</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>an</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">an</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>SILVESTER AN</code> und <code>AUS</code></p></td>
 </tr>
 <tr>
 <td class="tableblock halign-left valign-top"><p class="tableblock"><code>touch</code></p></td>
@@ -854,10 +866,10 @@
 <td class="tableblock halign-left valign-top"><p class="tableblock">ja</p></td>
 </tr>
 <tr>
-<td class="tableblock halign-left valign-top"><p class="tableblock"><code>schwach</code></p></td>
-<td class="tableblock halign-left valign-top"><p class="tableblock">Chancen in Prozent, etwa <code>50,50</code></p></td>
-<td class="tableblock halign-left valign-top"><p class="tableblock">dunkelt je Wert einmal ab</p></td>
-<td class="tableblock halign-left valign-top"><p class="tableblock">ja</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>flackern</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">ohne Wert</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">lässt beim Start ein Segment altern und führt Flackern und Tausch vor</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">nein</p></td>
 </tr>
 <tr>
 <td class="tableblock halign-left valign-top"><p class="tableblock"><code>wisch</code></p></td>
@@ -878,8 +890,20 @@
 <td class="tableblock halign-left valign-top"><p class="tableblock">nein</p></td>
 </tr>
 <tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>akku</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Millivolt, etwa <code>3700</code>; <code>0</code>: kein Akku</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">zeigt das Akkuzeichen zu dieser Spannung (<a href="05_regeln_geraet.html#br-720">BR-720</a>)</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">nein</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>laden</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>0</code>, <code>1</code>, <code>2</code>, <code>ohne</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Batterie, Blitz, Stecker, kein Zeichen</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">nein</p></td>
+</tr>
+<tr>
 <td class="tableblock halign-left valign-top"><p class="tableblock"><code>menue</code></p></td>
-<td class="tableblock halign-left valign-top"><p class="tableblock"><code>uhr</code>, <code>datum</code>, <code>wecker</code>, <code>ort</code>, sonst das Menü selbst</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>uhr</code>, <code>datum</code>, <code>wecker</code>, <code>ort</code>, <code>pomodoro</code>, sonst das Menü selbst</p></td>
 <td class="tableblock halign-left valign-top"><p class="tableblock">öffnet die Einstellungen</p></td>
 <td class="tableblock halign-left valign-top"><p class="tableblock">ja</p></td>
 </tr>

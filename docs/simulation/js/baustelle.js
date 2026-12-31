@@ -1,7 +1,7 @@
-/* Baustelle: Werkzeug und Effekte des Bauarbeiters. Magnetkran, Fernbedienung, Funk, Prüflampe, Hochdruckreiniger. */
+/* Baustelle: Werkzeug und Effekte des Bauarbeiters. Magnetkran, Fernbedienung, Funk und Prüflampe. */
 (function (root) {
   'use strict';
-  const { geometrie: G, bahn: B, automat: A, haltung: H, pinsel: P, licht: L, schwaeche: R, pflege: Pflege } = root.SegmentUhr;
+  const { geometrie: G, bahn: B, automat: A, haltung: H, pinsel: P, licht: L } = root.SegmentUhr;
   const { rechteck } = P, { teile, welle } = B, Z = H.ZEICHEN, PH = A.PHASE;
   const GELB = '#ffd75e', RAND = '#d9701c', KERN = '#ffe88a', GLUT = '#fff3cf', STAHL = '#aab6c8', DUNKEL = '#262c3a', ROT = '#ef5b45';
 
@@ -22,9 +22,9 @@
   }
 
   /** Segment am Magneten. Der Magnet bleibt im Umriss des Segments, damit er nirgends anstößt. */
-  function teil(ort, glueht, helle) {
+  function teil(ort, glueht) {
     const h = haken(ort);
-    Pflege.segment(ort.x, ort.y, ort.winkel, RAND, glueht ? GLUT : KERN, helle);
+    P.segment(ort.x, ort.y, ort.winkel, RAND, glueht ? GLUT : KERN);
     rechteck(h.x - 6, h.y, 12, 3, ROT);
     rechteck(h.x - 6, h.y + 3, 3, 3, STAHL);
     rechteck(h.x + 3, h.y + 3, 3, 3, STAHL);
@@ -89,46 +89,13 @@
     rechteck(x - 1, y + 11, 2, 2, DUNKEL);
   }
 
-  /** Lanze in der Hand; Strahl und Wasser malt hochdruck am Segment. */
-  function lanze(x, y) {
-    rechteck(x - 5, y - 1, 5, 6, ROT);
-    rechteck(x, y - 1, 12, 2, STAHL);
-    rechteck(x + 11, y - 2, 3, 4, DUNKEL);
-  }
-
-  /** Hochdruckreiniger über dem Segment, das gerade geputzt wird: Düse am Kran, Strahl, Spritzer, Dampf. */
-  function hochdruck(u, rest) {
-    if (u.putzPlatz < 0 || u.putzPlatz >= u.stapel) return;
-    const t = u.putzMs + rest, { x, y } = G.lage(G.stapelplatz(u.putzPlatz));
-    const dx = x + teile(welle(t, 1000) * 18, 256), oben = y - 30;
-    rechteck(dx - 1, 44, 1, Math.max(1, oben - 44), STAHL);
-    rechteck(dx - 5, oben, 10, 7, ROT);
-    rechteck(dx - 5, oben + 5, 10, 2, DUNKEL);
-    rechteck(dx - 2, oben + 7, 4, 4, STAHL);
-    for (let i = 0; i < 4; i++) { // Der Strahl fächert auf, seine Tropfen laufen nach unten.
-      const p = 11 + i * 3;
-      rechteck(dx - 1 - i, oben + p, 2 + 2 * i, 3, (teile(t, 40) + 3 - i) % 3 ? '#cfeefc' : '#7cc4f0');
-    }
-    for (let i = 0; i < 8; i++) { // Spritzer springen zu beiden Seiten weg
-      const p = (teile(t, 12) + i * 7) % 28, s = i % 2 ? 1 : -1;
-      rechteck(dx + s * (4 + p) - 1, y - 7 - teile(p * (28 - p), 18) + i % 3, 2, 2, i % 3 ? '#a8dcf8' : '#ffffff');
-    }
-    if (t % R.PUTZ_MS > R.PUTZ_MS - 160) { // eine Stufe geschafft: kurzes Blinken
-      for (const [sx, sy] of [[-26, -8], [24, -10]]) {
-        rechteck(x + sx - 3, y + sy, 7, 1, '#ffffff');
-        rechteck(x + sx, y + sy - 3, 1, 7, '#ffffff');
-      }
-    }
-  }
-
   /** Was er in der Hand hat; (x, y) = führende, (x2, y2) = andere Hand. */
   function handzeichen({ zeichen, x, y, x2, y2, richtung, zeit, phase }) {
     if (zeichen === Z.FUNKEN) funkgeraet(x > x2 ? x : x2, x > x2 ? y : y2, zeit);
     else if (zeichen === Z.MERKEN) prueflampe(x, y, richtung, zeit);
-    else if (zeichen === Z.SPRITZEN) lanze(x, y);
     else if (zeichen === Z.EINWEISEN) return; // winkt mit leeren Händen
     else if (phase === PH.UMBAU || phase === PH.TAUSCH) fernbedienung(x2, y2, zeit, zeichen !== Z.RUHE);
   }
 
-  root.SegmentUhr.baustelle = { GELB, STAHL, DUNKEL, ROT, seile, teil, eingesetzt, funkwellen, warnschild, hochdruck, handzeichen };
+  root.SegmentUhr.baustelle = { GELB, STAHL, DUNKEL, ROT, seile, teil, eingesetzt, funkwellen, warnschild, handzeichen };
 })(window);

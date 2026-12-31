@@ -35,16 +35,15 @@
    * Paart überzählige Plätze mit leeren Plätzen anderer Ziffern, sodass der Weg insgesamt kurz bleibt. Was übrig bleibt,
    * steht danach noch in holen und bringen und geht über das Lager.
    */
-  function paare(bringen, holen, schwachVon) {
+  function paare(bringen, holen) {
     const n = Math.max(bringen.length, holen.length), lager = G.stapelplatz(0), kosten = [], zu = [];
     const ab = bringen.slice(), an = holen.slice();
     if (ab.length === 0 || an.length === 0) return [];
-    // Fehlt der Partner, zählt der Weg zum Lager. Schwache gehen möglichst dorthin, denn da werden sie geputzt.
+    // Fehlt der Partner, zählt der Weg zum Lager.
     for (let i = 0; i < n; i++) {
       kosten.push([]);
       for (let k = 0; k < n; k++) {
-        const direkt = i < ab.length && k < an.length;
-        kosten[i].push(B.weglaenge(B.wegFuer(i < ab.length ? ab[i] : lager, k < an.length ? an[k] : lager)) + (direkt ? 100 * schwachVon(ab[i]) : 0));
+        kosten[i].push(B.weglaenge(B.wegFuer(i < ab.length ? ab[i] : lager, k < an.length ? an[k] : lager)));
       }
       zu.push(i);
     }
@@ -73,7 +72,7 @@
     const weg = B.wegFuer(von, nach), laenge = B.weglaenge(weg);
     // Auf ganze Takte gerundet, damit Plan und Automat dieselben Zeitpunkte meinen
     const dauer = Math.ceil((B.dauer(laenge, B.TEIL) + B.GLUEH_MS + B.SETZ_MS) / TAKT_MS) * TAKT_MS;
-    return { von, nach, weg, laenge, dauer, start: 0, halt: 0, schwach: 0, helle: 1000 };
+    return { von, nach, weg, laenge, dauer, start: 0, halt: 0, alt: false };
   }
 
   function kommtInDieQuere(a, b) {
@@ -121,15 +120,12 @@
     }
   }
 
-  /** schwach = Zustand je Ziffer und Segment aus schwaeche.js, ohne Angabe leuchtet alles hell */
-  function plane(masken, stapel, zielMinute, schwach) {
-    const schwachVon = (ort) => (schwach ? schwach[ort.ziffer][ort.segment] % 4 : 0);
+  function plane(masken, stapel, zielMinute) {
     const soll = G.maskenFuer(zielMinute);
     const jobs = [], ziffern = [], holen = [], bringen = [];
     for (let z = 0; z < 4; z++) {
       if (masken[z] !== soll[z]) ziffern.push(z);
-      // Helle zuerst: Sie bleiben in den Ziffern, schwache wandern eher ins Lager.
-      const weg = segmentListe(z, masken[z] & ~soll[z]).sort((a, b) => schwachVon(a) - schwachVon(b));
+      const weg = segmentListe(z, masken[z] & ~soll[z]);
       const hin = segmentListe(z, soll[z] & ~masken[z]);
       while (hin.length > weg.length) holen.push(hin.shift());
       while (hin.length > 0) {
@@ -139,7 +135,7 @@
       // Rechte Ziffern liegen näher am Lager und kommen zuerst dran
       bringen.unshift(...weg);
     }
-    for (const [von, nach] of paare(bringen, holen, schwachVon)) jobs.push(erzeugeJob(von, nach));
+    for (const [von, nach] of paare(bringen, holen)) jobs.push(erzeugeJob(von, nach));
     // Erst holen, solange etwas da ist: So wird das Lager nie höher als nötig.
     while (holen.length > 0 || bringen.length > 0) {
       if (holen.length > 0 && stapel > 0) jobs.push(erzeugeJob(G.stapelplatz(--stapel), holen.shift()));

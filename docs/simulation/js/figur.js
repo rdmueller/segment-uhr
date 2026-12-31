@@ -133,7 +133,7 @@
   };
 
   /** Was die Tafel bei der Arbeit meldet; an klont und sammelt hängt die Zahl der Figuren. */
-  const MELDUNG = { klont: 'FORK() X', sammelt: 'JOIN() X', schwach: 'LED SCHWACH!', putzt: 'DIM -> BRIGHT' };
+  const MELDUNG = { klont: 'FORK() X', sammelt: 'JOIN() X', flackert: 'LED FLACKERT!', tauscht: 'HOT SWAP' };
 
   root.SegmentUhr.figur = { FARBEN, PALETTEN, FAERBUNG, ANTEIL_KLON, TEILE, SCHRIFT, TEXTE, BESONDERE, MELDUNG };
 })(window);

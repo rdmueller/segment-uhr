@@ -80,7 +80,7 @@
     '00:00': 'NEUER TAG = 0', '04:04': 'SCHLAF: 404', '13:37': 'L33T O CLOCK', '08:08': 'LAGER: 404',
     '20:48': '2 HOCH 11', '10:24': '1 KIBIMINUTE', '04:18': 'TEEKANNE', '12:34': 'PASSWORT?',
   };
-  const MELDUNG = { klont: 'TRUPP X', sammelt: 'FEIERABEND X', schwach: 'WARTUNG!', putzt: 'WASSER MARSCH!' };
+  const MELDUNG = { klont: 'TRUPP X', sammelt: 'FEIERABEND X', flackert: 'WARTUNG!', tauscht: 'NEUE ROEHRE' };
 
   root.SegmentUhr.figurBau = { FARBEN, FAERBUNG, PALETTEN, TEILE, TEXTE, BESONDERE, MELDUNG };
 })(window);

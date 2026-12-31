@@ -394,6 +394,7 @@
 <li><a href="#_figur_und_lage_des_bildes">Figur und Lage des Bildes</a></li>
 <li><a href="#_uhrzeit_stellen">Uhrzeit stellen</a></li>
 <li><a href="#_wecken">Wecken</a></li>
+<li><a href="#_in_runden_arbeiten">In Runden arbeiten</a></li>
 </ul>
 </li>
 </ul>
@@ -565,36 +566,36 @@
 <tr>
 <td class="tableblock halign-left valign-top"><p class="tableblock"><a id="br-112"></a>BR-112</p></td>
 <td class="tableblock halign-left valign-top"><p class="tableblock">Ereignis</p></td>
-<td class="tableblock halign-left valign-top"><p class="tableblock">Wenn die Figur nach einem Umbau ohne Unterbrechung wieder daheim ist, muss jedes leuchtende Segment mit einer Chance von ab Werk 10 % eine Stufe dunkler werden. Es gibt drei Stufen: 90, 78 und 66 % Helligkeit.</p></td>
-<td class="tableblock halign-left valign-top"><p class="tableblock"><code>automat.cpp:327-330</code>, <code>schwaeche.h:8-14</code>, Commit <code>dd01b97</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Wenn seit dem letzten Tausch 45 bis 105 min vergangen sind (gewürfelt, es zählen Minuten mit Umbau zwischen 7 und 22 Uhr), muss ein leuchtendes Segment altern, das noch mindestens 30 min in seiner Ziffer bleibt. Mehr als ein altes Segment darf es nie geben.</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>altern.h</code>, <code>altern.cpp</code> (<code>vergeheMinute</code>), Vorgabe vom 31.12.2026</p></td>
 <td class="tableblock halign-left valign-top"><p class="tableblock"><a href="02_anwendungsfaelle_uhr.html#uc-1">UC-1</a></p></td>
 </tr>
 <tr>
 <td class="tableblock halign-left valign-top"><p class="tableblock"><a id="br-113"></a>BR-113</p></td>
-<td class="tableblock halign-left valign-top"><p class="tableblock">Ereignis</p></td>
-<td class="tableblock halign-left valign-top"><p class="tableblock">Wenn die Segmente gedunkelt sind, muss die Figur schwache Segmente bemerken: Stufe 1 ab Werk mit 75 % Chance, Stufe 2 mit 90 %, Stufe 3 immer.</p></td>
-<td class="tableblock halign-left valign-top"><p class="tableblock"><code>schwaeche.h:11-12</code>, <code>schwaeche.cpp:19-23</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Zustand</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Solange ein altes Segment in einer Ziffer steht und niemand umbaut oder tauscht, muss es alle 20 bis 60 s flackern: zwei oder drei Aussetzer von 40 bis 120 ms, zusammen höchstens 1 s. In keiner Sekunde dürfen mehr als drei Aussetzer beginnen.</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>altern.cpp</code> (<code>flackere</code>), Vorgabe vom 31.12.2026</p></td>
 <td class="tableblock halign-left valign-top"><p class="tableblock"><a href="02_anwendungsfaelle_uhr.html#uc-1">UC-1</a></p></td>
 </tr>
 <tr>
 <td class="tableblock halign-left valign-top"><p class="tableblock"><a id="br-114"></a>BR-114</p></td>
 <td class="tableblock halign-left valign-top"><p class="tableblock">Ereignis</p></td>
-<td class="tableblock halign-left valign-top"><p class="tableblock">Wenn Segmente bemerkt sind, muss die Figur sie gegen helle aus dem Lager tauschen, höchstens eines je Ziffer auf einmal und nur, wenn sie vor dem nächsten Umbau sicher fertig wird. Bei der Auswahl gehen die dunkelsten vor.</p></td>
-<td class="tableblock halign-left valign-top"><p class="tableblock"><code>automat.cpp:231-240</code>, <code>schwaeche.cpp:26-40</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Wenn das Flackern als gesehen gilt, muss die Figur nach dem nächsten Umbau hinschauen und das Segment gegen eines aus dem Lager tauschen, sofern sie vor dem folgenden Umbau sicher fertig wird. Als gesehen gilt es nach 10 Anfällen über mindestens 10 min oder nach 3 Anfällen, während jemand da war. Als da gilt jemand bis 60 s nach Berührung, Taste oder Bewegung.</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>altern.cpp</code> (<code>istReif</code>), <code>automat.cpp</code> (<code>bereiteTausch</code>), Vorgabe vom 31.12.2026</p></td>
 <td class="tableblock halign-left valign-top"><p class="tableblock"><a href="02_anwendungsfaelle_uhr.html#uc-1">UC-1</a></p></td>
 </tr>
 <tr>
 <td class="tableblock halign-left valign-top"><p class="tableblock"><a id="br-115"></a>BR-115</p></td>
 <td class="tableblock halign-left valign-top"><p class="tableblock">Zustand</p></td>
-<td class="tableblock halign-left valign-top"><p class="tableblock">Solange im Lager schwache Segmente liegen, muss die Bürste eines nach dem anderen putzen, je 600 ms eine Stufe heller.</p></td>
-<td class="tableblock halign-left valign-top"><p class="tableblock"><code>schwaeche.h:19-20</code>, <code>schwaeche.cpp:55-64</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Solange die Uhr nicht im Bild, nicht gestellt oder in Demo oder Zeitraffer ist und zwischen 22 und 7 Uhr, darf ein Anfall nicht als gesehen zählen.</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>main.cpp</code>, <code>altern.cpp</code></p></td>
 <td class="tableblock halign-left valign-top"><p class="tableblock"><a href="02_anwendungsfaelle_uhr.html#uc-1">UC-1</a></p></td>
 </tr>
 <tr>
 <td class="tableblock halign-left valign-top"><p class="tableblock"><a id="br-116"></a>BR-116</p></td>
 <td class="tableblock halign-left valign-top"><p class="tableblock">Fehler</p></td>
-<td class="tableblock halign-left valign-top"><p class="tableblock">Falls beim Tausch das Lager leer ist, dann muss die Figur das schwache Segment ins Lager bringen, dort putzen lassen und zurücksetzen.</p></td>
-<td class="tableblock halign-left valign-top"><p class="tableblock"><code>planer.h:40</code>, <code>README.md:113-114</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Falls das alte Segment ungesehen ins Lager kommt, dann muss es alt bleiben und seinen Stand behalten. Nach 60 min im Lager gilt es als neu.</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>altern.cpp</code>, <code>automat.cpp</code> (<code>setzeEin</code>)</p></td>
 <td class="tableblock halign-left valign-top"><p class="tableblock"><a href="02_anwendungsfaelle_uhr.html#uc-1">UC-1</a></p></td>
 </tr>
 <tr>
@@ -614,14 +615,14 @@
 <tr>
 <td class="tableblock halign-left valign-top"><p class="tableblock"><a id="br-119"></a>BR-119</p></td>
 <td class="tableblock halign-left valign-top"><p class="tableblock">immer</p></td>
-<td class="tableblock halign-left valign-top"><p class="tableblock">Ein Segment der Stufe 3 muss sich vom ausgeschalteten Segment mit einem Kontrast von mindestens 2 zu 1 abheben.</p></td>
-<td class="tableblock halign-left valign-top"><p class="tableblock"><code>schwaeche.test.js:239</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Auch während eines Aussetzers muss sich das Segment vom ausgeschalteten mit einem Kontrast von mindestens 1,5 zu 1 abheben. Am Tag bleiben 30 % seiner Farbe, nachts 75 %.</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>altern.test.js</code></p></td>
 <td class="tableblock halign-left valign-top"><p class="tableblock"><a href="02_anwendungsfaelle_uhr.html#uc-1">UC-1</a></p></td>
 </tr>
 <tr>
 <td class="tableblock halign-left valign-top"><p class="tableblock"><a id="br-120"></a>BR-120</p></td>
 <td class="tableblock halign-left valign-top"><p class="tableblock">Zustand</p></td>
-<td class="tableblock halign-left valign-top"><p class="tableblock">Solange nichts umzubauen, zu tauschen oder zu putzen ist, muss die Figur Pausengesten zeigen.</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Solange nichts umzubauen oder zu tauschen ist, muss die Figur Pausengesten zeigen.</p></td>
 <td class="tableblock halign-left valign-top"><p class="tableblock"><code>automat.cpp:253-266, 410-412</code></p></td>
 <td class="tableblock halign-left valign-top"><p class="tableblock"><a href="02_anwendungsfaelle_uhr.html#uc-1">UC-1</a></p></td>
 </tr>
@@ -1239,6 +1240,225 @@
 <td class="tableblock halign-left valign-top"><p class="tableblock">Solange die Uhr nicht gestellt ist, muss im Menü des Weckers „Klingelt erst, wenn die Uhr gestellt ist“ stehen.</p></td>
 <td class="tableblock halign-left valign-top"><p class="tableblock"><code>stellbild.cpp:26</code>, <code>weckruf.cpp:131</code>, Vorgabe vom 29.12.2026</p></td>
 <td class="tableblock halign-left valign-top"><p class="tableblock"><a href="02_anwendungsfaelle_uhr.html#uc-9">UC-9</a></p></td>
+</tr>
+</tbody>
+</table>
+</div>
+<div class="sect2">
+<h3 id="_in_runden_arbeiten">In Runden arbeiten</h3>
+<table class="tableblock frame-all grid-all stretch">
+<colgroup>
+<col style="width: 10%;">
+<col style="width: 10%;">
+<col style="width: 45%;">
+<col style="width: 25%;">
+<col style="width: 10%;">
+</colgroup>
+<thead>
+<tr>
+<th class="tableblock halign-left valign-top">Kennung</th>
+<th class="tableblock halign-left valign-top">Muster</th>
+<th class="tableblock halign-left valign-top">Regel</th>
+<th class="tableblock halign-left valign-top">Quelle</th>
+<th class="tableblock halign-left valign-top">Fall</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><a id="br-431"></a>BR-431</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">immer</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Der Pomodoro-Timer muss Arbeit und Pause abwechseln: ab Werk 25 min Arbeit und 5 min Pause, nach jeder vierten Runde eine lange Pause.</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>pomodoro.cpp</code>, Auftrag vom 31.12.2026</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><a href="02_anwendungsfaelle_uhr.html#uc-11">UC-11</a></p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><a id="br-432"></a>BR-432</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">immer</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Die lange Pause muss 15 min dauern, bei einer längeren kurzen Pause so lang wie diese.</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>pomodoro.cpp</code>, Auftrag vom 31.12.2026</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><a href="02_anwendungsfaelle_uhr.html#uc-11">UC-11</a></p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><a id="br-433"></a>BR-433</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Ereignis</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Wenn der Nutzer „Starten“ wählt, muss das Gerät die Längen dauerhaft speichern, 1 bis 90 min Arbeit und 1 bis 30 min Pause, und mit Runde 1 beginnen.</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>pomolauf.cpp</code>, <code>stellen.cpp</code>, Auftrag vom 31.12.2026</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><a href="02_anwendungsfaelle_uhr.html#uc-11">UC-11</a></p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><a id="br-434"></a>BR-434</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Zustand</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Solange der Timer läuft, hält oder wartet, muss die Uhr statt der Ziffern bildfüllend die Baustelle zeigen, mit Phase, Restzeit und Runde groß, Uhrzeit und Akku klein. Glocke, Meldungen und Akkuwarnung müssen frei bleiben.</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>baubild.cpp</code>, Vorgabe vom 31.12.2026</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><a href="02_anwendungsfaelle_uhr.html#uc-11">UC-11</a></p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><a id="br-435"></a>BR-435</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Ereignis</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Wenn die Arbeit um ist, muss die Pause von selbst beginnen.</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>pomodoro.cpp</code>, Auftrag vom 31.12.2026</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><a href="02_anwendungsfaelle_uhr.html#uc-11">UC-11</a></p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><a id="br-436"></a>BR-436</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Ereignis</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Wenn die Pause um ist, muss der Timer warten, bis der Nutzer in der Uhr tippt, BOOT kurz drückt oder im Menü „Arbeit starten“ wählt.</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>pomodoro.cpp</code>, <code>pomolauf.cpp</code>, Auftrag vom 31.12.2026</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><a href="02_anwendungsfaelle_uhr.html#uc-11">UC-11</a></p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><a id="br-437"></a>BR-437</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Ereignis</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Wenn eine Phase zu Ende geht, muss der Rahmen des Bildes 4 s blinken und ein Ton von 0,6 s mit 15 % der vollen Lautstärke des Weckers erklingen.</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>pomoton.cpp</code>, <code>baubild.cpp</code>, <code>ton.cpp</code>, Auftrag vom 31.12.2026</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><a href="02_anwendungsfaelle_uhr.html#uc-11">UC-11</a></p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><a id="br-438"></a>BR-438</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Zustand</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Solange der Wecker klingelt, darf der Timer keinen Ton geben und weder Tippen noch BOOT bekommen. Beginnt der Wecker während des kurzen Tons, muss dieser enden.</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>ton.cpp</code>, <code>pomolauf.cpp</code>, Auftrag vom 31.12.2026</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><a href="02_anwendungsfaelle_uhr.html#uc-11">UC-11</a></p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><a id="br-439"></a>BR-439</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">immer</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Der Timer muss nach der Laufzeit des Geräts zählen: Weder das Stellen der Uhr noch die Netzzeit noch ein Wechsel in Pointer oder Menü dürfen die Restzeit ändern.</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>pomodoro.cpp</code>, <code>pomolauf.cpp</code>, Auftrag vom 31.12.2026</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><a href="02_anwendungsfaelle_uhr.html#uc-11">UC-11</a></p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><a id="br-440"></a>BR-440</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Zustand</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Solange der Timer angehalten ist, muss die Restzeit stehen bleiben, bis der Nutzer „Weiter“ wählt.</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>pomodoro.cpp</code>, Auftrag vom 31.12.2026</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><a href="02_anwendungsfaelle_uhr.html#uc-11">UC-11</a></p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><a id="br-441"></a>BR-441</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Ereignis</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Wenn das Gerät neu startet, muss der Timer aus sein. Die Längen bleiben.</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>pomolauf.cpp</code>, Auftrag vom 31.12.2026</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><a href="02_anwendungsfaelle_uhr.html#uc-11">UC-11</a></p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><a id="br-442"></a>BR-442</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Zustand</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Solange eine kurze Pause läuft, muss die Figur mit einem Tee über das Gebaute fahren, in der langen Pause in einem Zug. Die Uhr dahinter muss weiter umbauen und nach dem Ende Zeit und Lager richtig zeigen.</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>baubild.cpp</code>, <code>main.cpp</code>, Vorgabe vom 31.12.2026</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><a href="02_anwendungsfaelle_uhr.html#uc-11">UC-11</a></p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><a id="br-443"></a>BR-443</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Zustand</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Solange am 31. Dezember die Uhrzeit zwischen 18:00 und 23:50 Uhr liegt, muss die Uhr ein Schild mit der Zeit bis Mitternacht zeigen.</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>silvester.cpp</code>, <code>silvesterbild.cpp</code>, Auftrag vom 31.12.2026</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><a href="02_anwendungsfaelle_uhr.html#uc-12">UC-12</a></p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><a id="br-444"></a>BR-444</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Zustand</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Solange die Uhrzeit zwischen 23:50:00 und 23:59:50 Uhr liegt, muss der Countdown bildfüllend Minuten und Sekunden, die kleine Uhrzeit und die Figur zeigen.</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>silvester.cpp</code>, <code>silvesterbild.cpp</code>, Auftrag vom 31.12.2026</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><a href="02_anwendungsfaelle_uhr.html#uc-12">UC-12</a></p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><a id="br-445"></a>BR-445</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Zustand</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Solange noch höchstens 10 s bis Mitternacht bleiben, muss eine Zahl von 10 bis 1 in der Mitte stehen und jede Sekunde ein Ton von 0,11 s mit 12 % der vollen Lautstärke des Weckers erklingen.</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>silvester.cpp</code>, <code>ton.cpp</code>, Auftrag vom 31.12.2026</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><a href="02_anwendungsfaelle_uhr.html#uc-12">UC-12</a></p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><a id="br-446"></a>BR-446</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Ereignis</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Wenn das neue Jahr beginnt, muss die Uhr fünf Minuten lang Feuerwerk, die berechnete Jahreszahl und beide Figuren zeigen und einmal eine Melodie von 4,3 s spielen.</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>silvester.cpp</code>, <code>silvesterbild.cpp</code>, Auftrag vom 31.12.2026</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><a href="02_anwendungsfaelle_uhr.html#uc-12">UC-12</a></p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><a id="br-447"></a>BR-447</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">immer</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Das Feuerwerk darf höchstens drei Lichtblitze je Sekunde zeigen, keiner davon bildfüllend.</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>silvesterbild.cpp</code>, Auftrag vom 31.12.2026</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><a href="02_anwendungsfaelle_uhr.html#uc-12">UC-12</a></p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><a id="br-448"></a>BR-448</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Ereignis</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Wenn der Nutzer ab 2 s nach Mitternacht tippt oder BOOT drückt, müssen Feuerwerk und Melodie enden. Der Pomodoro-Timer darf dieses Tippen nicht bekommen.</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>silvester.cpp</code>, <code>silvesterlauf.cpp</code>, Auftrag vom 31.12.2026</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><a href="02_anwendungsfaelle_uhr.html#uc-12">UC-12</a></p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><a id="br-449"></a>BR-449</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Ereignis</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Wenn die Uhr springt oder das Gerät neu startet, muss die Anzeige allein der neuen Uhrzeit folgen. Kein Ton darf doppelt kommen, kein Tick mehr als 0,7 s und die Melodie nicht mehr als 2 s verspätet.</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>silvester.cpp</code>, Auftrag vom 31.12.2026</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><a href="02_anwendungsfaelle_uhr.html#uc-12">UC-12</a></p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><a id="br-450"></a>BR-450</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Fehler</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Falls Uhrzeit oder Datum fehlen, eine Demo läuft oder der Countdown aus ist, dann darf die Uhr am Jahreswechsel nichts davon zeigen.</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>silvester.cpp</code>, <code>silvesterlauf.cpp</code>, Auftrag vom 31.12.2026</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><a href="02_anwendungsfaelle_uhr.html#uc-12">UC-12</a></p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><a id="br-451"></a>BR-451</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Zustand</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Solange der Wecker klingelt oder Menü, Pointer oder WLAN-Einrichtung im Bild sind, darf der Countdown weder zu sehen noch zu hören sein.</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>main.cpp</code>, <code>silvesterlauf.cpp</code>, Auftrag vom 31.12.2026</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><a href="02_anwendungsfaelle_uhr.html#uc-12">UC-12</a></p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><a id="br-452"></a>BR-452</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Ereignis</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Wenn der Nutzer <code>SILVESTER</code> schickt, muss die Uhr die letzten 20 s und 20 s Feuerwerk vorführen, ohne Uhrzeit oder Datum zu ändern; ab 60 s vor bis 5 min nach dem echten Jahreswechsel lehnt sie ab. <code>SILVESTER AN</code> und <code>AUS</code> müssen dauerhaft gelten.</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>silvester.cpp</code>, <code>silvesterlauf.cpp</code>, Auftrag vom 31.12.2026</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><a href="02_anwendungsfaelle_uhr.html#uc-12">UC-12</a></p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><a id="br-453"></a>BR-453</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Zustand</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Solange gearbeitet wird, muss je Runde eine Lage des Bauwerks von links nach rechts wachsen. Die Baustelle muss auf den Punkt genau beim Anteil der vergangenen Zeit stehen, bei jeder Länge der Phase; was fehlt, ist schwach zu sehen.</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>bauwerk.cpp</code>, Vorgabe vom 31.12.2026</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><a href="02_anwendungsfaelle_uhr.html#uc-11">UC-11</a></p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><a id="br-454"></a>BR-454</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">immer</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Ein Bauwerk muss für einen Durchgang aus vier Runden bis zum Ende der langen Pause gelten, danach ist das andere dran, auch nach einem Neustart. Das erste ist die Brücke, das zweite die Bahnstrecke.</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>pomodoro.cpp</code>, <code>pomolauf.cpp</code>, Vorgabe vom 31.12.2026</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><a href="02_anwendungsfaelle_uhr.html#uc-11">UC-11</a></p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><a id="br-455"></a>BR-455</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Ereignis</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Wenn der Nutzer vor dem Ende der langen Pause beendet oder das Gerät neu startet, muss der nächste Start dasselbe Bauwerk von vorn beginnen.</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>pomodoro.cpp</code>, Annahme, Vorgabe vom 31.12.2026</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><a href="02_anwendungsfaelle_uhr.html#uc-11">UC-11</a></p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><a id="br-456"></a>BR-456</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Zustand</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Solange der Timer angehalten ist, muss die Baustelle grau stillstehen, mit einer Absperrung und „ANGEHALTEN“.</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>baubild.cpp</code>, Vorgabe vom 31.12.2026</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><a href="02_anwendungsfaelle_uhr.html#uc-11">UC-11</a></p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><a id="br-457"></a>BR-457</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Zustand</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Solange die Baustelle oder der Countdown zu Silvester im Bild ist, muss das Flackern ruhen: kein Altern, kein Anfall, kein Tausch, nichts zählt als gesehen.</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>altern.cpp</code>, <code>automat.cpp</code>, Vorgabe vom 31.12.2026</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><a href="02_anwendungsfaelle_uhr.html#uc-11">UC-11</a></p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><a id="br-458"></a>BR-458</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Ereignis</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Wenn der Nutzer <code>POMODORO RAFFER</code> schickt, muss die Uhr stumm einen Durchgang mit 25 und 5 min in gut zwei Minuten vorführen. Der echte Timer und die Reihenfolge der Bauwerke dürfen sich dadurch nicht ändern.</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>pomodoro.cpp</code>, <code>pomolauf.cpp</code>, Vorgabe vom 31.12.2026</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><a href="02_anwendungsfaelle_uhr.html#uc-11">UC-11</a></p></td>
 </tr>
 </tbody>
 </table>

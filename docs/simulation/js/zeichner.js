@@ -1,7 +1,7 @@
 /* Zeichner: Zustand -> Bild. Benutzt nur gefüllte Rechtecke, damit der ESP dasselbe kann. */
 (function (root) {
   'use strict';
-  const { geometrie: G, bahn: B, automat: A, figurensatz: Satz, wechsel: Wechsel, pinsel: P, szene: Szene, licht: L, himmel: Himmel, pflege: Pflege, schwaeche: Schwaeche,
+  const { geometrie: G, bahn: B, automat: A, figurensatz: Satz, wechsel: Wechsel, pinsel: P, szene: Szene, licht: L, himmel: Himmel, pflege: Pflege, altern: { WO },
     weckbild: Weckbild } = root.SegmentUhr;
   const { rechteck, text, segment } = P;
   const PH = A.PHASE;
@@ -23,8 +23,9 @@
       const farbe = L.ziffer(li, fertig ? gut : FARBE.baustelle);
       for (let s = 0; s < 7; s++) {
         const l = G.lage(G.platz(z, s)), an = u.masken[z] & (1 << s);
-        if (an) Pflege.segment(l.x, l.y, l.winkel, farbe, farbe, fertig ? u.helle[z][s] : Schwaeche.helleOrange(u.helle[z][s]));
-        else segment(l.x, l.y, l.winkel, li.leer, li.leer);
+        const alt = u.alt.wo === WO.ZIFFER && u.alt.ziffer === z && u.alt.segment === s;
+        const f = !an ? li.leer : alt && u.helle < 1000 ? L.mische(li.leer, farbe, u.helle) : farbe;
+        segment(l.x, l.y, l.winkel, f, f);
       }
     }
     rechteck(G.DOPPELPUNKT_X - 6, 62, 12, 12, L.ziffer(li, gut));
@@ -34,7 +35,7 @@
   function lager(u, li) {
     for (let i = 0; i < u.stapel; i++) {
       const l = G.lage(G.stapelplatz(i));
-      Pflege.segment(l.x, l.y, 0, li.lager, li.lager, u.lagerHelle[i]);
+      segment(l.x, l.y, 0, li.lager, li.lager);
     }
   }
 
@@ -50,13 +51,8 @@
       if (!anfang) for (const job of jobs) if (job.stand > 0) begonnen++;
       return `SEGMENT ${Math.max(1, begonnen)}/${jobs.length}`;
     }
-    if (u.phase === PH.MERKEN) return MELDUNG.schwach;
-    if (u.phase === PH.TAUSCH) {
-      let begonnen = 0;
-      for (const job of u.tausch.jobs) if (job.von.stapel && job.stand > 0) begonnen++;
-      return `TAUSCH ${Math.max(1, begonnen)}/${u.tausch.anzahl}`;
-    }
-    if (u.phase === PH.SCHRUBBEN) return MELDUNG.putzt;
+    if (u.phase === PH.MERKEN) return MELDUNG.flackert;
+    if (u.phase === PH.TAUSCH) return MELDUNG.tauscht;
     if (u.phase === PH.GESTE || u.phase === PH.ZUR_GESTE) {
       const liste = TEXTE[A.GESTEN[u.geste].name];
       return liste[u.spruch % liste.length];
@@ -119,7 +115,6 @@
     jeLage(Szene.hinten);
     ziffern(u, li, gestellt);
     lager(u, li);
-    haupt.waschen(u, rest);
     Pflege.markiere(u, rest);
     Szene.mitte(u, rest, haupt); // vor der Tafel gemalt: Segmente schweben hinter ihr vorbei
     if (wecker) Weckbild.schild(wecker, A.zeit(u, rest));

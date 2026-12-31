@@ -845,7 +845,7 @@
 </tr>
 <tr>
 <td class="tableblock halign-left valign-top"><p class="tableblock">Regeln</p></td>
-<td class="tableblock halign-left valign-top"><p class="tableblock"><a href="05_regeln_geraet.html#br-701">BR-701</a> bis <a href="05_regeln_geraet.html#br-710">BR-710</a>, <a href="05_regeln_geraet.html#br-715">BR-715</a>, <a href="05_regeln_geraet.html#br-719">BR-719</a>, <a href="04_regeln_uhr.html#br-218">BR-218</a></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><a href="05_regeln_geraet.html#br-701">BR-701</a> bis <a href="05_regeln_geraet.html#br-710">BR-710</a>, <a href="05_regeln_geraet.html#br-715">BR-715</a>, <a href="05_regeln_geraet.html#br-719">BR-719</a> bis <a href="05_regeln_geraet.html#br-728">BR-728</a>, <a href="04_regeln_uhr.html#br-218">BR-218</a></p></td>
 </tr>
 </tbody>
 </table>
@@ -859,7 +859,7 @@
 <p>Das Gerät hält den Akkustrom, zeigt Startbild und Version und dann die Uhr.</p>
 </li>
 <li>
-<p>Das Gerät misst alle 2 s die Akkuspannung.</p>
+<p>Das Gerät misst alle 2 s die Akkuspannung und zeigt in der Uhr den Ladestand.</p>
 </li>
 <li>
 <p>Der Nutzer hält PWR 2 s. Das Display wird dunkel, beim Loslassen geht das Gerät aus.</p>
@@ -906,7 +906,27 @@
 <tr>
 <td class="tableblock halign-left valign-top"><p class="tableblock"><a id="uc-8-3b"></a>UC-8-3b</p></td>
 <td class="tableblock halign-left valign-top"><p class="tableblock">Es ist kein Akku messbar.</p></td>
-<td class="tableblock halign-left valign-top"><p class="tableblock">Die Uhr schweigt dazu, der Pointer zeigt „KEIN AKKU“.</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Die Uhr zeigt kein Akkuzeichen, der Pointer zeigt „KEIN AKKU“.</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><a id="uc-8-3d"></a>UC-8-3d</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Der Nutzer steckt das Ladekabel ein.</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Nach etwa 10 s erscheint ein Blitz, die Prozentzahl springt nicht.</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><a id="uc-8-3e"></a>UC-8-3e</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Das Kabel steckt schon beim Einschalten.</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Steigt die Spannung stetig, erscheint der Blitz nach gut 12 min.</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><a id="uc-8-3f"></a>UC-8-3f</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Der Akku ist fast voll.</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Steigt die Spannung nicht mehr, wird aus dem Blitz ein Stecker. Wer erst jetzt einsteckt, sieht oft keines von beiden.</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><a id="uc-8-3g"></a>UC-8-3g</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Der Nutzer zieht das Kabel ab.</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Nach etwa 10 s endet das Zeichen, die Zahl kann noch sinken.</p></td>
 </tr>
 <tr>
 <td class="tableblock halign-left valign-top"><p class="tableblock"><a id="uc-8-3c"></a>UC-8-3c</p></td>
@@ -927,7 +947,7 @@
 </table>
 <div class="imageblock">
 <div class="content">
-<img src="../../images/spec-uc8-strom.svg" alt="spec uc8 strom" width="432" height="1266">
+<img src="../../images/spec-uc8-strom.svg" alt="spec uc8 strom" width="483" height="1393">
 </div>
 </div>
 </div>

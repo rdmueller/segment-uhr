@@ -475,7 +475,7 @@
 </tr>
 <tr>
 <td class="tableblock halign-left valign-top"><p class="tableblock"><a id="b-einrichtung"></a>Einrichtungslogik</p></td>
-<td class="tableblock halign-left valign-top"><p class="tableblock">Führt durch die WLAN-Einrichtung, prüft Eingaben, verwaltet die Netzliste, baut Bild und Webseite. Führt auch durch das Menü für Uhr, Datum, Wecker und Ort (<code>stellen.*</code>) und malt es (<code>stellbild.*</code>).</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Führt durch die WLAN-Einrichtung, prüft Eingaben, verwaltet die Netzliste, baut Bild und Webseite. Führt auch durch das Menü für Uhr, Datum, Wecker, Ort und Pomodoro (<code>stellen.*</code>) und malt es (<code>stellbild.*</code>).</p></td>
 <td class="tableblock halign-left valign-top"><p class="tableblock"><code>Ablauf</code> mit Eingaben, <code>nimmAuftrag</code> und Antworten; <code>Netzliste</code>; <code>startseite</code>, <code>ergebnisseite</code>; <code>Stellen</code> mit <code>nimmErgebnis</code>, <code>zeichneStellen</code>, <code>zeichneAus</code></p></td>
 <td class="tableblock halign-left valign-top"><p class="tableblock"><code>firmware/lib/einrichtung/</code></p></td>
 </tr>
@@ -516,21 +516,21 @@
 </tr>
 <tr>
 <td class="tableblock halign-left valign-top"><p class="tableblock"><a id="b-weckruf"></a>Weckruf</p></td>
-<td class="tableblock halign-left valign-top"><p class="tableblock">Verbindet Wecker und Stellmenü mit Touch, Tasten, Ton, Bild, RTC und NVS. Entscheidet beim Klingeln, wer die Eingaben bekommt.</p></td>
-<td class="tableblock halign-left valign-top"><p class="tableblock"><code>pflegeWeckruf(stand)</code> liefert die am Display gestellte Minute, <code>weckerKlingelt()</code>, <code>maleKlingeln</code>, <code>weckschild()</code></p></td>
-<td class="tableblock halign-left valign-top"><p class="tableblock"><code>weckruf.*</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Verbindet Wecker und Stellmenü mit Touch, Tasten, Ton, Bild, RTC und NVS. Entscheidet beim Klingeln, wer die Eingaben bekommt. <code>pomolauf</code> tut dasselbe für den Pomodoro-Timer, <code>silvesterlauf</code> für den Countdown zu Silvester.</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>pflegeWeckruf(stand)</code> liefert die am Display gestellte Minute, <code>weckerKlingelt()</code>, <code>maleKlingeln</code>, <code>weckschild()</code>; <code>pflegePomodoro</code>, <code>uebernimmPomodoro</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>weckruf.*</code>, <code>pomolauf.*</code>, <code>silvesterlauf.*</code></p></td>
 </tr>
 <tr>
 <td class="tableblock halign-left valign-top"><p class="tableblock"><a id="b-ton"></a>Ton</p></td>
-<td class="tableblock halign-left valign-top"><p class="tableblock">Spielt den Weckton in einem eigenen Task. Schaltet Codec und Verstärker nur dafür ein.</p></td>
-<td class="tableblock halign-left valign-top"><p class="tableblock"><code>spieleWeckton(promille)</code>, <code>stoppeWeckton()</code>, <code>tonzustand()</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Spielt den Weckton und die kurzen Töne von Pomodoro-Timer und Silvester in einem eigenen Task, der Weckton geht vor. Schaltet Codec und Verstärker nur dafür ein.</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>spieleWeckton(promille)</code>, <code>spieleSignal(…)</code>, <code>stoppeWeckton()</code>, <code>tonzustand()</code></p></td>
 <td class="tableblock halign-left valign-top"><p class="tableblock"><code>ton.*</code></p></td>
 </tr>
 <tr>
 <td class="tableblock halign-left valign-top"><p class="tableblock"><a id="b-steuerung"></a>Uhrsteuerung</p></td>
-<td class="tableblock halign-left valign-top"><p class="tableblock">Dreht das Bild, dunkelt Segmente ab, wechselt die Figur. Speichert Lage und Figur.</p></td>
-<td class="tableblock halign-left valign-top"><p class="tableblock"><code>pflegeBildlage</code>, <code>pflegeDunkeln</code>, <code>pflegeFigurwahl</code></p></td>
-<td class="tableblock halign-left valign-top"><p class="tableblock"><code>bildlage.*</code>, <code>dunkeln.*</code>, <code>figurwahl.*</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Dreht das Bild, lässt Segmente altern, wechselt die Figur, misst den Akku. Speichert Lage und Figur.</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>pflegeBildlage</code>, <code>pflegeFlackern</code>, <code>pflegeFigurwahl</code>, <code>pflegeAkkustand</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>bildlage.*</code>, <code>flackern.*</code>, <code>figurwahl.*</code>, <code>akkustand.*</code></p></td>
 </tr>
 <tr>
 <td class="tableblock halign-left valign-top"><p class="tableblock"><a id="b-zeigertask"></a>Zeigertask</p></td>
@@ -597,27 +597,27 @@
 </tr>
 <tr>
 <td class="tableblock halign-left valign-top"><p class="tableblock"><a id="b-uhrwerk"></a>Uhrwerk</p></td>
-<td class="tableblock halign-left valign-top"><p class="tableblock">Übersetzt vergangene Zeit in Takte, holt Lücken bis 120 s nach, legt die Mitte des Umbaus auf den Minutenwechsel. Daneben die Regeln der Zeitquelle: wann nachts ein Abruf fällig ist (<code>netzplan</code>), wann die Uhr der RTC folgt (<code>rtcabgleich</code>) und wie das Datum mitläuft (<code>kalender</code>, <code>datumslauf</code>).</p></td>
-<td class="tableblock halign-left valign-top"><p class="tableblock"><code>erzeugeUhrwerk</code>, <code>stelle</code>; <code>Netzplan::faellig</code>, <code>Rtcabgleich::korrektur</code></p></td>
-<td class="tableblock halign-left valign-top"><p class="tableblock"><code>uhrwerk.*</code>, <code>netzplan.*</code>, <code>rtcabgleich.h</code>, <code>kalender.*</code>, <code>datumslauf.h</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Übersetzt vergangene Zeit in Takte, holt Lücken bis 120 s nach, legt die Mitte des Umbaus auf den Minutenwechsel. Daneben die Regeln der Zeitquelle: wann nachts ein Abruf fällig ist (<code>netzplan</code>), wann die Uhr der RTC folgt (<code>rtcabgleich</code>) und wie das Datum mitläuft (<code>kalender</code>, <code>datumslauf</code>). Dazu, was aus der Akkuspannung folgt: Ladestand (<code>akku</code>) und Laden (<code>ladung</code>, <a href="09_architecture_decisions.html#adr-013">ADR-013</a>).</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>erzeugeUhrwerk</code>, <code>stelle</code>; <code>Netzplan::faellig</code>, <code>Rtcabgleich::korrektur</code>; <code>Akku::miss</code>, <code>Ladung::miss</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>uhrwerk.*</code>, <code>netzplan.*</code>, <code>rtcabgleich.h</code>, <code>kalender.*</code>, <code>datumslauf.h</code>, <code>akku.*</code>, <code>ladung.*</code></p></td>
 </tr>
 <tr>
 <td class="tableblock halign-left valign-top"><p class="tableblock"><a id="b-automat"></a>Automat</p></td>
-<td class="tableblock halign-left valign-top"><p class="tableblock">Führt Original und Klone durch elf Phasen vom Warten über den Umbau bis zum Putzen. Kennt die Figur nicht.</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Führt Original und Klone durch zehn Phasen vom Warten über den Umbau bis zum Tausch. Kennt die Figur nicht.</p></td>
 <td class="tableblock halign-left valign-top"><p class="tableblock"><code>setzeZiel</code>, <code>takt</code>, <code>istFertig</code>, <code>umbauMs</code>, <code>vergeheMinute</code></p></td>
-<td class="tableblock halign-left valign-top"><p class="tableblock"><code>automat.*</code>, <code>zustand.*</code>, <code>haltung.*</code>, <code>schwaeche.*</code>, <code>wagen.*</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>automat.*</code>, <code>zustand.*</code>, <code>haltung.*</code>, <code>altern.*</code>, <code>wagen.*</code></p></td>
 </tr>
 <tr>
 <td class="tableblock halign-left valign-top"><p class="tableblock"><a id="b-planer"></a>Planer</p></td>
 <td class="tableblock halign-left valign-top"><p class="tableblock">Legt für jedes Segment Weg und Startzeit fest, sodass sich nichts berührt.</p></td>
-<td class="tableblock halign-left valign-top"><p class="tableblock"><code>plane</code>, <code>Tauschplaner::schritt</code>, <code>planeVoraus</code>, <code>holeTausch</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>plane</code>, <code>planeTausch</code></p></td>
 <td class="tableblock halign-left valign-top"><p class="tableblock"><code>planer.*</code>, <code>tausch.*</code>, <code>reihe.*</code>, <code>bahn.*</code>, <code>geometrie.*</code></p></td>
 </tr>
 <tr>
 <td class="tableblock halign-left valign-top"><p class="tableblock"><a id="b-zeichner"></a>Zeichner</p></td>
-<td class="tableblock halign-left valign-top"><p class="tableblock">Malt aus Zustand und Restzeit ein Bild, nur aus gefüllten Rechtecken.</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Malt aus Zustand und Restzeit ein Bild, nur aus gefüllten Rechtecken. Darüber legt <code>akkubild</code> das Akkuzeichen.</p></td>
 <td class="tableblock halign-left valign-top"><p class="tableblock"><code>zeichne</code>, <code>zeichneStart</code>, <code>rechteck</code>, <code>sprite</code>, <code>segment</code></p></td>
-<td class="tableblock halign-left valign-top"><p class="tableblock"><code>zeichner.*</code>, <code>szene.*</code>, <code>pinsel.*</code>, <code>figur.*</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>zeichner.*</code>, <code>szene.*</code>, <code>pinsel.*</code>, <code>figur.*</code>, <code>akkubild.*</code></p></td>
 </tr>
 <tr>
 <td class="tableblock halign-left valign-top"><p class="tableblock"><a id="b-figurensatz"></a>Figurensätze</p></td>
@@ -633,9 +633,9 @@
 </tr>
 <tr>
 <td class="tableblock halign-left valign-top"><p class="tableblock"><a id="b-wecker"></a>Wecker</p></td>
-<td class="tableblock halign-left valign-top"><p class="tableblock">Bestimmt, wann es klingelt, schlummert und endet (<code>wecker</code>). Rechnet die Tonfolge (<code>weckton</code>) und malt Klingelbild und Glocke (<code>weckbild</code>).</p></td>
-<td class="tableblock halign-left valign-top"><p class="tableblock"><code>Wecker::stelle</code>, <code>schlummere</code>, <code>stelleAb</code>, <code>nachtabgleich</code>; <code>weckpegel</code>, <code>weckton(n)</code>; <code>zeichneWeckbild</code>, <code>zeichneWeckschild</code></p></td>
-<td class="tableblock halign-left valign-top"><p class="tableblock"><code>wecker.*</code>, <code>weckton.*</code>, <code>weckbild.*</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Bestimmt, wann es klingelt, schlummert und endet (<code>wecker</code>). Rechnet die Tonfolge (<code>weckton</code>) und malt Klingelbild und Glocke (<code>weckbild</code>). Ebenso geteilt ist der Pomodoro-Timer: Ablauf (<code>pomodoro</code>), Ton (<code>pomoton</code>), Text für den Pointer (<code>pomobild</code>). Statt der Uhr zeigt er eine Baustelle: <code>bauwerk</code> rechnet und malt Brücke und Bahnstrecke, <code>baubild</code> Figuren, Fahrzeuge und Kopfleiste. Der Countdown zu Silvester besteht aus Ablauf und Tönen (<code>silvester</code>) und Bild (<code>silvesterbild</code>).</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>Wecker::stelle</code>, <code>schlummere</code>, <code>stelleAb</code>, <code>nachtabgleich</code>; <code>weckpegel</code>, <code>weckton(n)</code>; <code>zeichneWeckbild</code>, <code>zeichneWeckschild</code>; <code>Pomodoro::stelle</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>wecker.*</code>, <code>weckton.*</code>, <code>weckbild.*</code>, <code>pomodoro.*</code>, <code>pomoton.*</code>, <code>pomobild.*</code>, <code>bauwerk.*</code>, <code>baubild.*</code>, <code>silvester.*</code>, <code>silvesterbild.*</code></p></td>
 </tr>
 </tbody>
 </table>

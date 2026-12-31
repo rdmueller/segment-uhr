@@ -516,7 +516,7 @@
 </table>
 </div>
 <div class="sect3">
-<h4 id="qs-2">QS-2: Dunkle Segmente bleiben erkennbar</h4>
+<h4 id="qs-2">QS-2: Flackernde Segmente bleiben erkennbar</h4>
 <table class="tableblock frame-all grid-all stretch">
 <colgroup>
 <col style="width: 16.6666%;">
@@ -533,7 +533,7 @@
 </tr>
 <tr>
 <td class="tableblock halign-left valign-top"><p class="tableblock">Auslöser</p></td>
-<td class="tableblock halign-left valign-top"><p class="tableblock">Er liest die Uhrzeit, während Segmente auf Stufe 3 (66 % Helligkeit) stehen.</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Er liest die Uhrzeit, während ein altes Segment einen Aussetzer hat.</p></td>
 </tr>
 <tr>
 <td class="tableblock halign-left valign-top"><p class="tableblock">Artefakt</p></td>
@@ -545,11 +545,11 @@
 </tr>
 <tr>
 <td class="tableblock halign-left valign-top"><p class="tableblock">Reaktion</p></td>
-<td class="tableblock halign-left valign-top"><p class="tableblock">Das dunkle Segment hebt sich vom ausgeschalteten ab.</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Das Segment hebt sich vom ausgeschalteten ab.</p></td>
 </tr>
 <tr>
 <td class="tableblock halign-left valign-top"><p class="tableblock">Maß</p></td>
-<td class="tableblock halign-left valign-top"><p class="tableblock">Kontrast mindestens 2 zu 1. Erfüllt in <code>schwaeche.test.js</code>, also in der Rechnung; am Display hat das niemand gemessen.</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Kontrast mindestens 1,5 zu 1, höchstens drei Aussetzer je Sekunde. Erfüllt in <code>altern.test.js</code>, also in der Rechnung; am Display hat das niemand gemessen.</p></td>
 </tr>
 </tbody>
 </table>
@@ -611,7 +611,7 @@
 </tr>
 <tr>
 <td class="tableblock halign-left valign-top"><p class="tableblock">Auslöser</p></td>
-<td class="tableblock halign-left valign-top"><p class="tableblock">Umbau, Tausch schwacher Segmente und neuer Himmel fallen in dieselbe Minute.</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Umbau, Tausch eines alten Segments und neuer Himmel fallen in dieselbe Minute.</p></td>
 </tr>
 <tr>
 <td class="tableblock halign-left valign-top"><p class="tableblock">Artefakt</p></td>
@@ -627,7 +627,7 @@
 </tr>
 <tr>
 <td class="tableblock halign-left valign-top"><p class="tableblock">Maß</p></td>
-<td class="tableblock halign-left valign-top"><p class="tableblock"><strong>Vorschlag, nicht bestätigt:</strong> im Mittel mindestens 50 Bilder/s, längstes Bild höchstens 50 ms. Firmware 0.13.0 erfüllt in der Uhr beides (57,9 bis 58,2 Bilder/s, längstes Bild 36 ms; gemessen am 29.12.2026). Während eines Abrufs mit <code>W</code> verfehlt sie das zweite mit 64 und 82 ms (<a href="11_technical_risks.html#ts-7">TS-7</a>). Im Menü waren es mit 0.12.0 36 Bilder/s, dort bewegt sich nichts. Der nächtliche Abruf und Firmware 0.14.0 sind nicht gemessen.</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><strong>Vorschlag, nicht bestätigt:</strong> im Mittel mindestens 50 Bilder/s, längstes Bild höchstens 50 ms. Firmware 0.13.0 erfüllt in der Uhr beides (57,9 bis 58,2 Bilder/s, längstes Bild 36 ms; gemessen am 29.12.2026). Während eines Abrufs mit <code>W</code> verfehlt sie das zweite mit 64 und 82 ms (<a href="11_technical_risks.html#ts-7">TS-7</a>). Im Menü waren es mit 0.12.0 36 Bilder/s, dort bewegt sich nichts. Der nächtliche Abruf und das längste Bild ab 0.14.0 sind nicht gemessen; 0.15.0 läuft mit 55 Bildern/s.</p></td>
 </tr>
 </tbody>
 </table>
@@ -744,7 +744,7 @@
 </tr>
 <tr>
 <td class="tableblock halign-left valign-top"><p class="tableblock">Maß</p></td>
-<td class="tableblock halign-left valign-top"><p class="tableblock">0 abweichende Bilder unter 59.548 verglichenen (Firmware 0.14.0 gegen Simulation 0.12.0), darunter 1.200 Klingelbilder, 14.000 Menübilder, 3.000 Bilder an verschiedenen Tagen und Orten und 462 Bilder der nicht gestellten Uhr; dazu Auf- und Untergang der Sonne in 22 Städten und Mondphase an jedem Tag von 2024 bis 2099; die erste Abweichung bricht den Test ab.</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">0 abweichende Bilder unter 68.998 verglichenen (Firmware 0.17.0 gegen Simulation 0.15.0), darunter 10.329 mit altem Segment, 1.200 Klingelbilder, 18.000 Menübilder, 404 mit Akkuzeichen, 3.000 der Baustelle, 1.500 zu Silvester, 3.000 Bilder an verschiedenen Tagen und Orten und 462 Bilder der nicht gestellten Uhr; dazu Auf- und Untergang der Sonne in 22 Städten und Mondphase an jedem Tag von 2024 bis 2099; die erste Abweichung bricht den Test ab.</p></td>
 </tr>
 </tbody>
 </table>
@@ -857,11 +857,11 @@
 </tr>
 <tr>
 <td class="tableblock halign-left valign-top"><p class="tableblock">Reaktion</p></td>
-<td class="tableblock halign-left valign-top"><p class="tableblock">Das Display warnt, bis die Spannung wieder 3,5 V erreicht.</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Ab 15 % ist das Akkuzeichen rot und blinkt. Unter 3,4 V warnt das Display, bis die Spannung wieder 3,5 V erreicht.</p></td>
 </tr>
 <tr>
 <td class="tableblock halign-left valign-top"><p class="tableblock">Maß</p></td>
-<td class="tableblock halign-left valign-top"><p class="tableblock">Warnung innerhalb von 2 s. Am Gerät ungeprüft (<a href="11_technical_risks.html#r-003">R-003</a>).</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Gemessen wird alle 2 s; eine Messung zählt nach 10 s und geglättet, damit kurze Einbrüche nicht warnen. Am Gerät ungeprüft (<a href="11_technical_risks.html#r-003">R-003</a>).</p></td>
 </tr>
 </tbody>
 </table>

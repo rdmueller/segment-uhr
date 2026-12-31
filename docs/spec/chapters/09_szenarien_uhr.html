@@ -501,50 +501,76 @@ Belegt <a href="04_regeln_uhr.html#br-111">BR-111</a>. Erweiterung <a href="02_a
 </div>
 </div>
 <div id="sz-1-6" class="paragraph">
-<p><strong>SZ-1-6: Segmente werden dunkler und auffällig</strong><br>
-Belegt <a href="04_regeln_uhr.html#br-112">BR-112</a>, <a href="04_regeln_uhr.html#br-113">BR-113</a>. Ablauf von <a href="02_anwendungsfaelle_uhr.html#uc-1">UC-1</a>.</p>
+<p><strong>SZ-1-6: Ein Segment altert und flackert</strong><br>
+Belegt <a href="04_regeln_uhr.html#br-112">BR-112</a>, <a href="04_regeln_uhr.html#br-113">BR-113</a>, <a href="04_regeln_uhr.html#br-119">BR-119</a>. Ablauf von <a href="02_anwendungsfaelle_uhr.html#uc-1">UC-1</a>.</p>
 </div>
 <div class="listingblock">
 <div class="content">
-<pre class="prettyprint highlight"><code data-lang="gherkin">Szenario: Segmente werden dunkler und auffällig
-  Angenommen das Abdunkeln steht auf 10 %
-  Wenn eine Minute mit Umbau vergeht
-  Dann wird jedes leuchtende Segment mit 10 % Chance eine Stufe dunkler
-  Und die Figur bemerkt Stufe 1 mit 75 %, Stufe 2 mit 90 % und Stufe 3 immer</code></pre>
+<pre class="prettyprint highlight"><code data-lang="gherkin">Szenario: Ein Segment altert und flackert
+  Angenommen es ist Tag und kein Segment ist alt
+  Wenn die gewürfelten 45 bis 105 Minuten vergangen sind
+  Dann altert genau ein leuchtendes Segment
+  Und es flackert alle 20 bis 60 s zwei- oder dreimal kurz
+  Und die Ziffer bleibt dabei lesbar</code></pre>
 </div>
 </div>
 <div id="sz-1-7" class="paragraph">
-<p><strong>SZ-1-7: Tausch bei leerem Lager</strong><br>
-Belegt <a href="04_regeln_uhr.html#br-115">BR-115</a>, <a href="04_regeln_uhr.html#br-116">BR-116</a>. Erweiterung <a href="02_anwendungsfaelle_uhr.html#uc-1-5a">UC-1-5a</a>.</p>
+<p><strong>SZ-1-7: Tausch erst, wenn es gesehen ist</strong><br>
+Belegt <a href="04_regeln_uhr.html#br-114">BR-114</a>. Erweiterung <a href="02_anwendungsfaelle_uhr.html#uc-1-5a">UC-1-5a</a>.</p>
 </div>
 <div class="listingblock">
 <div class="content">
-<pre class="prettyprint highlight"><code data-lang="gherkin">Szenario: Tausch bei leerem Lager
-  Angenommen die Uhr zeigt 08:08 und das Lager ist leer
-  Und ein Segment der Stufe 3 ist bemerkt
-  Wenn die Figur sich an den Tausch macht
-  Dann bringt sie das Segment ins Lager
-  Und dort wird es je 600 ms eine Stufe heller
-  Und danach sitzt es hell wieder in seiner Ziffer</code></pre>
+<pre class="prettyprint highlight"><code data-lang="gherkin">Szenario: Tausch erst, wenn es gesehen ist
+  Angenommen ein altes Segment flackert seit zehn Minuten in der Uhr
+  Und zehn Anfälle waren am Tag zu sehen
+  Wenn die Figur vom nächsten Umbau heimkehrt und das Lager nicht leer ist
+  Dann schaut sie zum Segment, und es flackert noch einmal
+  Und sie tauscht es gegen eines aus dem Lager</code></pre>
 </div>
 </div>
 <div id="sz-1-8" class="paragraph">
-<p><strong>SZ-1-8: Zu wenig Zeit für alle</strong><br>
+<p><strong>SZ-1-8: Zu wenig Zeit für den Tausch</strong><br>
 Belegt <a href="04_regeln_uhr.html#br-114">BR-114</a>. Erweiterung <a href="02_anwendungsfaelle_uhr.html#uc-1-5b">UC-1-5b</a>.</p>
 </div>
 <div class="listingblock">
 <div class="content">
-<pre class="prettyprint highlight"><code data-lang="gherkin">Szenario: Zu wenig Zeit für alle
-  Angenommen in vier Ziffern sind Segmente bemerkt, eines davon auf Stufe 3
-  Und bis zum nächsten Umbau reicht die Zeit nur für einen Tausch
-  Wenn die Figur auswählt
-  Dann tauscht sie das Segment der Stufe 3
-  Und die anderen bleiben bemerkt</code></pre>
+<pre class="prettyprint highlight"><code data-lang="gherkin">Szenario: Zu wenig Zeit für den Tausch
+  Angenommen das alte Segment gilt als gesehen
+  Und der nächste Umbau beginnt, bevor ein Tausch fertig wäre
+  Wenn die Figur heimkehrt
+  Dann tauscht sie nicht
+  Und das Segment flackert weiter</code></pre>
+</div>
+</div>
+<div id="sz-1-15" class="paragraph">
+<p><strong>SZ-1-15: Nachts oder verdeckt zählt nicht</strong><br>
+Belegt <a href="04_regeln_uhr.html#br-115">BR-115</a>. Erweiterung <a href="02_anwendungsfaelle_uhr.html#uc-1-5d">UC-1-5d</a>.</p>
+</div>
+<div class="listingblock">
+<div class="content">
+<pre class="prettyprint highlight"><code data-lang="gherkin">Szenario: Nachts oder verdeckt zählt nicht
+  Angenommen ein Segment ist alt
+  Wenn der Pointer im Bild ist oder es nach 22 Uhr flackert
+  Dann zählt kein Anfall als gesehen
+  Und die Figur tauscht es nicht</code></pre>
+</div>
+</div>
+<div id="sz-1-16" class="paragraph">
+<p><strong>SZ-1-16: Ungesehen ins Lager</strong><br>
+Belegt <a href="04_regeln_uhr.html#br-116">BR-116</a>. Erweiterung <a href="02_anwendungsfaelle_uhr.html#uc-1-5c">UC-1-5c</a>.</p>
+</div>
+<div class="listingblock">
+<div class="content">
+<pre class="prettyprint highlight"><code data-lang="gherkin">Szenario: Ungesehen ins Lager
+  Angenommen das alte Segment wurde viermal gesehen
+  Wenn ein Umbau es ins Lager bringt und ein späterer es zurückholt
+  Dann flackert es in seiner neuen Ziffer weiter
+  Und es gilt immer noch als viermal gesehen</code></pre>
 </div>
 </div>
 <div id="sz-1-9" class="paragraph">
 <p><strong>SZ-1-9: Licht folgt der echten Zeit</strong><br>
-Belegt <a href="04_regeln_uhr.html#br-117">BR-117</a>, <a href="04_regeln_uhr.html#br-119">BR-119</a>, <a href="04_regeln_uhr.html#br-316">BR-316</a>. Ablauf von <a href="02_anwendungsfaelle_uhr.html#uc-1">UC-1</a>.</p>
+Belegt <a href="04_regeln_uhr.html#br-117">BR-117</a>, <a href="04_regeln_uhr.html#br-316">BR-316</a>. Ablauf von <a href="02_anwendungsfaelle_uhr.html#uc-1">UC-1</a>.</p>
 </div>
 <div class="listingblock">
 <div class="content">
@@ -553,7 +579,6 @@ Belegt <a href="04_regeln_uhr.html#br-117">BR-117</a>, <a href="04_regeln_uhr.ht
   Wenn der Nachbauer D sendet
   Dann zeigen die Ziffern die Demo ab 09:59:35
   Und der Himmel bleibt nächtlich
-  Und auch ein Segment der Stufe 3 hebt sich mit mindestens 2 zu 1 vom ausgeschalteten ab
   Und nach 85 s zeigt die Uhr wieder die echte Zeit</code></pre>
 </div>
 </div>
@@ -564,7 +589,7 @@ Belegt <a href="04_regeln_uhr.html#br-120">BR-120</a>. Ablauf von <a href="02_an
 <div class="listingblock">
 <div class="content">
 <pre class="prettyprint highlight"><code data-lang="gherkin">Szenario: Pausen
-  Angenommen kein Umbau steht an und kein Segment ist bemerkt oder zu putzen
+  Angenommen kein Umbau steht an und kein altes Segment ist zu tauschen
   Wenn die Figur eine Weile gewartet hat
   Dann zeigt sie eine Pausengeste</code></pre>
 </div>
@@ -577,11 +602,11 @@ Belegt <a href="04_regeln_uhr.html#br-317">BR-317</a>, <a href="05_regeln_geraet
 <div class="content">
 <pre class="prettyprint highlight"><code data-lang="gherkin">Szenario: Zeitraffer und Probe enden mit dem Neustart
   Angenommen die Uhr ist gestellt
-  Und RAFFER, LICHT 17:30 und DUNKEL 50 sind gesetzt
+  Und RAFFER, LICHT 17:30 und FLACKERN AUS sind gesetzt
   Wenn das Gerät neu startet
   Dann läuft die Uhr in normalem Tempo
   Und das Licht folgt der Uhr
-  Und die Chance zum Abdunkeln steht wieder auf 10 %</code></pre>
+  Und das Flackern ist wieder an</code></pre>
 </div>
 </div>
 <div id="sz-1-12" class="paragraph">

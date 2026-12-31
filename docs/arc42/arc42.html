@@ -414,6 +414,8 @@
 <li><a href="#adr-010">9.10. ADR-010: Der Tausch wird in kleinen Schritten vorausgeplant</a></li>
 <li><a href="#adr-011">9.11. ADR-011: Kontext und Bausteine mit Bausteinsicht modellieren</a></li>
 <li><a href="#adr-012">9.12. ADR-012: Der Sonnenstand entsteht am Gerät, Gleitkomma nur für zwei Minuten je Tag</a></li>
+<li><a href="#adr-013">9.13. ADR-013: Die Uhr erkennt das Laden am Verlauf der Spannung</a></li>
+<li><a href="#adr-014">9.14. ADR-014: Ein Tausch wird wieder in einem Bild geplant</a></li>
 </ul>
 </li>
 <li><a href="#section-quality-scenarios">10. Qualitätsanforderungen</a>
@@ -493,7 +495,7 @@ Created, maintained and &#169; by Dr. Peter Hruschka, Dr. Gernot Starke and cont
 <p>Die Kennungen UC, QZ, QS, T, M, R und TS vergibt erst diese Dokumentation. Im Code kommen sie nicht vor.</p>
 </li>
 <li>
-<p>Stand ist Firmware 0.14.0 mit Simulation 0.12.0. Am Gerät gemessen sind 0.12.0 und 0.13.0 am 29.12.2026, 0.14.0 noch nicht.</p>
+<p>Stand ist Firmware 0.17.0 mit Simulation 0.15.0. Am Gerät gemessen sind 0.12.0 und 0.13.0 am 29.12.2026 und 0.15.0 am 31.12.2026, 0.14.0, 0.16.0, 0.16.1 und 0.17.0 nicht.</p>
 </li>
 </ul>
 </div>
@@ -568,12 +570,22 @@ Created, maintained and &#169; by Dr. Peter Hruschka, Dr. Gernot Starke and cont
 <tr>
 <td class="tableblock halign-left valign-top"><p class="tableblock"><a id="uc-8"></a>UC-8</p></td>
 <td class="tableblock halign-left valign-top"><p class="tableblock">Vom Akku betreiben</p></td>
-<td class="tableblock halign-left valign-top"><p class="tableblock">Einschalten, Warnung bei leerem Akku, Ausschalten mit PWR.</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Einschalten, Ladestand sehen, Warnung bei leerem Akku, Ausschalten mit PWR.</p></td>
 </tr>
 <tr>
 <td class="tableblock halign-left valign-top"><p class="tableblock"><a id="uc-9"></a>UC-9</p></td>
 <td class="tableblock halign-left valign-top"><p class="tableblock">Wecken lassen</p></td>
 <td class="tableblock halign-left valign-top"><p class="tableblock">Eine Weckzeit am Display stellen, einmal, täglich oder Montag bis Freitag. Beim Klingeln schlummern oder abstellen.</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><a id="uc-11"></a>UC-11</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">In Runden arbeiten</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Pomodoro-Timer: Arbeit und Pause im Wechsel, mit kurzem Ton und Zeichen in der Uhr.</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><a id="uc-12"></a>UC-12</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Ins neue Jahr zählen</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Am 31. Dezember Countdown, um Mitternacht Feuerwerk, jedes Jahr von selbst.</p></td>
 </tr>
 </tbody>
 </table>
@@ -781,9 +793,9 @@ Created, maintained and &#169; by Dr. Peter Hruschka, Dr. Gernot Starke and cont
 <td class="tableblock halign-left valign-top"><p class="tableblock">Vorgabe des Auftraggebers; <code>README.md</code>, Abschnitt „Idee und Vorbild“</p></td>
 </tr>
 <tr>
-<td class="tableblock halign-left valign-top"><p class="tableblock">Segmente werden dunkler, nicht rostig</p></td>
-<td class="tableblock halign-left valign-top"><p class="tableblock">Drei Stufen Helligkeit statt neuer Farben und Muster.</p></td>
-<td class="tableblock halign-left valign-top"><p class="tableblock">Vorgabe des Auftraggebers; <code>schwaeche.h</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Alte Segmente flackern, statt zu rosten oder dunkler zu werden</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Ein Segment zugleich, höchstens drei Aussetzer je Sekunde. Getauscht wird erst, wenn es zu sehen war.</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Vorgabe des Auftraggebers vom 31.12.2026; <code>altern.h</code></p></td>
 </tr>
 <tr>
 <td class="tableblock halign-left valign-top"><p class="tableblock">Übernommene Teile stehen unter Apache-2.0, MIT und BSD</p></td>
@@ -955,8 +967,8 @@ Created, maintained and &#169; by Dr. Peter Hruschka, Dr. Gernot Starke and cont
 <tr>
 <td class="tableblock halign-left valign-top"><p class="tableblock"><a href="#qz-2">QZ-2</a> Flüssige Animation</p></td>
 <td class="tableblock halign-left valign-top"><p class="tableblock"><strong>Teures selten oder in Häppchen rechnen</strong></p></td>
-<td class="tableblock halign-left valign-top"><p class="tableblock">Der Himmel entsteht einmal je Minute, sein Kopieren verschwindet in der Sendezeit. Pläne für den Tausch entstehen in Schritten. Zwischen zwei Takten rechnet der Zeichner weiter.</p></td>
-<td class="tableblock halign-left valign-top"><p class="tableblock"><a href="#adr-004">ADR-004</a>, <a href="#adr-005">ADR-005</a>, <a href="#adr-010">ADR-010</a></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Der Himmel entsteht einmal je Minute, sein Kopieren verschwindet in der Sendezeit. Je Tausch wird nur ein Segment geplant. Zwischen zwei Takten rechnet der Zeichner weiter.</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><a href="#adr-004">ADR-004</a>, <a href="#adr-005">ADR-005</a>, <a href="#adr-014">ADR-014</a></p></td>
 </tr>
 <tr>
 <td class="tableblock halign-left valign-top"><p class="tableblock"><a href="#qz-3">QZ-3</a> Sichere Kopplung und Einrichtung</p></td>
@@ -1072,7 +1084,7 @@ Created, maintained and &#169; by Dr. Peter Hruschka, Dr. Gernot Starke and cont
 </tr>
 <tr>
 <td class="tableblock halign-left valign-top"><p class="tableblock"><a id="b-einrichtung"></a>Einrichtungslogik</p></td>
-<td class="tableblock halign-left valign-top"><p class="tableblock">Führt durch die WLAN-Einrichtung, prüft Eingaben, verwaltet die Netzliste, baut Bild und Webseite. Führt auch durch das Menü für Uhr, Datum, Wecker und Ort (<code>stellen.*</code>) und malt es (<code>stellbild.*</code>).</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Führt durch die WLAN-Einrichtung, prüft Eingaben, verwaltet die Netzliste, baut Bild und Webseite. Führt auch durch das Menü für Uhr, Datum, Wecker, Ort und Pomodoro (<code>stellen.*</code>) und malt es (<code>stellbild.*</code>).</p></td>
 <td class="tableblock halign-left valign-top"><p class="tableblock"><code>Ablauf</code> mit Eingaben, <code>nimmAuftrag</code> und Antworten; <code>Netzliste</code>; <code>startseite</code>, <code>ergebnisseite</code>; <code>Stellen</code> mit <code>nimmErgebnis</code>, <code>zeichneStellen</code>, <code>zeichneAus</code></p></td>
 <td class="tableblock halign-left valign-top"><p class="tableblock"><code>firmware/lib/einrichtung/</code></p></td>
 </tr>
@@ -1113,21 +1125,21 @@ Created, maintained and &#169; by Dr. Peter Hruschka, Dr. Gernot Starke and cont
 </tr>
 <tr>
 <td class="tableblock halign-left valign-top"><p class="tableblock"><a id="b-weckruf"></a>Weckruf</p></td>
-<td class="tableblock halign-left valign-top"><p class="tableblock">Verbindet Wecker und Stellmenü mit Touch, Tasten, Ton, Bild, RTC und NVS. Entscheidet beim Klingeln, wer die Eingaben bekommt.</p></td>
-<td class="tableblock halign-left valign-top"><p class="tableblock"><code>pflegeWeckruf(stand)</code> liefert die am Display gestellte Minute, <code>weckerKlingelt()</code>, <code>maleKlingeln</code>, <code>weckschild()</code></p></td>
-<td class="tableblock halign-left valign-top"><p class="tableblock"><code>weckruf.*</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Verbindet Wecker und Stellmenü mit Touch, Tasten, Ton, Bild, RTC und NVS. Entscheidet beim Klingeln, wer die Eingaben bekommt. <code>pomolauf</code> tut dasselbe für den Pomodoro-Timer, <code>silvesterlauf</code> für den Countdown zu Silvester.</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>pflegeWeckruf(stand)</code> liefert die am Display gestellte Minute, <code>weckerKlingelt()</code>, <code>maleKlingeln</code>, <code>weckschild()</code>; <code>pflegePomodoro</code>, <code>uebernimmPomodoro</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>weckruf.*</code>, <code>pomolauf.*</code>, <code>silvesterlauf.*</code></p></td>
 </tr>
 <tr>
 <td class="tableblock halign-left valign-top"><p class="tableblock"><a id="b-ton"></a>Ton</p></td>
-<td class="tableblock halign-left valign-top"><p class="tableblock">Spielt den Weckton in einem eigenen Task. Schaltet Codec und Verstärker nur dafür ein.</p></td>
-<td class="tableblock halign-left valign-top"><p class="tableblock"><code>spieleWeckton(promille)</code>, <code>stoppeWeckton()</code>, <code>tonzustand()</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Spielt den Weckton und die kurzen Töne von Pomodoro-Timer und Silvester in einem eigenen Task, der Weckton geht vor. Schaltet Codec und Verstärker nur dafür ein.</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>spieleWeckton(promille)</code>, <code>spieleSignal(…)</code>, <code>stoppeWeckton()</code>, <code>tonzustand()</code></p></td>
 <td class="tableblock halign-left valign-top"><p class="tableblock"><code>ton.*</code></p></td>
 </tr>
 <tr>
 <td class="tableblock halign-left valign-top"><p class="tableblock"><a id="b-steuerung"></a>Uhrsteuerung</p></td>
-<td class="tableblock halign-left valign-top"><p class="tableblock">Dreht das Bild, dunkelt Segmente ab, wechselt die Figur. Speichert Lage und Figur.</p></td>
-<td class="tableblock halign-left valign-top"><p class="tableblock"><code>pflegeBildlage</code>, <code>pflegeDunkeln</code>, <code>pflegeFigurwahl</code></p></td>
-<td class="tableblock halign-left valign-top"><p class="tableblock"><code>bildlage.*</code>, <code>dunkeln.*</code>, <code>figurwahl.*</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Dreht das Bild, lässt Segmente altern, wechselt die Figur, misst den Akku. Speichert Lage und Figur.</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>pflegeBildlage</code>, <code>pflegeFlackern</code>, <code>pflegeFigurwahl</code>, <code>pflegeAkkustand</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>bildlage.*</code>, <code>flackern.*</code>, <code>figurwahl.*</code>, <code>akkustand.*</code></p></td>
 </tr>
 <tr>
 <td class="tableblock halign-left valign-top"><p class="tableblock"><a id="b-zeigertask"></a>Zeigertask</p></td>
@@ -1194,27 +1206,27 @@ Created, maintained and &#169; by Dr. Peter Hruschka, Dr. Gernot Starke and cont
 </tr>
 <tr>
 <td class="tableblock halign-left valign-top"><p class="tableblock"><a id="b-uhrwerk"></a>Uhrwerk</p></td>
-<td class="tableblock halign-left valign-top"><p class="tableblock">Übersetzt vergangene Zeit in Takte, holt Lücken bis 120 s nach, legt die Mitte des Umbaus auf den Minutenwechsel. Daneben die Regeln der Zeitquelle: wann nachts ein Abruf fällig ist (<code>netzplan</code>), wann die Uhr der RTC folgt (<code>rtcabgleich</code>) und wie das Datum mitläuft (<code>kalender</code>, <code>datumslauf</code>).</p></td>
-<td class="tableblock halign-left valign-top"><p class="tableblock"><code>erzeugeUhrwerk</code>, <code>stelle</code>; <code>Netzplan::faellig</code>, <code>Rtcabgleich::korrektur</code></p></td>
-<td class="tableblock halign-left valign-top"><p class="tableblock"><code>uhrwerk.*</code>, <code>netzplan.*</code>, <code>rtcabgleich.h</code>, <code>kalender.*</code>, <code>datumslauf.h</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Übersetzt vergangene Zeit in Takte, holt Lücken bis 120 s nach, legt die Mitte des Umbaus auf den Minutenwechsel. Daneben die Regeln der Zeitquelle: wann nachts ein Abruf fällig ist (<code>netzplan</code>), wann die Uhr der RTC folgt (<code>rtcabgleich</code>) und wie das Datum mitläuft (<code>kalender</code>, <code>datumslauf</code>). Dazu, was aus der Akkuspannung folgt: Ladestand (<code>akku</code>) und Laden (<code>ladung</code>, <a href="#adr-013">ADR-013</a>).</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>erzeugeUhrwerk</code>, <code>stelle</code>; <code>Netzplan::faellig</code>, <code>Rtcabgleich::korrektur</code>; <code>Akku::miss</code>, <code>Ladung::miss</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>uhrwerk.*</code>, <code>netzplan.*</code>, <code>rtcabgleich.h</code>, <code>kalender.*</code>, <code>datumslauf.h</code>, <code>akku.*</code>, <code>ladung.*</code></p></td>
 </tr>
 <tr>
 <td class="tableblock halign-left valign-top"><p class="tableblock"><a id="b-automat"></a>Automat</p></td>
-<td class="tableblock halign-left valign-top"><p class="tableblock">Führt Original und Klone durch elf Phasen vom Warten über den Umbau bis zum Putzen. Kennt die Figur nicht.</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Führt Original und Klone durch zehn Phasen vom Warten über den Umbau bis zum Tausch. Kennt die Figur nicht.</p></td>
 <td class="tableblock halign-left valign-top"><p class="tableblock"><code>setzeZiel</code>, <code>takt</code>, <code>istFertig</code>, <code>umbauMs</code>, <code>vergeheMinute</code></p></td>
-<td class="tableblock halign-left valign-top"><p class="tableblock"><code>automat.*</code>, <code>zustand.*</code>, <code>haltung.*</code>, <code>schwaeche.*</code>, <code>wagen.*</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>automat.*</code>, <code>zustand.*</code>, <code>haltung.*</code>, <code>altern.*</code>, <code>wagen.*</code></p></td>
 </tr>
 <tr>
 <td class="tableblock halign-left valign-top"><p class="tableblock"><a id="b-planer"></a>Planer</p></td>
 <td class="tableblock halign-left valign-top"><p class="tableblock">Legt für jedes Segment Weg und Startzeit fest, sodass sich nichts berührt.</p></td>
-<td class="tableblock halign-left valign-top"><p class="tableblock"><code>plane</code>, <code>Tauschplaner::schritt</code>, <code>planeVoraus</code>, <code>holeTausch</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>plane</code>, <code>planeTausch</code></p></td>
 <td class="tableblock halign-left valign-top"><p class="tableblock"><code>planer.*</code>, <code>tausch.*</code>, <code>reihe.*</code>, <code>bahn.*</code>, <code>geometrie.*</code></p></td>
 </tr>
 <tr>
 <td class="tableblock halign-left valign-top"><p class="tableblock"><a id="b-zeichner"></a>Zeichner</p></td>
-<td class="tableblock halign-left valign-top"><p class="tableblock">Malt aus Zustand und Restzeit ein Bild, nur aus gefüllten Rechtecken.</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Malt aus Zustand und Restzeit ein Bild, nur aus gefüllten Rechtecken. Darüber legt <code>akkubild</code> das Akkuzeichen.</p></td>
 <td class="tableblock halign-left valign-top"><p class="tableblock"><code>zeichne</code>, <code>zeichneStart</code>, <code>rechteck</code>, <code>sprite</code>, <code>segment</code></p></td>
-<td class="tableblock halign-left valign-top"><p class="tableblock"><code>zeichner.*</code>, <code>szene.*</code>, <code>pinsel.*</code>, <code>figur.*</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>zeichner.*</code>, <code>szene.*</code>, <code>pinsel.*</code>, <code>figur.*</code>, <code>akkubild.*</code></p></td>
 </tr>
 <tr>
 <td class="tableblock halign-left valign-top"><p class="tableblock"><a id="b-figurensatz"></a>Figurensätze</p></td>
@@ -1230,9 +1242,9 @@ Created, maintained and &#169; by Dr. Peter Hruschka, Dr. Gernot Starke and cont
 </tr>
 <tr>
 <td class="tableblock halign-left valign-top"><p class="tableblock"><a id="b-wecker"></a>Wecker</p></td>
-<td class="tableblock halign-left valign-top"><p class="tableblock">Bestimmt, wann es klingelt, schlummert und endet (<code>wecker</code>). Rechnet die Tonfolge (<code>weckton</code>) und malt Klingelbild und Glocke (<code>weckbild</code>).</p></td>
-<td class="tableblock halign-left valign-top"><p class="tableblock"><code>Wecker::stelle</code>, <code>schlummere</code>, <code>stelleAb</code>, <code>nachtabgleich</code>; <code>weckpegel</code>, <code>weckton(n)</code>; <code>zeichneWeckbild</code>, <code>zeichneWeckschild</code></p></td>
-<td class="tableblock halign-left valign-top"><p class="tableblock"><code>wecker.*</code>, <code>weckton.*</code>, <code>weckbild.*</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Bestimmt, wann es klingelt, schlummert und endet (<code>wecker</code>). Rechnet die Tonfolge (<code>weckton</code>) und malt Klingelbild und Glocke (<code>weckbild</code>). Ebenso geteilt ist der Pomodoro-Timer: Ablauf (<code>pomodoro</code>), Ton (<code>pomoton</code>), Text für den Pointer (<code>pomobild</code>). Statt der Uhr zeigt er eine Baustelle: <code>bauwerk</code> rechnet und malt Brücke und Bahnstrecke, <code>baubild</code> Figuren, Fahrzeuge und Kopfleiste. Der Countdown zu Silvester besteht aus Ablauf und Tönen (<code>silvester</code>) und Bild (<code>silvesterbild</code>).</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>Wecker::stelle</code>, <code>schlummere</code>, <code>stelleAb</code>, <code>nachtabgleich</code>; <code>weckpegel</code>, <code>weckton(n)</code>; <code>zeichneWeckbild</code>, <code>zeichneWeckschild</code>; <code>Pomodoro::stelle</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>wecker.*</code>, <code>weckton.*</code>, <code>weckbild.*</code>, <code>pomodoro.*</code>, <code>pomoton.*</code>, <code>pomobild.*</code>, <code>bauwerk.*</code>, <code>baubild.*</code>, <code>silvester.*</code>, <code>silvesterbild.*</code></p></td>
 </tr>
 </tbody>
 </table>
@@ -1564,11 +1576,11 @@ Created, maintained and &#169; by Dr. Peter Hruschka, Dr. Gernot Starke and cont
 <h3 id="ls-1">6.1. LS-1: Eine Minute vergeht (UC-1)</h3>
 <div class="imageblock">
 <div class="content">
-<img src="../images/06-minute.svg" alt="06 minute" width="1321" height="736">
+<img src="../images/06-minute.svg" alt="06 minute" width="1323" height="707">
 </div>
 </div>
 <div class="paragraph">
-<p>Der Umbau beginnt um seine halbe Dauer vor dem Minutenwechsel, frühestens 15 s davor (<code>uhrwerk.cpp</code>). Danach dunkelt der Automat Segmente ab, bemerkt schwache und tauscht sie gegen helle aus dem Lager. Er beginnt nur so viele, wie vor dem nächsten Umbau sicher fertig werden.</p>
+<p>Der Umbau beginnt um seine halbe Dauer vor dem Minutenwechsel, frühestens 15 s davor (<code>uhrwerk.cpp</code>). Danach vergeht für das Altern eine Minute. Ist ein altes Segment oft genug gesehen, schaut die Figur hin und tauscht es, sofern sie vor dem nächsten Umbau sicher fertig wird.</p>
 </div>
 </div>
 <div class="sect2">
@@ -1579,7 +1591,7 @@ Created, maintained and &#169; by Dr. Peter Hruschka, Dr. Gernot Starke and cont
 </div>
 </div>
 <div class="paragraph">
-<p>Der Wechsel berührt den Automaten nicht: Die Arbeit läuft weiter, als wäre nichts gewesen. <code>testAblauf</code> prüft das in allen elf Phasen.</p>
+<p>Der Wechsel berührt den Automaten nicht: Die Arbeit läuft weiter, als wäre nichts gewesen. <code>testAblauf</code> prüft das in allen zehn Phasen.</p>
 </div>
 </div>
 <div class="sect2">
@@ -1845,8 +1857,8 @@ bausteinsicht export --model $M --image-format svg --output src/docs/images</cod
 <td class="tableblock halign-left valign-top"><p class="tableblock"><code>zustand.h</code></p></td>
 </tr>
 <tr>
-<td class="tableblock halign-left valign-top"><p class="tableblock">Uhr, dunkle Segmente</p></td>
-<td class="tableblock halign-left valign-top"><p class="tableblock">bei Bedarf <code>SCHRUBBEN</code>, <code>MERKEN</code>, <code>TAUSCH</code>, <code>HEIMFLUG</code>, <code>LANDEN</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Uhr, altes Segment</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">bei Bedarf <code>MERKEN</code>, <code>TAUSCH</code>, <code>HEIMFLUG</code>, <code>LANDEN</code></p></td>
 <td class="tableblock halign-left valign-top"><p class="tableblock"><code>zustand.h</code></p></td>
 </tr>
 <tr>
@@ -1893,7 +1905,7 @@ bausteinsicht export --model $M --image-format svg --output src/docs/images</cod
 </tr>
 <tr>
 <td class="tableblock halign-left valign-top"><p class="tableblock">Ein Tausch beginnt nur, wenn er vor dem nächsten Umbau fertig wird.</p></td>
-<td class="tableblock halign-left valign-top"><p class="tableblock"><code>automat.cpp</code>, <code>schwaeche.h</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>automat.cpp</code> (<code>bereiteTausch</code>)</p></td>
 </tr>
 <tr>
 <td class="tableblock halign-left valign-top"><p class="tableblock">Der Figurensatz ändert das Aussehen, nie den Ablauf.</p></td>
@@ -2161,7 +2173,12 @@ bausteinsicht export --model $M --image-format svg --output src/docs/images</cod
 <tr>
 <td class="tableblock halign-left valign-top"><p class="tableblock">Bildvergleich</p></td>
 <td class="tableblock halign-left valign-top"><p class="tableblock">Prüfsummen ganzer Bilder aus Simulation und Firmware (<a href="#ls-7">LS-7</a>)</p></td>
-<td class="tableblock halign-left valign-top"><p class="tableblock"><code>referenz.js</code>, <code>test_uhr.cpp</code>, <code>test_schwaeche.cpp</code>, <code>test_wechsel.cpp</code>, <code>test_wecker.cpp</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>referenz.js</code>, <code>test_uhr.cpp</code>, <code>test_altern.cpp</code>, <code>test_wechsel.cpp</code>, <code>test_wecker.cpp</code>, <code>test_akku.cpp</code>, <code>test_pomodoro.cpp</code>, <code>test_silvester.cpp</code></p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Verläufe</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Akkuspannung über Stunden aus einem Zellmodell: anstecken, abziehen, WLAN, Rauschen, fast voll</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>ladung.test.js</code>, <code>test_akku.cpp</code></p></td>
 </tr>
 <tr>
 <td class="tableblock halign-left valign-top"><p class="tableblock">Am Gerät</p></td>
@@ -2190,7 +2207,7 @@ bausteinsicht export --model $M --image-format svg --output src/docs/images</cod
 <tbody>
 <tr>
 <td class="tableblock halign-left valign-top"><p class="tableblock"><a href="#uc-1">UC-1</a>, <a href="#qz-1">QZ-1</a></p></td>
-<td class="tableblock halign-left valign-top"><p class="tableblock"><code>testWechsel</code>, <code>testTageslauf</code>, <code>testMitte</code>, Licht- und Schwäche-Tests</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>testWechsel</code>, <code>testTageslauf</code>, <code>testMitte</code>, Licht-Tests, <code>test_altern.cpp</code></p></td>
 <td class="tableblock halign-left valign-top"><p class="tableblock">ja, bis 0.13.0</p></td>
 </tr>
 <tr>
@@ -2230,13 +2247,23 @@ bausteinsicht export --model $M --image-format svg --output src/docs/images</cod
 </tr>
 <tr>
 <td class="tableblock halign-left valign-top"><p class="tableblock"><a href="#uc-8">UC-8</a></p></td>
-<td class="tableblock halign-left valign-top"><p class="tableblock"><code>testAusschalttaste</code> (nur die Taste)</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>testAusschalttaste</code>, <code>akku.test.js</code>, <code>ladung.test.js</code>, <code>test_akku.cpp</code> (ohne Messung am Akku)</p></td>
 <td class="tableblock halign-left valign-top"><p class="tableblock"><strong>nein</strong></p></td>
 </tr>
 <tr>
 <td class="tableblock halign-left valign-top"><p class="tableblock"><a href="#uc-9">UC-9</a></p></td>
 <td class="tableblock halign-left valign-top"><p class="tableblock"><code>test_wecker.cpp</code>, <code>wecker.test.js</code>, <code>stellen.test.js</code> (ohne Codec, Verstärker und Lautsprecher)</p></td>
 <td class="tableblock halign-left valign-top"><p class="tableblock">ja, 0.12.0: stellen, Ton, schlummern. 0.13.0: Ton mit <code>WECKER TEST 20</code> und <code>100</code>, Weckzeit übersteht das Aufspielen. Ob er laut genug ist, ist nicht beurteilt</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><a href="#uc-11">UC-11</a></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>pomodoro.test.js</code>, <code>baubild.test.js</code>, <code>test_pomodoro.cpp</code>, <code>testMenue</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><strong>nein</strong></p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><a href="#uc-12">UC-12</a></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>silvester.test.js</code>, <code>test_silvester.cpp</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><strong>nein</strong></p></td>
 </tr>
 <tr>
 <td class="tableblock halign-left valign-top"><p class="tableblock"><a href="#qz-4">QZ-4</a></p></td>
@@ -2292,6 +2319,11 @@ bausteinsicht export --model $M --image-format svg --output src/docs/images</cod
 <td class="tableblock halign-left valign-top"><p class="tableblock">Wecker</p></td>
 <td class="tableblock halign-left valign-top"><p class="tableblock">Klingeln, Schlummern, Abstellen mit Auslöser, Lautstärke, Zustand des Tons</p></td>
 <td class="tableblock halign-left valign-top"><p class="tableblock"><code>weckruf.cpp</code></p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Akku</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>AKKU</code> ein Messwert, <code>AKKU LAUF</code> alle 2 s Rohwert, geglätteter Wert, Aufschlag, Trend, Prozent, Zustand</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>akkustand.cpp</code></p></td>
 </tr>
 <tr>
 <td class="tableblock halign-left valign-top"><p class="tableblock">Prüfspur</p></td>
@@ -2362,6 +2394,11 @@ bausteinsicht export --model $M --image-format svg --output src/docs/images</cod
 <td class="tableblock halign-left valign-top"><p class="tableblock">Ersatz</p></td>
 <td class="tableblock halign-left valign-top"><p class="tableblock">Codec oder Verstärker antwortet nicht</p></td>
 <td class="tableblock halign-left valign-top"><p class="tableblock">es klingelt nur im Bild, Meldung auf der Konsole; neuer Versuch beim nächsten Klingeln</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Ersatz</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Laden nicht eindeutig zu erkennen</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">kein Blitz, die Batterie bleibt (<code>ladung.cpp</code>)</p></td>
 </tr>
 <tr>
 <td class="tableblock halign-left valign-top"><p class="tableblock">Ersatz</p></td>
@@ -2444,6 +2481,16 @@ bausteinsicht export --model $M --image-format svg --output src/docs/images</cod
 <td class="tableblock halign-left valign-top"><p class="tableblock"><code>tageslicht.cpp</code></p></td>
 </tr>
 <tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>pomodoro</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>arbeit</code>, <code>pause</code> in Minuten, <code>bau</code> = nächstes Bauwerk (0 Brücke, 1 Bahnstrecke)</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>pomolauf.cpp</code></p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>silvester</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>an</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>silvesterlauf.cpp</code></p></td>
+</tr>
+<tr>
 <td class="tableblock halign-left valign-top"><p class="tableblock"><code>s35_wifi</code></p></td>
 <td class="tableblock halign-left valign-top"><p class="tableblock">Zugang des Werksprogramms, wird nur gelesen</p></td>
 <td class="tableblock halign-left valign-top"><p class="tableblock"><code>netzspeicher.cpp</code></p></td>
@@ -2451,7 +2498,7 @@ bausteinsicht export --model $M --image-format svg --output src/docs/images</cod
 </tbody>
 </table>
 <div class="paragraph">
-<p>Kopplungsschlüssel verwaltet der Bluetooth-Stack selbst. Nicht gespeichert werden ein laufendes Schlummern, Zeitraffer, Lichtprobe und die Einstellungen zum Abdunkeln. Schreiben hält das Bild kurz an, deshalb speichert die Figurwahl erst nach dem Wechsel (<code>figurwahl.cpp</code>).</p>
+<p>Kopplungsschlüssel verwaltet der Bluetooth-Stack selbst. Nicht gespeichert werden ein laufendes Schlummern, ein laufender Pomodoro-Timer, Zeitraffer, Lichtprobe und die der Schalter fürs Flackern und das alte Segment. Schreiben hält das Bild kurz an, deshalb speichert die Figurwahl erst nach dem Wechsel (<code>figurwahl.cpp</code>).</p>
 </div>
 </div>
 <div class="sect2">
@@ -2527,6 +2574,26 @@ bausteinsicht export --model $M --image-format svg --output src/docs/images</cod
 <td class="tableblock halign-left valign-top"><p class="tableblock">nicht gemessen</p></td>
 <td class="tableblock halign-left valign-top"><p class="tableblock">Sonne und Mond entstehen einmal je Tag neu, der Himmel weiter einmal je Minute</p></td>
 </tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">0.15.0</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">55</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">dazu je Bild zwei kleine Zeichen aus gefüllten Rechtecken, nur mit ganzen Zahlen; längstes Bild nicht mitgeteilt</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">0.16.0</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">nicht gemessen</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">ein Tausch wird wieder in einem Bild geplant (<a href="#adr-014">ADR-014</a>)</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">0.16.1</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">nicht gemessen</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">am PC malt der Countdown schneller als das schwerste Bild der Uhr (<code>testMaldauer</code>)</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">0.17.0</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">nicht gemessen</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">die Baustelle malt am PC etwa so lange wie das schwerste Bild der Uhr (<code>testMaldauer</code>); ihre Hügel liegen schon im vorbereiteten Hintergrund</p></td>
+</tr>
 </tbody>
 </table>
 <div class="paragraph">
@@ -2544,7 +2611,7 @@ bausteinsicht export --model $M --image-format svg --output src/docs/images</cod
 <p>Federn, Höhen und Schwingungen in 1/256 (<code>zustand.h</code>, <code>bahn.h</code>)</p>
 </li>
 <li>
-<p>Helligkeit, Farbanteile und Lichtstärke in Promille (<code>schwaeche.h</code>, <code>licht.h</code>)</p>
+<p>Helligkeit, Farbanteile und Lichtstärke in Promille (<code>altern.h</code>, <code>licht.h</code>)</p>
 </li>
 <li>
 <p>Zeiten in Millisekunden, der Takt des Automaten beträgt 20 ms</p>
@@ -2562,6 +2629,12 @@ bausteinsicht export --model $M --image-format svg --output src/docs/images</cod
 </div>
 <div class="paragraph">
 <p>Die RTC speichert Stunde, Minute und Sekunde in Ortszeit. Ist das Datum bekannt, durch einen Abruf oder von Hand gestellt, steht es auch dort, und ein Merker im freien Byte <code>0x03</code> sagt, dass es stimmt (<code>platine.cpp</code>). Die Uhr liest es nur beim Start und zählt dann selbst weiter (<code>datumslauf.h</code>): Die laufende Zeit läuft über Mitternacht hinaus, jeder volle Tag ist ein Datum weiter. Wecker, Sonne und Mond fragen <code>heute()</code>. So stimmt das Datum auch, wenn jemand die Uhr über Mitternacht stellt oder die RTC fehlt. Die Umstellung auf Sommer- oder Winterzeit rechnet die Firmware daraus nicht, sie kennt nur der Abruf. Deshalb holt die gestellte Uhr ihn seit 0.13.0 einmal je Nacht von selbst nach, zwischen 3 und 4 Uhr (<a href="#ls-9">LS-9</a>). Ohne bekanntes Netz bleibt <a href="#r-004">R-004</a>.</p>
+</div>
+<div class="paragraph">
+<p>Der Countdown zu Silvester merkt sich keinen Ablauf: Was zu sehen ist, folgt in jedem Bild aus Datum und Uhrzeit desselben Augenblicks (<code>datumUndZeit</code>). Darum schaden ihm weder Zeitsprünge noch ein Neustart. Gemerkt sind nur die schon gespielten Töne und ob jemand das Feuerwerk weggetippt hat (<code>silvester.cpp</code>).</p>
+</div>
+<div class="paragraph">
+<p>Der Pomodoro-Timer zählt nur die Laufzeit des Chips. Wer die Uhr stellt oder die Netzzeit holt, ändert seine Restzeit nicht (<code>pomodoro.cpp</code>).</p>
 </div>
 </div>
 <div class="sect2">
@@ -2647,7 +2720,7 @@ bausteinsicht export --model $M --image-format svg --output src/docs/images</cod
 <tr>
 <td class="tableblock halign-left valign-top"><p class="tableblock"><a href="#adr-010">ADR-010</a></p></td>
 <td class="tableblock halign-left valign-top"><p class="tableblock">Der Tausch wird in kleinen Schritten vorausgeplant</p></td>
-<td class="tableblock halign-left valign-top"><p class="tableblock">Accepted (inferred)</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Superseded by <a href="#adr-014">ADR-014</a></p></td>
 </tr>
 <tr>
 <td class="tableblock halign-left valign-top"><p class="tableblock"><a href="#adr-011">ADR-011</a></p></td>
@@ -2657,6 +2730,16 @@ bausteinsicht export --model $M --image-format svg --output src/docs/images</cod
 <tr>
 <td class="tableblock halign-left valign-top"><p class="tableblock"><a href="#adr-012">ADR-012</a></p></td>
 <td class="tableblock halign-left valign-top"><p class="tableblock">Sonnenstand am Gerät rechnen, Gleitkomma nur für zwei Minuten je Tag</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Accepted</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><a href="#adr-013">ADR-013</a></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Laden am Verlauf der Spannung erkennen</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Accepted</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><a href="#adr-014">ADR-014</a></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Ein Tausch wird wieder in einem Bild geplant</p></td>
 <td class="tableblock halign-left valign-top"><p class="tableblock">Accepted</p></td>
 </tr>
 </tbody>
@@ -3619,7 +3702,7 @@ bausteinsicht export --model $M --image-format svg --output src/docs/images</cod
 <tbody>
 <tr>
 <td class="tableblock halign-left valign-top"><p class="tableblock">Status</p></td>
-<td class="tableblock halign-left valign-top"><p class="tableblock">Accepted (inferred)</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Superseded by <a href="#adr-014">ADR-014</a> (seit 0.16.0)</p></td>
 </tr>
 <tr>
 <td class="tableblock halign-left valign-top"><p class="tableblock">Datum</p></td>
@@ -3627,7 +3710,7 @@ bausteinsicht export --model $M --image-format svg --output src/docs/images</cod
 </tr>
 <tr>
 <td class="tableblock halign-left valign-top"><p class="tableblock">Quelle</p></td>
-<td class="tableblock halign-left valign-top"><p class="tableblock">Commit <code>feb66e5</code>, <code>tausch.h</code>, <code>dunkeln.cpp</code> (<code>pflegeDunkeln</code>)</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Commit <code>feb66e5</code>, <code>tausch.h</code>, <code>dunkeln.cpp</code> (<code>pflegeDunkeln</code>), beide Stand 0.15.0</p></td>
 </tr>
 </tbody>
 </table>
@@ -3945,6 +4028,214 @@ bausteinsicht export --model $M --image-format svg --output src/docs/images</cod
 </li>
 </ul>
 </div>
+</div>
+</div>
+<div class="sect2">
+<h3 id="adr-013">9.13. ADR-013: Die Uhr erkennt das Laden am Verlauf der Spannung</h3>
+<table class="tableblock frame-all grid-all stretch">
+<colgroup>
+<col style="width: 20%;">
+<col style="width: 80%;">
+</colgroup>
+<tbody>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Status</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Accepted</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Datum</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">31.12.2026</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Quelle</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Auftrag vom 31.12.2026, Schaltplan V2 (Commit <code>d614cfc</code>), <code>ladung.cpp</code>, <code>ladung.test.js</code></p></td>
+</tr>
+</tbody>
+</table>
+<div class="sect3">
+<h4 id="_kontext_13">9.13.1. Kontext</h4>
+<div class="paragraph">
+<p>Die Uhr soll zeigen, ob der Akku lädt. Die Platine sagt es ihr nicht: Der Ausgang STAT des Laders ETA6098 steuert nur die Leuchtdiode LED1, und die USB-Spannung führt zu keinem messbaren Pin. Der Chip merkt nur, ob ein Rechner am USB hängt, ein Netzteil sieht er nicht. Messen lässt sich allein die Akkuspannung. Laden hebt sie, darum stiege ohne Korrektur auch die Prozentzahl.</p>
+</div>
+</div>
+<div class="sect3">
+<h4 id="_bewertung_13">9.13.2. Bewertung</h4>
+<table class="tableblock frame-all grid-all stretch">
+<colgroup>
+<col style="width: 40%;">
+<col style="width: 20%;">
+<col style="width: 20%;">
+<col style="width: 20%;">
+</colgroup>
+<thead>
+<tr>
+<th class="tableblock halign-left valign-top">Kriterium</th>
+<th class="tableblock halign-left valign-top">A: Verlauf der Spannung</th>
+<th class="tableblock halign-left valign-top">B: nur Rechner am USB erkennen</th>
+<th class="tableblock halign-left valign-top">C: nichts anzeigen (Referenz)</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Zeigt das Laden am Netzteil</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">+1</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">0</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">0</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Kein falsches Ladezeichen</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">-1</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">0</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">0</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Prozentzahl springt beim Anstecken nicht</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">+1</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">0</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">0</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Aufwand</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">-1</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">0</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">0</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Zeigt, dass ein Rechner am USB hängt</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">0</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">+1</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">0</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><strong>Summe</strong></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><strong>0</strong></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><strong>+1</strong></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><strong>0</strong></p></td>
+</tr>
+</tbody>
+</table>
+</div>
+<div class="sect3">
+<h4 id="_entscheidung_13">9.13.3. Entscheidung</h4>
+<div class="paragraph">
+<p>A und B zusammen. Die Summe spricht gegen A allein, der Auftraggeber will das Laden am Netzteil aber sehen. Zwei Zeichen im Verlauf gelten: ein Sprung nach oben, der 10 s bleibt, und ein stetiger Anstieg über 12 min. Im Zweifel zeigt die Uhr kein Laden an.</p>
+</div>
+</div>
+<div class="sect3">
+<h4 id="_folgen_13">9.13.4. Folgen</h4>
+<div class="ulist">
+<ul>
+<li>
+<p>Der Blitz kommt nach dem Anstecken erst nach etwa 10 s, beim Einschalten am Kabel nach gut 12 min.</p>
+</li>
+<li>
+<p>Fast voll angesteckt bleibt er oft aus, weil die Spannung dann kaum noch springt.</p>
+</li>
+<li>
+<p>Fällt eine große Last nach mehr als 3 min weg, kann das wie Anstecken aussehen. Der Irrtum endet nach 12 min.</p>
+</li>
+<li>
+<p>Nach dem Abziehen kann die Prozentzahl im steilen Teil der Kurve noch um bis zu 15 Punkte sinken (im Zellmodell).</p>
+</li>
+<li>
+<p><a href="#r-022">R-022</a>: Die Schwellen sind nur an einem Zellmodell mit angenommenen Werten erprobt.</p>
+</li>
+</ul>
+</div>
+</div>
+</div>
+<div class="sect2">
+<h3 id="adr-014">9.14. ADR-014: Ein Tausch wird wieder in einem Bild geplant</h3>
+<table class="tableblock frame-all grid-all stretch">
+<colgroup>
+<col style="width: 20%;">
+<col style="width: 80%;">
+</colgroup>
+<tbody>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Status</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Accepted</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Datum</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">31.12.2026</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Quelle</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Auftrag vom 31.12.2026, Commit <code>5f37212</code>, <code>tausch.cpp</code>, <code>testPlandauer</code></p></td>
+</tr>
+</tbody>
+</table>
+<div class="sect3">
+<h4 id="_kontext_14">9.14.1. Kontext</h4>
+<div class="paragraph">
+<p>Seit 0.16.0 altert höchstens ein Segment zugleich. Ein Tausch bewegt damit immer genau zwei Teile, den Ersatz und das alte. Bis 0.15.0 waren es bis zu acht. Deren Plan brauchte 78 ms in einem Bild, darum rechnete ihn die Firmware in Schritten (<a href="#adr-010">ADR-010</a>).</p>
+</div>
+</div>
+<div class="sect3">
+<h4 id="_bewertung_14">9.14.2. Bewertung</h4>
+<table class="tableblock frame-all grid-all stretch">
+<colgroup>
+<col style="width: 50%;">
+<col style="width: 25%;">
+<col style="width: 25%;">
+</colgroup>
+<thead>
+<tr>
+<th class="tableblock halign-left valign-top">Kriterium</th>
+<th class="tableblock halign-left valign-top">A: ganzer Plan in einem Bild</th>
+<th class="tableblock halign-left valign-top">B: Schritte in der Bildschleife (Referenz)</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Längstes Bild (<a href="#qz-2">QZ-2</a>)</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">-1</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">0</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Einfacher Code</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">+1</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">0</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Kein Vorrat, der veralten kann</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">+1</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">0</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><strong>Summe</strong></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><strong>+1</strong></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><strong>0</strong></p></td>
+</tr>
+</tbody>
+</table>
+</div>
+<div class="sect3">
+<h4 id="_entscheidung_14">9.14.3. Entscheidung</h4>
+<div class="olist upperalpha">
+<ol class="upperalpha">
+<li>
+<p>Auf dem PC dauert der längste Plan für einen Tausch 137 µs, der längste für einen Umbau 316 µs. Den Umbau plant das Gerät schon immer in einem Bild. Der Plan fällt in den Moment nach der Heimkehr, in dem die Figur steht.</p>
+</li>
+</ol>
+</div>
+</div>
+<div class="sect3">
+<h4 id="_folgen_14">9.14.4. Folgen</h4>
+<div class="ulist">
+<ul>
+<li>
+<p><code>Tauschplaner</code>, <code>planeVoraus</code> und <code>holeTausch</code> entfallen.</p>
+</li>
+<li>
+<p><code>testPlandauer</code> schlägt an, wenn ein Tausch länger plant als der Umbau um 09:59.</p>
+</li>
+<li>
+<p>Am Gerät ist die Dauer nicht gemessen (<a href="#r-001">R-001</a>).</p>
+</li>
+</ul>
+</div>
 <div style="page-break-after: always;"></div>
 </div>
 </div>
@@ -4054,7 +4345,7 @@ bausteinsicht export --model $M --image-format svg --output src/docs/images</cod
 </table>
 </div>
 <div class="sect3">
-<h4 id="qs-2">10.2.2. QS-2: Dunkle Segmente bleiben erkennbar</h4>
+<h4 id="qs-2">10.2.2. QS-2: Flackernde Segmente bleiben erkennbar</h4>
 <table class="tableblock frame-all grid-all stretch">
 <colgroup>
 <col style="width: 16.6666%;">
@@ -4071,7 +4362,7 @@ bausteinsicht export --model $M --image-format svg --output src/docs/images</cod
 </tr>
 <tr>
 <td class="tableblock halign-left valign-top"><p class="tableblock">Auslöser</p></td>
-<td class="tableblock halign-left valign-top"><p class="tableblock">Er liest die Uhrzeit, während Segmente auf Stufe 3 (66 % Helligkeit) stehen.</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Er liest die Uhrzeit, während ein altes Segment einen Aussetzer hat.</p></td>
 </tr>
 <tr>
 <td class="tableblock halign-left valign-top"><p class="tableblock">Artefakt</p></td>
@@ -4083,11 +4374,11 @@ bausteinsicht export --model $M --image-format svg --output src/docs/images</cod
 </tr>
 <tr>
 <td class="tableblock halign-left valign-top"><p class="tableblock">Reaktion</p></td>
-<td class="tableblock halign-left valign-top"><p class="tableblock">Das dunkle Segment hebt sich vom ausgeschalteten ab.</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Das Segment hebt sich vom ausgeschalteten ab.</p></td>
 </tr>
 <tr>
 <td class="tableblock halign-left valign-top"><p class="tableblock">Maß</p></td>
-<td class="tableblock halign-left valign-top"><p class="tableblock">Kontrast mindestens 2 zu 1. Erfüllt in <code>schwaeche.test.js</code>, also in der Rechnung; am Display hat das niemand gemessen.</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Kontrast mindestens 1,5 zu 1, höchstens drei Aussetzer je Sekunde. Erfüllt in <code>altern.test.js</code>, also in der Rechnung; am Display hat das niemand gemessen.</p></td>
 </tr>
 </tbody>
 </table>
@@ -4149,7 +4440,7 @@ bausteinsicht export --model $M --image-format svg --output src/docs/images</cod
 </tr>
 <tr>
 <td class="tableblock halign-left valign-top"><p class="tableblock">Auslöser</p></td>
-<td class="tableblock halign-left valign-top"><p class="tableblock">Umbau, Tausch schwacher Segmente und neuer Himmel fallen in dieselbe Minute.</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Umbau, Tausch eines alten Segments und neuer Himmel fallen in dieselbe Minute.</p></td>
 </tr>
 <tr>
 <td class="tableblock halign-left valign-top"><p class="tableblock">Artefakt</p></td>
@@ -4165,7 +4456,7 @@ bausteinsicht export --model $M --image-format svg --output src/docs/images</cod
 </tr>
 <tr>
 <td class="tableblock halign-left valign-top"><p class="tableblock">Maß</p></td>
-<td class="tableblock halign-left valign-top"><p class="tableblock"><strong>Vorschlag, nicht bestätigt:</strong> im Mittel mindestens 50 Bilder/s, längstes Bild höchstens 50 ms. Firmware 0.13.0 erfüllt in der Uhr beides (57,9 bis 58,2 Bilder/s, längstes Bild 36 ms; gemessen am 29.12.2026). Während eines Abrufs mit <code>W</code> verfehlt sie das zweite mit 64 und 82 ms (<a href="#ts-7">TS-7</a>). Im Menü waren es mit 0.12.0 36 Bilder/s, dort bewegt sich nichts. Der nächtliche Abruf und Firmware 0.14.0 sind nicht gemessen.</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><strong>Vorschlag, nicht bestätigt:</strong> im Mittel mindestens 50 Bilder/s, längstes Bild höchstens 50 ms. Firmware 0.13.0 erfüllt in der Uhr beides (57,9 bis 58,2 Bilder/s, längstes Bild 36 ms; gemessen am 29.12.2026). Während eines Abrufs mit <code>W</code> verfehlt sie das zweite mit 64 und 82 ms (<a href="#ts-7">TS-7</a>). Im Menü waren es mit 0.12.0 36 Bilder/s, dort bewegt sich nichts. Der nächtliche Abruf und das längste Bild ab 0.14.0 sind nicht gemessen; 0.15.0 läuft mit 55 Bildern/s.</p></td>
 </tr>
 </tbody>
 </table>
@@ -4282,7 +4573,7 @@ bausteinsicht export --model $M --image-format svg --output src/docs/images</cod
 </tr>
 <tr>
 <td class="tableblock halign-left valign-top"><p class="tableblock">Maß</p></td>
-<td class="tableblock halign-left valign-top"><p class="tableblock">0 abweichende Bilder unter 59.548 verglichenen (Firmware 0.14.0 gegen Simulation 0.12.0), darunter 1.200 Klingelbilder, 14.000 Menübilder, 3.000 Bilder an verschiedenen Tagen und Orten und 462 Bilder der nicht gestellten Uhr; dazu Auf- und Untergang der Sonne in 22 Städten und Mondphase an jedem Tag von 2024 bis 2099; die erste Abweichung bricht den Test ab.</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">0 abweichende Bilder unter 68.998 verglichenen (Firmware 0.17.0 gegen Simulation 0.15.0), darunter 10.329 mit altem Segment, 1.200 Klingelbilder, 18.000 Menübilder, 404 mit Akkuzeichen, 3.000 der Baustelle, 1.500 zu Silvester, 3.000 Bilder an verschiedenen Tagen und Orten und 462 Bilder der nicht gestellten Uhr; dazu Auf- und Untergang der Sonne in 22 Städten und Mondphase an jedem Tag von 2024 bis 2099; die erste Abweichung bricht den Test ab.</p></td>
 </tr>
 </tbody>
 </table>
@@ -4395,11 +4686,11 @@ bausteinsicht export --model $M --image-format svg --output src/docs/images</cod
 </tr>
 <tr>
 <td class="tableblock halign-left valign-top"><p class="tableblock">Reaktion</p></td>
-<td class="tableblock halign-left valign-top"><p class="tableblock">Das Display warnt, bis die Spannung wieder 3,5 V erreicht.</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Ab 15 % ist das Akkuzeichen rot und blinkt. Unter 3,4 V warnt das Display, bis die Spannung wieder 3,5 V erreicht.</p></td>
 </tr>
 <tr>
 <td class="tableblock halign-left valign-top"><p class="tableblock">Maß</p></td>
-<td class="tableblock halign-left valign-top"><p class="tableblock">Warnung innerhalb von 2 s. Am Gerät ungeprüft (<a href="#r-003">R-003</a>).</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Gemessen wird alle 2 s; eine Messung zählt nach 10 s und geglättet, damit kurze Einbrüche nicht warnen. Am Gerät ungeprüft (<a href="#r-003">R-003</a>).</p></td>
 </tr>
 </tbody>
 </table>
@@ -4477,11 +4768,11 @@ bausteinsicht export --model $M --image-format svg --output src/docs/images</cod
 <tbody>
 <tr>
 <td class="tableblock halign-left valign-top"><p class="tableblock"><a id="r-001"></a>R-001</p></td>
-<td class="tableblock halign-left valign-top"><p class="tableblock"><strong>Die Animation stockt.</strong> Mit 0.13.0 dauert das längste Bild in der Uhr 36 ms (0.10.0: 78 ms), beim Abruf mit <code>W</code> aber 82 ms (<a href="#ts-7">TS-7</a>). Der nächtliche Abruf ist nicht gemessen.</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><strong>Die Animation stockt.</strong> Mit 0.13.0 dauert das längste Bild in der Uhr 36 ms (0.10.0: 78 ms), beim Abruf mit <code>W</code> aber 82 ms (<a href="#ts-7">TS-7</a>). Der nächtliche Abruf und der Tausch ab 0.16.0 sind nicht gemessen.</p></td>
 <td class="tableblock halign-left valign-top"><p class="tableblock">1</p></td>
 <td class="tableblock halign-left valign-top"><p class="tableblock">2</p></td>
 <td class="tableblock halign-left valign-top"><p class="tableblock">gering</p></td>
-<td class="tableblock halign-left valign-top"><p class="tableblock"><a href="#adr-010">ADR-010</a>; einen nächtlichen Abruf mit der Bildstatistik gegen <a href="#qs-4">QS-4</a> messen</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><a href="#adr-014">ADR-014</a>; einen nächtlichen Abruf mit der Bildstatistik gegen <a href="#qs-4">QS-4</a> messen</p></td>
 </tr>
 <tr>
 <td class="tableblock halign-left valign-top"><p class="tableblock"><a id="r-002"></a>R-002</p></td>
@@ -4643,6 +4934,14 @@ bausteinsicht export --model $M --image-format svg --output src/docs/images</cod
 <td class="tableblock halign-left valign-top"><p class="tableblock">gering</p></td>
 <td class="tableblock halign-left valign-top"><p class="tableblock">Um Mitternacht die Bildstatistik ansehen (<a href="#adr-012">ADR-012</a>)</p></td>
 </tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><a id="r-022"></a>R-022</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><strong>Ladezeichen oder Prozentzahl stimmen nicht.</strong> Die Schwellen sind an einem Zellmodell mit angenommenen Werten erprobt, die Kennlinie ist das Mittel dreier Zellen, die um 3,7 V 40 Punkte auseinanderliegen. Auch die Genauigkeit der Messung am Gerät ist ungeprüft.</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">2</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">1</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">mittel</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Mit <code>AKKU LAUF</code> am Gerät mitschreiben, Schwellen anpassen (<a href="#adr-013">ADR-013</a>)</p></td>
+</tr>
 </tbody>
 </table>
 </div>
@@ -4666,7 +4965,7 @@ bausteinsicht export --model $M --image-format svg --output src/docs/images</cod
 <tbody>
 <tr>
 <td class="tableblock halign-left valign-top"><p class="tableblock"><a id="ts-1"></a>TS-1</p></td>
-<td class="tableblock halign-left valign-top"><p class="tableblock"><code>main.cpp</code> hat 490 Zeilen, die Grenze liegt bei 500. Ausgelagert sind die gestellte Zeit (<code>echtzeit</code>, 0.13.0) und das Licht (<code>tageslicht</code>, 0.14.0). Demo, Konsole und Bildschleife stehen in einer Datei.</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>main.cpp</code> hat 497 Zeilen, die Grenze liegt bei 500. Ausgelagert sind die gestellte Zeit (<code>echtzeit</code>, 0.13.0) das Licht (<code>tageslicht</code>, 0.14.0), Akku und Pomodoro-Timer (<code>akkustand</code>, <code>pomolauf</code>, 0.15.0). Demo, Konsole und Bildschleife stehen in einer Datei.</p></td>
 <td class="tableblock halign-left valign-top"><p class="tableblock"><a href="#b-haupt">Hauptprogramm</a></p></td>
 <td class="tableblock halign-left valign-top"><p class="tableblock">Konsole auslagern</p></td>
 </tr>
@@ -4728,16 +5027,24 @@ bausteinsicht export --model $M --image-format svg --output src/docs/images</cod
 </thead>
 <tbody>
 <tr>
-<td class="tableblock halign-left valign-top"><p class="tableblock">Abdunkeln</p></td>
-<td class="tableblock halign-left valign-top"><p class="tableblock">Ein leuchtendes Segment verliert eine Stufe Helligkeit: 90, 78, dann 66 Prozent.</p></td>
-</tr>
-<tr>
 <td class="tableblock halign-left valign-top"><p class="tableblock">Ablauf</p></td>
 <td class="tableblock halign-left valign-top"><p class="tableblock">Zustandsautomat der WLAN-Einrichtung (<code>ablauf.h</code>).</p></td>
 </tr>
 <tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Altes Segment</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Leuchtendes Segment, das flackert, bis die Figur es tauscht. Es gibt höchstens eines (<code>altern.h</code>).</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Anfall</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Zwei oder drei Aussetzer eines alten Segments kurz nacheinander, danach 20 bis 60 s Ruhe.</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Aufschlag</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Um so viel hebt das Laden die Akkuspannung (<code>ladung.h</code>).</p></td>
+</tr>
+<tr>
 <td class="tableblock halign-left valign-top"><p class="tableblock">Aussetzer</p></td>
-<td class="tableblock halign-left valign-top"><p class="tableblock">Kurze Zeit, in der der Touch-Chip keinen brauchbaren Wert liefert.</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Beim Touch: kurze Zeit, in der der Chip keinen brauchbaren Wert liefert. Beim Flackern: 40 bis 120 ms, in denen das Segment fast dunkel ist.</p></td>
 </tr>
 <tr>
 <td class="tableblock halign-left valign-top"><p class="tableblock">Bildschleife</p></td>
@@ -4792,12 +5099,12 @@ bausteinsicht export --model $M --image-format svg --output src/docs/images</cod
 <td class="tableblock halign-left valign-top"><p class="tableblock">Die erste Figur, ein Bauzauberer.</p></td>
 </tr>
 <tr>
-<td class="tableblock halign-left valign-top"><p class="tableblock">Mondwinkel</p></td>
-<td class="tableblock halign-left valign-top"><p class="tableblock">Abstand des Mondes von der Sonne in Grad: 0 Neumond, 90 erstes Viertel, 180 Vollmond.</p></td>
-</tr>
-<tr>
 <td class="tableblock halign-left valign-top"><p class="tableblock">MITM</p></td>
 <td class="tableblock halign-left valign-top"><p class="tableblock">Man in the Middle: Ein Dritter sitzt unbemerkt zwischen zwei Geräten.</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Mondwinkel</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Abstand des Mondes von der Sonne in Grad: 0 Neumond, 90 erstes Viertel, 180 Vollmond.</p></td>
 </tr>
 <tr>
 <td class="tableblock halign-left valign-top"><p class="tableblock">NVS</p></td>
@@ -4806,6 +5113,14 @@ bausteinsicht export --model $M --image-format svg --output src/docs/images</cod
 <tr>
 <td class="tableblock halign-left valign-top"><p class="tableblock">Polier Byte</p></td>
 <td class="tableblock halign-left valign-top"><p class="tableblock">Die zweite Figur, ein Bauarbeiter mit Hebebühne, Magnetkran und Transporter.</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Durchgang</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Vier Pomodoro-Runden bis zum Ende der langen Pause. Je Durchgang entsteht ein Bauwerk (<code>pomodoro.h</code>).</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Pomodoro</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Arbeiten in Runden: 25 min Arbeit, 5 min Pause, nach vier Runden eine längere.</p></td>
 </tr>
 <tr>
 <td class="tableblock halign-left valign-top"><p class="tableblock">Portal</p></td>
@@ -4841,7 +5156,7 @@ bausteinsicht export --model $M --image-format svg --output src/docs/images</cod
 </tr>
 <tr>
 <td class="tableblock halign-left valign-top"><p class="tableblock">Stellmenü</p></td>
-<td class="tableblock halign-left valign-top"><p class="tableblock">Bildschirmseiten, auf denen man Uhr, Datum, Wecker und Ort stellt (<code>stellen.h</code>).</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Bildschirmseiten, auf denen man Uhr, Datum, Wecker, Ort und Pomodoro stellt (<code>stellen.h</code>).</p></td>
 </tr>
 <tr>
 <td class="tableblock halign-left valign-top"><p class="tableblock">Takt</p></td>
@@ -4849,11 +5164,7 @@ bausteinsicht export --model $M --image-format svg --output src/docs/images</cod
 </tr>
 <tr>
 <td class="tableblock halign-left valign-top"><p class="tableblock">Tausch</p></td>
-<td class="tableblock halign-left valign-top"><p class="tableblock">Die Figur ersetzt ein dunkles Segment durch ein helles aus dem Lager.</p></td>
-</tr>
-<tr>
-<td class="tableblock halign-left valign-top"><p class="tableblock">Übergabe</p></td>
-<td class="tableblock halign-left valign-top"><p class="tableblock">Ein Segment fliegt direkt von einer Ziffer zu einer anderen.</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Die Figur ersetzt ein altes Segment durch eines aus dem Lager.</p></td>
 </tr>
 <tr>
 <td class="tableblock halign-left valign-top"><p class="tableblock">Umbau</p></td>
@@ -4866,6 +5177,10 @@ bausteinsicht export --model $M --image-format svg --output src/docs/images</cod
 <tr>
 <td class="tableblock halign-left valign-top"><p class="tableblock">Zeigertask</p></td>
 <td class="tableblock halign-left valign-top"><p class="tableblock">Eigener Ablauf für Tasten, Touch und Sensor, alle 8 ms.</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Übergabe</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Ein Segment fliegt direkt von einer Ziffer zu einer anderen.</p></td>
 </tr>
 </tbody>
 </table>

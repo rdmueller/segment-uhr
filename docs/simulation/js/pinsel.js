@@ -7,7 +7,7 @@
   /** Je Schriftzeile (drei Bits): Anfang und Breite des ersten Stücks, dazu bei 101 ein zweites ganz rechts. */
   const ZEILE = [[0, 0, 0], [2, 1, 0], [1, 1, 0], [1, 2, 0], [0, 1, 0], [0, 1, 1], [0, 2, 0], [0, 3, 0]];
 
-  let ctx, oberste = 0, unterste = G.HOEHE, schub = 0;
+  let ctx, oberste = 0, unterste = G.HOEHE, schub = 0, decke = G.HOEHE;
   function nimm(kontext) { ctx = kontext; }
   /** Bis zum nächsten Aufruf werden nur die Zeilen von oben bis unter unten gemalt; ohne Angabe wieder alle. */
   function begrenze(oben = 0, unten = G.HOEHE) {
@@ -18,10 +18,13 @@
   /** Bis zum nächsten Aufruf rückt alles um dx Punkte nach rechts: So schieben sich beim Wechsel die Figuren durchs Bild. */
   function verschiebe(dx) { schub = dx; }
 
+  /** Bis zum nächsten Aufruf fällt weg, was ab Zeile unten käme, auch innerhalb von begrenze(); ohne Angabe nichts. */
+  function kappe(unten = G.HOEHE) { decke = unten; }
+
   /** Was über den Bildrand oder die Begrenzung hinausragt, fällt weg. */
   function rechteck(x, y, b, h, farbe) {
     const links = Math.max(0, x + schub), oben = Math.max(oberste, y);
-    const rechts = Math.min(G.BREITE, x + schub + b), unten = Math.min(unterste, y + h);
+    const rechts = Math.min(G.BREITE, x + schub + b), unten = Math.min(unterste, decke, y + h);
     if (rechts <= links || unten <= oben) return;
     ctx.fillStyle = farbe;
     ctx.fillRect(links, oben, rechts - links, unten - oben);
@@ -74,5 +77,5 @@
     }
   }
 
-  root.SegmentUhr.pinsel = { nimm, begrenze, verschiebe, rechteck, text, sprite, segment };
+  root.SegmentUhr.pinsel = { nimm, begrenze, verschiebe, kappe, rechteck, text, sprite, segment };
 })(window);

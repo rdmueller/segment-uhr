@@ -1,12 +1,14 @@
-/* Stellen: Menü für Uhrzeit, Datum, Wecker und Ort. Nur Ablauf, gemalt wird in stellbild.js. Touch in Bildpunkten, ms = laufende Zeit. */
+/* Stellen: Menü für Uhrzeit, Datum, Wecker, Ort und Pomodoro. Nur Ablauf, gemalt wird in stellbild.js. Touch in Bildpunkten, ms = laufende Zeit. */
 (function (root) {
   'use strict';
   const knoten = typeof module !== 'undefined', S = root.SegmentUhr;
   const K = knoten ? require('./kalender.js') : S.kalender, Orte = knoten ? require('./orte.js') : S.orte, Sonne = knoten ? require('./sonne.js') : S.sonne;
-  const ANSICHT = { AUS: 0, MENUE: 1, UHR: 2, WECKER: 3, DATUM: 4, ORT: 5 };
+  const Pomo = knoten ? require('./pomodoro.js') : S.pomodoro;
+  const ANSICHT = { AUS: 0, MENUE: 1, UHR: 2, WECKER: 3, DATUM: 4, ORT: 5, POMODORO: 6 };
   const TIPP = { DRUCK: 1, ZIEHT: 2, LOS: 3 };
   const KNOPF = { UHR: 1, WECKER: 2, ZURUECK: 3, STUNDE_MINUS: 4, STUNDE_PLUS: 5, MINUTE_MINUS: 6, MINUTE_PLUS: 7, OK: 8, ABBRECHEN: 9, AN: 10, ART: 11,
-    DATUM: 12, ORT: 13, TAG_MINUS: 14, TAG_PLUS: 15, MONAT_MINUS: 16, MONAT_PLUS: 17, JAHR_MINUS: 18, JAHR_PLUS: 19, ORT_MINUS: 20, ORT_PLUS: 21 };
+    DATUM: 12, ORT: 13, TAG_MINUS: 14, TAG_PLUS: 15, MONAT_MINUS: 16, MONAT_PLUS: 17, JAHR_MINUS: 18, JAHR_PLUS: 19, ORT_MINUS: 20, ORT_PLUS: 21,
+    ARBEIT_MINUS: 22, ARBEIT_PLUS: 23, PAUSE_MINUS: 24, PAUSE_PLUS: 25, POMODORO: 26, STARTEN: 27, ANHALTEN: 28, WEITER: 29, BEENDEN: 30 };
   const ARTEN = ['einmal', 'täglich', 'Mo bis Fr'];
   /** Hier beginnt die Auswahl, solange das Datum unbekannt ist. */
   const ANFANG = { jahr: 2027, monat: 1, tag: 1 };
@@ -16,11 +18,19 @@
 
   function erzeuge() {
     return { ansicht: ANSICHT.AUS, stunde: 0, minute: 0, an: false, art: 1, tag: 1, monat: 1, jahr: 2027, ort: Orte.VORGABE, uhrOrt: Orte.VORGABE, sonne: null, datum: null, gestellt: true, uhrMinute: 0, wecker: null, fokus: 0, gedrueckt: -1, start: -1,
-      beruehrt: false, jetzt: 0, eingabeUm: 0, druckUm: 0, gezaehltUm: 0, ergebnis: null };
+      beruehrt: false, jetzt: 0, eingabeUm: 0, druckUm: 0, gezaehltUm: 0, ergebnis: null,
+      arbeit: 25, pause: 5, uhrArbeit: 25, uhrPause: 5, pomodoro: { phase: Pomo.PHASE.AUS, haelt: false, runde: 1, rest: 0 } };
   }
 
   const zweistellig = (n) => `${n < 10 ? '0' : ''}${n}`;
   const zeittext = (minute) => `${zweistellig(Math.floor(minute / 60))}:${zweistellig(minute % 60)}`;
+
+  /** Zweite Zeile im Menü */
+  function kurzstand({ pomodoro: { phase, haelt, rest }, uhrArbeit, uhrPause }) {
+    if (phase === Pomo.PHASE.AUS) return `${uhrArbeit} / ${uhrPause} min`;
+    if (phase === Pomo.PHASE.BEREIT) return 'wartet';
+    return haelt ? 'angehalten' : `${phase === Pomo.PHASE.ARBEIT ? 'Arbeit' : 'Pause'} ${zweistellig(Math.floor(rest / 60))}:${zweistellig(rest % 60)}`;
+  }
 
   /** x, y, b, h, text, kennung; zuerst kommt, was BOOT zuerst erreicht. */
   function knoepfe(m) {
@@ -28,11 +38,21 @@
     if (m.ansicht === ANSICHT.AUS) return [];
     if (m.ansicht === ANSICHT.MENUE) {
       const d = m.datum;
-      return [k(8, 34, 121, 130, 'Uhr\nstellen', KNOPF.UHR),
-        k(133, 34, 121, 130, `Datum\n${d ? `${zweistellig(d.tag)}.${zweistellig(d.monat)}.${zweistellig(d.jahr % 100)}` : 'unbekannt'}`, KNOPF.DATUM),
-        k(258, 34, 121, 130, `Wecker\n${m.wecker.an ? zeittext(m.wecker.minute) : 'aus'}`, KNOPF.WECKER),
-        k(383, 34, 121, 130, `Ort\n${Orte.ORTE[m.uhrOrt].name}`, KNOPF.ORT),
-        k(508, 34, 121, 130, 'Zurück', KNOPF.ZURUECK)];
+      return [k(8, 28, 205, 68, 'Uhr\nstellen', KNOPF.UHR),
+        k(217, 28, 205, 68, `Datum\n${d ? `${zweistellig(d.tag)}.${zweistellig(d.monat)}.${zweistellig(d.jahr % 100)}` : 'unbekannt'}`, KNOPF.DATUM),
+        k(426, 28, 205, 68, `Wecker\n${m.wecker.an ? zeittext(m.wecker.minute) : 'aus'}`, KNOPF.WECKER),
+        k(8, 100, 205, 68, `Ort\n${Orte.ORTE[m.uhrOrt].name}`, KNOPF.ORT),
+        k(217, 100, 205, 68, `Pomodoro\n${kurzstand(m)}`, KNOPF.POMODORO),
+        k(426, 100, 205, 68, 'Zurück', KNOPF.ZURUECK)];
+    }
+    if (m.ansicht === ANSICHT.POMODORO) {
+      const { phase, haelt } = m.pomodoro;
+      if (phase === Pomo.PHASE.AUS) {
+        return [k(8, 28, 64, 84, '-', KNOPF.ARBEIT_MINUS), k(166, 28, 64, 84, '+', KNOPF.ARBEIT_PLUS), k(252, 28, 64, 84, '-', KNOPF.PAUSE_MINUS),
+          k(410, 28, 64, 84, '+', KNOPF.PAUSE_PLUS), k(488, 6, 144, 77, 'Starten', KNOPF.STARTEN), k(488, 89, 144, 77, 'Abbrechen', KNOPF.ABBRECHEN)];
+      }
+      const oben = phase === Pomo.PHASE.BEREIT ? ['Arbeit starten', KNOPF.WEITER] : haelt ? ['Weiter', KNOPF.WEITER] : ['Anhalten', KNOPF.ANHALTEN];
+      return [k(252, 28, 222, 66, ...oben), k(252, 100, 222, 66, 'Beenden', KNOPF.BEENDEN), k(488, 28, 144, 138, 'Zurück', KNOPF.ABBRECHEN)];
     }
     const fertig = [k(488, 6, 144, 77, 'OK', KNOPF.OK), k(488, 89, 144, 77, 'Abbrechen', KNOPF.ABBRECHEN)];
     if (m.ansicht === ANSICHT.DATUM) {
@@ -72,6 +92,17 @@
     zeige(m, ANSICHT.MENUE);
   }
 
+  /** Stand des Timers (Pomodoro.stand) und seine gespeicherten Längen; vor dem Öffnen und in jedem Bild. */
+  function stellePomodoro(m, stand, arbeit, pause) {
+    const andere = stand.phase !== m.pomodoro.phase || stand.haelt !== m.pomodoro.haelt;
+    m.pomodoro = stand;
+    m.uhrArbeit = arbeit;
+    m.uhrPause = pause;
+    if (!andere || m.ansicht !== ANSICHT.POMODORO) return;
+    m.fokus = 0; // Die Knöpfe haben gewechselt: Was schon gedrückt ist, zählt nicht.
+    stoere(m);
+  }
+
   /** Auf- und Untergang in der gewählten Stadt, solange das Datum bekannt ist */
   function waehleOrt(m, ort) {
     m.ort = ort;
@@ -93,9 +124,13 @@
     if (kennung === KNOPF.STUNDE_MINUS) m.stunde = (m.stunde + 23) % 24;
     if (kennung === KNOPF.MINUTE_PLUS) m.minute = (m.minute + 1) % 60;
     if (kennung === KNOPF.MINUTE_MINUS) m.minute = (m.minute + 59) % 60;
+    if (kennung === KNOPF.ARBEIT_PLUS) m.arbeit = m.arbeit % Pomo.ARBEIT_MAX + 1;
+    if (kennung === KNOPF.ARBEIT_MINUS) m.arbeit = (m.arbeit + Pomo.ARBEIT_MAX - 2) % Pomo.ARBEIT_MAX + 1;
+    if (kennung === KNOPF.PAUSE_PLUS) m.pause = m.pause % Pomo.PAUSE_MAX + 1;
+    if (kennung === KNOPF.PAUSE_MINUS) m.pause = (m.pause + Pomo.PAUSE_MAX - 2) % Pomo.PAUSE_MAX + 1;
     if (m.ansicht === ANSICHT.WECKER) m.an = true; // Wer eine Weckzeit wählt, will geweckt werden.
   }
-  const zaehlt = (kennung) => (kennung >= KNOPF.STUNDE_MINUS && kennung <= KNOPF.MINUTE_PLUS) || kennung >= KNOPF.TAG_MINUS;
+  const zaehlt = (kennung) => (kennung >= KNOPF.STUNDE_MINUS && kennung <= KNOPF.MINUTE_PLUS) || (kennung >= KNOPF.TAG_MINUS && kennung <= KNOPF.PAUSE_PLUS);
 
   function druecke(m, kennung) {
     if (zaehlt(kennung)) return zaehle(m, kennung);
@@ -116,6 +151,16 @@
       case KNOPF.ORT:
         waehleOrt(m, m.uhrOrt);
         return zeige(m, ANSICHT.ORT);
+      case KNOPF.POMODORO:
+        m.arbeit = m.uhrArbeit;
+        m.pause = m.uhrPause;
+        return zeige(m, ANSICHT.POMODORO);
+      case KNOPF.STARTEN:
+      case KNOPF.ANHALTEN:
+      case KNOPF.WEITER:
+      case KNOPF.BEENDEN:
+        m.ergebnis = { ansicht: m.ansicht, tat: kennung, arbeit: m.arbeit, pause: m.pause };
+        return zeige(m, ANSICHT.AUS);
       case KNOPF.AN:
         m.an = !m.an;
         return undefined;
@@ -195,7 +240,7 @@
     return e;
   }
 
-  const api = { ANSICHT, TIPP, KNOPF, RUHE_MS, erzeuge, knoepfe, oeffne, stoere, beruehre, weiter, waehle, brichAb, zeit, nimmErgebnis, zweistellig, zeittext };
+  const api = { ANSICHT, TIPP, KNOPF, RUHE_MS, erzeuge, knoepfe, oeffne, stellePomodoro, stoere, beruehre, weiter, waehle, brichAb, zeit, nimmErgebnis, zweistellig, zeittext };
   if (typeof module !== 'undefined') module.exports = api;
   else root.SegmentUhr.stellen = api;
 })(typeof window !== 'undefined' ? window : globalThis);

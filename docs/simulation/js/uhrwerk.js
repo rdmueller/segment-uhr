@@ -7,6 +7,9 @@
   /** Längere Lücken (Tab im Hintergrund, Standby) werden nur ab hier nachgespielt. */
   const MAX_LUECKE_MS = 120000;
 
+  /** Ab dieser Lücke gilt die Zeit als nachgeholt. */
+  const AUFHOLEN_MS = 1000;
+
   /** Früher beginnt kein Umbau: die Hälfte der erlaubten 26 s und etwas Luft. */
   const VORLAUF_MS = 15000;
 
@@ -32,6 +35,7 @@
   function stelle(w, uhr, jetztMs, tempo, minuteVon) {
     if (jetztMs < w.zuletzt) w.zuletzt = jetztMs; // Uhr wurde zurückgestellt
     if (jetztMs - w.zuletzt > MAX_LUECKE_MS) w.zuletzt = jetztMs - MAX_LUECKE_MS;
+    uhr.nachgeholt = jetztMs - w.zuletzt > AUFHOLEN_MS; // Diese Zeit hat niemand gesehen.
     const schritt = A.TAKT_MS / tempo;
     while (w.zuletzt + schritt <= jetztMs) {
       w.zuletzt += schritt;

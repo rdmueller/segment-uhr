@@ -438,7 +438,7 @@
 <td class="content">
 <div class="title">Wie diese Spezifikation entstanden ist</div>
 <div class="paragraph">
-<p>Der Code war zuerst da. Jede Regel ist deshalb aus Firmware 0.14.0, Simulation 0.12.0, ihren Tests oder einer Vorgabe des Auftraggebers abgelesen und nennt ihre Quelle. Zeilennummern gelten für Commit <code>2083c87</code> (Firmware 0.13.0), die der README-Dateien für <code>20bf883</code>. Was mit 0.14.0 dazukam oder sich änderte, nennt nur die Datei.</p>
+<p>Der Code war zuerst da. Jede Regel ist deshalb aus Firmware 0.17.0, Simulation 0.15.0, ihren Tests oder einer Vorgabe des Auftraggebers abgelesen und nennt ihre Quelle. Zeilennummern gelten für Commit <code>2083c87</code> (Firmware 0.13.0), die der README-Dateien für <code>20bf883</code>. Was ab 0.14.0 dazukam oder sich änderte, nennt nur die Datei.</p>
 </div>
 <div class="paragraph">
 <p>Was der Code tut, aber vielleicht niemand so wollte, steht nicht als Regel hier, sondern als <a href="13_offene_fragen.html#offene-fragen">offene Frage</a>. Fünf davon hat der Auftraggeber entschieden, diese Regeln tragen als Quelle „Vorgabe vom 29.12.2026“. Die übrigen Regeln hat er noch nicht bestätigt.</p>
@@ -465,7 +465,7 @@
 <tbody>
 <tr>
 <td class="tableblock halign-left valign-top"><p class="tableblock">UC</p></td>
-<td class="tableblock halign-left valign-top"><p class="tableblock">Anwendungsfall einer Persona. UC-1 bis UC-9 stammen aus <a href="../../arc42/chapters/01_introduction_and_goals.html#uc-1">arc42 Kapitel 1</a> und bedeuten dasselbe. UC-10 kommt hier dazu.</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Anwendungsfall einer Persona. UC-1 bis UC-9 stammen aus <a href="../../arc42/chapters/01_introduction_and_goals.html#uc-1">arc42 Kapitel 1</a> und bedeuten dasselbe. UC-10 bis UC-12 kommen hier dazu.</p></td>
 <td class="tableblock halign-left valign-top"><p class="tableblock"><a href="02_anwendungsfaelle_uhr.html#anwendungsfaelle-uhr">Uhr</a>, <a href="03_anwendungsfaelle_geraet.html#anwendungsfaelle-geraet">Pointer und Gerät</a></p></td>
 </tr>
 <tr>
@@ -532,7 +532,7 @@
 <h3 id="_anwendungsfälle">Anwendungsfälle</h3>
 <div class="imageblock">
 <div class="content">
-<img src="../../images/spec-anwendungsfaelle.svg" alt="spec anwendungsfaelle" width="465" height="937">
+<img src="../../images/spec-anwendungsfaelle.svg" alt="spec anwendungsfaelle" width="465" height="1105">
 </div>
 </div>
 </div>
@@ -557,6 +557,12 @@
 </li>
 <li>
 <p>Rechte Maustaste und Mausrad. Die HID-Beschreibung nennt beide, das Gerät sendet sie nie.</p>
+</li>
+<li>
+<p>Pomodoro über einen Neustart hinweg (<a href="04_regeln_uhr.html#br-441">BR-441</a>)</p>
+</li>
+<li>
+<p>Laden sicher erkennen: Die Platine meldet es nicht, das Gerät schließt nur aus der Spannung (<a href="05_regeln_geraet.html#br-724">BR-724</a>).</p>
 </li>
 <li>
 <p>Aktualisieren der Firmware über Funk</p>

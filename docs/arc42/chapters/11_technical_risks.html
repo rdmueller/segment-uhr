@@ -442,11 +442,11 @@
 <tbody>
 <tr>
 <td class="tableblock halign-left valign-top"><p class="tableblock"><a id="r-001"></a>R-001</p></td>
-<td class="tableblock halign-left valign-top"><p class="tableblock"><strong>Die Animation stockt.</strong> Mit 0.13.0 dauert das längste Bild in der Uhr 36 ms (0.10.0: 78 ms), beim Abruf mit <code>W</code> aber 82 ms (<a href="#ts-7">TS-7</a>). Der nächtliche Abruf ist nicht gemessen.</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><strong>Die Animation stockt.</strong> Mit 0.13.0 dauert das längste Bild in der Uhr 36 ms (0.10.0: 78 ms), beim Abruf mit <code>W</code> aber 82 ms (<a href="#ts-7">TS-7</a>). Der nächtliche Abruf und der Tausch ab 0.16.0 sind nicht gemessen.</p></td>
 <td class="tableblock halign-left valign-top"><p class="tableblock">1</p></td>
 <td class="tableblock halign-left valign-top"><p class="tableblock">2</p></td>
 <td class="tableblock halign-left valign-top"><p class="tableblock">gering</p></td>
-<td class="tableblock halign-left valign-top"><p class="tableblock"><a href="09_architecture_decisions.html#adr-010">ADR-010</a>; einen nächtlichen Abruf mit der Bildstatistik gegen <a href="10_quality_requirements.html#qs-4">QS-4</a> messen</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><a href="09_architecture_decisions.html#adr-014">ADR-014</a>; einen nächtlichen Abruf mit der Bildstatistik gegen <a href="10_quality_requirements.html#qs-4">QS-4</a> messen</p></td>
 </tr>
 <tr>
 <td class="tableblock halign-left valign-top"><p class="tableblock"><a id="r-002"></a>R-002</p></td>
@@ -608,6 +608,14 @@
 <td class="tableblock halign-left valign-top"><p class="tableblock">gering</p></td>
 <td class="tableblock halign-left valign-top"><p class="tableblock">Um Mitternacht die Bildstatistik ansehen (<a href="09_architecture_decisions.html#adr-012">ADR-012</a>)</p></td>
 </tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><a id="r-022"></a>R-022</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><strong>Ladezeichen oder Prozentzahl stimmen nicht.</strong> Die Schwellen sind an einem Zellmodell mit angenommenen Werten erprobt, die Kennlinie ist das Mittel dreier Zellen, die um 3,7 V 40 Punkte auseinanderliegen. Auch die Genauigkeit der Messung am Gerät ist ungeprüft.</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">2</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">1</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">mittel</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Mit <code>AKKU LAUF</code> am Gerät mitschreiben, Schwellen anpassen (<a href="09_architecture_decisions.html#adr-013">ADR-013</a>)</p></td>
+</tr>
 </tbody>
 </table>
 </div>
@@ -631,7 +639,7 @@
 <tbody>
 <tr>
 <td class="tableblock halign-left valign-top"><p class="tableblock"><a id="ts-1"></a>TS-1</p></td>
-<td class="tableblock halign-left valign-top"><p class="tableblock"><code>main.cpp</code> hat 490 Zeilen, die Grenze liegt bei 500. Ausgelagert sind die gestellte Zeit (<code>echtzeit</code>, 0.13.0) und das Licht (<code>tageslicht</code>, 0.14.0). Demo, Konsole und Bildschleife stehen in einer Datei.</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>main.cpp</code> hat 497 Zeilen, die Grenze liegt bei 500. Ausgelagert sind die gestellte Zeit (<code>echtzeit</code>, 0.13.0) das Licht (<code>tageslicht</code>, 0.14.0), Akku und Pomodoro-Timer (<code>akkustand</code>, <code>pomolauf</code>, 0.15.0). Demo, Konsole und Bildschleife stehen in einer Datei.</p></td>
 <td class="tableblock halign-left valign-top"><p class="tableblock"><a href="05_building_block_view.html#b-haupt">Hauptprogramm</a></p></td>
 <td class="tableblock halign-left valign-top"><p class="tableblock">Konsole auslagern</p></td>
 </tr>

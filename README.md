@@ -1,7 +1,7 @@
 # Segment-Uhr und Pointer
 
 Eine Uhr mit Siebensegment-Ziffern, die jede Minute umgebaut wird: Eine kleine Figur versetzt die Segmente von Ziffer zu Ziffer.
-Dasselbe Gerät weckt morgens und wird auf Knopfdruck zum Bluetooth-Pointer für Vorträge.
+Dasselbe Gerät weckt morgens, zählt beim Arbeiten als Pomodoro-Timer mit und wird auf Knopfdruck zum Bluetooth-Pointer für Vorträge.
 
 Entstanden auf dem 40. Chaos Communication Congress (**40C3**), 27. bis 30. Dezember 2026.
 

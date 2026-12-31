@@ -34,7 +34,7 @@
     return { gibFrei, stelle };
   }
 
-  /** app: { minute(), gestellt(), datum(), ort(), stelleUhr(minute), stelleDatum(datum), stelleOrt(nummer), standfeld } */
+  /** app: { minute(), gestellt(), datum(), ort(), stelleUhr(minute), stelleDatum(datum), stelleOrt(nummer), standfeld, pomodoro } */
   function verdrahte(app) {
     const wecker = W.erzeuge(), menue = M.erzeuge(), ton = erzeugeTon(), uhrzeit = () => Math.round(root.performance.now());
     let finger = null, gesperrt = false, aus = null; // aus: ausgeschaltet, { seit, hinweis, zeit }; gesperrt: Der Finger, der das Menü öffnete, muss erst loslassen
@@ -59,6 +59,7 @@
     /** PWR 2 s: Mit gestelltem Wecker steht kurz da, dass er so nicht klingelt. Aus ist das Gerät in jedem Fall. */
     function schalteAus() {
       if (aus) return;
+      app.pomodoro.beende();
       const s = schild();
       aus = { seit: uhrzeit(), hinweis: s !== null, zeit: s && !s.wach ? s.text : null };
       wecker.zustand = W.ZUSTAND.RUHT;
@@ -76,6 +77,8 @@
         W.gestellt(wecker, e.minute);
       } else if (e.ansicht === M.ANSICHT.DATUM) {
         app.stelleDatum(e.datum);
+      } else if (e.ansicht === M.ANSICHT.POMODORO) {
+        app.pomodoro.uebernimm(e);
       } else if (e.ansicht === M.ANSICHT.ORT) {
         app.stelleOrt(e.ort);
       } else {
@@ -100,7 +103,7 @@
       if (aus) return name === 'pwr' && uhrzeit() - aus.seit >= HINWEIS_MS ? schalteEin() : undefined;
       if (name === 'pwrlang') return schalteAus();
       if (klingelt()) return name === 'pwr' ? stelleAb() : W.schlummere(wecker, uhrzeit());
-      if (!offen()) return undefined;
+      if (!offen()) return name === 'boot' ? app.pomodoro.bestaetige() : undefined;
       ({ boot: M.weiter, pwr: M.waehle, bootlang: M.brichAb })[name](menue);
       return uebernimm();
     }
@@ -144,6 +147,7 @@
     }
 
     return {
+      klingelt,
       belegt: () => aus !== null || klingelt() || offen(),
       oeffneMitFinger() { oeffne(); gesperrt = true; },
       oeffne,

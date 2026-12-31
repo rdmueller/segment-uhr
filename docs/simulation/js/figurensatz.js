@@ -17,7 +17,7 @@
     seile: nichts,                                                          // hinter den Ziffern
     teil: Zauber.teil, eingesetzt: Zauber.eingesetzt,                       // schwebendes Segment, Einrasten
     ruft: Zauber.klonzauber, kommt: Zauber.huelle, geht: Zauber.heimkehr,   // Klone holen, entstehen, vergehen
-    handzeichen: Zauber.handzeichen, bemerkt: Pflege.ausruf, waschen: Pflege.buerste, geste: Gesten.zeichne,
+    handzeichen: Zauber.handzeichen, bemerkt: Pflege.ausruf, geste: Gesten.zeichne,
   };
   const BAUARBEITER = {
     name: 'bau', titel: 'Polier Byte', texte: FB,
@@ -26,7 +26,7 @@
     koerper: BA.zeichneKoerper, schein: nichts, verbinde: BS.funkwellen, seile: BS.seile,
     teil: BS.teil, eingesetzt: BS.eingesetzt,
     ruft: nichts, kommt: nichts, geht: nichts,                              // Kollegen bringt der Transporter: wagen.js
-    handzeichen: BS.handzeichen, bemerkt: BS.warnschild, waschen: BS.hochdruck, geste: Pausen.zeichne,
+    handzeichen: BS.handzeichen, bemerkt: BS.warnschild, geste: Pausen.zeichne,
   };
 
   const SAETZE = [ZAUBERER, BAUARBEITER];

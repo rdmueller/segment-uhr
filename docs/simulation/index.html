@@ -30,7 +30,7 @@
 </head>
 <body>
 <main>
-  <h1>Segment-Uhr <small>Simulation, Version 0.12.0</small></h1>
+  <h1>Segment-Uhr <small>Simulation, Version 0.15.0</small></h1>
   <canvas id="display" width="640" height="172" role="img" aria-label="Digitaluhr, deren Segmente ein kleiner Bauzauberer oder ein Bauarbeiter umbaut"></canvas>
   <div class="bedienung">
     <fieldset>
@@ -38,9 +38,15 @@
       <button type="button" id="figur">Figur wechseln</button>
     </fieldset>
     <fieldset>
-      <legend>Uhr, Datum, Wecker und Ort stellen (oder die Uhr eine Sekunde lang gedrückt halten)</legend>
+      <legend>Uhr, Datum, Wecker, Ort und Pomodoro stellen (oder die Uhr eine Sekunde lang gedrückt halten)</legend>
       <button type="button" id="menue">Menü öffnen</button>
       <button type="button" id="wecker-probe">Wecker testen, mit Ton</button>
+    </fieldset>
+    <fieldset>
+      <legend>Pomodoro (starten und anhalten im Menü)</legend>
+      <button type="button" id="pomodoro-raffer">Durchgang in gut zwei Minuten vorführen</button>
+      <button type="button" id="pomodoro-vor">Eine Minute vorspulen</button>
+      <label>Bauwerk <select id="pomodoro-bau"><option>Brücke</option><option>Bahnstrecke</option></select></label>
     </fieldset>
     <fieldset>
       <legend>Tasten am Gerät</legend>
@@ -67,13 +73,10 @@
   </div>
   <div class="bedienung">
     <fieldset>
-      <legend>Leuchtkraft</legend>
-      <label><input id="schwach-an" type="checkbox" checked> Segmente werden dunkler</label>
-      <button type="button" id="schwach-jetzt">Jetzt abdunkeln</button>
-      <button type="button" id="schwach-raffer">Im Zeitraffer (Uhr läuft 8x)</button>
-      <label>Dunkler je Teil und Minute <input id="schwach-chance" type="range" min="0" max="100" value="10" style="width:200px;vertical-align:middle"> <span id="schwach-wert"></span></label>
-      <label>Bemerkt Stufe 1 <input id="merk-1" type="range" min="0" max="100" value="75" style="width:120px;vertical-align:middle"> <span id="merk-wert-1"></span></label>
-      <label>Bemerkt Stufe 2 <input id="merk-2" type="range" min="0" max="100" value="90" style="width:120px;vertical-align:middle"> <span id="merk-wert-2"></span></label>
+      <legend>Alte Segmente</legend>
+      <button type="button" id="flackern-jetzt">Jetzt: altern, flackern, tauschen</button>
+      <label><input id="flackern-an" type="checkbox" checked> Ab und zu altert ein Segment</label>
+      <button type="button" id="uhr-raffer">Im Zeitraffer (Uhr läuft 8x)</button>
     </fieldset>
   </div>
   <div class="bedienung">
@@ -89,9 +92,30 @@
       <button type="button" data-datum="">Datum unbekannt</button>
     </fieldset>
   </div>
+  <div class="bedienung">
+    <fieldset>
+      <legend>Silvester: Countdown ins neue Jahr</legend>
+      <button type="button" id="silvester-probe">Probe: letzte 20 Sekunden und Feuerwerk</button>
+      <button type="button" id="silvester-abend" data-um="23:49">Zum 31. Dezember, 23:49 Uhr</button>
+      <label><input id="silvester-an" type="checkbox" checked> Jedes Jahr von selbst</label>
+    </fieldset>
+  </div>
+  <div class="bedienung">
+    <fieldset>
+      <legend>Akku: Symbol oben links</legend>
+      <label>Spannung <input id="akku-mv" type="range" min="3200" max="4200" step="10" value="3940" style="width:200px;vertical-align:middle"> <span id="akku-wert"></span></label>
+      <label>Zustand <select id="akku-art">
+        <option value="0">im Akkubetrieb</option>
+        <option value="1">lädt</option>
+        <option value="2">am Kabel</option>
+        <option value="ohne">ohne Akku</option>
+      </select></label>
+    </fieldset>
+  </div>
   <p id="himmelsstand"></p>
   <p id="wecker-stand"></p>
-  <p id="schwach-stand"></p>
+  <p id="pomodoro-stand"></p>
+  <p id="flackern-stand"></p>
   <p id="stufe"></p>
   <div class="bedienung">
     <fieldset>
@@ -119,8 +143,16 @@
     Gebaut wird mit 26 Segmenten: So viele braucht 08:08, dann ist das Lager rechts leer.</p>
   <p>Wer auf der Uhr wischt, holt Polier Byte: Er arbeitet auf einer fahrbaren Hebebühne, versetzt die Segmente mit
     Fernbedienung und Magnetkran und ruft Kollegen über Funk, die ein Transporter bringt.</p>
-  <p>Wer die Uhr eine Sekunde lang gedrückt hält, stellt Uhrzeit, Datum, Wecker und Ort. Klingelt er, heißt Tippen fünf Minuten
+  <p>Alle ein bis zwei Stunden wird ein Segment alt und flackert ab und zu wie eine alte Leuchtröhre. Die Figur tauscht es erst, wenn es
+    lange genug zu sehen war: nach zehn Anfällen in mindestens zehn Minuten am Tag, früher, wenn jemand die Uhr berührt.</p>
+  <p>Wer die Uhr eine Sekunde lang gedrückt hält, stellt Uhrzeit, Datum, Wecker und Ort. Klingelt der Wecker, heißt Tippen fünf Minuten
     schlummern, Halten oder PWR stellt ihn ab. Nach zehn Minuten schweigt er von selbst.</p>
+  <p>Der Pomodoro-Timer im Menü teilt die Zeit in 25 Minuten Arbeit und 5 Minuten Pause, nach vier Runden 15 Minuten. Die Pause
+    beginnt von selbst, die nächste Runde erst nach einem Tippen auf die Uhr oder BOOT. Solange er läuft, zeigt die Uhr eine Baustelle:
+    Je Runde wächst eine Lage von links nach rechts, das weiße Lot steht genau beim Anteil der Phase. Ein Durchgang baut eine Brücke,
+    der nächste eine Bahnstrecke.</p>
+  <p>Am 31. Dezember zählt die Uhr ab 18 Uhr auf einem kleinen Schild herunter, ab 23:50 Uhr groß. Um Mitternacht gibt es fünf Minuten
+    Feuerwerk, Tippen beendet es.</p>
   <p>Himmel, Sonne und Sterne folgen der Uhrzeit und dem echten Auf- und Untergang der Sonne an Tag und Ort. Der Mond zeigt
     die richtige Phase, steht aber vereinfacht die ganze Nacht am Himmel.</p>
   <p>Grüne Ziffern stimmen, gelbe sind Baustelle. Die Tafel oben rechts zeigt immer die richtige Zeit, auch die Sekunden.</p>
@@ -135,7 +167,7 @@
 <script src="js/lichtlauf.js"></script>
 <script src="js/bahn.js"></script>
 <script src="js/reihe.js"></script>
-<script src="js/schwaeche.js"></script>
+<script src="js/altern.js"></script>
 <script src="js/planer.js"></script>
 <script src="js/tausch.js"></script>
 <script src="js/zustand.js"></script>
@@ -145,8 +177,12 @@
 <script src="js/uhrwerk.js"></script>
 <script src="js/wischen.js"></script>
 <script src="js/wechsel.js"></script>
+<script src="js/ladung.js"></script>
+<script src="js/akku.js"></script>
 <script src="js/wecker.js"></script>
 <script src="js/weckton.js"></script>
+<script src="js/pomodoro.js"></script>
+<script src="js/pomoton.js"></script>
 <script src="js/stellen.js"></script>
 <script src="js/figur.js"></script>
 <script src="js/figurBau.js"></script>
@@ -166,7 +202,14 @@
 <script src="js/figurensatz.js"></script>
 <script src="js/szene.js"></script>
 <script src="js/weckbild.js"></script>
+<script src="js/silvester.js"></script>
+<script src="js/silvesterbild.js"></script>
+<script src="js/akkubild.js"></script>
+<script src="js/pomobild.js"></script>
+<script src="js/bauwerk.js"></script>
+<script src="js/baubild.js"></script>
 <script src="js/zeichner.js"></script>
+<script src="js/pomoapp.js"></script>
 <script src="js/weckerapp.js"></script>
 <script src="js/app.js"></script>
 </body>

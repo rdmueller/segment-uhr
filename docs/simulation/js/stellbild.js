@@ -1,13 +1,13 @@
-/* Stellbild: malt das Menü für Uhrzeit, Datum, Wecker und Ort, im Aussehen der WLAN-Einrichtung. */
+/* Stellbild: malt das Menü für Uhrzeit, Datum, Wecker, Ort und Pomodoro, im Aussehen der WLAN-Einrichtung. */
 (function (root) {
   'use strict';
-  const { geometrie: G, stellen: M, schrift: S, pinsel: P, kalender: K, orte: Orte } = root.SegmentUhr;
+  const { geometrie: G, stellen: M, schrift: S, pinsel: P, kalender: K, orte: Orte, pomodoro: Pomo } = root.SegmentUhr;
   const { rechteck } = P, { schreibe, breite } = S, { ANSICHT } = M;
   const GRUND = '#0a0d14', FELD = '#1a2130', RAND = '#4a566c', HELL = '#dfe7f5', MATT = '#7c8798', GRAU = '#3a4456', GRUEN = '#3df2a0', GELB = '#ffb020', BLAU = '#6fc8ff';
 
   const UNGESTELLT = 'Klingelt erst, wenn die Uhr gestellt ist', UNGESTELLT_X = 5;
 
-  const TITEL = { [ANSICHT.AUS]: '', [ANSICHT.MENUE]: 'Einstellungen', [ANSICHT.UHR]: 'Uhr stellen', [ANSICHT.WECKER]: 'Wecker stellen', [ANSICHT.DATUM]: 'Datum stellen', [ANSICHT.ORT]: 'Ort für den Sonnenstand' };
+  const TITEL = { [ANSICHT.AUS]: '', [ANSICHT.MENUE]: 'Einstellungen', [ANSICHT.UHR]: 'Uhr stellen', [ANSICHT.WECKER]: 'Wecker stellen', [ANSICHT.DATUM]: 'Datum stellen', [ANSICHT.ORT]: 'Ort für den Sonnenstand', [ANSICHT.POMODORO]: 'Pomodoro' };
 
   const mittig = (t, x, y, groesse, farbe) => schreibe(t, x - (breite(t, groesse) >> 1), y, groesse, farbe);
 
@@ -21,6 +21,22 @@
       mittig(zeile, k.x + (k.b >> 1), y, groesse, unten ? GRUND : HELL);
       y += schritt;
     }
+  }
+
+  function pomodoro(m) {
+    const { phase, haelt, rest, runde } = m.pomodoro;
+    if (phase === Pomo.PHASE.AUS) {
+      mittig(M.zweistellig(m.arbeit), 119, 42, 7, HELL);
+      mittig(M.zweistellig(m.pause), 363, 42, 7, HELL);
+      mittig('Minuten Arbeit', 119, 120, 2, HELL);
+      mittig('Minuten Pause', 363, 120, 2, HELL);
+      mittig(`Nach ${Pomo.RUNDEN} Runden ${Pomo.langePause(m.pause)} Minuten Pause`, 241, 146, 2, MATT);
+      return;
+    }
+    const arbeit = phase === Pomo.PHASE.ARBEIT, bereit = phase === Pomo.PHASE.BEREIT;
+    mittig(bereit ? 'Pause vorbei' : arbeit ? 'Arbeit' : phase === Pomo.PHASE.LANG ? 'Lange Pause' : 'Pause', 126, 36, 3, arbeit || bereit ? GELB : BLAU);
+    mittig(`${M.zweistellig(Math.floor(rest / 60))}:${M.zweistellig(rest % 60)}`, 126, 72, 6, haelt ? GRAU : HELL);
+    mittig(`Runde ${runde} von ${Pomo.RUNDEN}`, 126, 138, 2, MATT);
   }
 
   function zeichne(kontext, m) {
@@ -42,6 +58,8 @@
     } else if (m.ansicht === ANSICHT.ORT) {
       mittig(Orte.ORTE[m.ort].name, 241, 56, 4, HELL);
       mittig(m.sonne ? `Sonne heute ${M.zeittext(m.sonne.auf)} bis ${M.zeittext(m.sonne.unter)}` : 'Sonnenzeiten erst mit Datum', 241, 134, 2, MATT);
+    } else if (m.ansicht === ANSICHT.POMODORO) {
+      pomodoro(m);
     } else {
       const farbe = wecker && !m.an ? GRAU : HELL;
       schreibe(M.zweistellig(m.stunde), 81, 42, 7, farbe);

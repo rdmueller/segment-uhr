@@ -5,14 +5,14 @@
   const knoten = typeof module !== 'undefined';
   const G = knoten ? require('./geometrie.js') : root.SegmentUhr.geometrie;
   const B = knoten ? require('./bahn.js') : root.SegmentUhr.bahn;
-  const Schwaeche = knoten ? require('./schwaeche.js') : root.SegmentUhr.schwaeche;
+  const Altern = knoten ? require('./altern.js') : root.SegmentUhr.altern;
   const teile = B.teile;
   const TAKT_MS = 20;
 
   // Umbau: ABHEBEN -> (RUECKRUF ->) UMBAU -> HEIMFLUG -> LANDEN -> GESTE (Jubel).
   // Pause: WARTEN -> (ABHEBEN -> ZUR_GESTE ->) GESTE -> HEIMFLUG -> LANDEN -> WARTEN.
-  // Schwache Segmente: nach Umbau und Heimflug -> (SCHRUBBEN ->) MERKEN -> (ABHEBEN ->) TAUSCH -> HEIMFLUG -> ... -> LANDEN.
-  const PHASE = { WARTEN: 0, ABHEBEN: 1, RUECKRUF: 2, UMBAU: 3, HEIMFLUG: 4, LANDEN: 5, ZUR_GESTE: 6, GESTE: 7, MERKEN: 8, TAUSCH: 9, SCHRUBBEN: 10 };
+  // Altes Segment: nach Umbau und Heimflug -> MERKEN -> (ABHEBEN ->) TAUSCH -> HEIMFLUG -> ... -> LANDEN.
+  const PHASE = { WARTEN: 0, ABHEBEN: 1, RUECKRUF: 2, UMBAU: 3, HEIMFLUG: 4, LANDEN: 5, ZUR_GESTE: 6, GESTE: 7, MERKEN: 8, TAUSCH: 9 };
   // JUBEL (Index 0) kommt nur nach einem Umbau. sitzt = schwebt dabei im Schneidersitz
   const GESTEN = [
     { name: 'jubel', ms: 1800, sitzt: false },
@@ -50,8 +50,8 @@
       ziel: minute, geplant: minute, abbruch: false, umbau: false, versatz: 0,
       plan: { jobs: [], ziffern: [], reihe: { da: [0, 0, 0, 0], klone: [] }, arbeitMs: 0 }, planZiel: -1, planMasken: [0, 0, 0, 0],
       phase: PHASE.WARTEN, ms: 0, warteMs: 2000, geste: 1, naechste: -1, spruch: 0, schwebeMs: 0, ruhe: false,
-      // Schwache Segmente: frist = ms bis zum nächsten Minutenwechsel, setzt das Uhrwerk
-      ...Schwaeche.anfang(minute), tausch: { jobs: [], anzahl: 0, arbeitMs: 0 }, frist: 1 << 28, wartung: false, gemerkt: 0, schwachJetzt: false,
+      // Altes Segment: frist = ms bis zum nächsten Minutenwechsel, setzt das Uhrwerk
+      ...Altern.anfang(minute), tausch: { jobs: [], arbeitMs: 0 }, frist: 1 << 28, wartung: false,
       figuren: [0, 1, 2, 3].map(() => erzeugeFigur(G.HEIM_X, G.HEIM_Y)), anzahl: 1,
       takte: 0, zufall: 0x2a + minute,
       // Fahrten des Bautrupps, siehe wagen.js; baldMs = ms bis zum nächsten Umbau, setzt das Uhrwerk kurz vorher

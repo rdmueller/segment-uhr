@@ -518,8 +518,8 @@
 <tr>
 <td class="tableblock halign-left valign-top"><p class="tableblock"><a id="br-511"></a>BR-511</p></td>
 <td class="tableblock halign-left valign-top"><p class="tableblock">Zustand</p></td>
-<td class="tableblock halign-left valign-top"><p class="tableblock">Solange der Pointer im Bild ist, muss er Verbindungszustand, Laufzeit seit dem Wechsel und Akkuspannung zeigen.</p></td>
-<td class="tableblock halign-left valign-top"><p class="tableblock"><code>zeigerbild.cpp:29-40, 112-136</code>, <code>main.cpp:423-430</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Solange der Pointer im Bild ist, muss er Verbindungszustand, Laufzeit seit dem Wechsel und Ladestand des Akkus zeigen.</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>zeigerbild.cpp</code>, <code>main.cpp</code></p></td>
 <td class="tableblock halign-left valign-top"><p class="tableblock"><a href="03_anwendungsfaelle_geraet.html#uc-3">UC-3</a></p></td>
 </tr>
 <tr>
@@ -823,22 +823,22 @@
 <tr>
 <td class="tableblock halign-left valign-top"><p class="tableblock"><a id="br-705"></a>BR-705</p></td>
 <td class="tableblock halign-left valign-top"><p class="tableblock">Zustand</p></td>
-<td class="tableblock halign-left valign-top"><p class="tableblock">Solange die Akkuspannung unter 3,4 V gefallen ist und noch nicht wieder 3,5 V erreicht hat, muss das Display in Uhr und Pointer warnen.</p></td>
-<td class="tableblock halign-left valign-top"><p class="tableblock"><code>main.cpp:27-31, 381-386, 420</code>, <code>zeigerbild.cpp:112-119</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Solange die Akkuspannung unter 3,4 V gefallen ist, noch nicht wieder 3,5 V erreicht hat und kein Laden erkannt ist, muss das Display in Uhr und Pointer warnen.</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>akku.cpp</code>, <code>akkustand.cpp</code>, <code>zeigerbild.cpp</code></p></td>
 <td class="tableblock halign-left valign-top"><p class="tableblock"><a href="03_anwendungsfaelle_geraet.html#uc-8">UC-8</a></p></td>
 </tr>
 <tr>
 <td class="tableblock halign-left valign-top"><p class="tableblock"><a id="br-706"></a>BR-706</p></td>
 <td class="tableblock halign-left valign-top"><p class="tableblock">Fehler</p></td>
-<td class="tableblock halign-left valign-top"><p class="tableblock">Falls keine Akkuspannung messbar ist, dann darf die Uhr nicht warnen und der Pointer muss „KEIN AKKU“ zeigen.</p></td>
-<td class="tableblock halign-left valign-top"><p class="tableblock"><code>platine.cpp:110-115</code>, <code>main.cpp:386-387</code>, <code>zeigerbild.cpp:114</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Falls keine Akkuspannung messbar ist, dann darf die Uhr weder warnen noch ein Akkuzeichen zeigen und der Pointer muss „KEIN AKKU“ zeigen.</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>platine.cpp</code>, <code>akkustand.cpp</code>, <code>zeigerbild.cpp</code></p></td>
 <td class="tableblock halign-left valign-top"><p class="tableblock"><a href="03_anwendungsfaelle_geraet.html#uc-8">UC-8</a></p></td>
 </tr>
 <tr>
 <td class="tableblock halign-left valign-top"><p class="tableblock"><a id="br-707"></a>BR-707</p></td>
 <td class="tableblock halign-left valign-top"><p class="tableblock">Zustand</p></td>
-<td class="tableblock halign-left valign-top"><p class="tableblock">Solange Bluetooth bereit ist und eine Akkuspannung messbar ist, muss das Gerät den Akkustand als Wert von 0 bis 100 % bereitstellen.</p></td>
-<td class="tableblock halign-left valign-top"><p class="tableblock"><code>main.cpp:388-389</code>, <code>funk.cpp:378-382</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Solange Bluetooth bereit ist und eine Akkuspannung messbar ist, muss das Gerät den Akkustand als Wert von 0 bis 100 % bereitstellen. Es ist die Zahl aus <a href="05_regeln_geraet.html#br-723">BR-723</a>.</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>akkustand.cpp</code>, <code>funk.cpp</code></p></td>
 <td class="tableblock halign-left valign-top"><p class="tableblock"><a href="03_anwendungsfaelle_geraet.html#uc-3">UC-3</a>, <a href="03_anwendungsfaelle_geraet.html#uc-8">UC-8</a></p></td>
 </tr>
 <tr>
@@ -907,8 +907,8 @@
 <tr>
 <td class="tableblock halign-left valign-top"><p class="tableblock"><a id="br-717"></a>BR-717</p></td>
 <td class="tableblock halign-left valign-top"><p class="tableblock">immer</p></td>
-<td class="tableblock halign-left valign-top"><p class="tableblock">Einstellungen zum Abdunkeln, Lichtprobe und Zeitraffer dürfen einen Neustart nicht überdauern.</p></td>
-<td class="tableblock halign-left valign-top"><p class="tableblock"><code>dunkeln.cpp:14-16</code>, <code>firmware/README.md:122</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Der Schalter fürs Flackern, das alte Segment, Lichtprobe und Zeitraffer dürfen einen Neustart nicht überdauern.</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>flackern.cpp</code>, <code>firmware/README.md:122</code></p></td>
 <td class="tableblock halign-left valign-top"><p class="tableblock"><a href="02_anwendungsfaelle_uhr.html#uc-1">UC-1</a></p></td>
 </tr>
 <tr>
@@ -924,6 +924,69 @@
 <td class="tableblock halign-left valign-top"><p class="tableblock">Wenn der Nutzer das Gerät ausschaltet, während der Wecker an ist oder schlummert, muss das Display 2,5 s lang sagen, dass er ausgeschaltet nicht klingelt. Das Ausschalten braucht keine Bestätigung.</p></td>
 <td class="tableblock halign-left valign-top"><p class="tableblock"><code>main.cpp:357-373</code>, <code>weckruf.cpp:197-203</code>, Vorgabe vom 29.12.2026</p></td>
 <td class="tableblock halign-left valign-top"><p class="tableblock"><a href="03_anwendungsfaelle_geraet.html#uc-8">UC-8</a>, <a href="02_anwendungsfaelle_uhr.html#uc-9">UC-9</a></p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><a id="br-720"></a>BR-720</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Zustand</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Solange eine Akkuspannung messbar ist, muss die Uhr oben links ein Akkuzeichen mit dem Ladestand in Prozent zeigen, ohne Ziffern, Sonne, Mond, Glocke oder Tafel zu verdecken.</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>akkubild.cpp</code>, <code>akkustand.cpp</code>, Auftrag vom 31.12.2026</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><a href="03_anwendungsfaelle_geraet.html#uc-8">UC-8</a></p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><a id="br-721"></a>BR-721</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Zustand</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Solange der Ladestand unter 15 % liegt und kein Laden erkannt ist, muss das Zeichen rot sein und blinken.</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>akkubild.cpp</code>, <code>akku.h</code>, Auftrag vom 31.12.2026</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><a href="03_anwendungsfaelle_geraet.html#uc-8">UC-8</a></p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><a id="br-722"></a>BR-722</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">immer</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Der Ladestand muss aus der Spannung nach der Kennlinie in <code>akku.cpp</code> folgen, dem Mittel dreier gemessener 18650-Zellen (<a href="https://lygte-info.dk/info/BatteryChargePercent%20UK.html">lygte-info.dk</a>).</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>akku.cpp</code>, Auftrag vom 31.12.2026</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><a href="03_anwendungsfaelle_geraet.html#uc-8">UC-8</a></p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><a id="br-723"></a>BR-723</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">immer</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Uhr, Pointer und Bluetooth müssen dieselbe Prozentzahl nennen. Sie ist geglättet und darf an der Grenze zweier Werte nicht hin und her springen.</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>akku.cpp</code>, <code>akkustand.cpp</code>, Auftrag vom 31.12.2026</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><a href="03_anwendungsfaelle_geraet.html#uc-8">UC-8</a></p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><a id="br-724"></a>BR-724</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Ereignis</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Wenn die Spannung 10 s lang mindestens 70 mV über dem höchsten Stand der letzten 3 min liegt oder 12 min lang stetig steigt, zusammen um mindestens 25 mV, muss das Gerät „lädt“ mit einem Blitz zeigen.</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>ladung.cpp</code>, Auftrag vom 31.12.2026</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><a href="03_anwendungsfaelle_geraet.html#uc-8">UC-8</a></p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><a id="br-725"></a>BR-725</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Ereignis</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Wenn während des Ladens die Spannung 10 s lang mindestens 40 mV unter ihrem höchsten Stand liegt, muss das Zeichen fürs Laden enden.</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>ladung.cpp</code>, Auftrag vom 31.12.2026</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><a href="03_anwendungsfaelle_geraet.html#uc-8">UC-8</a></p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><a id="br-726"></a>BR-726</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Zustand</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Solange das Laden erkannt war und die Spannung ab 4,1 V nicht mehr steigt, muss das Gerät „am Kabel“ mit einem Stecker zeigen, ebenso, solange ein Rechner am USB hängt und kein Laden erkannt ist.</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>ladung.cpp</code>, <code>akkustand.cpp</code>, Auftrag vom 31.12.2026</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><a href="03_anwendungsfaelle_geraet.html#uc-8">UC-8</a></p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><a id="br-727"></a>BR-727</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Fehler</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Falls der Verlauf nicht eindeutig ist, dann darf das Gerät kein Laden anzeigen.</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>ladung.cpp</code>, Auftrag vom 31.12.2026</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><a href="03_anwendungsfaelle_geraet.html#uc-8">UC-8</a></p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><a id="br-728"></a>BR-728</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Zustand</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Solange das Laden erkannt ist, muss das Gerät den Aufschlag des Ladens von der Spannung abziehen, ehe es den Ladestand bestimmt.</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>ladung.cpp</code>, <code>akku.cpp</code>, Auftrag vom 31.12.2026</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><a href="03_anwendungsfaelle_geraet.html#uc-8">UC-8</a></p></td>
 </tr>
 </tbody>
 </table>

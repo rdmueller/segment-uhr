@@ -3,157 +3,157 @@
 
     <url>
     	<loc>https://rdmueller.github.io/segment-uhr/handbuch/handbuch.html</loc>
-    	<lastmod>2026-12-29</lastmod>
+    	<lastmod>2026-12-31</lastmod>
     </url>
 
     <url>
     	<loc>https://rdmueller.github.io/segment-uhr/spec/spec.html</loc>
-    	<lastmod>2026-12-29</lastmod>
+    	<lastmod>2026-12-31</lastmod>
     </url>
 
     <url>
     	<loc>https://rdmueller.github.io/segment-uhr/spec/chapters/08_daten_zustaende.html</loc>
-    	<lastmod>2026-12-29</lastmod>
+    	<lastmod>2026-12-31</lastmod>
     </url>
 
     <url>
     	<loc>https://rdmueller.github.io/segment-uhr/spec/chapters/02_anwendungsfaelle_uhr.html</loc>
-    	<lastmod>2026-12-29</lastmod>
+    	<lastmod>2026-12-31</lastmod>
     </url>
 
     <url>
     	<loc>https://rdmueller.github.io/segment-uhr/spec/chapters/13_offene_fragen.html</loc>
-    	<lastmod>2026-12-29</lastmod>
-    </url>
-
-    <url>
-    	<loc>https://rdmueller.github.io/segment-uhr/spec/chapters/12_rueckverfolgbarkeit.html</loc>
-    	<lastmod>2026-12-29</lastmod>
+    	<lastmod>2026-12-31</lastmod>
     </url>
 
     <url>
     	<loc>https://rdmueller.github.io/segment-uhr/spec/chapters/05_regeln_geraet.html</loc>
-    	<lastmod>2026-12-29</lastmod>
+    	<lastmod>2026-12-31</lastmod>
+    </url>
+
+    <url>
+    	<loc>https://rdmueller.github.io/segment-uhr/spec/chapters/12_rueckverfolgbarkeit.html</loc>
+    	<lastmod>2026-12-31</lastmod>
     </url>
 
     <url>
     	<loc>https://rdmueller.github.io/segment-uhr/spec/chapters/03_anwendungsfaelle_geraet.html</loc>
-    	<lastmod>2026-12-29</lastmod>
+    	<lastmod>2026-12-31</lastmod>
     </url>
 
     <url>
     	<loc>https://rdmueller.github.io/segment-uhr/spec/chapters/11_szenarien_wlan_strom.html</loc>
-    	<lastmod>2026-12-29</lastmod>
-    </url>
-
-    <url>
-    	<loc>https://rdmueller.github.io/segment-uhr/spec/chapters/10_szenarien_wecker_pointer.html</loc>
-    	<lastmod>2026-12-29</lastmod>
+    	<lastmod>2026-12-31</lastmod>
     </url>
 
     <url>
     	<loc>https://rdmueller.github.io/segment-uhr/spec/chapters/07_schnittstellen_funk_daten.html</loc>
-    	<lastmod>2026-12-29</lastmod>
+    	<lastmod>2026-12-31</lastmod>
+    </url>
+
+    <url>
+    	<loc>https://rdmueller.github.io/segment-uhr/spec/chapters/10_szenarien_wecker_pointer.html</loc>
+    	<lastmod>2026-12-31</lastmod>
     </url>
 
     <url>
     	<loc>https://rdmueller.github.io/segment-uhr/spec/chapters/04_regeln_uhr.html</loc>
-    	<lastmod>2026-12-29</lastmod>
-    </url>
-
-    <url>
-    	<loc>https://rdmueller.github.io/segment-uhr/spec/chapters/09_szenarien_uhr.html</loc>
-    	<lastmod>2026-12-29</lastmod>
+    	<lastmod>2026-12-31</lastmod>
     </url>
 
     <url>
     	<loc>https://rdmueller.github.io/segment-uhr/spec/chapters/06_schnittstellen_bedienung.html</loc>
-    	<lastmod>2026-12-29</lastmod>
+    	<lastmod>2026-12-31</lastmod>
+    </url>
+
+    <url>
+    	<loc>https://rdmueller.github.io/segment-uhr/spec/chapters/09_szenarien_uhr.html</loc>
+    	<lastmod>2026-12-31</lastmod>
     </url>
 
     <url>
     	<loc>https://rdmueller.github.io/segment-uhr/spec/chapters/01_ueberblick.html</loc>
-    	<lastmod>2026-12-29</lastmod>
+    	<lastmod>2026-12-31</lastmod>
     </url>
 
     <url>
     	<loc>https://rdmueller.github.io/segment-uhr/prd/prd.html</loc>
-    	<lastmod>2026-12-29</lastmod>
+    	<lastmod>2026-12-31</lastmod>
     </url>
 
     <url>
     	<loc>https://rdmueller.github.io/segment-uhr/arc42/chapters/11_technical_risks.html</loc>
-    	<lastmod>2026-12-29</lastmod>
+    	<lastmod>2026-12-31</lastmod>
     </url>
 
     <url>
     	<loc>https://rdmueller.github.io/segment-uhr/arc42/chapters/02_architecture_constraints.html</loc>
-    	<lastmod>2026-12-29</lastmod>
-    </url>
-
-    <url>
-    	<loc>https://rdmueller.github.io/segment-uhr/arc42/chapters/09_architecture_decisions.html</loc>
-    	<lastmod>2026-12-29</lastmod>
-    </url>
-
-    <url>
-    	<loc>https://rdmueller.github.io/segment-uhr/arc42/chapters/04_solution_strategy.html</loc>
-    	<lastmod>2026-12-29</lastmod>
+    	<lastmod>2026-12-31</lastmod>
     </url>
 
     <url>
     	<loc>https://rdmueller.github.io/segment-uhr/arc42/chapters/01_introduction_and_goals.html</loc>
-    	<lastmod>2026-12-29</lastmod>
+    	<lastmod>2026-12-31</lastmod>
     </url>
 
     <url>
-    	<loc>https://rdmueller.github.io/segment-uhr/arc42/chapters/06_runtime_view.html</loc>
-    	<lastmod>2026-12-29</lastmod>
+    	<loc>https://rdmueller.github.io/segment-uhr/arc42/chapters/09_architecture_decisions.html</loc>
+    	<lastmod>2026-12-31</lastmod>
     </url>
 
     <url>
     	<loc>https://rdmueller.github.io/segment-uhr/arc42/chapters/05_building_block_view.html</loc>
-    	<lastmod>2026-12-29</lastmod>
+    	<lastmod>2026-12-31</lastmod>
+    </url>
+
+    <url>
+    	<loc>https://rdmueller.github.io/segment-uhr/arc42/chapters/04_solution_strategy.html</loc>
+    	<lastmod>2026-12-31</lastmod>
+    </url>
+
+    <url>
+    	<loc>https://rdmueller.github.io/segment-uhr/arc42/chapters/06_runtime_view.html</loc>
+    	<lastmod>2026-12-31</lastmod>
     </url>
 
     <url>
     	<loc>https://rdmueller.github.io/segment-uhr/arc42/chapters/12_glossary.html</loc>
-    	<lastmod>2026-12-29</lastmod>
+    	<lastmod>2026-12-31</lastmod>
     </url>
 
     <url>
     	<loc>https://rdmueller.github.io/segment-uhr/arc42/chapters/08_concepts.html</loc>
-    	<lastmod>2026-12-29</lastmod>
-    </url>
-
-    <url>
-    	<loc>https://rdmueller.github.io/segment-uhr/arc42/chapters/10_quality_requirements.html</loc>
-    	<lastmod>2026-12-29</lastmod>
+    	<lastmod>2026-12-31</lastmod>
     </url>
 
     <url>
     	<loc>https://rdmueller.github.io/segment-uhr/arc42/chapters/07_deployment_view.html</loc>
-    	<lastmod>2026-12-29</lastmod>
+    	<lastmod>2026-12-31</lastmod>
+    </url>
+
+    <url>
+    	<loc>https://rdmueller.github.io/segment-uhr/arc42/chapters/10_quality_requirements.html</loc>
+    	<lastmod>2026-12-31</lastmod>
     </url>
 
     <url>
     	<loc>https://rdmueller.github.io/segment-uhr/arc42/chapters/03_context_and_scope.html</loc>
-    	<lastmod>2026-12-29</lastmod>
+    	<lastmod>2026-12-31</lastmod>
     </url>
 
     <url>
     	<loc>https://rdmueller.github.io/segment-uhr/arc42/arc42.html</loc>
-    	<lastmod>2026-12-29</lastmod>
+    	<lastmod>2026-12-31</lastmod>
     </url>
 
     <url>
     	<loc>https://rdmueller.github.io/segment-uhr/search.html</loc>
-    	<lastmod>2026-12-29</lastmod>
+    	<lastmod>2026-12-31</lastmod>
     </url>
 
     <url>
     	<loc>https://rdmueller.github.io/segment-uhr/lunrjsindex.html</loc>
-    	<lastmod>2026-12-29</lastmod>
+    	<lastmod>2026-12-31</lastmod>
     </url>
 
 </urlset>

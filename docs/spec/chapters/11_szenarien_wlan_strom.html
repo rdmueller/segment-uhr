@@ -699,7 +699,7 @@ Belegt <a href="05_regeln_geraet.html#br-706">BR-706</a>. Erweiterung <a href="0
 <pre class="prettyprint highlight"><code data-lang="gherkin">Szenario: Kein Akku
   Angenommen es ist keine Akkuspannung messbar
   Wenn das Gerät an USB läuft
-  Dann warnt die Uhr nicht
+  Dann warnt die Uhr nicht und zeigt kein Akkuzeichen
   Und der Pointer zeigt „KEIN AKKU“</code></pre>
 </div>
 </div>
@@ -728,6 +728,83 @@ Belegt <a href="05_regeln_geraet.html#br-702">BR-702</a>, <a href="05_regeln_ger
   Dann ist das Display dunkel
   Wenn er PWR wieder drückt
   Dann startet das Gerät neu</code></pre>
+</div>
+</div>
+<div id="sz-8-7" class="paragraph">
+<p><strong>SZ-8-7: Ladestand am Akku</strong><br>
+Belegt <a href="05_regeln_geraet.html#br-720">BR-720</a>, <a href="05_regeln_geraet.html#br-721">BR-721</a>, <a href="05_regeln_geraet.html#br-722">BR-722</a>, <a href="05_regeln_geraet.html#br-723">BR-723</a>. Ablauf von <a href="03_anwendungsfaelle_geraet.html#uc-8">UC-8</a>.</p>
+</div>
+<div class="listingblock">
+<div class="content">
+<pre class="prettyprint highlight"><code data-lang="gherkin">Szenario: Ladestand am Akku
+  Angenommen das Gerät läuft am Akku bei 3,8 V
+  Dann zeigt die Uhr oben links 55 %
+  Und Pointer und Bluetooth nennen dieselbe Zahl
+  Wenn der Ladestand unter 15 % fällt
+  Dann wird das Zeichen rot und blinkt</code></pre>
+</div>
+</div>
+<div id="sz-8-8" class="paragraph">
+<p><strong>SZ-8-8: Kabel einstecken</strong><br>
+Belegt <a href="05_regeln_geraet.html#br-724">BR-724</a>, <a href="05_regeln_geraet.html#br-728">BR-728</a>. Erweiterung <a href="03_anwendungsfaelle_geraet.html#uc-8-3d">UC-8-3d</a>.</p>
+</div>
+<div class="listingblock">
+<div class="content">
+<pre class="prettyprint highlight"><code data-lang="gherkin">Szenario: Kabel einstecken
+  Angenommen das Gerät läuft am Akku bei 40 %
+  Wenn der Nutzer das Ladekabel einsteckt und die Spannung um 100 mV springt
+  Dann erscheint nach 10 bis 20 s ein Blitz
+  Und die Prozentzahl springt nicht</code></pre>
+</div>
+</div>
+<div id="sz-8-9" class="paragraph">
+<p><strong>SZ-8-9: Einschalten am Kabel</strong><br>
+Belegt <a href="05_regeln_geraet.html#br-724">BR-724</a>. Erweiterung <a href="03_anwendungsfaelle_geraet.html#uc-8-3e">UC-8-3e</a>.</p>
+</div>
+<div class="listingblock">
+<div class="content">
+<pre class="prettyprint highlight"><code data-lang="gherkin">Szenario: Einschalten am Kabel
+  Angenommen das Ladekabel steckt, bevor das Gerät startet
+  Wenn die Spannung 12 min lang stetig um zusammen 25 mV steigt
+  Dann erscheint der Blitz</code></pre>
+</div>
+</div>
+<div id="sz-8-10" class="paragraph">
+<p><strong>SZ-8-10: Fast voll</strong><br>
+Belegt <a href="05_regeln_geraet.html#br-726">BR-726</a>, <a href="05_regeln_geraet.html#br-727">BR-727</a>. Erweiterung <a href="03_anwendungsfaelle_geraet.html#uc-8-3f">UC-8-3f</a>.</p>
+</div>
+<div class="listingblock">
+<div class="content">
+<pre class="prettyprint highlight"><code data-lang="gherkin">Szenario: Fast voll
+  Angenommen der Akku lädt und die Spannung steht bei 4,18 V
+  Wenn sie 12 min lang nicht mehr steigt
+  Dann wird aus dem Blitz ein Stecker
+  Wenn der Nutzer das Kabel aber erst bei 4,18 V eingesteckt hat und die Spannung kaum springt
+  Dann bleibt das Zeichen eine Batterie</code></pre>
+</div>
+</div>
+<div id="sz-8-11" class="paragraph">
+<p><strong>SZ-8-11: Kabel abziehen</strong><br>
+Belegt <a href="05_regeln_geraet.html#br-725">BR-725</a>. Erweiterung <a href="03_anwendungsfaelle_geraet.html#uc-8-3g">UC-8-3g</a>.</p>
+</div>
+<div class="listingblock">
+<div class="content">
+<pre class="prettyprint highlight"><code data-lang="gherkin">Szenario: Kabel abziehen
+  Angenommen der Akku lädt
+  Wenn der Nutzer das Kabel abzieht und die Spannung um 100 mV fällt
+  Dann verschwindet der Blitz nach 10 bis 20 s</code></pre>
+</div>
+</div>
+<div id="sz-8-12" class="paragraph">
+<p><strong>SZ-8-12: WLAN am Akku ist kein Laden</strong><br>
+Belegt <a href="05_regeln_geraet.html#br-727">BR-727</a>. Ablauf von <a href="03_anwendungsfaelle_geraet.html#uc-8">UC-8</a>.</p>
+</div>
+<div class="listingblock">
+<div class="content">
+<pre class="prettyprint highlight"><code data-lang="gherkin">Szenario: WLAN am Akku ist kein Laden
+  Angenommen das Gerät läuft am Akku
+  Wenn ein Abruf über WLAN die Spannung 30 s lang um 40 mV senkt und sie danach zurückkehrt
+  Dann erscheint kein Blitz</code></pre>
 </div>
 </div>
 </div>

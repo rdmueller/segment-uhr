@@ -395,6 +395,8 @@
 <li><a href="#uc-7">UC-7: Bild richtig herum sehen</a></li>
 <li><a href="#uc-6">UC-6: Uhrzeit, Datum und Ort stellen</a></li>
 <li><a href="#uc-9">UC-9: Wecken lassen</a></li>
+<li><a href="#uc-11">UC-11: In Runden arbeiten (Pomodoro)</a></li>
+<li><a href="#uc-12">UC-12: Ins neue Jahr zählen (Silvester)</a></li>
 </ul>
 </li>
 </ul>
@@ -476,7 +478,7 @@
 <p>Zum Minutenwechsel ist der Umbau zur Hälfte geschafft, kurz danach zeigen die Ziffern die neue Zeit.</p>
 </li>
 <li>
-<p>Einige Segmente werden dunkler. Die Figur tauscht, was ihr auffällt, und macht danach Pause.</p>
+<p>Alle ein bis zwei Stunden altert ein Segment und flackert ab und zu. War das lange genug zu sehen, tauscht die Figur es. Sonst macht sie Pause.</p>
 </li>
 </ol>
 </div>
@@ -520,18 +522,28 @@
 <tr>
 <td class="tableblock halign-left valign-top"><p class="tableblock"><a id="uc-1-5a"></a>UC-1-5a</p></td>
 <td class="tableblock halign-left valign-top"><p class="tableblock">Das Lager ist leer, etwa um 08:08.</p></td>
-<td class="tableblock halign-left valign-top"><p class="tableblock">Die Figur bringt das schwache Segment hin, wartet aufs Putzen und holt es zurück.</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Das Segment flackert weiter. Die Figur tauscht es, sobald wieder eines im Lager liegt.</p></td>
 </tr>
 <tr>
 <td class="tableblock halign-left valign-top"><p class="tableblock"><a id="uc-1-5b"></a>UC-1-5b</p></td>
-<td class="tableblock halign-left valign-top"><p class="tableblock">Bis zum nächsten Umbau reicht die Zeit nicht für alle bemerkten Segmente.</p></td>
-<td class="tableblock halign-left valign-top"><p class="tableblock">Der Rest bleibt gemerkt, die dunkelsten kommen zuerst dran.</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Bis zum nächsten Umbau reicht die Zeit nicht.</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Der Tausch wartet bis nach dem nächsten Umbau.</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><a id="uc-1-5c"></a>UC-1-5c</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Ein Umbau zieht das alte Segment aus der Ziffer, bevor es jemand gesehen hat.</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Es wandert mit. In einer anderen Ziffer flackert es weiter, im Lager bleibt es alt und kommt so zurück. Nach einer Stunde im Lager gilt es wieder als neu.</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><a id="uc-1-5d"></a>UC-1-5d</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Es ist Nacht, oder Pointer, Menü oder Weckbild verdecken die Uhr.</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Das Segment kann flackern, nachts gedämpft. Als gesehen zählt es nicht.</p></td>
 </tr>
 </tbody>
 </table>
 <div class="imageblock">
 <div class="content">
-<img src="../../images/spec-uc1-minute.svg" alt="spec uc1 minute" width="560" height="1355">
+<img src="../../images/spec-uc1-minute.svg" alt="spec uc1 minute" width="372" height="1352">
 </div>
 </div>
 </div>
@@ -890,7 +902,7 @@
 </table>
 <div class="imageblock">
 <div class="content">
-<img src="../../images/spec-uc6-stellen.svg" alt="spec uc6 stellen" width="763" height="1224">
+<img src="../../images/spec-uc6-stellen.svg" alt="spec uc6 stellen" width="757" height="1238">
 </div>
 </div>
 <div class="imageblock">
@@ -1032,6 +1044,248 @@
 <div class="imageblock">
 <div class="content">
 <img src="../../images/spec-uc9-wecken.svg" alt="spec uc9 wecken" width="642" height="1347">
+</div>
+</div>
+</div>
+<div class="sect2">
+<h3 id="uc-11">UC-11: In Runden arbeiten (Pomodoro)</h3>
+<table class="tableblock frame-all grid-all stretch">
+<colgroup>
+<col style="width: 20%;">
+<col style="width: 80%;">
+</colgroup>
+<tbody>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Hauptakteur</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Nutzer</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Auslöser</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Der Nutzer will eine Weile konzentriert arbeiten und an die Pause erinnert werden.</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Vorbedingung</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Die Uhr ist im Bild. Gestellt sein muss sie nicht.</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Garantie im Fehlerfall</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Versagt der Ton, zeigt das Bild das Ende der Phase trotzdem.</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Nachbedingung</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Der Timer ist aus. Die gewählten Längen sind gespeichert.</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Regeln</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><a href="04_regeln_uhr.html#br-431">BR-431</a> bis <a href="04_regeln_uhr.html#br-442">BR-442</a>, <a href="04_regeln_uhr.html#br-453">BR-453</a> bis <a href="04_regeln_uhr.html#br-458">BR-458</a></p></td>
+</tr>
+</tbody>
+</table>
+<div class="olist arabic">
+<div class="title">Hauptablauf</div>
+<ol class="arabic">
+<li>
+<p>Der Nutzer legt einen Finger 1 s auf die Uhr und wählt „Pomodoro“.</p>
+</li>
+<li>
+<p>Er lässt die Längen, wie sie sind, und wählt „Starten“.</p>
+</li>
+<li>
+<p>Statt der Ziffern erscheint eine Baustelle. Je Runde wächst eine Lage der Brücke, oben stehen Phase, Restzeit und Runde.</p>
+</li>
+<li>
+<p>Nach 25 min ertönt ein kurzer Ton, der Rahmen blinkt, und die Pause beginnt von selbst. Die Figur fährt mit einem Tee über das Gebaute.</p>
+</li>
+<li>
+<p>Nach 5 min ertönt der Ton wieder. Die Uhr wartet.</p>
+</li>
+<li>
+<p>Der Nutzer tippt auf die Uhr oder drückt BOOT. Die nächste Runde beginnt, weiter bei Schritt 3.</p>
+</li>
+<li>
+<p>Der Nutzer wählt im Menü „Beenden“. Die gewöhnliche Uhr kommt zurück.</p>
+</li>
+</ol>
+</div>
+<div class="paragraph">
+<p><strong>Erweiterungen</strong></p>
+</div>
+<table class="tableblock frame-all grid-all stretch">
+<colgroup>
+<col style="width: 9.0909%;">
+<col style="width: 36.3636%;">
+<col style="width: 54.5455%;">
+</colgroup>
+<thead>
+<tr>
+<th class="tableblock halign-left valign-top">Kennung</th>
+<th class="tableblock halign-left valign-top">Bedingung</th>
+<th class="tableblock halign-left valign-top">Verhalten</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><a id="uc-11-2a"></a>UC-11-2a</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Der Nutzer ändert die Längen.</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Sie gelten ab „Starten“ und bleiben gespeichert.</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><a id="uc-11-3a"></a>UC-11-3a</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Der Nutzer wählt „Anhalten“.</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Die Restzeit steht, bis er „Weiter“ wählt. Das Bild ist grau und steht still.</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><a id="uc-11-3b"></a>UC-11-3b</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Der Nutzer wechselt in den Pointer oder öffnet ein Menü.</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Der Timer läuft weiter. Der Pointer zeigt ihn an.</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><a id="uc-11-3c"></a>UC-11-3c</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Jemand stellt die Uhr, oder die Netzzeit kommt.</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Die Restzeit bleibt davon unberührt.</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><a id="uc-11-3d"></a>UC-11-3d</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Der Nutzer wischt.</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Die andere Figur baut an derselben Stelle weiter.</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><a id="uc-11-4a"></a>UC-11-4a</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Es war die vierte Runde.</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Die Pause dauert 15 min, danach beginnt die Zählung bei Runde 1 und mit dem anderen Bauwerk.</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><a id="uc-11-4b"></a>UC-11-4b</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Der Wecker klingelt gerade.</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Der Timer schweigt, die Phase wechselt trotzdem.</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><a id="uc-11-7a"></a>UC-11-7a</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Die lange Pause war noch nicht zu Ende.</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Der nächste Start beginnt dasselbe Bauwerk von vorn.</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><a id="uc-11-xa"></a>UC-11-*a</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Das Gerät startet neu oder wird ausgeschaltet.</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Der Timer ist aus.</p></td>
+</tr>
+</tbody>
+</table>
+<div class="imageblock">
+<div class="content">
+<img src="../../images/spec-uc11-pomodoro.svg" alt="spec uc11 pomodoro" width="428" height="833">
+</div>
+</div>
+<div class="paragraph">
+<p>„Anhalten“, „Weiter“ und „Beenden“ gelten in jeder laufenden Phase, das Diagramm zeigt „Beenden“ nur am Ende.</p>
+</div>
+</div>
+<div class="sect2">
+<h3 id="uc-12">UC-12: Ins neue Jahr zählen (Silvester)</h3>
+<table class="tableblock frame-all grid-all stretch">
+<colgroup>
+<col style="width: 20%;">
+<col style="width: 80%;">
+</colgroup>
+<tbody>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Hauptakteur</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Nutzer</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Auslöser</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Am 31. Dezember wird es 18 Uhr.</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Vorbedingung</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Uhrzeit und Datum sind gestellt, der Countdown ist an (ab Werk).</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Garantie im Fehlerfall</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Versagt der Ton, läuft das Bild trotzdem. Fehlt Uhrzeit oder Datum, bleibt die Uhr, wie sie ist.</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Nachbedingung</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Die gewöhnliche Uhr zeigt Zeit, Datum und Lager richtig.</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Regeln</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><a href="04_regeln_uhr.html#br-443">BR-443</a> bis <a href="04_regeln_uhr.html#br-452">BR-452</a></p></td>
+</tr>
+</tbody>
+</table>
+<div class="olist arabic">
+<div class="title">Hauptablauf</div>
+<ol class="arabic">
+<li>
+<p>Um 18 Uhr erscheint über den Ziffern ein Schild mit der Zeit bis Mitternacht.</p>
+</li>
+<li>
+<p>Um 23:50 Uhr füllt der Countdown das Bild: Minuten und Sekunden groß, die Uhrzeit klein, daneben wartet die Figur.</p>
+</li>
+<li>
+<p>Ab 23:59:50 Uhr steht eine Zahl von 10 bis 1 in der Mitte, jede Sekunde tickt es leise.</p>
+</li>
+<li>
+<p>Um Mitternacht beginnt das Feuerwerk mit der neuen Jahreszahl und einer kurzen Melodie. Beide Figuren feiern.</p>
+</li>
+<li>
+<p>Um 0:05 Uhr kommt die gewöhnliche Uhr zurück.</p>
+</li>
+</ol>
+</div>
+<div class="paragraph">
+<p><strong>Erweiterungen</strong></p>
+</div>
+<table class="tableblock frame-all grid-all stretch">
+<colgroup>
+<col style="width: 9.0909%;">
+<col style="width: 36.3636%;">
+<col style="width: 54.5455%;">
+</colgroup>
+<thead>
+<tr>
+<th class="tableblock halign-left valign-top">Kennung</th>
+<th class="tableblock halign-left valign-top">Bedingung</th>
+<th class="tableblock halign-left valign-top">Verhalten</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><a id="uc-12-1a"></a>UC-12-1a</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Der Countdown ist ausgeschaltet.</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Die Uhr bleibt, wie sie ist.</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><a id="uc-12-2a"></a>UC-12-2a</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Menü, Pointer oder WLAN-Einrichtung sind im Bild.</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Sie bleiben ungestört und still. Danach erscheint, was zur Uhrzeit gehört.</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><a id="uc-12-3a"></a>UC-12-3a</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Die Uhr springt, oder das Gerät startet neu.</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Es gilt die neue Uhrzeit. Kein Ton kommt doppelt oder verspätet.</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><a id="uc-12-4a"></a>UC-12-4a</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Der Nutzer tippt oder drückt BOOT.</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Ab 2 s nach Mitternacht endet das Feuerwerk samt Melodie.</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><a id="uc-12-xa"></a>UC-12-*a</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Der Wecker klingelt.</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Er geht vor. Danach geht es an der richtigen Stelle weiter.</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><a id="uc-12-xb"></a>UC-12-*b</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Der Nutzer schickt <code>SILVESTER</code>.</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Die letzten 20 s und 20 s Feuerwerk laufen zur Probe, die Uhr bleibt gestellt.</p></td>
+</tr>
+</tbody>
+</table>
+<div class="imageblock">
+<div class="content">
+<img src="../../images/spec-uc12-silvester.svg" alt="spec uc12 silvester" width="1687" height="251">
 </div>
 </div>
 </div>

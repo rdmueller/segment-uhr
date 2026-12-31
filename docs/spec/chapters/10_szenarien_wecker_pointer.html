@@ -391,8 +391,10 @@
 <li><a href="#szenarien-wecker">Szenarien für Wecker und Pointer</a>
 <ul class="sectlevel2">
 <li><a href="#_uc_9_wecken_lassen">UC-9: Wecken lassen</a></li>
+<li><a href="#_uc_11_in_runden_arbeiten">UC-11: In Runden arbeiten</a></li>
 <li><a href="#_uc_3_präsentation_steuern">UC-3: Präsentation steuern</a></li>
 <li><a href="#_uc_4_rechner_koppeln">UC-4: Rechner koppeln</a></li>
+<li><a href="#_uc_12_ins_neue_jahr_zählen">UC-12: Ins neue Jahr zählen</a></li>
 </ul>
 </li>
 </ul>
@@ -652,6 +654,170 @@ Belegt <a href="05_regeln_geraet.html#br-719">BR-719</a>. Erweiterung <a href="0
   Angenommen der Wecker ist aus
   Wenn der Nutzer PWR 2 s hält
   Dann wird das Display sofort dunkel</code></pre>
+</div>
+</div>
+</div>
+<div class="sect2">
+<h3 id="_uc_11_in_runden_arbeiten">UC-11: In Runden arbeiten</h3>
+<div id="sz-11-1" class="paragraph">
+<p><strong>SZ-11-1: Vier Runden mit langer Pause</strong><br>
+Belegt <a href="04_regeln_uhr.html#br-431">BR-431</a>, <a href="04_regeln_uhr.html#br-432">BR-432</a>, <a href="04_regeln_uhr.html#br-435">BR-435</a>, <a href="04_regeln_uhr.html#br-436">BR-436</a>. Erweiterung <a href="02_anwendungsfaelle_uhr.html#uc-11-4a">UC-11-4a</a>.</p>
+</div>
+<div class="listingblock">
+<div class="content">
+<pre class="prettyprint highlight"><code data-lang="gherkin">Szenario: Vier Runden mit langer Pause
+  Angenommen der Nutzer startet den Timer mit 25 und 5 min
+  Wenn 25 min vergehen
+  Dann beginnt von selbst eine Pause von 5 min
+  Wenn auch sie vergeht
+  Dann wartet der Timer, bis der Nutzer in der Uhr tippt oder BOOT drückt
+  Und nach der vierten Runde dauert die Pause 15 min
+  Und danach beginnt wieder Runde 1</code></pre>
+</div>
+</div>
+<div id="sz-11-2" class="paragraph">
+<p><strong>SZ-11-2: Eigene Längen</strong><br>
+Belegt <a href="04_regeln_uhr.html#br-433">BR-433</a>. Erweiterung <a href="02_anwendungsfaelle_uhr.html#uc-11-2a">UC-11-2a</a>.</p>
+</div>
+<div class="listingblock">
+<div class="content">
+<pre class="prettyprint highlight"><code data-lang="gherkin">Szenario: Eigene Längen
+  Angenommen der Nutzer stellt 50 min Arbeit und 10 min Pause ein
+  Wenn er „Starten“ wählt und das Gerät später neu startet
+  Dann stehen im Menü wieder 50 und 10 min</code></pre>
+</div>
+</div>
+<div id="sz-11-3" class="paragraph">
+<p><strong>SZ-11-3: Anhalten</strong><br>
+Belegt <a href="04_regeln_uhr.html#br-440">BR-440</a>. Erweiterung <a href="02_anwendungsfaelle_uhr.html#uc-11-3a">UC-11-3a</a>.</p>
+</div>
+<div class="listingblock">
+<div class="content">
+<pre class="prettyprint highlight"><code data-lang="gherkin">Szenario: Anhalten
+  Angenommen in Runde 2 bleiben 10 min Arbeit
+  Wenn der Nutzer „Anhalten“ wählt und eine Stunde später „Weiter“
+  Dann bleiben noch immer 10 min</code></pre>
+</div>
+</div>
+<div id="sz-11-4" class="paragraph">
+<p><strong>SZ-11-4: Der Timer läuft im Pointer weiter</strong><br>
+Belegt <a href="04_regeln_uhr.html#br-434">BR-434</a>, <a href="04_regeln_uhr.html#br-439">BR-439</a>. Erweiterung <a href="02_anwendungsfaelle_uhr.html#uc-11-3b">UC-11-3b</a>.</p>
+</div>
+<div class="listingblock">
+<div class="content">
+<pre class="prettyprint highlight"><code data-lang="gherkin">Szenario: Der Timer läuft im Pointer weiter
+  Angenommen in Runde 1 bleiben 20 min Arbeit
+  Wenn der Nutzer für 5 min in den Pointer wechselt
+  Dann zeigt der Pointer Phase und Restzeit
+  Und zurück in der Uhr bleiben 15 min</code></pre>
+</div>
+</div>
+<div id="sz-11-5" class="paragraph">
+<p><strong>SZ-11-5: Uhr gestellt während der Arbeit</strong><br>
+Belegt <a href="04_regeln_uhr.html#br-439">BR-439</a>. Erweiterung <a href="02_anwendungsfaelle_uhr.html#uc-11-3c">UC-11-3c</a>.</p>
+</div>
+<div class="listingblock">
+<div class="content">
+<pre class="prettyprint highlight"><code data-lang="gherkin">Szenario: Uhr gestellt während der Arbeit
+  Angenommen in Runde 1 bleiben 20 min Arbeit
+  Wenn die Netzzeit die Uhr um eine Stunde vorstellt
+  Dann bleiben weiter 20 min</code></pre>
+</div>
+</div>
+<div id="sz-11-6" class="paragraph">
+<p><strong>SZ-11-6: Der Wecker geht vor</strong><br>
+Belegt <a href="04_regeln_uhr.html#br-437">BR-437</a>, <a href="04_regeln_uhr.html#br-438">BR-438</a>. Erweiterung <a href="02_anwendungsfaelle_uhr.html#uc-11-4b">UC-11-4b</a>.</p>
+</div>
+<div class="listingblock">
+<div class="content">
+<pre class="prettyprint highlight"><code data-lang="gherkin">Szenario: Der Wecker geht vor
+  Angenommen der Wecker klingelt, und die Arbeit endet in 10 s
+  Wenn die Arbeit endet
+  Dann ertönt nur der Weckton
+  Und die Pause läuft
+  Wenn der Nutzer tippt
+  Dann schlummert der Wecker, und der Timer bleibt, wie er ist</code></pre>
+</div>
+</div>
+<div id="sz-11-7" class="paragraph">
+<p><strong>SZ-11-7: Neustart</strong><br>
+Belegt <a href="04_regeln_uhr.html#br-441">BR-441</a>. Erweiterung <a href="02_anwendungsfaelle_uhr.html#uc-11-xa">UC-11-*a</a>.</p>
+</div>
+<div class="listingblock">
+<div class="content">
+<pre class="prettyprint highlight"><code data-lang="gherkin">Szenario: Neustart
+  Angenommen der Timer läuft
+  Wenn das Gerät neu startet
+  Dann ist der Timer aus</code></pre>
+</div>
+</div>
+<div id="sz-11-8" class="paragraph">
+<p><strong>SZ-11-8: Tee zur Pause</strong><br>
+Belegt <a href="04_regeln_uhr.html#br-434">BR-434</a>, <a href="04_regeln_uhr.html#br-437">BR-437</a>, <a href="04_regeln_uhr.html#br-442">BR-442</a>. Ablauf von <a href="02_anwendungsfaelle_uhr.html#uc-11">UC-11</a>.</p>
+</div>
+<div class="listingblock">
+<div class="content">
+<pre class="prettyprint highlight"><code data-lang="gherkin">Szenario: Tee zur Pause
+  Angenommen die erste Runde läuft
+  Wenn die Pause beginnt
+  Dann blinkt der Rahmen 4 s
+  Und die Figur fährt mit einem Tee nach rechts und kommt mit dem Ende der Pause an
+  Wenn der Nutzer den Timer beendet
+  Dann zeigt die gewöhnliche Uhr die richtige Zeit und das richtige Lager</code></pre>
+</div>
+</div>
+<div id="sz-11-9" class="paragraph">
+<p><strong>SZ-11-9: Die Baustelle zeigt den Anteil der Phase</strong><br>
+Belegt <a href="04_regeln_uhr.html#br-434">BR-434</a>, <a href="04_regeln_uhr.html#br-453">BR-453</a>, <a href="04_regeln_uhr.html#br-456">BR-456</a>. Erweiterungen <a href="02_anwendungsfaelle_uhr.html#uc-11-3a">UC-11-3a</a>, <a href="02_anwendungsfaelle_uhr.html#uc-11-3d">UC-11-3d</a>.</p>
+</div>
+<div class="listingblock">
+<div class="content">
+<pre class="prettyprint highlight"><code data-lang="gherkin">Szenario: Die Baustelle zeigt den Anteil der Phase
+  Angenommen in Runde 2 sind 20 von 40 min Arbeit um
+  Dann ist die zweite Lage bis zur Mitte gebaut
+  Wenn der Nutzer wischt
+  Dann baut die andere Figur an derselben Stelle weiter
+  Wenn er „Anhalten“ wählt
+  Dann steht das Bild grau still</code></pre>
+</div>
+</div>
+<div id="sz-11-10" class="paragraph">
+<p><strong>SZ-11-10: Brücke und Bahnstrecke im Wechsel</strong><br>
+Belegt <a href="04_regeln_uhr.html#br-454">BR-454</a>, <a href="04_regeln_uhr.html#br-455">BR-455</a>. Erweiterungen <a href="02_anwendungsfaelle_uhr.html#uc-11-4a">UC-11-4a</a>, <a href="02_anwendungsfaelle_uhr.html#uc-11-7a">UC-11-7a</a>.</p>
+</div>
+<div class="listingblock">
+<div class="content">
+<pre class="prettyprint highlight"><code data-lang="gherkin">Szenario: Brücke und Bahnstrecke im Wechsel
+  Angenommen die Brücke ist dran
+  Wenn der Nutzer in Runde 3 beendet und neu startet
+  Dann beginnt die Brücke von vorn
+  Wenn auch die lange Pause zu Ende geht und das Gerät neu startet
+  Dann baut der nächste Durchgang die Bahnstrecke</code></pre>
+</div>
+</div>
+<div id="sz-11-11" class="paragraph">
+<p><strong>SZ-11-11: Ein altes Segment wartet hinter der Baustelle</strong><br>
+Belegt <a href="04_regeln_uhr.html#br-457">BR-457</a>. Ablauf von <a href="02_anwendungsfaelle_uhr.html#uc-11">UC-11</a>.</p>
+</div>
+<div class="listingblock">
+<div class="content">
+<pre class="prettyprint highlight"><code data-lang="gherkin">Szenario: Ein altes Segment wartet hinter der Baustelle
+  Angenommen ein altes Segment hat 4 Anfälle gezeigt
+  Wenn der Timer 25 min läuft
+  Dann sind es danach noch immer 4</code></pre>
+</div>
+</div>
+<div id="sz-11-12" class="paragraph">
+<p><strong>SZ-11-12: Durchgang im Zeitraffer</strong><br>
+Belegt <a href="04_regeln_uhr.html#br-458">BR-458</a>. Ablauf von <a href="02_anwendungsfaelle_uhr.html#uc-11">UC-11</a>.</p>
+</div>
+<div class="listingblock">
+<div class="content">
+<pre class="prettyprint highlight"><code data-lang="gherkin">Szenario: Durchgang im Zeitraffer
+  Angenommen der Timer ist aus, und die Brücke ist dran
+  Wenn der Nutzer `POMODORO RAFFER` schickt
+  Dann entsteht die Brücke in gut zwei Minuten, ohne Ton
+  Und danach ist der Timer aus und weiter die Brücke dran</code></pre>
 </div>
 </div>
 </div>
@@ -916,6 +1082,103 @@ Belegt <a href="05_regeln_geraet.html#br-718">BR-718</a>. Ablauf von <a href="03
   Angenommen die Uhr ist im Bild
   Wenn der Nachbauer KOPPELN sendet
   Dann antwortet die Konsole „Nur im Pointer-Modus: erst M senden“</code></pre>
+</div>
+</div>
+</div>
+<div class="sect2">
+<h3 id="_uc_12_ins_neue_jahr_zählen">UC-12: Ins neue Jahr zählen</h3>
+<div id="sz-12-1" class="paragraph">
+<p><strong>SZ-12-1: Vom Schild zum Feuerwerk</strong><br>
+Belegt <a href="04_regeln_uhr.html#br-443">BR-443</a>, <a href="04_regeln_uhr.html#br-444">BR-444</a>, <a href="04_regeln_uhr.html#br-445">BR-445</a>, <a href="04_regeln_uhr.html#br-446">BR-446</a>, <a href="04_regeln_uhr.html#br-447">BR-447</a>.</p>
+</div>
+<div class="listingblock">
+<div class="content">
+<pre class="prettyprint highlight"><code data-lang="gherkin">Szenario: Vom Schild zum Feuerwerk
+  Angenommen Uhrzeit und Datum sind gestellt, und es ist der 31.12.2026, 23:49:59 Uhr
+  Dann steht auf dem Schild „NOCH 0:10:01“
+  Wenn es 23:50:00 wird
+  Dann stehen groß 10 Minuten und 0 Sekunden im Bild
+  Wenn es 23:59:50 wird
+  Dann steht die 10 in der Mitte, und es tickt
+  Wenn es 0:00:00 wird
+  Dann beginnen Feuerwerk und Melodie mit der Jahreszahl 2027
+  Und um 0:05:00 zeigt die gewöhnliche Uhr 00:05 am 1.1.2027</code></pre>
+</div>
+</div>
+<div id="sz-12-2" class="paragraph">
+<p><strong>SZ-12-2: Ausgeschaltet</strong><br>
+Belegt <a href="04_regeln_uhr.html#br-450">BR-450</a>, <a href="04_regeln_uhr.html#br-452">BR-452</a>. Erweiterung <a href="02_anwendungsfaelle_uhr.html#uc-12-1a">UC-12-1a</a>.</p>
+</div>
+<div class="listingblock">
+<div class="content">
+<pre class="prettyprint highlight"><code data-lang="gherkin">Szenario: Ausgeschaltet
+  Angenommen der Nutzer hat `SILVESTER AUS` geschickt und das Gerät neu gestartet
+  Wenn am 31. Dezember Mitternacht vergeht
+  Dann zeigt die Uhr nur die Uhrzeit</code></pre>
+</div>
+</div>
+<div id="sz-12-3" class="paragraph">
+<p><strong>SZ-12-3: Das Menü bleibt ungestört</strong><br>
+Belegt <a href="04_regeln_uhr.html#br-451">BR-451</a>. Erweiterung <a href="02_anwendungsfaelle_uhr.html#uc-12-2a">UC-12-2a</a>.</p>
+</div>
+<div class="listingblock">
+<div class="content">
+<pre class="prettyprint highlight"><code data-lang="gherkin">Szenario: Das Menü bleibt ungestört
+  Angenommen um 23:59:40 Uhr ist das Menü offen
+  Wenn die letzten zehn Sekunden laufen
+  Dann bleibt das Menü im Bild, und nichts tickt</code></pre>
+</div>
+</div>
+<div id="sz-12-4" class="paragraph">
+<p><strong>SZ-12-4: Die Netzzeit stellt die Uhr kurz nach Mitternacht zurück</strong><br>
+Belegt <a href="04_regeln_uhr.html#br-449">BR-449</a>. Erweiterung <a href="02_anwendungsfaelle_uhr.html#uc-12-3a">UC-12-3a</a>.</p>
+</div>
+<div class="listingblock">
+<div class="content">
+<pre class="prettyprint highlight"><code data-lang="gherkin">Szenario: Die Netzzeit stellt die Uhr kurz nach Mitternacht zurück
+  Angenommen das Feuerwerk läuft seit 1,5 s
+  Wenn die Netzzeit die Uhr um 3,5 s zurückstellt
+  Dann zählt das Bild noch einmal die letzten 2 s
+  Und weder Ticken noch Melodie kommen ein zweites Mal</code></pre>
+</div>
+</div>
+<div id="sz-12-5" class="paragraph">
+<p><strong>SZ-12-5: Feuerwerk wegtippen</strong><br>
+Belegt <a href="04_regeln_uhr.html#br-448">BR-448</a>. Erweiterung <a href="02_anwendungsfaelle_uhr.html#uc-12-4a">UC-12-4a</a>.</p>
+</div>
+<div class="listingblock">
+<div class="content">
+<pre class="prettyprint highlight"><code data-lang="gherkin">Szenario: Feuerwerk wegtippen
+  Angenommen das Feuerwerk läuft seit 10 s, und eine Pomodoro-Runde wartet
+  Wenn der Nutzer auf die Uhr tippt
+  Dann ist die gewöhnliche Uhr im Bild, und die Melodie verstummt
+  Und die Pomodoro-Runde wartet weiter</code></pre>
+</div>
+</div>
+<div id="sz-12-6" class="paragraph">
+<p><strong>SZ-12-6: Der Wecker klingelt um Mitternacht</strong><br>
+Belegt <a href="04_regeln_uhr.html#br-451">BR-451</a>. Erweiterung <a href="02_anwendungsfaelle_uhr.html#uc-12-xa">UC-12-*a</a>.</p>
+</div>
+<div class="listingblock">
+<div class="content">
+<pre class="prettyprint highlight"><code data-lang="gherkin">Szenario: Der Wecker klingelt um Mitternacht
+  Angenommen der Wecker steht auf 00:00
+  Wenn das neue Jahr beginnt
+  Dann klingelt der Wecker
+  Und nach dem Abstellen um 0:01 Uhr läuft das Feuerwerk ohne Melodie</code></pre>
+</div>
+</div>
+<div id="sz-12-7" class="paragraph">
+<p><strong>SZ-12-7: Probe</strong><br>
+Belegt <a href="04_regeln_uhr.html#br-452">BR-452</a>. Erweiterung <a href="02_anwendungsfaelle_uhr.html#uc-12-xb">UC-12-*b</a>.</p>
+</div>
+<div class="listingblock">
+<div class="content">
+<pre class="prettyprint highlight"><code data-lang="gherkin">Szenario: Probe
+  Angenommen es ist der 1. Juli, 12:00 Uhr
+  Wenn der Nutzer `SILVESTER` schickt
+  Dann laufen 20 s Countdown und 20 s Feuerwerk mit dem Hinweis „NUR EINE PROBE“
+  Und danach zeigt die Uhr 12:00</code></pre>
 </div>
 </div>
 </div>

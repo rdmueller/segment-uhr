@@ -397,6 +397,8 @@
 <li><a href="#adr-010">ADR-010: Der Tausch wird in kleinen Schritten vorausgeplant</a></li>
 <li><a href="#adr-011">ADR-011: Kontext und Bausteine mit Bausteinsicht modellieren</a></li>
 <li><a href="#adr-012">ADR-012: Der Sonnenstand entsteht am Gerät, Gleitkomma nur für zwei Minuten je Tag</a></li>
+<li><a href="#adr-013">ADR-013: Die Uhr erkennt das Laden am Verlauf der Spannung</a></li>
+<li><a href="#adr-014">ADR-014: Ein Tausch wird wieder in einem Bild geplant</a></li>
 </ul>
 </li>
 </ul>
@@ -493,7 +495,7 @@
 <tr>
 <td class="tableblock halign-left valign-top"><p class="tableblock"><a href="#adr-010">ADR-010</a></p></td>
 <td class="tableblock halign-left valign-top"><p class="tableblock">Der Tausch wird in kleinen Schritten vorausgeplant</p></td>
-<td class="tableblock halign-left valign-top"><p class="tableblock">Accepted (inferred)</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Superseded by <a href="#adr-014">ADR-014</a></p></td>
 </tr>
 <tr>
 <td class="tableblock halign-left valign-top"><p class="tableblock"><a href="#adr-011">ADR-011</a></p></td>
@@ -503,6 +505,16 @@
 <tr>
 <td class="tableblock halign-left valign-top"><p class="tableblock"><a href="#adr-012">ADR-012</a></p></td>
 <td class="tableblock halign-left valign-top"><p class="tableblock">Sonnenstand am Gerät rechnen, Gleitkomma nur für zwei Minuten je Tag</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Accepted</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><a href="#adr-013">ADR-013</a></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Laden am Verlauf der Spannung erkennen</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Accepted</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><a href="#adr-014">ADR-014</a></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Ein Tausch wird wieder in einem Bild geplant</p></td>
 <td class="tableblock halign-left valign-top"><p class="tableblock">Accepted</p></td>
 </tr>
 </tbody>
@@ -1465,7 +1477,7 @@
 <tbody>
 <tr>
 <td class="tableblock halign-left valign-top"><p class="tableblock">Status</p></td>
-<td class="tableblock halign-left valign-top"><p class="tableblock">Accepted (inferred)</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Superseded by <a href="#adr-014">ADR-014</a> (seit 0.16.0)</p></td>
 </tr>
 <tr>
 <td class="tableblock halign-left valign-top"><p class="tableblock">Datum</p></td>
@@ -1473,7 +1485,7 @@
 </tr>
 <tr>
 <td class="tableblock halign-left valign-top"><p class="tableblock">Quelle</p></td>
-<td class="tableblock halign-left valign-top"><p class="tableblock">Commit <code>feb66e5</code>, <code>tausch.h</code>, <code>dunkeln.cpp</code> (<code>pflegeDunkeln</code>)</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Commit <code>feb66e5</code>, <code>tausch.h</code>, <code>dunkeln.cpp</code> (<code>pflegeDunkeln</code>), beide Stand 0.15.0</p></td>
 </tr>
 </tbody>
 </table>
@@ -1788,6 +1800,214 @@
 </li>
 <li>
 <p><a href="11_technical_risks.html#r-021">R-021</a>: Wie lange die Rechnung am Gerät dauert, ist nicht gemessen.</p>
+</li>
+</ul>
+</div>
+</div>
+</div>
+<div class="sect2">
+<h3 id="adr-013">ADR-013: Die Uhr erkennt das Laden am Verlauf der Spannung</h3>
+<table class="tableblock frame-all grid-all stretch">
+<colgroup>
+<col style="width: 20%;">
+<col style="width: 80%;">
+</colgroup>
+<tbody>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Status</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Accepted</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Datum</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">31.12.2026</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Quelle</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Auftrag vom 31.12.2026, Schaltplan V2 (Commit <code>d614cfc</code>), <code>ladung.cpp</code>, <code>ladung.test.js</code></p></td>
+</tr>
+</tbody>
+</table>
+<div class="sect3">
+<h4 id="_kontext_13">Kontext</h4>
+<div class="paragraph">
+<p>Die Uhr soll zeigen, ob der Akku lädt. Die Platine sagt es ihr nicht: Der Ausgang STAT des Laders ETA6098 steuert nur die Leuchtdiode LED1, und die USB-Spannung führt zu keinem messbaren Pin. Der Chip merkt nur, ob ein Rechner am USB hängt, ein Netzteil sieht er nicht. Messen lässt sich allein die Akkuspannung. Laden hebt sie, darum stiege ohne Korrektur auch die Prozentzahl.</p>
+</div>
+</div>
+<div class="sect3">
+<h4 id="_bewertung_13">Bewertung</h4>
+<table class="tableblock frame-all grid-all stretch">
+<colgroup>
+<col style="width: 40%;">
+<col style="width: 20%;">
+<col style="width: 20%;">
+<col style="width: 20%;">
+</colgroup>
+<thead>
+<tr>
+<th class="tableblock halign-left valign-top">Kriterium</th>
+<th class="tableblock halign-left valign-top">A: Verlauf der Spannung</th>
+<th class="tableblock halign-left valign-top">B: nur Rechner am USB erkennen</th>
+<th class="tableblock halign-left valign-top">C: nichts anzeigen (Referenz)</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Zeigt das Laden am Netzteil</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">+1</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">0</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">0</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Kein falsches Ladezeichen</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">-1</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">0</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">0</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Prozentzahl springt beim Anstecken nicht</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">+1</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">0</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">0</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Aufwand</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">-1</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">0</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">0</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Zeigt, dass ein Rechner am USB hängt</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">0</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">+1</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">0</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><strong>Summe</strong></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><strong>0</strong></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><strong>+1</strong></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><strong>0</strong></p></td>
+</tr>
+</tbody>
+</table>
+</div>
+<div class="sect3">
+<h4 id="_entscheidung_13">Entscheidung</h4>
+<div class="paragraph">
+<p>A und B zusammen. Die Summe spricht gegen A allein, der Auftraggeber will das Laden am Netzteil aber sehen. Zwei Zeichen im Verlauf gelten: ein Sprung nach oben, der 10 s bleibt, und ein stetiger Anstieg über 12 min. Im Zweifel zeigt die Uhr kein Laden an.</p>
+</div>
+</div>
+<div class="sect3">
+<h4 id="_folgen_13">Folgen</h4>
+<div class="ulist">
+<ul>
+<li>
+<p>Der Blitz kommt nach dem Anstecken erst nach etwa 10 s, beim Einschalten am Kabel nach gut 12 min.</p>
+</li>
+<li>
+<p>Fast voll angesteckt bleibt er oft aus, weil die Spannung dann kaum noch springt.</p>
+</li>
+<li>
+<p>Fällt eine große Last nach mehr als 3 min weg, kann das wie Anstecken aussehen. Der Irrtum endet nach 12 min.</p>
+</li>
+<li>
+<p>Nach dem Abziehen kann die Prozentzahl im steilen Teil der Kurve noch um bis zu 15 Punkte sinken (im Zellmodell).</p>
+</li>
+<li>
+<p><a href="11_technical_risks.html#r-022">R-022</a>: Die Schwellen sind nur an einem Zellmodell mit angenommenen Werten erprobt.</p>
+</li>
+</ul>
+</div>
+</div>
+</div>
+<div class="sect2">
+<h3 id="adr-014">ADR-014: Ein Tausch wird wieder in einem Bild geplant</h3>
+<table class="tableblock frame-all grid-all stretch">
+<colgroup>
+<col style="width: 20%;">
+<col style="width: 80%;">
+</colgroup>
+<tbody>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Status</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Accepted</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Datum</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">31.12.2026</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Quelle</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Auftrag vom 31.12.2026, Commit <code>5f37212</code>, <code>tausch.cpp</code>, <code>testPlandauer</code></p></td>
+</tr>
+</tbody>
+</table>
+<div class="sect3">
+<h4 id="_kontext_14">Kontext</h4>
+<div class="paragraph">
+<p>Seit 0.16.0 altert höchstens ein Segment zugleich. Ein Tausch bewegt damit immer genau zwei Teile, den Ersatz und das alte. Bis 0.15.0 waren es bis zu acht. Deren Plan brauchte 78 ms in einem Bild, darum rechnete ihn die Firmware in Schritten (<a href="#adr-010">ADR-010</a>).</p>
+</div>
+</div>
+<div class="sect3">
+<h4 id="_bewertung_14">Bewertung</h4>
+<table class="tableblock frame-all grid-all stretch">
+<colgroup>
+<col style="width: 50%;">
+<col style="width: 25%;">
+<col style="width: 25%;">
+</colgroup>
+<thead>
+<tr>
+<th class="tableblock halign-left valign-top">Kriterium</th>
+<th class="tableblock halign-left valign-top">A: ganzer Plan in einem Bild</th>
+<th class="tableblock halign-left valign-top">B: Schritte in der Bildschleife (Referenz)</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Längstes Bild (<a href="01_introduction_and_goals.html#qz-2">QZ-2</a>)</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">-1</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">0</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Einfacher Code</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">+1</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">0</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Kein Vorrat, der veralten kann</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">+1</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">0</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><strong>Summe</strong></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><strong>+1</strong></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><strong>0</strong></p></td>
+</tr>
+</tbody>
+</table>
+</div>
+<div class="sect3">
+<h4 id="_entscheidung_14">Entscheidung</h4>
+<div class="olist upperalpha">
+<ol class="upperalpha">
+<li>
+<p>Auf dem PC dauert der längste Plan für einen Tausch 137 µs, der längste für einen Umbau 316 µs. Den Umbau plant das Gerät schon immer in einem Bild. Der Plan fällt in den Moment nach der Heimkehr, in dem die Figur steht.</p>
+</li>
+</ol>
+</div>
+</div>
+<div class="sect3">
+<h4 id="_folgen_14">Folgen</h4>
+<div class="ulist">
+<ul>
+<li>
+<p><code>Tauschplaner</code>, <code>planeVoraus</code> und <code>holeTausch</code> entfallen.</p>
+</li>
+<li>
+<p><code>testPlandauer</code> schlägt an, wenn ein Tausch länger plant als der Umbau um 09:59.</p>
+</li>
+<li>
+<p>Am Gerät ist die Dauer nicht gemessen (<a href="11_technical_risks.html#r-001">R-001</a>).</p>
 </li>
 </ul>
 </div>

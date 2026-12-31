@@ -1,12 +1,12 @@
 /* Zauber: Effekte von Magister Nibble. Klon-Zauber, Handzeichen und das Glühen schwebender Segmente. */
 (function (root) {
   'use strict';
-  const { geometrie: G, bahn: B, reihe: R, haltung: H, pinsel: P, magier: M, pflege: Pflege } = root.SegmentUhr;
+  const { geometrie: G, bahn: B, reihe: R, haltung: H, pinsel: P, magier: M } = root.SegmentUhr;
   const Z = H.ZEICHEN, { teile, welle, weich } = B, { TUERKIS, VIOLETT, funke } = M, FIGUR_H = G.FIGUR_H;
   const GLUT = '#e6fbff';
 
   /** Schwebendes Segment; glueht = beim Abheben und Einsetzen */
-  function teil(ort, glueht, helle) { Pflege.segment(ort.x, ort.y, ort.winkel, VIOLETT, glueht ? GLUT : TUERKIS, helle); }
+  function teil(ort, glueht) { P.segment(ort.x, ort.y, ort.winkel, VIOLETT, glueht ? GLUT : TUERKIS); }
 
   /** Mit dem Fingerschnipsen breitet sich ein Sechseck um das Segment aus. */
   function eingesetzt(ort, seit) {

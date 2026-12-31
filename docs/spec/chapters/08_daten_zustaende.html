@@ -393,11 +393,13 @@
 <li><a href="#_entitätenmodell">Entitätenmodell</a></li>
 <li><a href="#_was_im_bild_ist">Was im Bild ist</a></li>
 <li><a href="#_wecker">Wecker</a></li>
+<li><a href="#_pomodoro">Pomodoro</a></li>
+<li><a href="#_laden_erkannt_an_der_spannung">Laden, erkannt an der Spannung</a></li>
 <li><a href="#_einstellungen_am_display">Einstellungen am Display</a></li>
 <li><a href="#_wlan_einrichtung">WLAN-Einrichtung</a></li>
 <li><a href="#_netzzeit">Netzzeit</a></li>
 <li><a href="#_bluetooth">Bluetooth</a></li>
-<li><a href="#_helligkeit_eines_segments">Helligkeit eines Segments</a></li>
+<li><a href="#_alter_eines_segments">Alter eines Segments</a></li>
 <li><a href="#_gültige_werte">Gültige Werte</a></li>
 </ul>
 </li>
@@ -464,10 +466,32 @@
 </div>
 </div>
 <div class="sect2">
+<h3 id="_pomodoro">Pomodoro</h3>
+<div class="imageblock">
+<div class="content">
+<img src="../../images/spec-zustand-pomodoro.svg" alt="spec zustand pomodoro" width="567" height="577">
+</div>
+</div>
+<div class="paragraph">
+<p>In Arbeit und Pause lässt sich der Timer anhalten, die Restzeit steht dann (<a href="04_regeln_uhr.html#br-440">BR-440</a>). Mit dem Übergang von der langen Pause zu „Bereit“ wechselt das Bauwerk (<a href="04_regeln_uhr.html#br-454">BR-454</a>); zu sehen ist das neue erst mit der nächsten ersten Runde.</p>
+</div>
+</div>
+<div class="sect2">
+<h3 id="_laden_erkannt_an_der_spannung">Laden, erkannt an der Spannung</h3>
+<div class="imageblock">
+<div class="content">
+<img src="../../images/spec-zustand-ladung.svg" alt="spec zustand ladung" width="976" height="450">
+</div>
+</div>
+<div class="paragraph">
+<p>Die Schwellen sind an einem gerechneten Zellmodell erprobt, nicht am Gerät (<a href="../../arc42/chapters/11_technical_risks.html#r-022">R-022</a>).</p>
+</div>
+</div>
+<div class="sect2">
 <h3 id="_einstellungen_am_display">Einstellungen am Display</h3>
 <div class="imageblock">
 <div class="content">
-<img src="../../images/spec-zustand-einstellungen.svg" alt="spec zustand einstellungen" width="1392" height="422">
+<img src="../../images/spec-zustand-einstellungen.svg" alt="spec zustand einstellungen" width="1761" height="437">
 </div>
 </div>
 </div>
@@ -499,14 +523,14 @@
 </div>
 </div>
 <div class="sect2">
-<h3 id="_helligkeit_eines_segments">Helligkeit eines Segments</h3>
+<h3 id="_alter_eines_segments">Alter eines Segments</h3>
 <div class="imageblock">
 <div class="content">
-<img src="../../images/spec-zustand-segment.svg" alt="spec zustand segment" width="726" height="830">
+<img src="../../images/spec-zustand-segment.svg" alt="spec zustand segment" width="751" height="576">
 </div>
 </div>
 <div class="paragraph">
-<p>Auch ein bemerktes Segment kann noch dunkler werden, bis es getauscht ist.</p>
+<p>Es gibt höchstens ein altes Segment. Der Stand, wie oft es gesehen wurde, wandert mit ihm.</p>
 </div>
 </div>
 <div class="sect2">
@@ -610,6 +634,12 @@
 <td class="tableblock halign-left valign-top"><p class="tableblock">nur, wenn es seit dem letzten Stromausfall gestellt wurde, 2024 bis 2099</p></td>
 <td class="tableblock halign-left valign-top"><p class="tableblock">Wochentag unbekannt</p></td>
 <td class="tableblock halign-left valign-top"><p class="tableblock"><a href="04_regeln_uhr.html#br-407">BR-407</a></p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Längen des Pomodoro-Timers</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Arbeit 1 bis 90, Pause 1 bis 30 Minuten</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">25 und 5 Minuten</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><a href="04_regeln_uhr.html#br-433">BR-433</a></p></td>
 </tr>
 <tr>
 <td class="tableblock halign-left valign-top"><p class="tableblock">Akkuspannung</p></td>

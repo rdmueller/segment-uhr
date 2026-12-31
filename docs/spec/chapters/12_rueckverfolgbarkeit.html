@@ -394,6 +394,7 @@
 <li><a href="#_figur_und_lage_des_bildes">Figur und Lage des Bildes</a></li>
 <li><a href="#_uhrzeit_stellen">Uhrzeit stellen</a></li>
 <li><a href="#_wecken">Wecken</a></li>
+<li><a href="#_in_runden_arbeiten">In Runden arbeiten</a></li>
 <li><a href="#_pointer_und_kopplung">Pointer und Kopplung</a></li>
 <li><a href="#_wlan_einrichten">WLAN einrichten</a></li>
 <li><a href="#_strom_start_bedienung_und_daten">Strom, Start, Bedienung und Daten</a></li>
@@ -427,7 +428,7 @@
 <h2 id="rueckverfolgbarkeit">Rückverfolgbarkeit</h2>
 <div class="sectionbody">
 <div class="paragraph">
-<p>Die Tabelle führt von der Regel über das Szenario zum vorhandenen Test. Die Regeln vom 29.12.2026 haben eigene Tests bekommen, außer <a href="04_regeln_uhr.html#br-324">BR-324</a>, für die älteren sind keine neuen entstanden.</p>
+<p>Die Tabelle führt von der Regel über das Szenario zum vorhandenen Test. Die Regeln vom 29. und 31.12.2026 haben eigene Tests bekommen, außer <a href="04_regeln_uhr.html#br-324">BR-324</a>, <a href="04_regeln_uhr.html#br-438">BR-438</a>, <a href="04_regeln_uhr.html#br-441">BR-441</a> und <a href="04_regeln_uhr.html#br-451">BR-451</a>, für die älteren sind keine neuen entstanden.</p>
 </div>
 <table class="tableblock frame-all grid-all stretch">
 <colgroup>
@@ -445,23 +446,23 @@
 <tbody>
 <tr>
 <td class="tableblock halign-left valign-top"><p class="tableblock">ganz</p></td>
-<td class="tableblock halign-left valign-top"><p class="tableblock">47</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">58</p></td>
 <td class="tableblock halign-left valign-top"><p class="tableblock">Ein automatischer Test prüft, was die Regel verlangt, am PC und ohne Gerät.</p></td>
 </tr>
 <tr>
 <td class="tableblock halign-left valign-top"><p class="tableblock">teilweise</p></td>
-<td class="tableblock halign-left valign-top"><p class="tableblock">88</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">97</p></td>
 <td class="tableblock halign-left valign-top"><p class="tableblock">Geprüft ist nur die Logik, oder nur ein Teil der Regel. Verdrahtung, Speicher, Funk, Ton oder Anzeige am Gerät prüft kein Test.</p></td>
 </tr>
 <tr>
 <td class="tableblock halign-left valign-top"><p class="tableblock">kein Test</p></td>
-<td class="tableblock halign-left valign-top"><p class="tableblock">35</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">36</p></td>
 <td class="tableblock halign-left valign-top"><p class="tableblock">Die Regel ist nur aus dem Code abgelesen.</p></td>
 </tr>
 </tbody>
 </table>
 <div class="paragraph">
-<p>Von 170 Regeln sind 35 ohne Test. Das betrifft vor allem Funk, Speichern und Strom, denn dieser Code läuft nur am Gerät. Was dort von Hand geprüft ist, steht in <a href="../../arc42/chapters/08_concepts.html#konzept-test">arc42 Kapitel 8</a>.</p>
+<p>Von 191 Regeln sind 36 ohne Test. Das betrifft vor allem Funk, Speichern und Strom, denn dieser Code läuft nur am Gerät. Was dort von Hand geprüft ist, steht in <a href="../../arc42/chapters/08_concepts.html#konzept-test">arc42 Kapitel 8</a>.</p>
 </div>
 <div class="paragraph">
 <p>Tests aus <code>simulation/test/</code> stehen mit dem Anfang ihres Titels, Tests aus <code>firmware/test_host/</code> mit ihrem Funktionsnamen.</p>
@@ -505,7 +506,7 @@
 <tr>
 <td class="tableblock halign-left valign-top"><p class="tableblock"><a href="04_regeln_uhr.html#br-104">BR-104</a></p></td>
 <td class="tableblock halign-left valign-top"><p class="tableblock"><a href="09_szenarien_uhr.html#sz-1-1">SZ-1-1</a></p></td>
-<td class="tableblock halign-left valign-top"><p class="tableblock"><code>testMitte</code> (<code>test_uhr.cpp</code>), <code>testTag</code> (<code>test_schwaeche.cpp</code>), „Uhrwerk: Die Mitte …“ (<code>automat.test.js</code>)</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>testMitte</code> (<code>test_uhr.cpp</code>), <code>testTage</code> (<code>test_altern.cpp</code>), „Uhrwerk: Die Mitte …“ (<code>automat.test.js</code>)</p></td>
 <td class="tableblock halign-left valign-top"><p class="tableblock">ganz</p></td>
 </tr>
 <tr>
@@ -517,7 +518,7 @@
 <tr>
 <td class="tableblock halign-left valign-top"><p class="tableblock"><a href="04_regeln_uhr.html#br-106">BR-106</a></p></td>
 <td class="tableblock halign-left valign-top"><p class="tableblock"><a href="09_szenarien_uhr.html#sz-1-2">SZ-1-2</a></p></td>
-<td class="tableblock halign-left valign-top"><p class="tableblock"><code>testTageslauf</code> (<code>test_uhr.cpp</code>), <code>testSpruenge</code> (<code>test_uhr.cpp</code>), „ganzer Tag …“ (<code>automat.test.js</code>), <code>testTag</code> (<code>test_schwaeche.cpp</code>)</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>testTageslauf</code> (<code>test_uhr.cpp</code>), <code>testSpruenge</code> (<code>test_uhr.cpp</code>), „ganzer Tag …“ (<code>automat.test.js</code>), <code>testTage</code> (<code>test_altern.cpp</code>)</p></td>
 <td class="tableblock halign-left valign-top"><p class="tableblock">ganz</p></td>
 </tr>
 <tr>
@@ -553,31 +554,31 @@
 <tr>
 <td class="tableblock halign-left valign-top"><p class="tableblock"><a href="04_regeln_uhr.html#br-112">BR-112</a></p></td>
 <td class="tableblock halign-left valign-top"><p class="tableblock"><a href="09_szenarien_uhr.html#sz-1-6">SZ-1-6</a></p></td>
-<td class="tableblock halign-left valign-top"><p class="tableblock"><code>testChancen</code> (<code>test_schwaeche.cpp</code>), „Wahrscheinlichkeiten …“ (<code>schwaeche.test.js</code>), „Helligkeit …“ (<code>schwaeche.test.js</code>)</p></td>
-<td class="tableblock halign-left valign-top"><p class="tableblock">teilweise</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">„Altern: im Mittel …“, „Es findet sich …“ (<code>altern.test.js</code>), <code>testTage</code> (<code>test_altern.cpp</code>)</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">ganz</p></td>
 </tr>
 <tr>
 <td class="tableblock halign-left valign-top"><p class="tableblock"><a href="04_regeln_uhr.html#br-113">BR-113</a></p></td>
 <td class="tableblock halign-left valign-top"><p class="tableblock"><a href="09_szenarien_uhr.html#sz-1-6">SZ-1-6</a></p></td>
-<td class="tableblock halign-left valign-top"><p class="tableblock"><code>testChancen</code> (<code>test_schwaeche.cpp</code>), „Wahrscheinlichkeiten …“ (<code>schwaeche.test.js</code>)</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">„Ein Anfall …“, „Nie mehr als drei …“ (<code>altern.test.js</code>), <code>testTage</code>, <code>testVorfuehrung</code> (<code>test_altern.cpp</code>)</p></td>
 <td class="tableblock halign-left valign-top"><p class="tableblock">ganz</p></td>
 </tr>
 <tr>
 <td class="tableblock halign-left valign-top"><p class="tableblock"><a href="04_regeln_uhr.html#br-114">BR-114</a></p></td>
-<td class="tableblock halign-left valign-top"><p class="tableblock"><a href="09_szenarien_uhr.html#sz-1-8">SZ-1-8</a></p></td>
-<td class="tableblock halign-left valign-top"><p class="tableblock"><code>testTag</code> (<code>test_schwaeche.cpp</code>), „Auswahl …“ (<code>schwaeche.test.js</code>), „Vorrang …“ (<code>schwaeche.test.js</code>)</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><a href="09_szenarien_uhr.html#sz-1-7">SZ-1-7</a>, <a href="09_szenarien_uhr.html#sz-1-8">SZ-1-8</a></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">„Getauscht wird erst …“, „Wer das Gerät …“, „Tausch: Erst schaut …“, „Leeres Lager …“, „Reicht die Zeit …“ (<code>altern.test.js</code>), <code>testTage</code> (<code>test_altern.cpp</code>)</p></td>
 <td class="tableblock halign-left valign-top"><p class="tableblock">ganz</p></td>
 </tr>
 <tr>
 <td class="tableblock halign-left valign-top"><p class="tableblock"><a href="04_regeln_uhr.html#br-115">BR-115</a></p></td>
-<td class="tableblock halign-left valign-top"><p class="tableblock"><a href="09_szenarien_uhr.html#sz-1-7">SZ-1-7</a></p></td>
-<td class="tableblock halign-left valign-top"><p class="tableblock">„Tausch: Helles …“ (<code>schwaeche.test.js</code>), „Helligkeit …“ (<code>schwaeche.test.js</code>)</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><a href="09_szenarien_uhr.html#sz-1-15">SZ-1-15</a></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">„Unsichtbar, nachts …“, „Das Uhrwerk …“ (<code>altern.test.js</code>); die Verdrahtung in <code>main.cpp</code> nicht</p></td>
 <td class="tableblock halign-left valign-top"><p class="tableblock">teilweise</p></td>
 </tr>
 <tr>
 <td class="tableblock halign-left valign-top"><p class="tableblock"><a href="04_regeln_uhr.html#br-116">BR-116</a></p></td>
-<td class="tableblock halign-left valign-top"><p class="tableblock"><a href="09_szenarien_uhr.html#sz-1-7">SZ-1-7</a></p></td>
-<td class="tableblock halign-left valign-top"><p class="tableblock"><code>testLeeresLager</code> (<code>test_schwaeche.cpp</code>), „Leeres Lager …“ (<code>schwaeche.test.js</code>)</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><a href="09_szenarien_uhr.html#sz-1-16">SZ-1-16</a></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">„Umbau: Das alte …“, „Im Lager …“ (<code>altern.test.js</code>)</p></td>
 <td class="tableblock halign-left valign-top"><p class="tableblock">ganz</p></td>
 </tr>
 <tr>
@@ -594,8 +595,8 @@
 </tr>
 <tr>
 <td class="tableblock halign-left valign-top"><p class="tableblock"><a href="04_regeln_uhr.html#br-119">BR-119</a></p></td>
-<td class="tableblock halign-left valign-top"><p class="tableblock"><a href="09_szenarien_uhr.html#sz-1-9">SZ-1-9</a></p></td>
-<td class="tableblock halign-left valign-top"><p class="tableblock">„Stufe 3 …“ (<code>schwaeche.test.js</code>)</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><a href="09_szenarien_uhr.html#sz-1-6">SZ-1-6</a></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">„Lesbar …“ (<code>altern.test.js</code>)</p></td>
 <td class="tableblock halign-left valign-top"><p class="tableblock">teilweise</p></td>
 </tr>
 <tr>
@@ -871,7 +872,7 @@
 <tr>
 <td class="tableblock halign-left valign-top"><p class="tableblock"><a href="04_regeln_uhr.html#br-317">BR-317</a></p></td>
 <td class="tableblock halign-left valign-top"><p class="tableblock"><a href="09_szenarien_uhr.html#sz-1-11">SZ-1-11</a></p></td>
-<td class="tableblock halign-left valign-top"><p class="tableblock"><code>testBefehle</code> (<code>test_schwaeche.cpp</code>)</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>testBefehle</code> (<code>test_altern.cpp</code>)</p></td>
 <td class="tableblock halign-left valign-top"><p class="tableblock">teilweise</p></td>
 </tr>
 <tr>
@@ -1133,6 +1134,195 @@
 <td class="tableblock halign-left valign-top"><p class="tableblock"><a href="04_regeln_uhr.html#br-427">BR-427</a></p></td>
 <td class="tableblock halign-left valign-top"><p class="tableblock"><a href="10_szenarien_wecker_pointer.html#sz-9-5">SZ-9-5</a></p></td>
 <td class="tableblock halign-left valign-top"><p class="tableblock"><code>testMenue</code> (<code>test_wecker.cpp</code>), „Ohne gestellte Uhr sagt …“ (<code>stellen.test.js</code>)</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">teilweise</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+<div class="sect2">
+<h3 id="_in_runden_arbeiten">In Runden arbeiten</h3>
+<table class="tableblock frame-all grid-all stretch">
+<colgroup>
+<col style="width: 13.3333%;">
+<col style="width: 20%;">
+<col style="width: 53.3333%;">
+<col style="width: 13.3334%;">
+</colgroup>
+<thead>
+<tr>
+<th class="tableblock halign-left valign-top">Regel</th>
+<th class="tableblock halign-left valign-top">Szenario</th>
+<th class="tableblock halign-left valign-top">Test</th>
+<th class="tableblock halign-left valign-top">Deckung</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><a href="04_regeln_uhr.html#br-431">BR-431</a></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><a href="10_szenarien_wecker_pointer.html#sz-11-1">SZ-11-1</a></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">„Vier Runden …“ (<code>pomodoro.test.js</code>), <code>testAblauf</code> (<code>test_pomodoro.cpp</code>)</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">ganz</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><a href="04_regeln_uhr.html#br-432">BR-432</a></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><a href="10_szenarien_wecker_pointer.html#sz-11-1">SZ-11-1</a></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">„Längen …“ (<code>pomodoro.test.js</code>), <code>testAblauf</code> (<code>test_pomodoro.cpp</code>)</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">ganz</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><a href="04_regeln_uhr.html#br-433">BR-433</a></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><a href="10_szenarien_wecker_pointer.html#sz-11-2">SZ-11-2</a></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">„Menü: Längen laufen im Kreis …“ (<code>pomodoro.test.js</code>), <code>testMenue</code> (<code>test_wecker.cpp</code>)</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">teilweise</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><a href="04_regeln_uhr.html#br-434">BR-434</a></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><a href="10_szenarien_wecker_pointer.html#sz-11-9">SZ-11-9</a></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">„Alle Phasen …“, „Die Kopfleiste lässt …“ (<code>baubild.test.js</code>), <code>testBaustelle</code> (<code>test_pomodoro.cpp</code>)</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">teilweise</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><a href="04_regeln_uhr.html#br-435">BR-435</a></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><a href="10_szenarien_wecker_pointer.html#sz-11-1">SZ-11-1</a></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">„Vier Runden …“ (<code>pomodoro.test.js</code>), <code>testAblauf</code> (<code>test_pomodoro.cpp</code>)</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">ganz</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><a href="04_regeln_uhr.html#br-436">BR-436</a></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><a href="10_szenarien_wecker_pointer.html#sz-11-1">SZ-11-1</a></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">„Vier Runden …“ (<code>pomodoro.test.js</code>), <code>testAblauf</code> (<code>test_pomodoro.cpp</code>)</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">teilweise</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><a href="04_regeln_uhr.html#br-437">BR-437</a></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><a href="10_szenarien_wecker_pointer.html#sz-11-8">SZ-11-8</a></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">„Der Ton ist kurz …“ (<code>pomodoro.test.js</code>), <code>testTon</code>, <code>testBaustelle</code> (<code>test_pomodoro.cpp</code>)</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">teilweise</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><a href="04_regeln_uhr.html#br-438">BR-438</a></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><a href="10_szenarien_wecker_pointer.html#sz-11-6">SZ-11-6</a></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">–</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><strong>kein Test</strong></p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><a href="04_regeln_uhr.html#br-439">BR-439</a></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><a href="10_szenarien_wecker_pointer.html#sz-11-5">SZ-11-5</a></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">„Die Dauer hängt nicht …“ (<code>pomodoro.test.js</code>), <code>testAblauf</code> (<code>test_pomodoro.cpp</code>)</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">teilweise</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><a href="04_regeln_uhr.html#br-440">BR-440</a></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><a href="10_szenarien_wecker_pointer.html#sz-11-3">SZ-11-3</a></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">„Anhalten hält …“ (<code>pomodoro.test.js</code>), <code>testAblauf</code> (<code>test_pomodoro.cpp</code>)</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">ganz</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><a href="04_regeln_uhr.html#br-441">BR-441</a></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><a href="10_szenarien_wecker_pointer.html#sz-11-7">SZ-11-7</a></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">–</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><strong>kein Test</strong></p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><a href="04_regeln_uhr.html#br-442">BR-442</a></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><a href="10_szenarien_wecker_pointer.html#sz-11-8">SZ-11-8</a></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">„In den Pausen verdeckt …“ (<code>baubild.test.js</code>), <code>testBaustelle</code> (<code>test_pomodoro.cpp</code>)</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">teilweise</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><a href="04_regeln_uhr.html#br-443">BR-443</a></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><a href="10_szenarien_wecker_pointer.html#sz-12-1">SZ-12-1</a></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">„Die Phasen wechseln …“ (<code>silvester.test.js</code>), <code>testGrenzen</code>, <code>testBilder</code> (<code>test_silvester.cpp</code>)</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">ganz</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><a href="04_regeln_uhr.html#br-444">BR-444</a></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><a href="10_szenarien_wecker_pointer.html#sz-12-1">SZ-12-1</a></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">„Die Phasen wechseln …“ (<code>silvester.test.js</code>), <code>testGrenzen</code>, <code>testBilder</code> (<code>test_silvester.cpp</code>)</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">ganz</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><a href="04_regeln_uhr.html#br-445">BR-445</a></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><a href="10_szenarien_wecker_pointer.html#sz-12-1">SZ-12-1</a></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">„Zehn Ticks …“, „Die Töne sind …“ (<code>silvester.test.js</code>), <code>testAblauf</code>, <code>testTon</code> (<code>test_silvester.cpp</code>)</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">ganz</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><a href="04_regeln_uhr.html#br-446">BR-446</a></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><a href="10_szenarien_wecker_pointer.html#sz-12-1">SZ-12-1</a></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">„Jedes Jahr …“, „Zehn Ticks …“ (<code>silvester.test.js</code>), <code>testGrenzen</code>, <code>testBilder</code> (<code>test_silvester.cpp</code>)</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">ganz</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><a href="04_regeln_uhr.html#br-447">BR-447</a></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><a href="10_szenarien_wecker_pointer.html#sz-12-1">SZ-12-1</a></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">„Kein Flackern …“ (<code>silvester.test.js</code>)</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">ganz</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><a href="04_regeln_uhr.html#br-448">BR-448</a></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><a href="10_szenarien_wecker_pointer.html#sz-12-5">SZ-12-5</a></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">„Tippen beendet …“ (<code>silvester.test.js</code>), <code>testAblauf</code> (<code>test_silvester.cpp</code>)</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">teilweise</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><a href="04_regeln_uhr.html#br-449">BR-449</a></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><a href="10_szenarien_wecker_pointer.html#sz-12-4">SZ-12-4</a></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">„Zeitsprünge …“, „Neustart mitten …“ (<code>silvester.test.js</code>), <code>testAblauf</code> (<code>test_silvester.cpp</code>)</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">ganz</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><a href="04_regeln_uhr.html#br-450">BR-450</a></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><a href="10_szenarien_wecker_pointer.html#sz-12-2">SZ-12-2</a></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">„Ohne Uhrzeit oder Datum …“ (<code>silvester.test.js</code>), <code>testAblauf</code> (<code>test_silvester.cpp</code>)</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">teilweise</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><a href="04_regeln_uhr.html#br-451">BR-451</a></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><a href="10_szenarien_wecker_pointer.html#sz-12-6">SZ-12-6</a></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">–</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><strong>kein Test</strong></p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><a href="04_regeln_uhr.html#br-452">BR-452</a></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><a href="10_szenarien_wecker_pointer.html#sz-12-7">SZ-12-7</a></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">„Probe: …“, „Die Probe stört …“ (<code>silvester.test.js</code>), <code>testAblauf</code>, <code>testBefehle</code> (<code>test_silvester.cpp</code>)</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">teilweise</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><a href="04_regeln_uhr.html#br-453">BR-453</a></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><a href="10_szenarien_wecker_pointer.html#sz-11-9">SZ-11-9</a></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">„Die Baustelle steht genau …“, „Links vom Lot …“ (<code>baubild.test.js</code>), <code>testBaustelle</code> (<code>test_pomodoro.cpp</code>)</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">ganz</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><a href="04_regeln_uhr.html#br-454">BR-454</a></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><a href="10_szenarien_wecker_pointer.html#sz-11-10">SZ-11-10</a></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">„Ein Durchgang baut …“ (<code>pomodoro.test.js</code>), <code>testAblauf</code> (<code>test_pomodoro.cpp</code>)</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">teilweise</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><a href="04_regeln_uhr.html#br-455">BR-455</a></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><a href="10_szenarien_wecker_pointer.html#sz-11-10">SZ-11-10</a></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">„Wer vorzeitig beendet …“ (<code>pomodoro.test.js</code>), <code>testAblauf</code> (<code>test_pomodoro.cpp</code>)</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">ganz</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><a href="04_regeln_uhr.html#br-456">BR-456</a></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><a href="10_szenarien_wecker_pointer.html#sz-11-9">SZ-11-9</a></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">„Angehalten steht alles still …“ (<code>baubild.test.js</code>), <code>testBaustelle</code> (<code>test_pomodoro.cpp</code>)</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">ganz</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><a href="04_regeln_uhr.html#br-457">BR-457</a></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><a href="10_szenarien_wecker_pointer.html#sz-11-11">SZ-11-11</a></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">„Solange die Baustelle …“ (<code>altern.test.js</code>), <code>testReferenz</code> (<code>test_altern.cpp</code>)</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">ganz</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><a href="04_regeln_uhr.html#br-458">BR-458</a></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><a href="10_szenarien_wecker_pointer.html#sz-11-12">SZ-11-12</a></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">„Vorführung: …“ (<code>pomodoro.test.js</code>), <code>testRaffer</code> (<code>test_pomodoro.cpp</code>)</p></td>
 <td class="tableblock halign-left valign-top"><p class="tableblock">teilweise</p></td>
 </tr>
 </tbody>
@@ -1483,14 +1673,14 @@
 <tr>
 <td class="tableblock halign-left valign-top"><p class="tableblock"><a href="05_regeln_geraet.html#br-705">BR-705</a></p></td>
 <td class="tableblock halign-left valign-top"><p class="tableblock"><a href="11_szenarien_wlan_strom.html#sz-8-3">SZ-8-3</a></p></td>
-<td class="tableblock halign-left valign-top"><p class="tableblock"><code>testBild</code> (<code>test_zeiger.cpp</code>)</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">„Voll und leer …“ (<code>akku.test.js</code>), <code>testBild</code> (<code>test_zeiger.cpp</code>)</p></td>
 <td class="tableblock halign-left valign-top"><p class="tableblock">teilweise</p></td>
 </tr>
 <tr>
 <td class="tableblock halign-left valign-top"><p class="tableblock"><a href="05_regeln_geraet.html#br-706">BR-706</a></p></td>
 <td class="tableblock halign-left valign-top"><p class="tableblock"><a href="11_szenarien_wlan_strom.html#sz-8-4">SZ-8-4</a></p></td>
-<td class="tableblock halign-left valign-top"><p class="tableblock">–</p></td>
-<td class="tableblock halign-left valign-top"><p class="tableblock"><strong>kein Test</strong></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">„Ein einzelner Aussetzer …“ (<code>akku.test.js</code>), <code>testBild</code> (<code>test_zeiger.cpp</code>)</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">teilweise</p></td>
 </tr>
 <tr>
 <td class="tableblock halign-left valign-top"><p class="tableblock"><a href="05_regeln_geraet.html#br-707">BR-707</a></p></td>
@@ -1537,7 +1727,7 @@
 <tr>
 <td class="tableblock halign-left valign-top"><p class="tableblock"><a href="05_regeln_geraet.html#br-714">BR-714</a></p></td>
 <td class="tableblock halign-left valign-top"><p class="tableblock"><a href="09_szenarien_uhr.html#sz-6-2">SZ-6-2</a></p></td>
-<td class="tableblock halign-left valign-top"><p class="tableblock"><code>testBefehle</code> (<code>test_uhr.cpp</code>), <code>testBefehle</code> (<code>test_schwaeche.cpp</code>), <code>testBefehle</code> (<code>test_wecker.cpp</code>)</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>testBefehle</code> (<code>test_uhr.cpp</code>), <code>testBefehle</code> (<code>test_altern.cpp</code>), <code>testBefehle</code> (<code>test_wecker.cpp</code>)</p></td>
 <td class="tableblock halign-left valign-top"><p class="tableblock">teilweise</p></td>
 </tr>
 <tr>
@@ -1570,6 +1760,60 @@
 <td class="tableblock halign-left valign-top"><p class="tableblock"><code>testUngestellt</code> (<code>test_wecker.cpp</code>) (nur die Bilder)</p></td>
 <td class="tableblock halign-left valign-top"><p class="tableblock">teilweise</p></td>
 </tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><a href="05_regeln_geraet.html#br-720">BR-720</a></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><a href="11_szenarien_wlan_strom.html#sz-8-7">SZ-8-7</a></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">„Das Symbol verdeckt weder …“ (<code>akku.test.js</code>), <code>testSchild</code> (<code>test_akku.cpp</code>)</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">teilweise</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><a href="05_regeln_geraet.html#br-721">BR-721</a></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><a href="11_szenarien_wlan_strom.html#sz-8-7">SZ-8-7</a></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">„Das Symbol zeigt …“ (<code>akku.test.js</code>), <code>testSchild</code> (<code>test_akku.cpp</code>)</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">ganz</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><a href="05_regeln_geraet.html#br-722">BR-722</a></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><a href="11_szenarien_wlan_strom.html#sz-8-7">SZ-8-7</a></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">„Die Kurve …“ (<code>akku.test.js</code>), <code>testKurve</code> (<code>test_akku.cpp</code>)</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">ganz</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><a href="05_regeln_geraet.html#br-723">BR-723</a></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><a href="11_szenarien_wlan_strom.html#sz-8-7">SZ-8-7</a></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">„Rauschen von 15 mV …“ (<code>akku.test.js</code>), <code>testMessreihe</code> (<code>test_akku.cpp</code>)</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">teilweise</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><a href="05_regeln_geraet.html#br-724">BR-724</a></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><a href="11_szenarien_wlan_strom.html#sz-8-8">SZ-8-8</a></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">„Anstecken …“, „Start am Kabel …“ (<code>ladung.test.js</code>), <code>testMessreihe</code> (<code>test_akku.cpp</code>)</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">ganz</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><a href="05_regeln_geraet.html#br-725">BR-725</a></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><a href="11_szenarien_wlan_strom.html#sz-8-11">SZ-8-11</a></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">„Abziehen …“ (<code>ladung.test.js</code>), <code>testMessreihe</code> (<code>test_akku.cpp</code>)</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">ganz</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><a href="05_regeln_geraet.html#br-726">BR-726</a></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><a href="11_szenarien_wlan_strom.html#sz-8-10">SZ-8-10</a></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">„Fast voll …“ (<code>ladung.test.js</code>), <code>testMessreihe</code> (<code>test_akku.cpp</code>)</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">teilweise</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><a href="05_regeln_geraet.html#br-727">BR-727</a></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><a href="11_szenarien_wlan_strom.html#sz-8-12">SZ-8-12</a></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">„Im Akkubetrieb lädt nie etwas …“ (<code>ladung.test.js</code>), <code>testMessreihe</code> (<code>test_akku.cpp</code>)</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">ganz</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><a href="05_regeln_geraet.html#br-728">BR-728</a></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><a href="11_szenarien_wlan_strom.html#sz-8-8">SZ-8-8</a></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">„Anstecken …“ (<code>ladung.test.js</code>), <code>testMessreihe</code> (<code>test_akku.cpp</code>)</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">ganz</p></td>
+</tr>
 </tbody>
 </table>
 </div>
@@ -1594,7 +1838,7 @@
 <tr>
 <td class="tableblock halign-left valign-top"><p class="tableblock"><a href="05_regeln_geraet.html#br-801">BR-801</a></p></td>
 <td class="tableblock halign-left valign-top"><p class="tableblock"><a href="11_szenarien_wlan_strom.html#sz-10-5">SZ-10-5</a></p></td>
-<td class="tableblock halign-left valign-top"><p class="tableblock"><code>testReferenz</code> (<code>test_uhr.cpp</code>), <code>testReferenz</code> (<code>test_schwaeche.cpp</code>), <code>testReferenz</code> (<code>test_wechsel.cpp</code>), <code>testMenue</code> (<code>test_wecker.cpp</code>), <code>testKlingelbild</code> (<code>test_wecker.cpp</code>), <code>testSchild</code> (<code>test_wecker.cpp</code>), <code>testBautrupp</code> (<code>test_wechsel.cpp</code>)</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>testReferenz</code> (<code>test_uhr.cpp</code>), <code>testReferenz</code> (<code>test_altern.cpp</code>), <code>testReferenz</code> (<code>test_wechsel.cpp</code>), <code>testMenue</code> (<code>test_wecker.cpp</code>), <code>testKlingelbild</code> (<code>test_wecker.cpp</code>), <code>testSchild</code> (<code>test_wecker.cpp</code>), <code>testBautrupp</code> (<code>test_wechsel.cpp</code>)</p></td>
 <td class="tableblock halign-left valign-top"><p class="tableblock">ganz</p></td>
 </tr>
 <tr>

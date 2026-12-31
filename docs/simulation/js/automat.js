@@ -9,9 +9,10 @@
   const Z = knoten ? require('./zustand.js') : root.SegmentUhr.zustand;
   const H = knoten ? require('./haltung.js') : root.SegmentUhr.haltung;
   const W = knoten ? require('./wagen.js') : root.SegmentUhr.wagen;
-  const Schwaeche = knoten ? require('./schwaeche.js') : root.SegmentUhr.schwaeche;
+  const Altern = knoten ? require('./altern.js') : root.SegmentUhr.altern;
   const T = knoten ? require('./tausch.js') : root.SegmentUhr.tausch;
   const { TAKT_MS, PHASE, GESTEN, SCHWEBE_MS, NIE, OFFEN, SCHWEBT, ERLEDIGT } = Z;
+  const { WO } = Altern;
   const JUBEL = 0, PUTZEN = 5, JONGLIEREN = 6;
 
   function setzeZiel(u, minute) { u.ziel = minute; }
@@ -57,11 +58,10 @@
 
   /** Rechnet den Plan nur neu, wenn sich Ziel oder Ziffern geändert haben. */
   function bereitePlan(u, ziel) {
-    let gleich = u.planZiel === ziel && u.planSchwach === u.schwach.join();
+    let gleich = u.planZiel === ziel;
     for (let z = 0; z < 4; z++) gleich = gleich && u.planMasken[z] === u.masken[z];
     if (gleich) return;
-    u.plan = P.plane(u.masken, u.stapel, ziel, u.schwach);
-    u.planSchwach = u.schwach.join();
+    u.plan = P.plane(u.masken, u.stapel, ziel);
     u.planZiel = ziel;
     for (let z = 0; z < 4; z++) u.planMasken[z] = u.masken[z];
   }
@@ -81,10 +81,12 @@
     return ms + B.dauer(weite(x, y, G.HEIM_X, G.HEIM_Y), B.FIGUR);
   }
 
+  function oeffne(jobs) { for (const job of jobs) { job.stand = OFFEN; job.alt = false; } }
+
   function brichAuf(u) {
     const { ziffern, reihe } = u.plan, original = u.figuren[0], allein = ziffern.length === 1;
     wechsle(u, PHASE.UMBAU);
-    for (const job of u.plan.jobs) job.stand = OFFEN;
+    oeffne(u.plan.jobs);
     original.ziffer = ziffern[0]; // Er fliegt am weitesten, die Klone bleiben unterwegs zurück.
     schicke(original, G.PLATZ_X[original.ziffer], G.PLATZ_Y, 0, allein ? B.FIGUR : B.REIHE, 0);
     u.versatz = allein ? original.flug.dauer : 0;
@@ -138,14 +140,16 @@
 
   function nimm(u, job) {
     if (job.von.stapel) {
-      job.schwach = u.lagerSchwach[--u.stapel];
-      job.helle = u.lagerHelle[u.stapel];
+      u.stapel--;
+      job.alt = u.alt.wo === WO.LAGER && u.alt.platz === u.stapel;
     } else {
       const { ziffer, segment } = job.von;
       u.masken[ziffer] &= ~(1 << segment);
-      job.schwach = u.schwach[ziffer][segment];
-      job.helle = u.helle[ziffer][segment];
-      u.schwach[ziffer][segment] = 0;
+      job.alt = u.alt.wo === WO.ZIFFER && u.alt.ziffer === ziffer && u.alt.segment === segment;
+    }
+    if (job.alt) {
+      u.alt.wo = WO.FLUG;
+      u.helle = 1000;
     }
     job.stand = SCHWEBT;
     u.schwebend++;
@@ -153,12 +157,12 @@
 
   function setzeEin(u, job) {
     if (job.nach.stapel) {
-      u.lagerHelle[u.stapel] = job.helle;
-      u.lagerSchwach[u.stapel++] = Schwaeche.stufe(job.schwach);
+      u.stapel++;
+      if (job.alt && Altern.istReif(u)) Altern.heile(u); // getauscht oder schon gesehen: Im Lager wird es wieder neu
+      else if (job.alt) u.alt = { wo: WO.LAGER, ziffer: 0, segment: 0, platz: u.stapel - 1 };
     } else {
       u.masken[job.nach.ziffer] |= 1 << job.nach.segment;
-      u.schwach[job.nach.ziffer][job.nach.segment] = job.schwach;
-      u.helle[job.nach.ziffer][job.nach.segment] = job.helle;
+      if (job.alt) u.alt = { wo: WO.ZIFFER, ziffer: job.nach.ziffer, segment: job.nach.segment, platz: 0 };
     }
     job.stand = ERLEDIGT;
     u.schwebend--;
@@ -223,39 +227,28 @@
     else fliegeHeim(u);
   }
 
-  // --- Schwache Segmente: bemerken, tauschen, putzen ---
+  // --- Altes Segment: hinschauen, tauschen ---
 
-  /** Vor diesem Rest bis zum nächsten Umbau beginnt kein Tausch mehr; so viel Luft bleibt danach. */
-  const MERK_MS = 1100, LUFT_MS = 2000;
+  /** So lange schaut er hin; so viel Luft bleibt nach dem Tausch bis zum nächsten Umbau. */
+  const MERK_MS = 2400, LUFT_MS = 2000;
 
-  /** Plant so viele Tausche, wie vor dem nächsten Umbau sicher fertig werden. Der Rest bleibt bemerkt und wartet. */
-  function planeTausch(u) {
+  /** Plant den Tausch, wenn das alte Segment gesehen ist und er vor dem nächsten Umbau sicher fertig wird. */
+  function bereiteTausch(u) {
+    if (!u.flackernAn || u.ruht || u.alt.wo !== WO.ZIFFER || u.stapel === 0 || !Altern.istReif(u)) return false;
     const budget = u.frist - B.teile(umbauMs(u, (u.ziel + 1) % 1440), 2) - LUFT_MS - MERK_MS - SCHWEBE_MS;
     const weg = B.dauer(weite(G.HEIM_X, G.HEIM_Y, G.PLATZ_X[3], G.PLATZ_Y), B.FIGUR);
-    const liste = Schwaeche.auswahl(u, Math.max(1, Math.min(4, u.stapel)));
-    while (liste.length > 0) {
-      const tausch = T.plane(liste, u.stapel);
-      if (tausch.arbeitMs + 2 * weg <= budget) return tausch;
-      liste.pop();
-    }
-    return null;
+    u.tausch = T.plane(u.alt.ziffer, u.alt.segment, u.stapel);
+    return u.tausch.arbeitMs + 2 * weg <= budget;
   }
 
-  /** Was steht nach der Heimkehr an? Erst alles im Lager putzen, dann tauschen, solange die Zeit reicht, sonst Pause. */
+  /** Was steht nach der Heimkehr an? Tauschen, wenn es Zeit dafür ist, sonst Pause. */
   function warte(u) {
     u.wartung = false;
-    if (u.ziel === u.geplant && u.schwachAn) {
-      if (Schwaeche.schwacherPlatz(u) >= 0) return wechsle(u, PHASE.SCHRUBBEN);
-      const tausch = planeTausch(u);
-      if (tausch) {
-        u.tausch = tausch;
-        const n = Schwaeche.zaehleBemerkte(u), neu = n > u.gemerkt;
-        u.gemerkt = n;
-        if (neu) return wechsle(u, PHASE.MERKEN);
-        return beginneTausch(u);
-      }
-    }
-    return wechsle(u, PHASE.LANDEN);
+    if (u.ziel !== u.geplant || !bereiteTausch(u)) return wechsle(u, PHASE.LANDEN);
+    if (u.gemerkt) return beginneTausch(u);
+    u.gemerkt = true;
+    Altern.zeigeNochmal(u);
+    return wechsle(u, PHASE.MERKEN);
   }
 
   function beginneTausch(u) {
@@ -265,7 +258,7 @@
       return wechsle(u, PHASE.ABHEBEN);
     }
     wechsle(u, PHASE.TAUSCH);
-    for (const job of u.tausch.jobs) job.stand = OFFEN;
+    oeffne(u.tausch.jobs);
     schicke(f, G.PLATZ_X[3], G.PLATZ_Y, 0, B.FIGUR, 0);
     u.versatz = f.flug.dauer;
     return undefined;
@@ -274,13 +267,8 @@
   /** Er steht zwischen den Minutenziffern und führt alles von dort. */
   function tausche(u) {
     const f = u.figuren[0], { jobs } = u.tausch;
-    // Neue Zeit: Begonnene Paare bringt er zu Ende, damit kein Teil liegen bleibt, die anderen lässt er.
-    if (u.ziel !== u.geplant) {
-      for (const job of jobs) {
-        const partner = jobs.find((a) => a !== job && Z.zifferVon(a) === Z.zifferVon(job));
-        if (job.stand === OFFEN && partner.stand === OFFEN) job.stand = partner.stand = ERLEDIGT;
-      }
-    }
+    // Neue Zeit: Ein begonnenes Paar bringt er zu Ende, damit kein Teil liegen bleibt.
+    if (u.ziel !== u.geplant && jobs.every((job) => job.stand === OFFEN)) for (const job of jobs) job.stand = ERLEDIGT;
     const fertig = arbeite(u);
     if (u.ms < f.flug.dauer + TAKT_MS) {
       fliege(u, f);
@@ -292,27 +280,29 @@
       if (job) f.richtung = Z.ortVon(u, job, 0).x < f.x ? -1 : 1;
     }
     if (!fertig) return;
-    u.gemerkt = Schwaeche.zaehleBemerkte(u);
     fliegeHeim(u);
   }
 
-  /** Dunkelt sofort um eine Minute weiter ab; steht er gerade untätig da, macht er sich gleich ans Werk. */
-  function dunkleJetzt(u, chance) {
-    if (!u.schwachAn) return;
-    Schwaeche.vergeheMinute(u, chance);
-    u.schwachJetzt = true;
+  /** Vorführen: Ein Segment wird sofort alt, flackert dreimal und wird getauscht, auch nachts und ungesehen. */
+  function flackereJetzt(u) {
+    if (!u.flackernAn) return;
+    if (u.alt.wo !== WO.ZIFFER) {
+      for (const job of Z.auftraege(u)) job.alt = false;
+      Altern.heile(u);
+      if (!Altern.waehle(u)) return;
+    }
+    u.schau = true;
+    u.gezeigt = 0;
+    if (u.anfall.length === 0) u.pauseMs = 1000;
   }
 
-  /** Schaltet das Abdunkeln; aus heißt auch: alles wird wieder hell. */
-  function schalteSchwaeche(u, an) {
-    if (!an && u.schwachAn) {
-      for (const ziffer of u.schwach) ziffer.fill(0);
-      u.lagerSchwach.fill(0);
-      for (const job of Z.auftraege(u)) job.schwach = 0;
-      u.gemerkt = 0;
-      u.schwachJetzt = false;
+  /** Schaltet das Altern; aus heißt auch: Alles leuchtet wieder ruhig. */
+  function schalteFlackern(u, an) {
+    if (!an && u.flackernAn) {
+      for (const job of Z.auftraege(u)) job.alt = false;
+      Altern.heile(u);
     }
-    u.schwachAn = an;
+    u.flackernAn = an;
   }
 
   // --- Heimflug und Pausen ---
@@ -331,7 +321,7 @@
     u.anzahl = 1;
     if (u.umbau) {
       u.naechste = u.abbruch ? -1 : JUBEL;
-      if (u.schwachAn && !u.abbruch) Schwaeche.vergeheMinute(u);
+      if (!u.abbruch) Altern.vergeheMinute(u);
     }
     u.umbau = false;
     warte(u);
@@ -386,13 +376,12 @@
       }
     }
 
-    if (u.schwachJetzt && u.schwachAn && (u.phase === PHASE.WARTEN || u.phase === PHASE.GESTE)) {
+    if (u.gleich && (u.phase === PHASE.WARTEN || u.phase === PHASE.GESTE)) {
       if (u.phase === PHASE.GESTE) fliegeHeim(u);
       else warte(u);
-      u.schwachJetzt = false;
+      u.gleich = false;
     }
-    Schwaeche.putze(u, TAKT_MS);
-    Schwaeche.gleite(u, Z.schwebende(u));
+    Altern.flackere(u, u.phase !== PHASE.UMBAU && u.phase !== PHASE.TAUSCH);
 
     const f = u.figuren[0];
     switch (u.phase) {
@@ -401,10 +390,6 @@
         if (u.ms >= MERK_MS) beginneTausch(u);
         break;
       case PHASE.TAUSCH: tausche(u); break;
-      case PHASE.SCHRUBBEN:
-        f.richtung = 1;
-        if (Schwaeche.schwacherPlatz(u) < 0) warte(u);
-        break;
       case PHASE.ABHEBEN: hebeAb(u); break;
       case PHASE.RUECKRUF:
         if (fliege(u, f)) planeNeu(u);
@@ -413,7 +398,7 @@
       case PHASE.HEIMFLUG: heimflug(u); break;
       case PHASE.LANDEN: lande(u); break;
       case PHASE.WARTEN:
-        if (u.ms >= u.warteMs) beginneGeste(u, 1 + wuerfle(u, GESTEN.length - 1));
+        if (u.ms >= u.warteMs) beginneGeste(u, u.naechste >= 0 ? u.naechste : 1 + wuerfle(u, GESTEN.length - 1));
         break;
       case PHASE.ZUR_GESTE:
         if (fliege(u, f)) {
@@ -429,7 +414,7 @@
     W.bewege(u);
   }
 
-  const api = { ...Z, setzeZiel, istFertig, umbauMs, takt, dunkleJetzt, schalteSchwaeche };
+  const api = { ...Z, setzeZiel, istFertig, umbauMs, takt, flackereJetzt, schalteFlackern };
   if (knoten) module.exports = api;
   else root.SegmentUhr.automat = api;
 })(typeof window !== 'undefined' ? window : globalThis);

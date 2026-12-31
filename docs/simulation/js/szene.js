@@ -27,7 +27,7 @@
     for (const job of A.schwebende(u)) {
       const t = A.seitStart(u, job) + rest, ort = A.ortVon(u, job, rest), setzt = t - job.dauer + B.SETZ_MS;
       const glueht = (t < B.NIMM_MS || setzt > 0) && teile(t, 80) % 2 === 0; // beim Abheben und Einsetzen
-      satz.teil(ort, glueht, job.helle);
+      satz.teil(ort, glueht);
       if (setzt > 140) satz.eingesetzt(ort, setzt);
     }
   }

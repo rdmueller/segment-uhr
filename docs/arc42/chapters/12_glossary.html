@@ -423,16 +423,24 @@
 </thead>
 <tbody>
 <tr>
-<td class="tableblock halign-left valign-top"><p class="tableblock">Abdunkeln</p></td>
-<td class="tableblock halign-left valign-top"><p class="tableblock">Ein leuchtendes Segment verliert eine Stufe Helligkeit: 90, 78, dann 66 Prozent.</p></td>
-</tr>
-<tr>
 <td class="tableblock halign-left valign-top"><p class="tableblock">Ablauf</p></td>
 <td class="tableblock halign-left valign-top"><p class="tableblock">Zustandsautomat der WLAN-Einrichtung (<code>ablauf.h</code>).</p></td>
 </tr>
 <tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Altes Segment</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Leuchtendes Segment, das flackert, bis die Figur es tauscht. Es gibt höchstens eines (<code>altern.h</code>).</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Anfall</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Zwei oder drei Aussetzer eines alten Segments kurz nacheinander, danach 20 bis 60 s Ruhe.</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Aufschlag</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Um so viel hebt das Laden die Akkuspannung (<code>ladung.h</code>).</p></td>
+</tr>
+<tr>
 <td class="tableblock halign-left valign-top"><p class="tableblock">Aussetzer</p></td>
-<td class="tableblock halign-left valign-top"><p class="tableblock">Kurze Zeit, in der der Touch-Chip keinen brauchbaren Wert liefert.</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Beim Touch: kurze Zeit, in der der Chip keinen brauchbaren Wert liefert. Beim Flackern: 40 bis 120 ms, in denen das Segment fast dunkel ist.</p></td>
 </tr>
 <tr>
 <td class="tableblock halign-left valign-top"><p class="tableblock">Bildschleife</p></td>
@@ -487,12 +495,12 @@
 <td class="tableblock halign-left valign-top"><p class="tableblock">Die erste Figur, ein Bauzauberer.</p></td>
 </tr>
 <tr>
-<td class="tableblock halign-left valign-top"><p class="tableblock">Mondwinkel</p></td>
-<td class="tableblock halign-left valign-top"><p class="tableblock">Abstand des Mondes von der Sonne in Grad: 0 Neumond, 90 erstes Viertel, 180 Vollmond.</p></td>
-</tr>
-<tr>
 <td class="tableblock halign-left valign-top"><p class="tableblock">MITM</p></td>
 <td class="tableblock halign-left valign-top"><p class="tableblock">Man in the Middle: Ein Dritter sitzt unbemerkt zwischen zwei Geräten.</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Mondwinkel</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Abstand des Mondes von der Sonne in Grad: 0 Neumond, 90 erstes Viertel, 180 Vollmond.</p></td>
 </tr>
 <tr>
 <td class="tableblock halign-left valign-top"><p class="tableblock">NVS</p></td>
@@ -501,6 +509,14 @@
 <tr>
 <td class="tableblock halign-left valign-top"><p class="tableblock">Polier Byte</p></td>
 <td class="tableblock halign-left valign-top"><p class="tableblock">Die zweite Figur, ein Bauarbeiter mit Hebebühne, Magnetkran und Transporter.</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Durchgang</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Vier Pomodoro-Runden bis zum Ende der langen Pause. Je Durchgang entsteht ein Bauwerk (<code>pomodoro.h</code>).</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Pomodoro</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Arbeiten in Runden: 25 min Arbeit, 5 min Pause, nach vier Runden eine längere.</p></td>
 </tr>
 <tr>
 <td class="tableblock halign-left valign-top"><p class="tableblock">Portal</p></td>
@@ -536,7 +552,7 @@
 </tr>
 <tr>
 <td class="tableblock halign-left valign-top"><p class="tableblock">Stellmenü</p></td>
-<td class="tableblock halign-left valign-top"><p class="tableblock">Bildschirmseiten, auf denen man Uhr, Datum, Wecker und Ort stellt (<code>stellen.h</code>).</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Bildschirmseiten, auf denen man Uhr, Datum, Wecker, Ort und Pomodoro stellt (<code>stellen.h</code>).</p></td>
 </tr>
 <tr>
 <td class="tableblock halign-left valign-top"><p class="tableblock">Takt</p></td>
@@ -544,11 +560,7 @@
 </tr>
 <tr>
 <td class="tableblock halign-left valign-top"><p class="tableblock">Tausch</p></td>
-<td class="tableblock halign-left valign-top"><p class="tableblock">Die Figur ersetzt ein dunkles Segment durch ein helles aus dem Lager.</p></td>
-</tr>
-<tr>
-<td class="tableblock halign-left valign-top"><p class="tableblock">Übergabe</p></td>
-<td class="tableblock halign-left valign-top"><p class="tableblock">Ein Segment fliegt direkt von einer Ziffer zu einer anderen.</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Die Figur ersetzt ein altes Segment durch eines aus dem Lager.</p></td>
 </tr>
 <tr>
 <td class="tableblock halign-left valign-top"><p class="tableblock">Umbau</p></td>
@@ -561,6 +573,10 @@
 <tr>
 <td class="tableblock halign-left valign-top"><p class="tableblock">Zeigertask</p></td>
 <td class="tableblock halign-left valign-top"><p class="tableblock">Eigener Ablauf für Tasten, Touch und Sensor, alle 8 ms.</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Übergabe</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Ein Segment fliegt direkt von einer Ziffer zu einer anderen.</p></td>
 </tr>
 </tbody>
 </table>

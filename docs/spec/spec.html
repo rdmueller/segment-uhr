@@ -361,6 +361,8 @@
 <li><a href="#uc-7">2.3. UC-7: Bild richtig herum sehen</a></li>
 <li><a href="#uc-6">2.4. UC-6: Uhrzeit, Datum und Ort stellen</a></li>
 <li><a href="#uc-9">2.5. UC-9: Wecken lassen</a></li>
+<li><a href="#uc-11">2.6. UC-11: In Runden arbeiten (Pomodoro)</a></li>
+<li><a href="#uc-12">2.7. UC-12: Ins neue Jahr zählen (Silvester)</a></li>
 </ul>
 </li>
 <li><a href="#anwendungsfaelle-geraet">3. Anwendungsfälle von Pointer, Gerät und Simulation</a>
@@ -378,6 +380,7 @@
 <li><a href="#_figur_und_lage_des_bildes">4.2. Figur und Lage des Bildes</a></li>
 <li><a href="#_uhrzeit_stellen">4.3. Uhrzeit stellen</a></li>
 <li><a href="#_wecken">4.4. Wecken</a></li>
+<li><a href="#_in_runden_arbeiten">4.5. In Runden arbeiten</a></li>
 </ul>
 </li>
 <li><a href="#regeln-geraet">5. Regeln für Pointer, WLAN und Gerät</a>
@@ -415,12 +418,14 @@
 <li><a href="#_entitätenmodell">8.1. Entitätenmodell</a></li>
 <li><a href="#_was_im_bild_ist">8.2. Was im Bild ist</a></li>
 <li><a href="#_wecker">8.3. Wecker</a></li>
-<li><a href="#_einstellungen_am_display">8.4. Einstellungen am Display</a></li>
-<li><a href="#_wlan_einrichtung">8.5. WLAN-Einrichtung</a></li>
-<li><a href="#_netzzeit">8.6. Netzzeit</a></li>
-<li><a href="#_bluetooth">8.7. Bluetooth</a></li>
-<li><a href="#_helligkeit_eines_segments">8.8. Helligkeit eines Segments</a></li>
-<li><a href="#_gültige_werte">8.9. Gültige Werte</a></li>
+<li><a href="#_pomodoro">8.4. Pomodoro</a></li>
+<li><a href="#_laden_erkannt_an_der_spannung">8.5. Laden, erkannt an der Spannung</a></li>
+<li><a href="#_einstellungen_am_display">8.6. Einstellungen am Display</a></li>
+<li><a href="#_wlan_einrichtung">8.7. WLAN-Einrichtung</a></li>
+<li><a href="#_netzzeit">8.8. Netzzeit</a></li>
+<li><a href="#_bluetooth">8.9. Bluetooth</a></li>
+<li><a href="#_alter_eines_segments">8.10. Alter eines Segments</a></li>
+<li><a href="#_gültige_werte">8.11. Gültige Werte</a></li>
 </ul>
 </li>
 <li><a href="#szenarien">9. Szenarien der Uhr</a>
@@ -434,8 +439,10 @@
 <li><a href="#szenarien-wecker">10. Szenarien für Wecker und Pointer</a>
 <ul class="sectlevel2">
 <li><a href="#_uc_9_wecken_lassen">10.1. UC-9: Wecken lassen</a></li>
-<li><a href="#_uc_3_präsentation_steuern">10.2. UC-3: Präsentation steuern</a></li>
-<li><a href="#_uc_4_rechner_koppeln">10.3. UC-4: Rechner koppeln</a></li>
+<li><a href="#_uc_11_in_runden_arbeiten">10.2. UC-11: In Runden arbeiten</a></li>
+<li><a href="#_uc_3_präsentation_steuern">10.3. UC-3: Präsentation steuern</a></li>
+<li><a href="#_uc_4_rechner_koppeln">10.4. UC-4: Rechner koppeln</a></li>
+<li><a href="#_uc_12_ins_neue_jahr_zählen">10.5. UC-12: Ins neue Jahr zählen</a></li>
 </ul>
 </li>
 <li><a href="#szenarien-wlan">11. Szenarien für WLAN, Strom und Simulation</a>
@@ -451,10 +458,11 @@
 <li><a href="#_figur_und_lage_des_bildes_2">12.2. Figur und Lage des Bildes</a></li>
 <li><a href="#_uhrzeit_stellen_2">12.3. Uhrzeit stellen</a></li>
 <li><a href="#_wecken_2">12.4. Wecken</a></li>
-<li><a href="#_pointer_und_kopplung_2">12.5. Pointer und Kopplung</a></li>
-<li><a href="#_wlan_einrichten_2">12.6. WLAN einrichten</a></li>
-<li><a href="#_strom_start_bedienung_und_daten_2">12.7. Strom, Start, Bedienung und Daten</a></li>
-<li><a href="#_simulation_im_browser_2">12.8. Simulation im Browser</a></li>
+<li><a href="#_in_runden_arbeiten_2">12.5. In Runden arbeiten</a></li>
+<li><a href="#_pointer_und_kopplung_2">12.6. Pointer und Kopplung</a></li>
+<li><a href="#_wlan_einrichten_2">12.7. WLAN einrichten</a></li>
+<li><a href="#_strom_start_bedienung_und_daten_2">12.8. Strom, Start, Bedienung und Daten</a></li>
+<li><a href="#_simulation_im_browser_2">12.9. Simulation im Browser</a></li>
 </ul>
 </li>
 <li><a href="#offene-fragen">13. Offene Fragen</a>
@@ -509,7 +517,7 @@
 <td class="content">
 <div class="title">Wie diese Spezifikation entstanden ist</div>
 <div class="paragraph">
-<p>Der Code war zuerst da. Jede Regel ist deshalb aus Firmware 0.14.0, Simulation 0.12.0, ihren Tests oder einer Vorgabe des Auftraggebers abgelesen und nennt ihre Quelle. Zeilennummern gelten für Commit <code>2083c87</code> (Firmware 0.13.0), die der README-Dateien für <code>20bf883</code>. Was mit 0.14.0 dazukam oder sich änderte, nennt nur die Datei.</p>
+<p>Der Code war zuerst da. Jede Regel ist deshalb aus Firmware 0.17.0, Simulation 0.15.0, ihren Tests oder einer Vorgabe des Auftraggebers abgelesen und nennt ihre Quelle. Zeilennummern gelten für Commit <code>2083c87</code> (Firmware 0.13.0), die der README-Dateien für <code>20bf883</code>. Was ab 0.14.0 dazukam oder sich änderte, nennt nur die Datei.</p>
 </div>
 <div class="paragraph">
 <p>Was der Code tut, aber vielleicht niemand so wollte, steht nicht als Regel hier, sondern als <a href="#offene-fragen">offene Frage</a>. Fünf davon hat der Auftraggeber entschieden, diese Regeln tragen als Quelle „Vorgabe vom 29.12.2026“. Die übrigen Regeln hat er noch nicht bestätigt.</p>
@@ -536,7 +544,7 @@
 <tbody>
 <tr>
 <td class="tableblock halign-left valign-top"><p class="tableblock">UC</p></td>
-<td class="tableblock halign-left valign-top"><p class="tableblock">Anwendungsfall einer Persona. UC-1 bis UC-9 stammen aus <a href="../arc42/arc42.html#uc-1">arc42 Kapitel 1</a> und bedeuten dasselbe. UC-10 kommt hier dazu.</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Anwendungsfall einer Persona. UC-1 bis UC-9 stammen aus <a href="../arc42/arc42.html#uc-1">arc42 Kapitel 1</a> und bedeuten dasselbe. UC-10 bis UC-12 kommen hier dazu.</p></td>
 <td class="tableblock halign-left valign-top"><p class="tableblock"><a href="#anwendungsfaelle-uhr">Uhr</a>, <a href="#anwendungsfaelle-geraet">Pointer und Gerät</a></p></td>
 </tr>
 <tr>
@@ -603,7 +611,7 @@
 <h3 id="_anwendungsfälle">1.3. Anwendungsfälle</h3>
 <div class="imageblock">
 <div class="content">
-<img src="../images/spec-anwendungsfaelle.svg" alt="spec anwendungsfaelle" width="465" height="937">
+<img src="../images/spec-anwendungsfaelle.svg" alt="spec anwendungsfaelle" width="465" height="1105">
 </div>
 </div>
 </div>
@@ -628,6 +636,12 @@
 </li>
 <li>
 <p>Rechte Maustaste und Mausrad. Die HID-Beschreibung nennt beide, das Gerät sendet sie nie.</p>
+</li>
+<li>
+<p>Pomodoro über einen Neustart hinweg (<a href="#br-441">BR-441</a>)</p>
+</li>
+<li>
+<p>Laden sicher erkennen: Die Platine meldet es nicht, das Gerät schließt nur aus der Spannung (<a href="#br-724">BR-724</a>).</p>
 </li>
 <li>
 <p>Aktualisieren der Firmware über Funk</p>
@@ -716,7 +730,7 @@
 <p>Zum Minutenwechsel ist der Umbau zur Hälfte geschafft, kurz danach zeigen die Ziffern die neue Zeit.</p>
 </li>
 <li>
-<p>Einige Segmente werden dunkler. Die Figur tauscht, was ihr auffällt, und macht danach Pause.</p>
+<p>Alle ein bis zwei Stunden altert ein Segment und flackert ab und zu. War das lange genug zu sehen, tauscht die Figur es. Sonst macht sie Pause.</p>
 </li>
 </ol>
 </div>
@@ -760,18 +774,28 @@
 <tr>
 <td class="tableblock halign-left valign-top"><p class="tableblock"><a id="uc-1-5a"></a>UC-1-5a</p></td>
 <td class="tableblock halign-left valign-top"><p class="tableblock">Das Lager ist leer, etwa um 08:08.</p></td>
-<td class="tableblock halign-left valign-top"><p class="tableblock">Die Figur bringt das schwache Segment hin, wartet aufs Putzen und holt es zurück.</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Das Segment flackert weiter. Die Figur tauscht es, sobald wieder eines im Lager liegt.</p></td>
 </tr>
 <tr>
 <td class="tableblock halign-left valign-top"><p class="tableblock"><a id="uc-1-5b"></a>UC-1-5b</p></td>
-<td class="tableblock halign-left valign-top"><p class="tableblock">Bis zum nächsten Umbau reicht die Zeit nicht für alle bemerkten Segmente.</p></td>
-<td class="tableblock halign-left valign-top"><p class="tableblock">Der Rest bleibt gemerkt, die dunkelsten kommen zuerst dran.</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Bis zum nächsten Umbau reicht die Zeit nicht.</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Der Tausch wartet bis nach dem nächsten Umbau.</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><a id="uc-1-5c"></a>UC-1-5c</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Ein Umbau zieht das alte Segment aus der Ziffer, bevor es jemand gesehen hat.</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Es wandert mit. In einer anderen Ziffer flackert es weiter, im Lager bleibt es alt und kommt so zurück. Nach einer Stunde im Lager gilt es wieder als neu.</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><a id="uc-1-5d"></a>UC-1-5d</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Es ist Nacht, oder Pointer, Menü oder Weckbild verdecken die Uhr.</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Das Segment kann flackern, nachts gedämpft. Als gesehen zählt es nicht.</p></td>
 </tr>
 </tbody>
 </table>
 <div class="imageblock">
 <div class="content">
-<img src="../images/spec-uc1-minute.svg" alt="spec uc1 minute" width="560" height="1355">
+<img src="../images/spec-uc1-minute.svg" alt="spec uc1 minute" width="372" height="1352">
 </div>
 </div>
 </div>
@@ -1130,7 +1154,7 @@
 </table>
 <div class="imageblock">
 <div class="content">
-<img src="../images/spec-uc6-stellen.svg" alt="spec uc6 stellen" width="763" height="1224">
+<img src="../images/spec-uc6-stellen.svg" alt="spec uc6 stellen" width="757" height="1238">
 </div>
 </div>
 <div class="imageblock">
@@ -1272,6 +1296,248 @@
 <div class="imageblock">
 <div class="content">
 <img src="../images/spec-uc9-wecken.svg" alt="spec uc9 wecken" width="642" height="1347">
+</div>
+</div>
+</div>
+<div class="sect2">
+<h3 id="uc-11">2.6. UC-11: In Runden arbeiten (Pomodoro)</h3>
+<table class="tableblock frame-all grid-all stretch">
+<colgroup>
+<col style="width: 20%;">
+<col style="width: 80%;">
+</colgroup>
+<tbody>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Hauptakteur</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Nutzer</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Auslöser</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Der Nutzer will eine Weile konzentriert arbeiten und an die Pause erinnert werden.</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Vorbedingung</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Die Uhr ist im Bild. Gestellt sein muss sie nicht.</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Garantie im Fehlerfall</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Versagt der Ton, zeigt das Bild das Ende der Phase trotzdem.</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Nachbedingung</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Der Timer ist aus. Die gewählten Längen sind gespeichert.</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Regeln</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><a href="#br-431">BR-431</a> bis <a href="#br-442">BR-442</a>, <a href="#br-453">BR-453</a> bis <a href="#br-458">BR-458</a></p></td>
+</tr>
+</tbody>
+</table>
+<div class="olist arabic">
+<div class="title">Hauptablauf</div>
+<ol class="arabic">
+<li>
+<p>Der Nutzer legt einen Finger 1 s auf die Uhr und wählt „Pomodoro“.</p>
+</li>
+<li>
+<p>Er lässt die Längen, wie sie sind, und wählt „Starten“.</p>
+</li>
+<li>
+<p>Statt der Ziffern erscheint eine Baustelle. Je Runde wächst eine Lage der Brücke, oben stehen Phase, Restzeit und Runde.</p>
+</li>
+<li>
+<p>Nach 25 min ertönt ein kurzer Ton, der Rahmen blinkt, und die Pause beginnt von selbst. Die Figur fährt mit einem Tee über das Gebaute.</p>
+</li>
+<li>
+<p>Nach 5 min ertönt der Ton wieder. Die Uhr wartet.</p>
+</li>
+<li>
+<p>Der Nutzer tippt auf die Uhr oder drückt BOOT. Die nächste Runde beginnt, weiter bei Schritt 3.</p>
+</li>
+<li>
+<p>Der Nutzer wählt im Menü „Beenden“. Die gewöhnliche Uhr kommt zurück.</p>
+</li>
+</ol>
+</div>
+<div class="paragraph">
+<p><strong>Erweiterungen</strong></p>
+</div>
+<table class="tableblock frame-all grid-all stretch">
+<colgroup>
+<col style="width: 9.0909%;">
+<col style="width: 36.3636%;">
+<col style="width: 54.5455%;">
+</colgroup>
+<thead>
+<tr>
+<th class="tableblock halign-left valign-top">Kennung</th>
+<th class="tableblock halign-left valign-top">Bedingung</th>
+<th class="tableblock halign-left valign-top">Verhalten</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><a id="uc-11-2a"></a>UC-11-2a</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Der Nutzer ändert die Längen.</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Sie gelten ab „Starten“ und bleiben gespeichert.</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><a id="uc-11-3a"></a>UC-11-3a</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Der Nutzer wählt „Anhalten“.</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Die Restzeit steht, bis er „Weiter“ wählt. Das Bild ist grau und steht still.</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><a id="uc-11-3b"></a>UC-11-3b</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Der Nutzer wechselt in den Pointer oder öffnet ein Menü.</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Der Timer läuft weiter. Der Pointer zeigt ihn an.</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><a id="uc-11-3c"></a>UC-11-3c</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Jemand stellt die Uhr, oder die Netzzeit kommt.</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Die Restzeit bleibt davon unberührt.</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><a id="uc-11-3d"></a>UC-11-3d</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Der Nutzer wischt.</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Die andere Figur baut an derselben Stelle weiter.</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><a id="uc-11-4a"></a>UC-11-4a</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Es war die vierte Runde.</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Die Pause dauert 15 min, danach beginnt die Zählung bei Runde 1 und mit dem anderen Bauwerk.</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><a id="uc-11-4b"></a>UC-11-4b</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Der Wecker klingelt gerade.</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Der Timer schweigt, die Phase wechselt trotzdem.</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><a id="uc-11-7a"></a>UC-11-7a</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Die lange Pause war noch nicht zu Ende.</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Der nächste Start beginnt dasselbe Bauwerk von vorn.</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><a id="uc-11-xa"></a>UC-11-*a</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Das Gerät startet neu oder wird ausgeschaltet.</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Der Timer ist aus.</p></td>
+</tr>
+</tbody>
+</table>
+<div class="imageblock">
+<div class="content">
+<img src="../images/spec-uc11-pomodoro.svg" alt="spec uc11 pomodoro" width="428" height="833">
+</div>
+</div>
+<div class="paragraph">
+<p>„Anhalten“, „Weiter“ und „Beenden“ gelten in jeder laufenden Phase, das Diagramm zeigt „Beenden“ nur am Ende.</p>
+</div>
+</div>
+<div class="sect2">
+<h3 id="uc-12">2.7. UC-12: Ins neue Jahr zählen (Silvester)</h3>
+<table class="tableblock frame-all grid-all stretch">
+<colgroup>
+<col style="width: 20%;">
+<col style="width: 80%;">
+</colgroup>
+<tbody>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Hauptakteur</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Nutzer</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Auslöser</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Am 31. Dezember wird es 18 Uhr.</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Vorbedingung</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Uhrzeit und Datum sind gestellt, der Countdown ist an (ab Werk).</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Garantie im Fehlerfall</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Versagt der Ton, läuft das Bild trotzdem. Fehlt Uhrzeit oder Datum, bleibt die Uhr, wie sie ist.</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Nachbedingung</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Die gewöhnliche Uhr zeigt Zeit, Datum und Lager richtig.</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Regeln</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><a href="#br-443">BR-443</a> bis <a href="#br-452">BR-452</a></p></td>
+</tr>
+</tbody>
+</table>
+<div class="olist arabic">
+<div class="title">Hauptablauf</div>
+<ol class="arabic">
+<li>
+<p>Um 18 Uhr erscheint über den Ziffern ein Schild mit der Zeit bis Mitternacht.</p>
+</li>
+<li>
+<p>Um 23:50 Uhr füllt der Countdown das Bild: Minuten und Sekunden groß, die Uhrzeit klein, daneben wartet die Figur.</p>
+</li>
+<li>
+<p>Ab 23:59:50 Uhr steht eine Zahl von 10 bis 1 in der Mitte, jede Sekunde tickt es leise.</p>
+</li>
+<li>
+<p>Um Mitternacht beginnt das Feuerwerk mit der neuen Jahreszahl und einer kurzen Melodie. Beide Figuren feiern.</p>
+</li>
+<li>
+<p>Um 0:05 Uhr kommt die gewöhnliche Uhr zurück.</p>
+</li>
+</ol>
+</div>
+<div class="paragraph">
+<p><strong>Erweiterungen</strong></p>
+</div>
+<table class="tableblock frame-all grid-all stretch">
+<colgroup>
+<col style="width: 9.0909%;">
+<col style="width: 36.3636%;">
+<col style="width: 54.5455%;">
+</colgroup>
+<thead>
+<tr>
+<th class="tableblock halign-left valign-top">Kennung</th>
+<th class="tableblock halign-left valign-top">Bedingung</th>
+<th class="tableblock halign-left valign-top">Verhalten</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><a id="uc-12-1a"></a>UC-12-1a</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Der Countdown ist ausgeschaltet.</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Die Uhr bleibt, wie sie ist.</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><a id="uc-12-2a"></a>UC-12-2a</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Menü, Pointer oder WLAN-Einrichtung sind im Bild.</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Sie bleiben ungestört und still. Danach erscheint, was zur Uhrzeit gehört.</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><a id="uc-12-3a"></a>UC-12-3a</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Die Uhr springt, oder das Gerät startet neu.</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Es gilt die neue Uhrzeit. Kein Ton kommt doppelt oder verspätet.</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><a id="uc-12-4a"></a>UC-12-4a</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Der Nutzer tippt oder drückt BOOT.</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Ab 2 s nach Mitternacht endet das Feuerwerk samt Melodie.</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><a id="uc-12-xa"></a>UC-12-*a</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Der Wecker klingelt.</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Er geht vor. Danach geht es an der richtigen Stelle weiter.</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><a id="uc-12-xb"></a>UC-12-*b</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Der Nutzer schickt <code>SILVESTER</code>.</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Die letzten 20 s und 20 s Feuerwerk laufen zur Probe, die Uhr bleibt gestellt.</p></td>
+</tr>
+</tbody>
+</table>
+<div class="imageblock">
+<div class="content">
+<img src="../images/spec-uc12-silvester.svg" alt="spec uc12 silvester" width="1687" height="251">
 </div>
 </div>
 <div style="page-break-after: always;"></div>
@@ -1703,7 +1969,7 @@
 </tr>
 <tr>
 <td class="tableblock halign-left valign-top"><p class="tableblock">Regeln</p></td>
-<td class="tableblock halign-left valign-top"><p class="tableblock"><a href="#br-701">BR-701</a> bis <a href="#br-710">BR-710</a>, <a href="#br-715">BR-715</a>, <a href="#br-719">BR-719</a>, <a href="#br-218">BR-218</a></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><a href="#br-701">BR-701</a> bis <a href="#br-710">BR-710</a>, <a href="#br-715">BR-715</a>, <a href="#br-719">BR-719</a> bis <a href="#br-728">BR-728</a>, <a href="#br-218">BR-218</a></p></td>
 </tr>
 </tbody>
 </table>
@@ -1717,7 +1983,7 @@
 <p>Das Gerät hält den Akkustrom, zeigt Startbild und Version und dann die Uhr.</p>
 </li>
 <li>
-<p>Das Gerät misst alle 2 s die Akkuspannung.</p>
+<p>Das Gerät misst alle 2 s die Akkuspannung und zeigt in der Uhr den Ladestand.</p>
 </li>
 <li>
 <p>Der Nutzer hält PWR 2 s. Das Display wird dunkel, beim Loslassen geht das Gerät aus.</p>
@@ -1764,7 +2030,27 @@
 <tr>
 <td class="tableblock halign-left valign-top"><p class="tableblock"><a id="uc-8-3b"></a>UC-8-3b</p></td>
 <td class="tableblock halign-left valign-top"><p class="tableblock">Es ist kein Akku messbar.</p></td>
-<td class="tableblock halign-left valign-top"><p class="tableblock">Die Uhr schweigt dazu, der Pointer zeigt „KEIN AKKU“.</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Die Uhr zeigt kein Akkuzeichen, der Pointer zeigt „KEIN AKKU“.</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><a id="uc-8-3d"></a>UC-8-3d</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Der Nutzer steckt das Ladekabel ein.</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Nach etwa 10 s erscheint ein Blitz, die Prozentzahl springt nicht.</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><a id="uc-8-3e"></a>UC-8-3e</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Das Kabel steckt schon beim Einschalten.</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Steigt die Spannung stetig, erscheint der Blitz nach gut 12 min.</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><a id="uc-8-3f"></a>UC-8-3f</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Der Akku ist fast voll.</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Steigt die Spannung nicht mehr, wird aus dem Blitz ein Stecker. Wer erst jetzt einsteckt, sieht oft keines von beiden.</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><a id="uc-8-3g"></a>UC-8-3g</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Der Nutzer zieht das Kabel ab.</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Nach etwa 10 s endet das Zeichen, die Zahl kann noch sinken.</p></td>
 </tr>
 <tr>
 <td class="tableblock halign-left valign-top"><p class="tableblock"><a id="uc-8-3c"></a>UC-8-3c</p></td>
@@ -1785,7 +2071,7 @@
 </table>
 <div class="imageblock">
 <div class="content">
-<img src="../images/spec-uc8-strom.svg" alt="spec uc8 strom" width="432" height="1266">
+<img src="../images/spec-uc8-strom.svg" alt="spec uc8 strom" width="483" height="1393">
 </div>
 </div>
 </div>
@@ -2042,36 +2328,36 @@
 <tr>
 <td class="tableblock halign-left valign-top"><p class="tableblock"><a id="br-112"></a>BR-112</p></td>
 <td class="tableblock halign-left valign-top"><p class="tableblock">Ereignis</p></td>
-<td class="tableblock halign-left valign-top"><p class="tableblock">Wenn die Figur nach einem Umbau ohne Unterbrechung wieder daheim ist, muss jedes leuchtende Segment mit einer Chance von ab Werk 10 % eine Stufe dunkler werden. Es gibt drei Stufen: 90, 78 und 66 % Helligkeit.</p></td>
-<td class="tableblock halign-left valign-top"><p class="tableblock"><code>automat.cpp:327-330</code>, <code>schwaeche.h:8-14</code>, Commit <code>dd01b97</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Wenn seit dem letzten Tausch 45 bis 105 min vergangen sind (gewürfelt, es zählen Minuten mit Umbau zwischen 7 und 22 Uhr), muss ein leuchtendes Segment altern, das noch mindestens 30 min in seiner Ziffer bleibt. Mehr als ein altes Segment darf es nie geben.</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>altern.h</code>, <code>altern.cpp</code> (<code>vergeheMinute</code>), Vorgabe vom 31.12.2026</p></td>
 <td class="tableblock halign-left valign-top"><p class="tableblock"><a href="#uc-1">UC-1</a></p></td>
 </tr>
 <tr>
 <td class="tableblock halign-left valign-top"><p class="tableblock"><a id="br-113"></a>BR-113</p></td>
-<td class="tableblock halign-left valign-top"><p class="tableblock">Ereignis</p></td>
-<td class="tableblock halign-left valign-top"><p class="tableblock">Wenn die Segmente gedunkelt sind, muss die Figur schwache Segmente bemerken: Stufe 1 ab Werk mit 75 % Chance, Stufe 2 mit 90 %, Stufe 3 immer.</p></td>
-<td class="tableblock halign-left valign-top"><p class="tableblock"><code>schwaeche.h:11-12</code>, <code>schwaeche.cpp:19-23</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Zustand</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Solange ein altes Segment in einer Ziffer steht und niemand umbaut oder tauscht, muss es alle 20 bis 60 s flackern: zwei oder drei Aussetzer von 40 bis 120 ms, zusammen höchstens 1 s. In keiner Sekunde dürfen mehr als drei Aussetzer beginnen.</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>altern.cpp</code> (<code>flackere</code>), Vorgabe vom 31.12.2026</p></td>
 <td class="tableblock halign-left valign-top"><p class="tableblock"><a href="#uc-1">UC-1</a></p></td>
 </tr>
 <tr>
 <td class="tableblock halign-left valign-top"><p class="tableblock"><a id="br-114"></a>BR-114</p></td>
 <td class="tableblock halign-left valign-top"><p class="tableblock">Ereignis</p></td>
-<td class="tableblock halign-left valign-top"><p class="tableblock">Wenn Segmente bemerkt sind, muss die Figur sie gegen helle aus dem Lager tauschen, höchstens eines je Ziffer auf einmal und nur, wenn sie vor dem nächsten Umbau sicher fertig wird. Bei der Auswahl gehen die dunkelsten vor.</p></td>
-<td class="tableblock halign-left valign-top"><p class="tableblock"><code>automat.cpp:231-240</code>, <code>schwaeche.cpp:26-40</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Wenn das Flackern als gesehen gilt, muss die Figur nach dem nächsten Umbau hinschauen und das Segment gegen eines aus dem Lager tauschen, sofern sie vor dem folgenden Umbau sicher fertig wird. Als gesehen gilt es nach 10 Anfällen über mindestens 10 min oder nach 3 Anfällen, während jemand da war. Als da gilt jemand bis 60 s nach Berührung, Taste oder Bewegung.</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>altern.cpp</code> (<code>istReif</code>), <code>automat.cpp</code> (<code>bereiteTausch</code>), Vorgabe vom 31.12.2026</p></td>
 <td class="tableblock halign-left valign-top"><p class="tableblock"><a href="#uc-1">UC-1</a></p></td>
 </tr>
 <tr>
 <td class="tableblock halign-left valign-top"><p class="tableblock"><a id="br-115"></a>BR-115</p></td>
 <td class="tableblock halign-left valign-top"><p class="tableblock">Zustand</p></td>
-<td class="tableblock halign-left valign-top"><p class="tableblock">Solange im Lager schwache Segmente liegen, muss die Bürste eines nach dem anderen putzen, je 600 ms eine Stufe heller.</p></td>
-<td class="tableblock halign-left valign-top"><p class="tableblock"><code>schwaeche.h:19-20</code>, <code>schwaeche.cpp:55-64</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Solange die Uhr nicht im Bild, nicht gestellt oder in Demo oder Zeitraffer ist und zwischen 22 und 7 Uhr, darf ein Anfall nicht als gesehen zählen.</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>main.cpp</code>, <code>altern.cpp</code></p></td>
 <td class="tableblock halign-left valign-top"><p class="tableblock"><a href="#uc-1">UC-1</a></p></td>
 </tr>
 <tr>
 <td class="tableblock halign-left valign-top"><p class="tableblock"><a id="br-116"></a>BR-116</p></td>
 <td class="tableblock halign-left valign-top"><p class="tableblock">Fehler</p></td>
-<td class="tableblock halign-left valign-top"><p class="tableblock">Falls beim Tausch das Lager leer ist, dann muss die Figur das schwache Segment ins Lager bringen, dort putzen lassen und zurücksetzen.</p></td>
-<td class="tableblock halign-left valign-top"><p class="tableblock"><code>planer.h:40</code>, <code>README.md:113-114</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Falls das alte Segment ungesehen ins Lager kommt, dann muss es alt bleiben und seinen Stand behalten. Nach 60 min im Lager gilt es als neu.</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>altern.cpp</code>, <code>automat.cpp</code> (<code>setzeEin</code>)</p></td>
 <td class="tableblock halign-left valign-top"><p class="tableblock"><a href="#uc-1">UC-1</a></p></td>
 </tr>
 <tr>
@@ -2091,14 +2377,14 @@
 <tr>
 <td class="tableblock halign-left valign-top"><p class="tableblock"><a id="br-119"></a>BR-119</p></td>
 <td class="tableblock halign-left valign-top"><p class="tableblock">immer</p></td>
-<td class="tableblock halign-left valign-top"><p class="tableblock">Ein Segment der Stufe 3 muss sich vom ausgeschalteten Segment mit einem Kontrast von mindestens 2 zu 1 abheben.</p></td>
-<td class="tableblock halign-left valign-top"><p class="tableblock"><code>schwaeche.test.js:239</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Auch während eines Aussetzers muss sich das Segment vom ausgeschalteten mit einem Kontrast von mindestens 1,5 zu 1 abheben. Am Tag bleiben 30 % seiner Farbe, nachts 75 %.</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>altern.test.js</code></p></td>
 <td class="tableblock halign-left valign-top"><p class="tableblock"><a href="#uc-1">UC-1</a></p></td>
 </tr>
 <tr>
 <td class="tableblock halign-left valign-top"><p class="tableblock"><a id="br-120"></a>BR-120</p></td>
 <td class="tableblock halign-left valign-top"><p class="tableblock">Zustand</p></td>
-<td class="tableblock halign-left valign-top"><p class="tableblock">Solange nichts umzubauen, zu tauschen oder zu putzen ist, muss die Figur Pausengesten zeigen.</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Solange nichts umzubauen oder zu tauschen ist, muss die Figur Pausengesten zeigen.</p></td>
 <td class="tableblock halign-left valign-top"><p class="tableblock"><code>automat.cpp:253-266, 410-412</code></p></td>
 <td class="tableblock halign-left valign-top"><p class="tableblock"><a href="#uc-1">UC-1</a></p></td>
 </tr>
@@ -2719,6 +3005,225 @@
 </tr>
 </tbody>
 </table>
+</div>
+<div class="sect2">
+<h3 id="_in_runden_arbeiten">4.5. In Runden arbeiten</h3>
+<table class="tableblock frame-all grid-all stretch">
+<colgroup>
+<col style="width: 10%;">
+<col style="width: 10%;">
+<col style="width: 45%;">
+<col style="width: 25%;">
+<col style="width: 10%;">
+</colgroup>
+<thead>
+<tr>
+<th class="tableblock halign-left valign-top">Kennung</th>
+<th class="tableblock halign-left valign-top">Muster</th>
+<th class="tableblock halign-left valign-top">Regel</th>
+<th class="tableblock halign-left valign-top">Quelle</th>
+<th class="tableblock halign-left valign-top">Fall</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><a id="br-431"></a>BR-431</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">immer</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Der Pomodoro-Timer muss Arbeit und Pause abwechseln: ab Werk 25 min Arbeit und 5 min Pause, nach jeder vierten Runde eine lange Pause.</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>pomodoro.cpp</code>, Auftrag vom 31.12.2026</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><a href="#uc-11">UC-11</a></p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><a id="br-432"></a>BR-432</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">immer</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Die lange Pause muss 15 min dauern, bei einer längeren kurzen Pause so lang wie diese.</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>pomodoro.cpp</code>, Auftrag vom 31.12.2026</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><a href="#uc-11">UC-11</a></p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><a id="br-433"></a>BR-433</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Ereignis</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Wenn der Nutzer „Starten“ wählt, muss das Gerät die Längen dauerhaft speichern, 1 bis 90 min Arbeit und 1 bis 30 min Pause, und mit Runde 1 beginnen.</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>pomolauf.cpp</code>, <code>stellen.cpp</code>, Auftrag vom 31.12.2026</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><a href="#uc-11">UC-11</a></p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><a id="br-434"></a>BR-434</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Zustand</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Solange der Timer läuft, hält oder wartet, muss die Uhr statt der Ziffern bildfüllend die Baustelle zeigen, mit Phase, Restzeit und Runde groß, Uhrzeit und Akku klein. Glocke, Meldungen und Akkuwarnung müssen frei bleiben.</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>baubild.cpp</code>, Vorgabe vom 31.12.2026</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><a href="#uc-11">UC-11</a></p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><a id="br-435"></a>BR-435</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Ereignis</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Wenn die Arbeit um ist, muss die Pause von selbst beginnen.</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>pomodoro.cpp</code>, Auftrag vom 31.12.2026</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><a href="#uc-11">UC-11</a></p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><a id="br-436"></a>BR-436</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Ereignis</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Wenn die Pause um ist, muss der Timer warten, bis der Nutzer in der Uhr tippt, BOOT kurz drückt oder im Menü „Arbeit starten“ wählt.</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>pomodoro.cpp</code>, <code>pomolauf.cpp</code>, Auftrag vom 31.12.2026</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><a href="#uc-11">UC-11</a></p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><a id="br-437"></a>BR-437</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Ereignis</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Wenn eine Phase zu Ende geht, muss der Rahmen des Bildes 4 s blinken und ein Ton von 0,6 s mit 15 % der vollen Lautstärke des Weckers erklingen.</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>pomoton.cpp</code>, <code>baubild.cpp</code>, <code>ton.cpp</code>, Auftrag vom 31.12.2026</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><a href="#uc-11">UC-11</a></p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><a id="br-438"></a>BR-438</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Zustand</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Solange der Wecker klingelt, darf der Timer keinen Ton geben und weder Tippen noch BOOT bekommen. Beginnt der Wecker während des kurzen Tons, muss dieser enden.</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>ton.cpp</code>, <code>pomolauf.cpp</code>, Auftrag vom 31.12.2026</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><a href="#uc-11">UC-11</a></p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><a id="br-439"></a>BR-439</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">immer</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Der Timer muss nach der Laufzeit des Geräts zählen: Weder das Stellen der Uhr noch die Netzzeit noch ein Wechsel in Pointer oder Menü dürfen die Restzeit ändern.</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>pomodoro.cpp</code>, <code>pomolauf.cpp</code>, Auftrag vom 31.12.2026</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><a href="#uc-11">UC-11</a></p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><a id="br-440"></a>BR-440</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Zustand</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Solange der Timer angehalten ist, muss die Restzeit stehen bleiben, bis der Nutzer „Weiter“ wählt.</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>pomodoro.cpp</code>, Auftrag vom 31.12.2026</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><a href="#uc-11">UC-11</a></p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><a id="br-441"></a>BR-441</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Ereignis</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Wenn das Gerät neu startet, muss der Timer aus sein. Die Längen bleiben.</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>pomolauf.cpp</code>, Auftrag vom 31.12.2026</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><a href="#uc-11">UC-11</a></p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><a id="br-442"></a>BR-442</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Zustand</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Solange eine kurze Pause läuft, muss die Figur mit einem Tee über das Gebaute fahren, in der langen Pause in einem Zug. Die Uhr dahinter muss weiter umbauen und nach dem Ende Zeit und Lager richtig zeigen.</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>baubild.cpp</code>, <code>main.cpp</code>, Vorgabe vom 31.12.2026</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><a href="#uc-11">UC-11</a></p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><a id="br-443"></a>BR-443</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Zustand</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Solange am 31. Dezember die Uhrzeit zwischen 18:00 und 23:50 Uhr liegt, muss die Uhr ein Schild mit der Zeit bis Mitternacht zeigen.</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>silvester.cpp</code>, <code>silvesterbild.cpp</code>, Auftrag vom 31.12.2026</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><a href="#uc-12">UC-12</a></p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><a id="br-444"></a>BR-444</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Zustand</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Solange die Uhrzeit zwischen 23:50:00 und 23:59:50 Uhr liegt, muss der Countdown bildfüllend Minuten und Sekunden, die kleine Uhrzeit und die Figur zeigen.</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>silvester.cpp</code>, <code>silvesterbild.cpp</code>, Auftrag vom 31.12.2026</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><a href="#uc-12">UC-12</a></p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><a id="br-445"></a>BR-445</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Zustand</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Solange noch höchstens 10 s bis Mitternacht bleiben, muss eine Zahl von 10 bis 1 in der Mitte stehen und jede Sekunde ein Ton von 0,11 s mit 12 % der vollen Lautstärke des Weckers erklingen.</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>silvester.cpp</code>, <code>ton.cpp</code>, Auftrag vom 31.12.2026</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><a href="#uc-12">UC-12</a></p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><a id="br-446"></a>BR-446</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Ereignis</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Wenn das neue Jahr beginnt, muss die Uhr fünf Minuten lang Feuerwerk, die berechnete Jahreszahl und beide Figuren zeigen und einmal eine Melodie von 4,3 s spielen.</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>silvester.cpp</code>, <code>silvesterbild.cpp</code>, Auftrag vom 31.12.2026</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><a href="#uc-12">UC-12</a></p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><a id="br-447"></a>BR-447</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">immer</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Das Feuerwerk darf höchstens drei Lichtblitze je Sekunde zeigen, keiner davon bildfüllend.</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>silvesterbild.cpp</code>, Auftrag vom 31.12.2026</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><a href="#uc-12">UC-12</a></p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><a id="br-448"></a>BR-448</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Ereignis</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Wenn der Nutzer ab 2 s nach Mitternacht tippt oder BOOT drückt, müssen Feuerwerk und Melodie enden. Der Pomodoro-Timer darf dieses Tippen nicht bekommen.</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>silvester.cpp</code>, <code>silvesterlauf.cpp</code>, Auftrag vom 31.12.2026</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><a href="#uc-12">UC-12</a></p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><a id="br-449"></a>BR-449</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Ereignis</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Wenn die Uhr springt oder das Gerät neu startet, muss die Anzeige allein der neuen Uhrzeit folgen. Kein Ton darf doppelt kommen, kein Tick mehr als 0,7 s und die Melodie nicht mehr als 2 s verspätet.</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>silvester.cpp</code>, Auftrag vom 31.12.2026</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><a href="#uc-12">UC-12</a></p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><a id="br-450"></a>BR-450</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Fehler</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Falls Uhrzeit oder Datum fehlen, eine Demo läuft oder der Countdown aus ist, dann darf die Uhr am Jahreswechsel nichts davon zeigen.</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>silvester.cpp</code>, <code>silvesterlauf.cpp</code>, Auftrag vom 31.12.2026</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><a href="#uc-12">UC-12</a></p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><a id="br-451"></a>BR-451</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Zustand</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Solange der Wecker klingelt oder Menü, Pointer oder WLAN-Einrichtung im Bild sind, darf der Countdown weder zu sehen noch zu hören sein.</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>main.cpp</code>, <code>silvesterlauf.cpp</code>, Auftrag vom 31.12.2026</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><a href="#uc-12">UC-12</a></p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><a id="br-452"></a>BR-452</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Ereignis</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Wenn der Nutzer <code>SILVESTER</code> schickt, muss die Uhr die letzten 20 s und 20 s Feuerwerk vorführen, ohne Uhrzeit oder Datum zu ändern; ab 60 s vor bis 5 min nach dem echten Jahreswechsel lehnt sie ab. <code>SILVESTER AN</code> und <code>AUS</code> müssen dauerhaft gelten.</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>silvester.cpp</code>, <code>silvesterlauf.cpp</code>, Auftrag vom 31.12.2026</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><a href="#uc-12">UC-12</a></p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><a id="br-453"></a>BR-453</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Zustand</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Solange gearbeitet wird, muss je Runde eine Lage des Bauwerks von links nach rechts wachsen. Die Baustelle muss auf den Punkt genau beim Anteil der vergangenen Zeit stehen, bei jeder Länge der Phase; was fehlt, ist schwach zu sehen.</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>bauwerk.cpp</code>, Vorgabe vom 31.12.2026</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><a href="#uc-11">UC-11</a></p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><a id="br-454"></a>BR-454</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">immer</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Ein Bauwerk muss für einen Durchgang aus vier Runden bis zum Ende der langen Pause gelten, danach ist das andere dran, auch nach einem Neustart. Das erste ist die Brücke, das zweite die Bahnstrecke.</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>pomodoro.cpp</code>, <code>pomolauf.cpp</code>, Vorgabe vom 31.12.2026</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><a href="#uc-11">UC-11</a></p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><a id="br-455"></a>BR-455</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Ereignis</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Wenn der Nutzer vor dem Ende der langen Pause beendet oder das Gerät neu startet, muss der nächste Start dasselbe Bauwerk von vorn beginnen.</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>pomodoro.cpp</code>, Annahme, Vorgabe vom 31.12.2026</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><a href="#uc-11">UC-11</a></p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><a id="br-456"></a>BR-456</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Zustand</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Solange der Timer angehalten ist, muss die Baustelle grau stillstehen, mit einer Absperrung und „ANGEHALTEN“.</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>baubild.cpp</code>, Vorgabe vom 31.12.2026</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><a href="#uc-11">UC-11</a></p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><a id="br-457"></a>BR-457</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Zustand</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Solange die Baustelle oder der Countdown zu Silvester im Bild ist, muss das Flackern ruhen: kein Altern, kein Anfall, kein Tausch, nichts zählt als gesehen.</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>altern.cpp</code>, <code>automat.cpp</code>, Vorgabe vom 31.12.2026</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><a href="#uc-11">UC-11</a></p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><a id="br-458"></a>BR-458</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Ereignis</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Wenn der Nutzer <code>POMODORO RAFFER</code> schickt, muss die Uhr stumm einen Durchgang mit 25 und 5 min in gut zwei Minuten vorführen. Der echte Timer und die Reihenfolge der Bauwerke dürfen sich dadurch nicht ändern.</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>pomodoro.cpp</code>, <code>pomolauf.cpp</code>, Vorgabe vom 31.12.2026</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><a href="#uc-11">UC-11</a></p></td>
+</tr>
+</tbody>
+</table>
 <div style="page-break-after: always;"></div>
 </div>
 </div>
@@ -2822,8 +3327,8 @@
 <tr>
 <td class="tableblock halign-left valign-top"><p class="tableblock"><a id="br-511"></a>BR-511</p></td>
 <td class="tableblock halign-left valign-top"><p class="tableblock">Zustand</p></td>
-<td class="tableblock halign-left valign-top"><p class="tableblock">Solange der Pointer im Bild ist, muss er Verbindungszustand, Laufzeit seit dem Wechsel und Akkuspannung zeigen.</p></td>
-<td class="tableblock halign-left valign-top"><p class="tableblock"><code>zeigerbild.cpp:29-40, 112-136</code>, <code>main.cpp:423-430</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Solange der Pointer im Bild ist, muss er Verbindungszustand, Laufzeit seit dem Wechsel und Ladestand des Akkus zeigen.</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>zeigerbild.cpp</code>, <code>main.cpp</code></p></td>
 <td class="tableblock halign-left valign-top"><p class="tableblock"><a href="#uc-3">UC-3</a></p></td>
 </tr>
 <tr>
@@ -3127,22 +3632,22 @@
 <tr>
 <td class="tableblock halign-left valign-top"><p class="tableblock"><a id="br-705"></a>BR-705</p></td>
 <td class="tableblock halign-left valign-top"><p class="tableblock">Zustand</p></td>
-<td class="tableblock halign-left valign-top"><p class="tableblock">Solange die Akkuspannung unter 3,4 V gefallen ist und noch nicht wieder 3,5 V erreicht hat, muss das Display in Uhr und Pointer warnen.</p></td>
-<td class="tableblock halign-left valign-top"><p class="tableblock"><code>main.cpp:27-31, 381-386, 420</code>, <code>zeigerbild.cpp:112-119</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Solange die Akkuspannung unter 3,4 V gefallen ist, noch nicht wieder 3,5 V erreicht hat und kein Laden erkannt ist, muss das Display in Uhr und Pointer warnen.</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>akku.cpp</code>, <code>akkustand.cpp</code>, <code>zeigerbild.cpp</code></p></td>
 <td class="tableblock halign-left valign-top"><p class="tableblock"><a href="#uc-8">UC-8</a></p></td>
 </tr>
 <tr>
 <td class="tableblock halign-left valign-top"><p class="tableblock"><a id="br-706"></a>BR-706</p></td>
 <td class="tableblock halign-left valign-top"><p class="tableblock">Fehler</p></td>
-<td class="tableblock halign-left valign-top"><p class="tableblock">Falls keine Akkuspannung messbar ist, dann darf die Uhr nicht warnen und der Pointer muss „KEIN AKKU“ zeigen.</p></td>
-<td class="tableblock halign-left valign-top"><p class="tableblock"><code>platine.cpp:110-115</code>, <code>main.cpp:386-387</code>, <code>zeigerbild.cpp:114</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Falls keine Akkuspannung messbar ist, dann darf die Uhr weder warnen noch ein Akkuzeichen zeigen und der Pointer muss „KEIN AKKU“ zeigen.</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>platine.cpp</code>, <code>akkustand.cpp</code>, <code>zeigerbild.cpp</code></p></td>
 <td class="tableblock halign-left valign-top"><p class="tableblock"><a href="#uc-8">UC-8</a></p></td>
 </tr>
 <tr>
 <td class="tableblock halign-left valign-top"><p class="tableblock"><a id="br-707"></a>BR-707</p></td>
 <td class="tableblock halign-left valign-top"><p class="tableblock">Zustand</p></td>
-<td class="tableblock halign-left valign-top"><p class="tableblock">Solange Bluetooth bereit ist und eine Akkuspannung messbar ist, muss das Gerät den Akkustand als Wert von 0 bis 100 % bereitstellen.</p></td>
-<td class="tableblock halign-left valign-top"><p class="tableblock"><code>main.cpp:388-389</code>, <code>funk.cpp:378-382</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Solange Bluetooth bereit ist und eine Akkuspannung messbar ist, muss das Gerät den Akkustand als Wert von 0 bis 100 % bereitstellen. Es ist die Zahl aus <a href="#br-723">BR-723</a>.</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>akkustand.cpp</code>, <code>funk.cpp</code></p></td>
 <td class="tableblock halign-left valign-top"><p class="tableblock"><a href="#uc-3">UC-3</a>, <a href="#uc-8">UC-8</a></p></td>
 </tr>
 <tr>
@@ -3211,8 +3716,8 @@
 <tr>
 <td class="tableblock halign-left valign-top"><p class="tableblock"><a id="br-717"></a>BR-717</p></td>
 <td class="tableblock halign-left valign-top"><p class="tableblock">immer</p></td>
-<td class="tableblock halign-left valign-top"><p class="tableblock">Einstellungen zum Abdunkeln, Lichtprobe und Zeitraffer dürfen einen Neustart nicht überdauern.</p></td>
-<td class="tableblock halign-left valign-top"><p class="tableblock"><code>dunkeln.cpp:14-16</code>, <code>firmware/README.md:122</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Der Schalter fürs Flackern, das alte Segment, Lichtprobe und Zeitraffer dürfen einen Neustart nicht überdauern.</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>flackern.cpp</code>, <code>firmware/README.md:122</code></p></td>
 <td class="tableblock halign-left valign-top"><p class="tableblock"><a href="#uc-1">UC-1</a></p></td>
 </tr>
 <tr>
@@ -3228,6 +3733,69 @@
 <td class="tableblock halign-left valign-top"><p class="tableblock">Wenn der Nutzer das Gerät ausschaltet, während der Wecker an ist oder schlummert, muss das Display 2,5 s lang sagen, dass er ausgeschaltet nicht klingelt. Das Ausschalten braucht keine Bestätigung.</p></td>
 <td class="tableblock halign-left valign-top"><p class="tableblock"><code>main.cpp:357-373</code>, <code>weckruf.cpp:197-203</code>, Vorgabe vom 29.12.2026</p></td>
 <td class="tableblock halign-left valign-top"><p class="tableblock"><a href="#uc-8">UC-8</a>, <a href="#uc-9">UC-9</a></p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><a id="br-720"></a>BR-720</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Zustand</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Solange eine Akkuspannung messbar ist, muss die Uhr oben links ein Akkuzeichen mit dem Ladestand in Prozent zeigen, ohne Ziffern, Sonne, Mond, Glocke oder Tafel zu verdecken.</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>akkubild.cpp</code>, <code>akkustand.cpp</code>, Auftrag vom 31.12.2026</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><a href="#uc-8">UC-8</a></p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><a id="br-721"></a>BR-721</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Zustand</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Solange der Ladestand unter 15 % liegt und kein Laden erkannt ist, muss das Zeichen rot sein und blinken.</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>akkubild.cpp</code>, <code>akku.h</code>, Auftrag vom 31.12.2026</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><a href="#uc-8">UC-8</a></p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><a id="br-722"></a>BR-722</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">immer</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Der Ladestand muss aus der Spannung nach der Kennlinie in <code>akku.cpp</code> folgen, dem Mittel dreier gemessener 18650-Zellen (<a href="https://lygte-info.dk/info/BatteryChargePercent%20UK.html">lygte-info.dk</a>).</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>akku.cpp</code>, Auftrag vom 31.12.2026</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><a href="#uc-8">UC-8</a></p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><a id="br-723"></a>BR-723</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">immer</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Uhr, Pointer und Bluetooth müssen dieselbe Prozentzahl nennen. Sie ist geglättet und darf an der Grenze zweier Werte nicht hin und her springen.</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>akku.cpp</code>, <code>akkustand.cpp</code>, Auftrag vom 31.12.2026</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><a href="#uc-8">UC-8</a></p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><a id="br-724"></a>BR-724</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Ereignis</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Wenn die Spannung 10 s lang mindestens 70 mV über dem höchsten Stand der letzten 3 min liegt oder 12 min lang stetig steigt, zusammen um mindestens 25 mV, muss das Gerät „lädt“ mit einem Blitz zeigen.</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>ladung.cpp</code>, Auftrag vom 31.12.2026</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><a href="#uc-8">UC-8</a></p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><a id="br-725"></a>BR-725</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Ereignis</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Wenn während des Ladens die Spannung 10 s lang mindestens 40 mV unter ihrem höchsten Stand liegt, muss das Zeichen fürs Laden enden.</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>ladung.cpp</code>, Auftrag vom 31.12.2026</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><a href="#uc-8">UC-8</a></p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><a id="br-726"></a>BR-726</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Zustand</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Solange das Laden erkannt war und die Spannung ab 4,1 V nicht mehr steigt, muss das Gerät „am Kabel“ mit einem Stecker zeigen, ebenso, solange ein Rechner am USB hängt und kein Laden erkannt ist.</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>ladung.cpp</code>, <code>akkustand.cpp</code>, Auftrag vom 31.12.2026</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><a href="#uc-8">UC-8</a></p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><a id="br-727"></a>BR-727</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Fehler</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Falls der Verlauf nicht eindeutig ist, dann darf das Gerät kein Laden anzeigen.</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>ladung.cpp</code>, Auftrag vom 31.12.2026</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><a href="#uc-8">UC-8</a></p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><a id="br-728"></a>BR-728</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Zustand</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Solange das Laden erkannt ist, muss das Gerät den Aufschlag des Ladens von der Spannung abziehen, ehe es den Ladestand bestimmt.</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>ladung.cpp</code>, <code>akku.cpp</code>, Auftrag vom 31.12.2026</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><a href="#uc-8">UC-8</a></p></td>
 </tr>
 </tbody>
 </table>
@@ -3374,9 +3942,13 @@
 </thead>
 <tbody>
 <tr>
-<td class="tableblock halign-left valign-top" rowspan="2"><p class="tableblock">Uhr</p></td>
+<td class="tableblock halign-left valign-top" rowspan="3"><p class="tableblock">Uhr</p></td>
 <td class="tableblock halign-left valign-top"><p class="tableblock">quer wischen, mindestens 100 Punkte in höchstens 700 ms</p></td>
 <td class="tableblock halign-left valign-top"><p class="tableblock">Figur wechselt</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">kurz tippen, höchstens 16 Punkte Weg</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">startet die nächste Pomodoro-Runde, falls eine wartet (<a href="#br-436">BR-436</a>), sonst nichts</p></td>
 </tr>
 <tr>
 <td class="tableblock halign-left valign-top"><p class="tableblock">1 s ruhig halten, höchstens 16 Punkte Weg</p></td>
@@ -3457,7 +4029,7 @@
 <tbody>
 <tr>
 <td class="tableblock halign-left valign-top"><p class="tableblock">BOOT kurz</p></td>
-<td class="tableblock halign-left valign-top"><p class="tableblock">nichts</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">nächste Pomodoro-Runde, falls eine wartet, sonst nichts</p></td>
 <td class="tableblock halign-left valign-top"><p class="tableblock">Bild ab</p></td>
 <td class="tableblock halign-left valign-top"><p class="tableblock">nächster Knopf</p></td>
 <td class="tableblock halign-left valign-top"><p class="tableblock">schlummern</p></td>
@@ -3587,16 +4159,10 @@
 <td class="tableblock halign-left valign-top"><p class="tableblock"><a href="#br-717">BR-717</a></p></td>
 </tr>
 <tr>
-<td class="tableblock halign-left valign-top"><p class="tableblock"><code>DUNKEL AN</code>, <code>DUNKEL AUS</code>, <code>DUNKEL JETZT</code></p></td>
-<td class="tableblock halign-left valign-top"><p class="tableblock">Abdunkeln ein, aus, sofort mit 50 % Chance</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>FLACKERN</code>, <code>FLACKERN AN</code>, <code>FLACKERN AUS</code>, <code>FLACKERN JETZT</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Stand zeigen, Altern ein, aus, in rund 30 s vorführen</p></td>
 <td class="tableblock halign-left valign-top"><p class="tableblock">überall</p></td>
-<td class="tableblock halign-left valign-top"><p class="tableblock"><a href="#br-112">BR-112</a></p></td>
-</tr>
-<tr>
-<td class="tableblock halign-left valign-top"><p class="tableblock"><code>DUNKEL n</code>, <code>MERKE1 n</code>, <code>MERKE2 n</code></p></td>
-<td class="tableblock halign-left valign-top"><p class="tableblock">Chancen in Prozent</p></td>
-<td class="tableblock halign-left valign-top"><p class="tableblock">überall</p></td>
-<td class="tableblock halign-left valign-top"><p class="tableblock"><a href="#br-112">BR-112</a>, <a href="#br-113">BR-113</a></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><a href="#br-112">BR-112</a> bis <a href="#br-116">BR-116</a></p></td>
 </tr>
 <tr>
 <td class="tableblock halign-left valign-top"><p class="tableblock"><code>FIGUR</code>, <code>WISCH RECHTS</code>, <code>WISCH LINKS</code></p></td>
@@ -3615,6 +4181,60 @@
 <td class="tableblock halign-left valign-top"><p class="tableblock">sofort klingeln, auf Wunsch mit fester Lautstärke</p></td>
 <td class="tableblock halign-left valign-top"><p class="tableblock">überall</p></td>
 <td class="tableblock halign-left valign-top"><p class="tableblock"><a href="#br-424">BR-424</a></p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>POMODORO</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Stand des Timers</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">überall</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><a href="#br-434">BR-434</a></p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>POMODORO START</code>, <code>HALT</code>, <code>WEITER</code>, <code>ENDE</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">starten, anhalten, weiter, beenden</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">überall</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><a href="#br-431">BR-431</a>, <a href="#br-440">BR-440</a></p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>POMODORO TON</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">den kurzen Ton zur Probe spielen</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">überall</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><a href="#br-437">BR-437</a></p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>POMODORO RAFFER</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">einen Durchgang in gut zwei Minuten vorführen, noch einmal beendet es</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">überall, zu sehen nur in der Uhr</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><a href="#br-458">BR-458</a></p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>POMODORO BAU BRUECKE</code>, <code>POMODORO BAU BAHN</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Bauwerk wählen, sofort und dauerhaft</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">überall</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><a href="#br-454">BR-454</a></p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>SILVESTER</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Countdown und Feuerwerk 40 s zur Probe, noch einmal beendet sie</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">überall, zu sehen nur in der Uhr</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><a href="#br-452">BR-452</a></p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>SILVESTER AN</code>, <code>SILVESTER AUS</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Countdown am 31. Dezember ein, aus</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">überall</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><a href="#br-452">BR-452</a></p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>AKKU</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">ein Messwert: Spannung, geglätteter Wert, Prozent, erkannter Zustand</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">überall</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><a href="#br-722">BR-722</a></p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>AKKU LAUF</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">alle 2 s ein Messwert mit Aufschlag und Trend, bis der Befehl noch einmal kommt</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">überall</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><a href="#br-724">BR-724</a></p></td>
 </tr>
 <tr>
 <td class="tableblock halign-left valign-top"><p class="tableblock"><code>R</code></p></td>
@@ -3732,6 +4352,10 @@
 <tr>
 <td class="tableblock halign-left valign-top"><p class="tableblock">Verarbeitung</p></td>
 <td class="tableblock halign-left valign-top"><p class="tableblock">Eigene Tonfolge von 2,4 s in Schleife, 24 kHz, 16 Bit, Grundtöne von 1760 bis 3520 Hz, Spitze 93 % des Wertebereichs. Die Lautstärke gleitet, damit nichts knackt.</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Kurzer Ton</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Ende einer Pomodoro-Phase: 0,6 s, 15 % der vollen Lautstärke (<a href="#br-437">BR-437</a>). Der Weckton geht vor (<a href="#br-438">BR-438</a>).</p></td>
 </tr>
 <tr>
 <td class="tableblock halign-left valign-top"><p class="tableblock">Ausgabe</p></td>
@@ -4066,7 +4690,7 @@
 <tr>
 <td class="tableblock halign-left valign-top"><p class="tableblock">Akkustand</p></td>
 <td class="tableblock halign-left valign-top"><p class="tableblock">0 bis 100 %</p></td>
-<td class="tableblock halign-left valign-top"><p class="tableblock">alle 2 s aktualisiert, linear zwischen 3,3 und 4,15 V (<a href="#br-707">BR-707</a>)</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">alle 2 s aktualisiert, dieselbe Zahl wie in Uhr und Pointer (<a href="#br-707">BR-707</a>, <a href="#br-723">BR-723</a>)</p></td>
 </tr>
 </tbody>
 </table>
@@ -4124,6 +4748,18 @@
 <td class="tableblock halign-left valign-top"><p class="tableblock"><code>name</code></p></td>
 <td class="tableblock halign-left valign-top"><p class="tableblock">Kassel</p></td>
 <td class="tableblock halign-left valign-top"><p class="tableblock">jeder Wahl eines anderen Ortes</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>pomodoro</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>arbeit</code>, <code>pause</code>, <code>bau</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">25 und 5 Minuten, Brücke</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">„Starten“ mit geänderten Längen; <code>bau</code> beim Ende der langen Pause und bei <code>POMODORO BAU</code></p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>silvester</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>an</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">an</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>SILVESTER AN</code> und <code>AUS</code></p></td>
 </tr>
 <tr>
 <td class="tableblock halign-left valign-top"><p class="tableblock"><code>touch</code></p></td>
@@ -4246,10 +4882,10 @@
 <td class="tableblock halign-left valign-top"><p class="tableblock">ja</p></td>
 </tr>
 <tr>
-<td class="tableblock halign-left valign-top"><p class="tableblock"><code>schwach</code></p></td>
-<td class="tableblock halign-left valign-top"><p class="tableblock">Chancen in Prozent, etwa <code>50,50</code></p></td>
-<td class="tableblock halign-left valign-top"><p class="tableblock">dunkelt je Wert einmal ab</p></td>
-<td class="tableblock halign-left valign-top"><p class="tableblock">ja</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>flackern</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">ohne Wert</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">lässt beim Start ein Segment altern und führt Flackern und Tausch vor</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">nein</p></td>
 </tr>
 <tr>
 <td class="tableblock halign-left valign-top"><p class="tableblock"><code>wisch</code></p></td>
@@ -4270,8 +4906,20 @@
 <td class="tableblock halign-left valign-top"><p class="tableblock">nein</p></td>
 </tr>
 <tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>akku</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Millivolt, etwa <code>3700</code>; <code>0</code>: kein Akku</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">zeigt das Akkuzeichen zu dieser Spannung (<a href="#br-720">BR-720</a>)</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">nein</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>laden</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>0</code>, <code>1</code>, <code>2</code>, <code>ohne</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Batterie, Blitz, Stecker, kein Zeichen</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">nein</p></td>
+</tr>
+<tr>
 <td class="tableblock halign-left valign-top"><p class="tableblock"><code>menue</code></p></td>
-<td class="tableblock halign-left valign-top"><p class="tableblock"><code>uhr</code>, <code>datum</code>, <code>wecker</code>, <code>ort</code>, sonst das Menü selbst</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>uhr</code>, <code>datum</code>, <code>wecker</code>, <code>ort</code>, <code>pomodoro</code>, sonst das Menü selbst</p></td>
 <td class="tableblock halign-left valign-top"><p class="tableblock">öffnet die Einstellungen</p></td>
 <td class="tableblock halign-left valign-top"><p class="tableblock">ja</p></td>
 </tr>
@@ -4336,15 +4984,37 @@
 </div>
 </div>
 <div class="sect2">
-<h3 id="_einstellungen_am_display">8.4. Einstellungen am Display</h3>
+<h3 id="_pomodoro">8.4. Pomodoro</h3>
 <div class="imageblock">
 <div class="content">
-<img src="../images/spec-zustand-einstellungen.svg" alt="spec zustand einstellungen" width="1392" height="422">
+<img src="../images/spec-zustand-pomodoro.svg" alt="spec zustand pomodoro" width="567" height="577">
+</div>
+</div>
+<div class="paragraph">
+<p>In Arbeit und Pause lässt sich der Timer anhalten, die Restzeit steht dann (<a href="#br-440">BR-440</a>). Mit dem Übergang von der langen Pause zu „Bereit“ wechselt das Bauwerk (<a href="#br-454">BR-454</a>); zu sehen ist das neue erst mit der nächsten ersten Runde.</p>
+</div>
+</div>
+<div class="sect2">
+<h3 id="_laden_erkannt_an_der_spannung">8.5. Laden, erkannt an der Spannung</h3>
+<div class="imageblock">
+<div class="content">
+<img src="../images/spec-zustand-ladung.svg" alt="spec zustand ladung" width="976" height="450">
+</div>
+</div>
+<div class="paragraph">
+<p>Die Schwellen sind an einem gerechneten Zellmodell erprobt, nicht am Gerät (<a href="../arc42/arc42.html#r-022">R-022</a>).</p>
+</div>
+</div>
+<div class="sect2">
+<h3 id="_einstellungen_am_display">8.6. Einstellungen am Display</h3>
+<div class="imageblock">
+<div class="content">
+<img src="../images/spec-zustand-einstellungen.svg" alt="spec zustand einstellungen" width="1761" height="437">
 </div>
 </div>
 </div>
 <div class="sect2">
-<h3 id="_wlan_einrichtung">8.5. WLAN-Einrichtung</h3>
+<h3 id="_wlan_einrichtung">8.7. WLAN-Einrichtung</h3>
 <div class="imageblock">
 <div class="content">
 <img src="../images/spec-zustand-einrichtung.svg" alt="spec zustand einrichtung" width="1589" height="1593">
@@ -4355,7 +5025,7 @@
 </div>
 </div>
 <div class="sect2">
-<h3 id="_netzzeit">8.6. Netzzeit</h3>
+<h3 id="_netzzeit">8.8. Netzzeit</h3>
 <div class="imageblock">
 <div class="content">
 <img src="../images/spec-zustand-netzzeit.svg" alt="spec zustand netzzeit" width="1083" height="688">
@@ -4363,7 +5033,7 @@
 </div>
 </div>
 <div class="sect2">
-<h3 id="_bluetooth">8.7. Bluetooth</h3>
+<h3 id="_bluetooth">8.9. Bluetooth</h3>
 <div class="imageblock">
 <div class="content">
 <img src="../images/spec-zustand-funk.svg" alt="spec zustand funk" width="1104" height="831">
@@ -4371,18 +5041,18 @@
 </div>
 </div>
 <div class="sect2">
-<h3 id="_helligkeit_eines_segments">8.8. Helligkeit eines Segments</h3>
+<h3 id="_alter_eines_segments">8.10. Alter eines Segments</h3>
 <div class="imageblock">
 <div class="content">
-<img src="../images/spec-zustand-segment.svg" alt="spec zustand segment" width="726" height="830">
+<img src="../images/spec-zustand-segment.svg" alt="spec zustand segment" width="751" height="576">
 </div>
 </div>
 <div class="paragraph">
-<p>Auch ein bemerktes Segment kann noch dunkler werden, bis es getauscht ist.</p>
+<p>Es gibt höchstens ein altes Segment. Der Stand, wie oft es gesehen wurde, wandert mit ihm.</p>
 </div>
 </div>
 <div class="sect2">
-<h3 id="_gültige_werte">8.9. Gültige Werte</h3>
+<h3 id="_gültige_werte">8.11. Gültige Werte</h3>
 <table class="tableblock frame-all grid-all stretch">
 <colgroup>
 <col style="width: 21.4285%;">
@@ -4484,6 +5154,12 @@
 <td class="tableblock halign-left valign-top"><p class="tableblock"><a href="#br-407">BR-407</a></p></td>
 </tr>
 <tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Längen des Pomodoro-Timers</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Arbeit 1 bis 90, Pause 1 bis 30 Minuten</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">25 und 5 Minuten</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><a href="#br-433">BR-433</a></p></td>
+</tr>
+<tr>
 <td class="tableblock halign-left valign-top"><p class="tableblock">Akkuspannung</p></td>
 <td class="tableblock halign-left valign-top"><p class="tableblock">über 2,5 V</p></td>
 <td class="tableblock halign-left valign-top"><p class="tableblock">„kein Akku“</p></td>
@@ -4577,50 +5253,76 @@ Belegt <a href="#br-111">BR-111</a>. Erweiterung <a href="#uc-1-4a">UC-1-4a</a>.
 </div>
 </div>
 <div id="sz-1-6" class="paragraph">
-<p><strong>SZ-1-6: Segmente werden dunkler und auffällig</strong><br>
-Belegt <a href="#br-112">BR-112</a>, <a href="#br-113">BR-113</a>. Ablauf von <a href="#uc-1">UC-1</a>.</p>
+<p><strong>SZ-1-6: Ein Segment altert und flackert</strong><br>
+Belegt <a href="#br-112">BR-112</a>, <a href="#br-113">BR-113</a>, <a href="#br-119">BR-119</a>. Ablauf von <a href="#uc-1">UC-1</a>.</p>
 </div>
 <div class="listingblock">
 <div class="content">
-<pre class="prettyprint highlight"><code data-lang="gherkin">Szenario: Segmente werden dunkler und auffällig
-  Angenommen das Abdunkeln steht auf 10 %
-  Wenn eine Minute mit Umbau vergeht
-  Dann wird jedes leuchtende Segment mit 10 % Chance eine Stufe dunkler
-  Und die Figur bemerkt Stufe 1 mit 75 %, Stufe 2 mit 90 % und Stufe 3 immer</code></pre>
+<pre class="prettyprint highlight"><code data-lang="gherkin">Szenario: Ein Segment altert und flackert
+  Angenommen es ist Tag und kein Segment ist alt
+  Wenn die gewürfelten 45 bis 105 Minuten vergangen sind
+  Dann altert genau ein leuchtendes Segment
+  Und es flackert alle 20 bis 60 s zwei- oder dreimal kurz
+  Und die Ziffer bleibt dabei lesbar</code></pre>
 </div>
 </div>
 <div id="sz-1-7" class="paragraph">
-<p><strong>SZ-1-7: Tausch bei leerem Lager</strong><br>
-Belegt <a href="#br-115">BR-115</a>, <a href="#br-116">BR-116</a>. Erweiterung <a href="#uc-1-5a">UC-1-5a</a>.</p>
+<p><strong>SZ-1-7: Tausch erst, wenn es gesehen ist</strong><br>
+Belegt <a href="#br-114">BR-114</a>. Erweiterung <a href="#uc-1-5a">UC-1-5a</a>.</p>
 </div>
 <div class="listingblock">
 <div class="content">
-<pre class="prettyprint highlight"><code data-lang="gherkin">Szenario: Tausch bei leerem Lager
-  Angenommen die Uhr zeigt 08:08 und das Lager ist leer
-  Und ein Segment der Stufe 3 ist bemerkt
-  Wenn die Figur sich an den Tausch macht
-  Dann bringt sie das Segment ins Lager
-  Und dort wird es je 600 ms eine Stufe heller
-  Und danach sitzt es hell wieder in seiner Ziffer</code></pre>
+<pre class="prettyprint highlight"><code data-lang="gherkin">Szenario: Tausch erst, wenn es gesehen ist
+  Angenommen ein altes Segment flackert seit zehn Minuten in der Uhr
+  Und zehn Anfälle waren am Tag zu sehen
+  Wenn die Figur vom nächsten Umbau heimkehrt und das Lager nicht leer ist
+  Dann schaut sie zum Segment, und es flackert noch einmal
+  Und sie tauscht es gegen eines aus dem Lager</code></pre>
 </div>
 </div>
 <div id="sz-1-8" class="paragraph">
-<p><strong>SZ-1-8: Zu wenig Zeit für alle</strong><br>
+<p><strong>SZ-1-8: Zu wenig Zeit für den Tausch</strong><br>
 Belegt <a href="#br-114">BR-114</a>. Erweiterung <a href="#uc-1-5b">UC-1-5b</a>.</p>
 </div>
 <div class="listingblock">
 <div class="content">
-<pre class="prettyprint highlight"><code data-lang="gherkin">Szenario: Zu wenig Zeit für alle
-  Angenommen in vier Ziffern sind Segmente bemerkt, eines davon auf Stufe 3
-  Und bis zum nächsten Umbau reicht die Zeit nur für einen Tausch
-  Wenn die Figur auswählt
-  Dann tauscht sie das Segment der Stufe 3
-  Und die anderen bleiben bemerkt</code></pre>
+<pre class="prettyprint highlight"><code data-lang="gherkin">Szenario: Zu wenig Zeit für den Tausch
+  Angenommen das alte Segment gilt als gesehen
+  Und der nächste Umbau beginnt, bevor ein Tausch fertig wäre
+  Wenn die Figur heimkehrt
+  Dann tauscht sie nicht
+  Und das Segment flackert weiter</code></pre>
+</div>
+</div>
+<div id="sz-1-15" class="paragraph">
+<p><strong>SZ-1-15: Nachts oder verdeckt zählt nicht</strong><br>
+Belegt <a href="#br-115">BR-115</a>. Erweiterung <a href="#uc-1-5d">UC-1-5d</a>.</p>
+</div>
+<div class="listingblock">
+<div class="content">
+<pre class="prettyprint highlight"><code data-lang="gherkin">Szenario: Nachts oder verdeckt zählt nicht
+  Angenommen ein Segment ist alt
+  Wenn der Pointer im Bild ist oder es nach 22 Uhr flackert
+  Dann zählt kein Anfall als gesehen
+  Und die Figur tauscht es nicht</code></pre>
+</div>
+</div>
+<div id="sz-1-16" class="paragraph">
+<p><strong>SZ-1-16: Ungesehen ins Lager</strong><br>
+Belegt <a href="#br-116">BR-116</a>. Erweiterung <a href="#uc-1-5c">UC-1-5c</a>.</p>
+</div>
+<div class="listingblock">
+<div class="content">
+<pre class="prettyprint highlight"><code data-lang="gherkin">Szenario: Ungesehen ins Lager
+  Angenommen das alte Segment wurde viermal gesehen
+  Wenn ein Umbau es ins Lager bringt und ein späterer es zurückholt
+  Dann flackert es in seiner neuen Ziffer weiter
+  Und es gilt immer noch als viermal gesehen</code></pre>
 </div>
 </div>
 <div id="sz-1-9" class="paragraph">
 <p><strong>SZ-1-9: Licht folgt der echten Zeit</strong><br>
-Belegt <a href="#br-117">BR-117</a>, <a href="#br-119">BR-119</a>, <a href="#br-316">BR-316</a>. Ablauf von <a href="#uc-1">UC-1</a>.</p>
+Belegt <a href="#br-117">BR-117</a>, <a href="#br-316">BR-316</a>. Ablauf von <a href="#uc-1">UC-1</a>.</p>
 </div>
 <div class="listingblock">
 <div class="content">
@@ -4629,7 +5331,6 @@ Belegt <a href="#br-117">BR-117</a>, <a href="#br-119">BR-119</a>, <a href="#br-
   Wenn der Nachbauer D sendet
   Dann zeigen die Ziffern die Demo ab 09:59:35
   Und der Himmel bleibt nächtlich
-  Und auch ein Segment der Stufe 3 hebt sich mit mindestens 2 zu 1 vom ausgeschalteten ab
   Und nach 85 s zeigt die Uhr wieder die echte Zeit</code></pre>
 </div>
 </div>
@@ -4640,7 +5341,7 @@ Belegt <a href="#br-120">BR-120</a>. Ablauf von <a href="#uc-1">UC-1</a>.</p>
 <div class="listingblock">
 <div class="content">
 <pre class="prettyprint highlight"><code data-lang="gherkin">Szenario: Pausen
-  Angenommen kein Umbau steht an und kein Segment ist bemerkt oder zu putzen
+  Angenommen kein Umbau steht an und kein altes Segment ist zu tauschen
   Wenn die Figur eine Weile gewartet hat
   Dann zeigt sie eine Pausengeste</code></pre>
 </div>
@@ -4653,11 +5354,11 @@ Belegt <a href="#br-317">BR-317</a>, <a href="#br-717">BR-717</a>. Ablauf von <a
 <div class="content">
 <pre class="prettyprint highlight"><code data-lang="gherkin">Szenario: Zeitraffer und Probe enden mit dem Neustart
   Angenommen die Uhr ist gestellt
-  Und RAFFER, LICHT 17:30 und DUNKEL 50 sind gesetzt
+  Und RAFFER, LICHT 17:30 und FLACKERN AUS sind gesetzt
   Wenn das Gerät neu startet
   Dann läuft die Uhr in normalem Tempo
   Und das Licht folgt der Uhr
-  Und die Chance zum Abdunkeln steht wieder auf 10 %</code></pre>
+  Und das Flackern ist wieder an</code></pre>
 </div>
 </div>
 <div id="sz-1-12" class="paragraph">
@@ -5398,7 +6099,171 @@ Belegt <a href="#br-719">BR-719</a>. Erweiterung <a href="#uc-9-3h">UC-9-3h</a>.
 </div>
 </div>
 <div class="sect2">
-<h3 id="_uc_3_präsentation_steuern">10.2. UC-3: Präsentation steuern</h3>
+<h3 id="_uc_11_in_runden_arbeiten">10.2. UC-11: In Runden arbeiten</h3>
+<div id="sz-11-1" class="paragraph">
+<p><strong>SZ-11-1: Vier Runden mit langer Pause</strong><br>
+Belegt <a href="#br-431">BR-431</a>, <a href="#br-432">BR-432</a>, <a href="#br-435">BR-435</a>, <a href="#br-436">BR-436</a>. Erweiterung <a href="#uc-11-4a">UC-11-4a</a>.</p>
+</div>
+<div class="listingblock">
+<div class="content">
+<pre class="prettyprint highlight"><code data-lang="gherkin">Szenario: Vier Runden mit langer Pause
+  Angenommen der Nutzer startet den Timer mit 25 und 5 min
+  Wenn 25 min vergehen
+  Dann beginnt von selbst eine Pause von 5 min
+  Wenn auch sie vergeht
+  Dann wartet der Timer, bis der Nutzer in der Uhr tippt oder BOOT drückt
+  Und nach der vierten Runde dauert die Pause 15 min
+  Und danach beginnt wieder Runde 1</code></pre>
+</div>
+</div>
+<div id="sz-11-2" class="paragraph">
+<p><strong>SZ-11-2: Eigene Längen</strong><br>
+Belegt <a href="#br-433">BR-433</a>. Erweiterung <a href="#uc-11-2a">UC-11-2a</a>.</p>
+</div>
+<div class="listingblock">
+<div class="content">
+<pre class="prettyprint highlight"><code data-lang="gherkin">Szenario: Eigene Längen
+  Angenommen der Nutzer stellt 50 min Arbeit und 10 min Pause ein
+  Wenn er „Starten“ wählt und das Gerät später neu startet
+  Dann stehen im Menü wieder 50 und 10 min</code></pre>
+</div>
+</div>
+<div id="sz-11-3" class="paragraph">
+<p><strong>SZ-11-3: Anhalten</strong><br>
+Belegt <a href="#br-440">BR-440</a>. Erweiterung <a href="#uc-11-3a">UC-11-3a</a>.</p>
+</div>
+<div class="listingblock">
+<div class="content">
+<pre class="prettyprint highlight"><code data-lang="gherkin">Szenario: Anhalten
+  Angenommen in Runde 2 bleiben 10 min Arbeit
+  Wenn der Nutzer „Anhalten“ wählt und eine Stunde später „Weiter“
+  Dann bleiben noch immer 10 min</code></pre>
+</div>
+</div>
+<div id="sz-11-4" class="paragraph">
+<p><strong>SZ-11-4: Der Timer läuft im Pointer weiter</strong><br>
+Belegt <a href="#br-434">BR-434</a>, <a href="#br-439">BR-439</a>. Erweiterung <a href="#uc-11-3b">UC-11-3b</a>.</p>
+</div>
+<div class="listingblock">
+<div class="content">
+<pre class="prettyprint highlight"><code data-lang="gherkin">Szenario: Der Timer läuft im Pointer weiter
+  Angenommen in Runde 1 bleiben 20 min Arbeit
+  Wenn der Nutzer für 5 min in den Pointer wechselt
+  Dann zeigt der Pointer Phase und Restzeit
+  Und zurück in der Uhr bleiben 15 min</code></pre>
+</div>
+</div>
+<div id="sz-11-5" class="paragraph">
+<p><strong>SZ-11-5: Uhr gestellt während der Arbeit</strong><br>
+Belegt <a href="#br-439">BR-439</a>. Erweiterung <a href="#uc-11-3c">UC-11-3c</a>.</p>
+</div>
+<div class="listingblock">
+<div class="content">
+<pre class="prettyprint highlight"><code data-lang="gherkin">Szenario: Uhr gestellt während der Arbeit
+  Angenommen in Runde 1 bleiben 20 min Arbeit
+  Wenn die Netzzeit die Uhr um eine Stunde vorstellt
+  Dann bleiben weiter 20 min</code></pre>
+</div>
+</div>
+<div id="sz-11-6" class="paragraph">
+<p><strong>SZ-11-6: Der Wecker geht vor</strong><br>
+Belegt <a href="#br-437">BR-437</a>, <a href="#br-438">BR-438</a>. Erweiterung <a href="#uc-11-4b">UC-11-4b</a>.</p>
+</div>
+<div class="listingblock">
+<div class="content">
+<pre class="prettyprint highlight"><code data-lang="gherkin">Szenario: Der Wecker geht vor
+  Angenommen der Wecker klingelt, und die Arbeit endet in 10 s
+  Wenn die Arbeit endet
+  Dann ertönt nur der Weckton
+  Und die Pause läuft
+  Wenn der Nutzer tippt
+  Dann schlummert der Wecker, und der Timer bleibt, wie er ist</code></pre>
+</div>
+</div>
+<div id="sz-11-7" class="paragraph">
+<p><strong>SZ-11-7: Neustart</strong><br>
+Belegt <a href="#br-441">BR-441</a>. Erweiterung <a href="#uc-11-xa">UC-11-*a</a>.</p>
+</div>
+<div class="listingblock">
+<div class="content">
+<pre class="prettyprint highlight"><code data-lang="gherkin">Szenario: Neustart
+  Angenommen der Timer läuft
+  Wenn das Gerät neu startet
+  Dann ist der Timer aus</code></pre>
+</div>
+</div>
+<div id="sz-11-8" class="paragraph">
+<p><strong>SZ-11-8: Tee zur Pause</strong><br>
+Belegt <a href="#br-434">BR-434</a>, <a href="#br-437">BR-437</a>, <a href="#br-442">BR-442</a>. Ablauf von <a href="#uc-11">UC-11</a>.</p>
+</div>
+<div class="listingblock">
+<div class="content">
+<pre class="prettyprint highlight"><code data-lang="gherkin">Szenario: Tee zur Pause
+  Angenommen die erste Runde läuft
+  Wenn die Pause beginnt
+  Dann blinkt der Rahmen 4 s
+  Und die Figur fährt mit einem Tee nach rechts und kommt mit dem Ende der Pause an
+  Wenn der Nutzer den Timer beendet
+  Dann zeigt die gewöhnliche Uhr die richtige Zeit und das richtige Lager</code></pre>
+</div>
+</div>
+<div id="sz-11-9" class="paragraph">
+<p><strong>SZ-11-9: Die Baustelle zeigt den Anteil der Phase</strong><br>
+Belegt <a href="#br-434">BR-434</a>, <a href="#br-453">BR-453</a>, <a href="#br-456">BR-456</a>. Erweiterungen <a href="#uc-11-3a">UC-11-3a</a>, <a href="#uc-11-3d">UC-11-3d</a>.</p>
+</div>
+<div class="listingblock">
+<div class="content">
+<pre class="prettyprint highlight"><code data-lang="gherkin">Szenario: Die Baustelle zeigt den Anteil der Phase
+  Angenommen in Runde 2 sind 20 von 40 min Arbeit um
+  Dann ist die zweite Lage bis zur Mitte gebaut
+  Wenn der Nutzer wischt
+  Dann baut die andere Figur an derselben Stelle weiter
+  Wenn er „Anhalten“ wählt
+  Dann steht das Bild grau still</code></pre>
+</div>
+</div>
+<div id="sz-11-10" class="paragraph">
+<p><strong>SZ-11-10: Brücke und Bahnstrecke im Wechsel</strong><br>
+Belegt <a href="#br-454">BR-454</a>, <a href="#br-455">BR-455</a>. Erweiterungen <a href="#uc-11-4a">UC-11-4a</a>, <a href="#uc-11-7a">UC-11-7a</a>.</p>
+</div>
+<div class="listingblock">
+<div class="content">
+<pre class="prettyprint highlight"><code data-lang="gherkin">Szenario: Brücke und Bahnstrecke im Wechsel
+  Angenommen die Brücke ist dran
+  Wenn der Nutzer in Runde 3 beendet und neu startet
+  Dann beginnt die Brücke von vorn
+  Wenn auch die lange Pause zu Ende geht und das Gerät neu startet
+  Dann baut der nächste Durchgang die Bahnstrecke</code></pre>
+</div>
+</div>
+<div id="sz-11-11" class="paragraph">
+<p><strong>SZ-11-11: Ein altes Segment wartet hinter der Baustelle</strong><br>
+Belegt <a href="#br-457">BR-457</a>. Ablauf von <a href="#uc-11">UC-11</a>.</p>
+</div>
+<div class="listingblock">
+<div class="content">
+<pre class="prettyprint highlight"><code data-lang="gherkin">Szenario: Ein altes Segment wartet hinter der Baustelle
+  Angenommen ein altes Segment hat 4 Anfälle gezeigt
+  Wenn der Timer 25 min läuft
+  Dann sind es danach noch immer 4</code></pre>
+</div>
+</div>
+<div id="sz-11-12" class="paragraph">
+<p><strong>SZ-11-12: Durchgang im Zeitraffer</strong><br>
+Belegt <a href="#br-458">BR-458</a>. Ablauf von <a href="#uc-11">UC-11</a>.</p>
+</div>
+<div class="listingblock">
+<div class="content">
+<pre class="prettyprint highlight"><code data-lang="gherkin">Szenario: Durchgang im Zeitraffer
+  Angenommen der Timer ist aus, und die Brücke ist dran
+  Wenn der Nutzer `POMODORO RAFFER` schickt
+  Dann entsteht die Brücke in gut zwei Minuten, ohne Ton
+  Und danach ist der Timer aus und weiter die Brücke dran</code></pre>
+</div>
+</div>
+</div>
+<div class="sect2">
+<h3 id="_uc_3_präsentation_steuern">10.3. UC-3: Präsentation steuern</h3>
 <div id="sz-3-1" class="paragraph">
 <p><strong>SZ-3-1: In den Pointer und zurück</strong><br>
 Belegt <a href="#br-320">BR-320</a>, <a href="#br-510">BR-510</a>, <a href="#br-511">BR-511</a>, <a href="#br-512">BR-512</a>. Ablauf von <a href="#uc-3">UC-3</a>.</p>
@@ -5552,7 +6417,7 @@ Belegt <a href="#br-404">BR-404</a>, <a href="#br-422">BR-422</a>. Erweiterung <
 </div>
 </div>
 <div class="sect2">
-<h3 id="_uc_4_rechner_koppeln">10.3. UC-4: Rechner koppeln</h3>
+<h3 id="_uc_4_rechner_koppeln">10.4. UC-4: Rechner koppeln</h3>
 <div id="sz-4-1" class="paragraph">
 <p><strong>SZ-4-1: Kopplung mit Code</strong><br>
 Belegt <a href="#br-522">BR-522</a>, <a href="#br-525">BR-525</a>. Ablauf von <a href="#uc-4">UC-4</a>.</p>
@@ -5658,6 +6523,103 @@ Belegt <a href="#br-718">BR-718</a>. Ablauf von <a href="#uc-4">UC-4</a>.</p>
   Angenommen die Uhr ist im Bild
   Wenn der Nachbauer KOPPELN sendet
   Dann antwortet die Konsole „Nur im Pointer-Modus: erst M senden“</code></pre>
+</div>
+</div>
+</div>
+<div class="sect2">
+<h3 id="_uc_12_ins_neue_jahr_zählen">10.5. UC-12: Ins neue Jahr zählen</h3>
+<div id="sz-12-1" class="paragraph">
+<p><strong>SZ-12-1: Vom Schild zum Feuerwerk</strong><br>
+Belegt <a href="#br-443">BR-443</a>, <a href="#br-444">BR-444</a>, <a href="#br-445">BR-445</a>, <a href="#br-446">BR-446</a>, <a href="#br-447">BR-447</a>.</p>
+</div>
+<div class="listingblock">
+<div class="content">
+<pre class="prettyprint highlight"><code data-lang="gherkin">Szenario: Vom Schild zum Feuerwerk
+  Angenommen Uhrzeit und Datum sind gestellt, und es ist der 31.12.2026, 23:49:59 Uhr
+  Dann steht auf dem Schild „NOCH 0:10:01“
+  Wenn es 23:50:00 wird
+  Dann stehen groß 10 Minuten und 0 Sekunden im Bild
+  Wenn es 23:59:50 wird
+  Dann steht die 10 in der Mitte, und es tickt
+  Wenn es 0:00:00 wird
+  Dann beginnen Feuerwerk und Melodie mit der Jahreszahl 2027
+  Und um 0:05:00 zeigt die gewöhnliche Uhr 00:05 am 1.1.2027</code></pre>
+</div>
+</div>
+<div id="sz-12-2" class="paragraph">
+<p><strong>SZ-12-2: Ausgeschaltet</strong><br>
+Belegt <a href="#br-450">BR-450</a>, <a href="#br-452">BR-452</a>. Erweiterung <a href="#uc-12-1a">UC-12-1a</a>.</p>
+</div>
+<div class="listingblock">
+<div class="content">
+<pre class="prettyprint highlight"><code data-lang="gherkin">Szenario: Ausgeschaltet
+  Angenommen der Nutzer hat `SILVESTER AUS` geschickt und das Gerät neu gestartet
+  Wenn am 31. Dezember Mitternacht vergeht
+  Dann zeigt die Uhr nur die Uhrzeit</code></pre>
+</div>
+</div>
+<div id="sz-12-3" class="paragraph">
+<p><strong>SZ-12-3: Das Menü bleibt ungestört</strong><br>
+Belegt <a href="#br-451">BR-451</a>. Erweiterung <a href="#uc-12-2a">UC-12-2a</a>.</p>
+</div>
+<div class="listingblock">
+<div class="content">
+<pre class="prettyprint highlight"><code data-lang="gherkin">Szenario: Das Menü bleibt ungestört
+  Angenommen um 23:59:40 Uhr ist das Menü offen
+  Wenn die letzten zehn Sekunden laufen
+  Dann bleibt das Menü im Bild, und nichts tickt</code></pre>
+</div>
+</div>
+<div id="sz-12-4" class="paragraph">
+<p><strong>SZ-12-4: Die Netzzeit stellt die Uhr kurz nach Mitternacht zurück</strong><br>
+Belegt <a href="#br-449">BR-449</a>. Erweiterung <a href="#uc-12-3a">UC-12-3a</a>.</p>
+</div>
+<div class="listingblock">
+<div class="content">
+<pre class="prettyprint highlight"><code data-lang="gherkin">Szenario: Die Netzzeit stellt die Uhr kurz nach Mitternacht zurück
+  Angenommen das Feuerwerk läuft seit 1,5 s
+  Wenn die Netzzeit die Uhr um 3,5 s zurückstellt
+  Dann zählt das Bild noch einmal die letzten 2 s
+  Und weder Ticken noch Melodie kommen ein zweites Mal</code></pre>
+</div>
+</div>
+<div id="sz-12-5" class="paragraph">
+<p><strong>SZ-12-5: Feuerwerk wegtippen</strong><br>
+Belegt <a href="#br-448">BR-448</a>. Erweiterung <a href="#uc-12-4a">UC-12-4a</a>.</p>
+</div>
+<div class="listingblock">
+<div class="content">
+<pre class="prettyprint highlight"><code data-lang="gherkin">Szenario: Feuerwerk wegtippen
+  Angenommen das Feuerwerk läuft seit 10 s, und eine Pomodoro-Runde wartet
+  Wenn der Nutzer auf die Uhr tippt
+  Dann ist die gewöhnliche Uhr im Bild, und die Melodie verstummt
+  Und die Pomodoro-Runde wartet weiter</code></pre>
+</div>
+</div>
+<div id="sz-12-6" class="paragraph">
+<p><strong>SZ-12-6: Der Wecker klingelt um Mitternacht</strong><br>
+Belegt <a href="#br-451">BR-451</a>. Erweiterung <a href="#uc-12-xa">UC-12-*a</a>.</p>
+</div>
+<div class="listingblock">
+<div class="content">
+<pre class="prettyprint highlight"><code data-lang="gherkin">Szenario: Der Wecker klingelt um Mitternacht
+  Angenommen der Wecker steht auf 00:00
+  Wenn das neue Jahr beginnt
+  Dann klingelt der Wecker
+  Und nach dem Abstellen um 0:01 Uhr läuft das Feuerwerk ohne Melodie</code></pre>
+</div>
+</div>
+<div id="sz-12-7" class="paragraph">
+<p><strong>SZ-12-7: Probe</strong><br>
+Belegt <a href="#br-452">BR-452</a>. Erweiterung <a href="#uc-12-xb">UC-12-*b</a>.</p>
+</div>
+<div class="listingblock">
+<div class="content">
+<pre class="prettyprint highlight"><code data-lang="gherkin">Szenario: Probe
+  Angenommen es ist der 1. Juli, 12:00 Uhr
+  Wenn der Nutzer `SILVESTER` schickt
+  Dann laufen 20 s Countdown und 20 s Feuerwerk mit dem Hinweis „NUR EINE PROBE“
+  Und danach zeigt die Uhr 12:00</code></pre>
 </div>
 </div>
 <div style="page-break-after: always;"></div>
@@ -5945,7 +6907,7 @@ Belegt <a href="#br-706">BR-706</a>. Erweiterung <a href="#uc-8-3b">UC-8-3b</a>.
 <pre class="prettyprint highlight"><code data-lang="gherkin">Szenario: Kein Akku
   Angenommen es ist keine Akkuspannung messbar
   Wenn das Gerät an USB läuft
-  Dann warnt die Uhr nicht
+  Dann warnt die Uhr nicht und zeigt kein Akkuzeichen
   Und der Pointer zeigt „KEIN AKKU“</code></pre>
 </div>
 </div>
@@ -5974,6 +6936,83 @@ Belegt <a href="#br-702">BR-702</a>, <a href="#br-703">BR-703</a>. Erweiterung <
   Dann ist das Display dunkel
   Wenn er PWR wieder drückt
   Dann startet das Gerät neu</code></pre>
+</div>
+</div>
+<div id="sz-8-7" class="paragraph">
+<p><strong>SZ-8-7: Ladestand am Akku</strong><br>
+Belegt <a href="#br-720">BR-720</a>, <a href="#br-721">BR-721</a>, <a href="#br-722">BR-722</a>, <a href="#br-723">BR-723</a>. Ablauf von <a href="#uc-8">UC-8</a>.</p>
+</div>
+<div class="listingblock">
+<div class="content">
+<pre class="prettyprint highlight"><code data-lang="gherkin">Szenario: Ladestand am Akku
+  Angenommen das Gerät läuft am Akku bei 3,8 V
+  Dann zeigt die Uhr oben links 55 %
+  Und Pointer und Bluetooth nennen dieselbe Zahl
+  Wenn der Ladestand unter 15 % fällt
+  Dann wird das Zeichen rot und blinkt</code></pre>
+</div>
+</div>
+<div id="sz-8-8" class="paragraph">
+<p><strong>SZ-8-8: Kabel einstecken</strong><br>
+Belegt <a href="#br-724">BR-724</a>, <a href="#br-728">BR-728</a>. Erweiterung <a href="#uc-8-3d">UC-8-3d</a>.</p>
+</div>
+<div class="listingblock">
+<div class="content">
+<pre class="prettyprint highlight"><code data-lang="gherkin">Szenario: Kabel einstecken
+  Angenommen das Gerät läuft am Akku bei 40 %
+  Wenn der Nutzer das Ladekabel einsteckt und die Spannung um 100 mV springt
+  Dann erscheint nach 10 bis 20 s ein Blitz
+  Und die Prozentzahl springt nicht</code></pre>
+</div>
+</div>
+<div id="sz-8-9" class="paragraph">
+<p><strong>SZ-8-9: Einschalten am Kabel</strong><br>
+Belegt <a href="#br-724">BR-724</a>. Erweiterung <a href="#uc-8-3e">UC-8-3e</a>.</p>
+</div>
+<div class="listingblock">
+<div class="content">
+<pre class="prettyprint highlight"><code data-lang="gherkin">Szenario: Einschalten am Kabel
+  Angenommen das Ladekabel steckt, bevor das Gerät startet
+  Wenn die Spannung 12 min lang stetig um zusammen 25 mV steigt
+  Dann erscheint der Blitz</code></pre>
+</div>
+</div>
+<div id="sz-8-10" class="paragraph">
+<p><strong>SZ-8-10: Fast voll</strong><br>
+Belegt <a href="#br-726">BR-726</a>, <a href="#br-727">BR-727</a>. Erweiterung <a href="#uc-8-3f">UC-8-3f</a>.</p>
+</div>
+<div class="listingblock">
+<div class="content">
+<pre class="prettyprint highlight"><code data-lang="gherkin">Szenario: Fast voll
+  Angenommen der Akku lädt und die Spannung steht bei 4,18 V
+  Wenn sie 12 min lang nicht mehr steigt
+  Dann wird aus dem Blitz ein Stecker
+  Wenn der Nutzer das Kabel aber erst bei 4,18 V eingesteckt hat und die Spannung kaum springt
+  Dann bleibt das Zeichen eine Batterie</code></pre>
+</div>
+</div>
+<div id="sz-8-11" class="paragraph">
+<p><strong>SZ-8-11: Kabel abziehen</strong><br>
+Belegt <a href="#br-725">BR-725</a>. Erweiterung <a href="#uc-8-3g">UC-8-3g</a>.</p>
+</div>
+<div class="listingblock">
+<div class="content">
+<pre class="prettyprint highlight"><code data-lang="gherkin">Szenario: Kabel abziehen
+  Angenommen der Akku lädt
+  Wenn der Nutzer das Kabel abzieht und die Spannung um 100 mV fällt
+  Dann verschwindet der Blitz nach 10 bis 20 s</code></pre>
+</div>
+</div>
+<div id="sz-8-12" class="paragraph">
+<p><strong>SZ-8-12: WLAN am Akku ist kein Laden</strong><br>
+Belegt <a href="#br-727">BR-727</a>. Ablauf von <a href="#uc-8">UC-8</a>.</p>
+</div>
+<div class="listingblock">
+<div class="content">
+<pre class="prettyprint highlight"><code data-lang="gherkin">Szenario: WLAN am Akku ist kein Laden
+  Angenommen das Gerät läuft am Akku
+  Wenn ein Abruf über WLAN die Spannung 30 s lang um 40 mV senkt und sie danach zurückkehrt
+  Dann erscheint kein Blitz</code></pre>
 </div>
 </div>
 </div>
@@ -6076,7 +7115,7 @@ Belegt <a href="#br-810">BR-810</a>. Ablauf von <a href="#uc-10">UC-10</a>.</p>
 <h2 id="rueckverfolgbarkeit">12. Rückverfolgbarkeit</h2>
 <div class="sectionbody">
 <div class="paragraph">
-<p>Die Tabelle führt von der Regel über das Szenario zum vorhandenen Test. Die Regeln vom 29.12.2026 haben eigene Tests bekommen, außer <a href="#br-324">BR-324</a>, für die älteren sind keine neuen entstanden.</p>
+<p>Die Tabelle führt von der Regel über das Szenario zum vorhandenen Test. Die Regeln vom 29. und 31.12.2026 haben eigene Tests bekommen, außer <a href="#br-324">BR-324</a>, <a href="#br-438">BR-438</a>, <a href="#br-441">BR-441</a> und <a href="#br-451">BR-451</a>, für die älteren sind keine neuen entstanden.</p>
 </div>
 <table class="tableblock frame-all grid-all stretch">
 <colgroup>
@@ -6094,23 +7133,23 @@ Belegt <a href="#br-810">BR-810</a>. Ablauf von <a href="#uc-10">UC-10</a>.</p>
 <tbody>
 <tr>
 <td class="tableblock halign-left valign-top"><p class="tableblock">ganz</p></td>
-<td class="tableblock halign-left valign-top"><p class="tableblock">47</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">58</p></td>
 <td class="tableblock halign-left valign-top"><p class="tableblock">Ein automatischer Test prüft, was die Regel verlangt, am PC und ohne Gerät.</p></td>
 </tr>
 <tr>
 <td class="tableblock halign-left valign-top"><p class="tableblock">teilweise</p></td>
-<td class="tableblock halign-left valign-top"><p class="tableblock">88</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">97</p></td>
 <td class="tableblock halign-left valign-top"><p class="tableblock">Geprüft ist nur die Logik, oder nur ein Teil der Regel. Verdrahtung, Speicher, Funk, Ton oder Anzeige am Gerät prüft kein Test.</p></td>
 </tr>
 <tr>
 <td class="tableblock halign-left valign-top"><p class="tableblock">kein Test</p></td>
-<td class="tableblock halign-left valign-top"><p class="tableblock">35</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">36</p></td>
 <td class="tableblock halign-left valign-top"><p class="tableblock">Die Regel ist nur aus dem Code abgelesen.</p></td>
 </tr>
 </tbody>
 </table>
 <div class="paragraph">
-<p>Von 170 Regeln sind 35 ohne Test. Das betrifft vor allem Funk, Speichern und Strom, denn dieser Code läuft nur am Gerät. Was dort von Hand geprüft ist, steht in <a href="../arc42/arc42.html#konzept-test">arc42 Kapitel 8</a>.</p>
+<p>Von 191 Regeln sind 36 ohne Test. Das betrifft vor allem Funk, Speichern und Strom, denn dieser Code läuft nur am Gerät. Was dort von Hand geprüft ist, steht in <a href="../arc42/arc42.html#konzept-test">arc42 Kapitel 8</a>.</p>
 </div>
 <div class="paragraph">
 <p>Tests aus <code>simulation/test/</code> stehen mit dem Anfang ihres Titels, Tests aus <code>firmware/test_host/</code> mit ihrem Funktionsnamen.</p>
@@ -6154,7 +7193,7 @@ Belegt <a href="#br-810">BR-810</a>. Ablauf von <a href="#uc-10">UC-10</a>.</p>
 <tr>
 <td class="tableblock halign-left valign-top"><p class="tableblock"><a href="#br-104">BR-104</a></p></td>
 <td class="tableblock halign-left valign-top"><p class="tableblock"><a href="#sz-1-1">SZ-1-1</a></p></td>
-<td class="tableblock halign-left valign-top"><p class="tableblock"><code>testMitte</code> (<code>test_uhr.cpp</code>), <code>testTag</code> (<code>test_schwaeche.cpp</code>), „Uhrwerk: Die Mitte …“ (<code>automat.test.js</code>)</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>testMitte</code> (<code>test_uhr.cpp</code>), <code>testTage</code> (<code>test_altern.cpp</code>), „Uhrwerk: Die Mitte …“ (<code>automat.test.js</code>)</p></td>
 <td class="tableblock halign-left valign-top"><p class="tableblock">ganz</p></td>
 </tr>
 <tr>
@@ -6166,7 +7205,7 @@ Belegt <a href="#br-810">BR-810</a>. Ablauf von <a href="#uc-10">UC-10</a>.</p>
 <tr>
 <td class="tableblock halign-left valign-top"><p class="tableblock"><a href="#br-106">BR-106</a></p></td>
 <td class="tableblock halign-left valign-top"><p class="tableblock"><a href="#sz-1-2">SZ-1-2</a></p></td>
-<td class="tableblock halign-left valign-top"><p class="tableblock"><code>testTageslauf</code> (<code>test_uhr.cpp</code>), <code>testSpruenge</code> (<code>test_uhr.cpp</code>), „ganzer Tag …“ (<code>automat.test.js</code>), <code>testTag</code> (<code>test_schwaeche.cpp</code>)</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>testTageslauf</code> (<code>test_uhr.cpp</code>), <code>testSpruenge</code> (<code>test_uhr.cpp</code>), „ganzer Tag …“ (<code>automat.test.js</code>), <code>testTage</code> (<code>test_altern.cpp</code>)</p></td>
 <td class="tableblock halign-left valign-top"><p class="tableblock">ganz</p></td>
 </tr>
 <tr>
@@ -6202,31 +7241,31 @@ Belegt <a href="#br-810">BR-810</a>. Ablauf von <a href="#uc-10">UC-10</a>.</p>
 <tr>
 <td class="tableblock halign-left valign-top"><p class="tableblock"><a href="#br-112">BR-112</a></p></td>
 <td class="tableblock halign-left valign-top"><p class="tableblock"><a href="#sz-1-6">SZ-1-6</a></p></td>
-<td class="tableblock halign-left valign-top"><p class="tableblock"><code>testChancen</code> (<code>test_schwaeche.cpp</code>), „Wahrscheinlichkeiten …“ (<code>schwaeche.test.js</code>), „Helligkeit …“ (<code>schwaeche.test.js</code>)</p></td>
-<td class="tableblock halign-left valign-top"><p class="tableblock">teilweise</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">„Altern: im Mittel …“, „Es findet sich …“ (<code>altern.test.js</code>), <code>testTage</code> (<code>test_altern.cpp</code>)</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">ganz</p></td>
 </tr>
 <tr>
 <td class="tableblock halign-left valign-top"><p class="tableblock"><a href="#br-113">BR-113</a></p></td>
 <td class="tableblock halign-left valign-top"><p class="tableblock"><a href="#sz-1-6">SZ-1-6</a></p></td>
-<td class="tableblock halign-left valign-top"><p class="tableblock"><code>testChancen</code> (<code>test_schwaeche.cpp</code>), „Wahrscheinlichkeiten …“ (<code>schwaeche.test.js</code>)</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">„Ein Anfall …“, „Nie mehr als drei …“ (<code>altern.test.js</code>), <code>testTage</code>, <code>testVorfuehrung</code> (<code>test_altern.cpp</code>)</p></td>
 <td class="tableblock halign-left valign-top"><p class="tableblock">ganz</p></td>
 </tr>
 <tr>
 <td class="tableblock halign-left valign-top"><p class="tableblock"><a href="#br-114">BR-114</a></p></td>
-<td class="tableblock halign-left valign-top"><p class="tableblock"><a href="#sz-1-8">SZ-1-8</a></p></td>
-<td class="tableblock halign-left valign-top"><p class="tableblock"><code>testTag</code> (<code>test_schwaeche.cpp</code>), „Auswahl …“ (<code>schwaeche.test.js</code>), „Vorrang …“ (<code>schwaeche.test.js</code>)</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><a href="#sz-1-7">SZ-1-7</a>, <a href="#sz-1-8">SZ-1-8</a></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">„Getauscht wird erst …“, „Wer das Gerät …“, „Tausch: Erst schaut …“, „Leeres Lager …“, „Reicht die Zeit …“ (<code>altern.test.js</code>), <code>testTage</code> (<code>test_altern.cpp</code>)</p></td>
 <td class="tableblock halign-left valign-top"><p class="tableblock">ganz</p></td>
 </tr>
 <tr>
 <td class="tableblock halign-left valign-top"><p class="tableblock"><a href="#br-115">BR-115</a></p></td>
-<td class="tableblock halign-left valign-top"><p class="tableblock"><a href="#sz-1-7">SZ-1-7</a></p></td>
-<td class="tableblock halign-left valign-top"><p class="tableblock">„Tausch: Helles …“ (<code>schwaeche.test.js</code>), „Helligkeit …“ (<code>schwaeche.test.js</code>)</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><a href="#sz-1-15">SZ-1-15</a></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">„Unsichtbar, nachts …“, „Das Uhrwerk …“ (<code>altern.test.js</code>); die Verdrahtung in <code>main.cpp</code> nicht</p></td>
 <td class="tableblock halign-left valign-top"><p class="tableblock">teilweise</p></td>
 </tr>
 <tr>
 <td class="tableblock halign-left valign-top"><p class="tableblock"><a href="#br-116">BR-116</a></p></td>
-<td class="tableblock halign-left valign-top"><p class="tableblock"><a href="#sz-1-7">SZ-1-7</a></p></td>
-<td class="tableblock halign-left valign-top"><p class="tableblock"><code>testLeeresLager</code> (<code>test_schwaeche.cpp</code>), „Leeres Lager …“ (<code>schwaeche.test.js</code>)</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><a href="#sz-1-16">SZ-1-16</a></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">„Umbau: Das alte …“, „Im Lager …“ (<code>altern.test.js</code>)</p></td>
 <td class="tableblock halign-left valign-top"><p class="tableblock">ganz</p></td>
 </tr>
 <tr>
@@ -6243,8 +7282,8 @@ Belegt <a href="#br-810">BR-810</a>. Ablauf von <a href="#uc-10">UC-10</a>.</p>
 </tr>
 <tr>
 <td class="tableblock halign-left valign-top"><p class="tableblock"><a href="#br-119">BR-119</a></p></td>
-<td class="tableblock halign-left valign-top"><p class="tableblock"><a href="#sz-1-9">SZ-1-9</a></p></td>
-<td class="tableblock halign-left valign-top"><p class="tableblock">„Stufe 3 …“ (<code>schwaeche.test.js</code>)</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><a href="#sz-1-6">SZ-1-6</a></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">„Lesbar …“ (<code>altern.test.js</code>)</p></td>
 <td class="tableblock halign-left valign-top"><p class="tableblock">teilweise</p></td>
 </tr>
 <tr>
@@ -6520,7 +7559,7 @@ Belegt <a href="#br-810">BR-810</a>. Ablauf von <a href="#uc-10">UC-10</a>.</p>
 <tr>
 <td class="tableblock halign-left valign-top"><p class="tableblock"><a href="#br-317">BR-317</a></p></td>
 <td class="tableblock halign-left valign-top"><p class="tableblock"><a href="#sz-1-11">SZ-1-11</a></p></td>
-<td class="tableblock halign-left valign-top"><p class="tableblock"><code>testBefehle</code> (<code>test_schwaeche.cpp</code>)</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>testBefehle</code> (<code>test_altern.cpp</code>)</p></td>
 <td class="tableblock halign-left valign-top"><p class="tableblock">teilweise</p></td>
 </tr>
 <tr>
@@ -6788,7 +7827,196 @@ Belegt <a href="#br-810">BR-810</a>. Ablauf von <a href="#uc-10">UC-10</a>.</p>
 </table>
 </div>
 <div class="sect2">
-<h3 id="_pointer_und_kopplung_2">12.5. Pointer und Kopplung</h3>
+<h3 id="_in_runden_arbeiten_2">12.5. In Runden arbeiten</h3>
+<table class="tableblock frame-all grid-all stretch">
+<colgroup>
+<col style="width: 13.3333%;">
+<col style="width: 20%;">
+<col style="width: 53.3333%;">
+<col style="width: 13.3334%;">
+</colgroup>
+<thead>
+<tr>
+<th class="tableblock halign-left valign-top">Regel</th>
+<th class="tableblock halign-left valign-top">Szenario</th>
+<th class="tableblock halign-left valign-top">Test</th>
+<th class="tableblock halign-left valign-top">Deckung</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><a href="#br-431">BR-431</a></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><a href="#sz-11-1">SZ-11-1</a></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">„Vier Runden …“ (<code>pomodoro.test.js</code>), <code>testAblauf</code> (<code>test_pomodoro.cpp</code>)</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">ganz</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><a href="#br-432">BR-432</a></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><a href="#sz-11-1">SZ-11-1</a></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">„Längen …“ (<code>pomodoro.test.js</code>), <code>testAblauf</code> (<code>test_pomodoro.cpp</code>)</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">ganz</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><a href="#br-433">BR-433</a></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><a href="#sz-11-2">SZ-11-2</a></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">„Menü: Längen laufen im Kreis …“ (<code>pomodoro.test.js</code>), <code>testMenue</code> (<code>test_wecker.cpp</code>)</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">teilweise</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><a href="#br-434">BR-434</a></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><a href="#sz-11-9">SZ-11-9</a></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">„Alle Phasen …“, „Die Kopfleiste lässt …“ (<code>baubild.test.js</code>), <code>testBaustelle</code> (<code>test_pomodoro.cpp</code>)</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">teilweise</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><a href="#br-435">BR-435</a></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><a href="#sz-11-1">SZ-11-1</a></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">„Vier Runden …“ (<code>pomodoro.test.js</code>), <code>testAblauf</code> (<code>test_pomodoro.cpp</code>)</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">ganz</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><a href="#br-436">BR-436</a></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><a href="#sz-11-1">SZ-11-1</a></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">„Vier Runden …“ (<code>pomodoro.test.js</code>), <code>testAblauf</code> (<code>test_pomodoro.cpp</code>)</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">teilweise</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><a href="#br-437">BR-437</a></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><a href="#sz-11-8">SZ-11-8</a></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">„Der Ton ist kurz …“ (<code>pomodoro.test.js</code>), <code>testTon</code>, <code>testBaustelle</code> (<code>test_pomodoro.cpp</code>)</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">teilweise</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><a href="#br-438">BR-438</a></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><a href="#sz-11-6">SZ-11-6</a></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">–</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><strong>kein Test</strong></p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><a href="#br-439">BR-439</a></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><a href="#sz-11-5">SZ-11-5</a></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">„Die Dauer hängt nicht …“ (<code>pomodoro.test.js</code>), <code>testAblauf</code> (<code>test_pomodoro.cpp</code>)</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">teilweise</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><a href="#br-440">BR-440</a></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><a href="#sz-11-3">SZ-11-3</a></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">„Anhalten hält …“ (<code>pomodoro.test.js</code>), <code>testAblauf</code> (<code>test_pomodoro.cpp</code>)</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">ganz</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><a href="#br-441">BR-441</a></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><a href="#sz-11-7">SZ-11-7</a></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">–</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><strong>kein Test</strong></p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><a href="#br-442">BR-442</a></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><a href="#sz-11-8">SZ-11-8</a></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">„In den Pausen verdeckt …“ (<code>baubild.test.js</code>), <code>testBaustelle</code> (<code>test_pomodoro.cpp</code>)</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">teilweise</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><a href="#br-443">BR-443</a></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><a href="#sz-12-1">SZ-12-1</a></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">„Die Phasen wechseln …“ (<code>silvester.test.js</code>), <code>testGrenzen</code>, <code>testBilder</code> (<code>test_silvester.cpp</code>)</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">ganz</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><a href="#br-444">BR-444</a></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><a href="#sz-12-1">SZ-12-1</a></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">„Die Phasen wechseln …“ (<code>silvester.test.js</code>), <code>testGrenzen</code>, <code>testBilder</code> (<code>test_silvester.cpp</code>)</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">ganz</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><a href="#br-445">BR-445</a></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><a href="#sz-12-1">SZ-12-1</a></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">„Zehn Ticks …“, „Die Töne sind …“ (<code>silvester.test.js</code>), <code>testAblauf</code>, <code>testTon</code> (<code>test_silvester.cpp</code>)</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">ganz</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><a href="#br-446">BR-446</a></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><a href="#sz-12-1">SZ-12-1</a></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">„Jedes Jahr …“, „Zehn Ticks …“ (<code>silvester.test.js</code>), <code>testGrenzen</code>, <code>testBilder</code> (<code>test_silvester.cpp</code>)</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">ganz</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><a href="#br-447">BR-447</a></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><a href="#sz-12-1">SZ-12-1</a></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">„Kein Flackern …“ (<code>silvester.test.js</code>)</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">ganz</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><a href="#br-448">BR-448</a></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><a href="#sz-12-5">SZ-12-5</a></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">„Tippen beendet …“ (<code>silvester.test.js</code>), <code>testAblauf</code> (<code>test_silvester.cpp</code>)</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">teilweise</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><a href="#br-449">BR-449</a></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><a href="#sz-12-4">SZ-12-4</a></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">„Zeitsprünge …“, „Neustart mitten …“ (<code>silvester.test.js</code>), <code>testAblauf</code> (<code>test_silvester.cpp</code>)</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">ganz</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><a href="#br-450">BR-450</a></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><a href="#sz-12-2">SZ-12-2</a></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">„Ohne Uhrzeit oder Datum …“ (<code>silvester.test.js</code>), <code>testAblauf</code> (<code>test_silvester.cpp</code>)</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">teilweise</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><a href="#br-451">BR-451</a></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><a href="#sz-12-6">SZ-12-6</a></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">–</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><strong>kein Test</strong></p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><a href="#br-452">BR-452</a></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><a href="#sz-12-7">SZ-12-7</a></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">„Probe: …“, „Die Probe stört …“ (<code>silvester.test.js</code>), <code>testAblauf</code>, <code>testBefehle</code> (<code>test_silvester.cpp</code>)</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">teilweise</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><a href="#br-453">BR-453</a></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><a href="#sz-11-9">SZ-11-9</a></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">„Die Baustelle steht genau …“, „Links vom Lot …“ (<code>baubild.test.js</code>), <code>testBaustelle</code> (<code>test_pomodoro.cpp</code>)</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">ganz</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><a href="#br-454">BR-454</a></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><a href="#sz-11-10">SZ-11-10</a></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">„Ein Durchgang baut …“ (<code>pomodoro.test.js</code>), <code>testAblauf</code> (<code>test_pomodoro.cpp</code>)</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">teilweise</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><a href="#br-455">BR-455</a></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><a href="#sz-11-10">SZ-11-10</a></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">„Wer vorzeitig beendet …“ (<code>pomodoro.test.js</code>), <code>testAblauf</code> (<code>test_pomodoro.cpp</code>)</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">ganz</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><a href="#br-456">BR-456</a></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><a href="#sz-11-9">SZ-11-9</a></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">„Angehalten steht alles still …“ (<code>baubild.test.js</code>), <code>testBaustelle</code> (<code>test_pomodoro.cpp</code>)</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">ganz</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><a href="#br-457">BR-457</a></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><a href="#sz-11-11">SZ-11-11</a></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">„Solange die Baustelle …“ (<code>altern.test.js</code>), <code>testReferenz</code> (<code>test_altern.cpp</code>)</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">ganz</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><a href="#br-458">BR-458</a></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><a href="#sz-11-12">SZ-11-12</a></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">„Vorführung: …“ (<code>pomodoro.test.js</code>), <code>testRaffer</code> (<code>test_pomodoro.cpp</code>)</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">teilweise</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+<div class="sect2">
+<h3 id="_pointer_und_kopplung_2">12.6. Pointer und Kopplung</h3>
 <table class="tableblock frame-all grid-all stretch">
 <colgroup>
 <col style="width: 13.3333%;">
@@ -6947,7 +8175,7 @@ Belegt <a href="#br-810">BR-810</a>. Ablauf von <a href="#uc-10">UC-10</a>.</p>
 </table>
 </div>
 <div class="sect2">
-<h3 id="_wlan_einrichten_2">12.6. WLAN einrichten</h3>
+<h3 id="_wlan_einrichten_2">12.7. WLAN einrichten</h3>
 <table class="tableblock frame-all grid-all stretch">
 <colgroup>
 <col style="width: 13.3333%;">
@@ -7088,7 +8316,7 @@ Belegt <a href="#br-810">BR-810</a>. Ablauf von <a href="#uc-10">UC-10</a>.</p>
 </table>
 </div>
 <div class="sect2">
-<h3 id="_strom_start_bedienung_und_daten_2">12.7. Strom, Start, Bedienung und Daten</h3>
+<h3 id="_strom_start_bedienung_und_daten_2">12.8. Strom, Start, Bedienung und Daten</h3>
 <table class="tableblock frame-all grid-all stretch">
 <colgroup>
 <col style="width: 13.3333%;">
@@ -7132,14 +8360,14 @@ Belegt <a href="#br-810">BR-810</a>. Ablauf von <a href="#uc-10">UC-10</a>.</p>
 <tr>
 <td class="tableblock halign-left valign-top"><p class="tableblock"><a href="#br-705">BR-705</a></p></td>
 <td class="tableblock halign-left valign-top"><p class="tableblock"><a href="#sz-8-3">SZ-8-3</a></p></td>
-<td class="tableblock halign-left valign-top"><p class="tableblock"><code>testBild</code> (<code>test_zeiger.cpp</code>)</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">„Voll und leer …“ (<code>akku.test.js</code>), <code>testBild</code> (<code>test_zeiger.cpp</code>)</p></td>
 <td class="tableblock halign-left valign-top"><p class="tableblock">teilweise</p></td>
 </tr>
 <tr>
 <td class="tableblock halign-left valign-top"><p class="tableblock"><a href="#br-706">BR-706</a></p></td>
 <td class="tableblock halign-left valign-top"><p class="tableblock"><a href="#sz-8-4">SZ-8-4</a></p></td>
-<td class="tableblock halign-left valign-top"><p class="tableblock">–</p></td>
-<td class="tableblock halign-left valign-top"><p class="tableblock"><strong>kein Test</strong></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">„Ein einzelner Aussetzer …“ (<code>akku.test.js</code>), <code>testBild</code> (<code>test_zeiger.cpp</code>)</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">teilweise</p></td>
 </tr>
 <tr>
 <td class="tableblock halign-left valign-top"><p class="tableblock"><a href="#br-707">BR-707</a></p></td>
@@ -7186,7 +8414,7 @@ Belegt <a href="#br-810">BR-810</a>. Ablauf von <a href="#uc-10">UC-10</a>.</p>
 <tr>
 <td class="tableblock halign-left valign-top"><p class="tableblock"><a href="#br-714">BR-714</a></p></td>
 <td class="tableblock halign-left valign-top"><p class="tableblock"><a href="#sz-6-2">SZ-6-2</a></p></td>
-<td class="tableblock halign-left valign-top"><p class="tableblock"><code>testBefehle</code> (<code>test_uhr.cpp</code>), <code>testBefehle</code> (<code>test_schwaeche.cpp</code>), <code>testBefehle</code> (<code>test_wecker.cpp</code>)</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>testBefehle</code> (<code>test_uhr.cpp</code>), <code>testBefehle</code> (<code>test_altern.cpp</code>), <code>testBefehle</code> (<code>test_wecker.cpp</code>)</p></td>
 <td class="tableblock halign-left valign-top"><p class="tableblock">teilweise</p></td>
 </tr>
 <tr>
@@ -7219,11 +8447,65 @@ Belegt <a href="#br-810">BR-810</a>. Ablauf von <a href="#uc-10">UC-10</a>.</p>
 <td class="tableblock halign-left valign-top"><p class="tableblock"><code>testUngestellt</code> (<code>test_wecker.cpp</code>) (nur die Bilder)</p></td>
 <td class="tableblock halign-left valign-top"><p class="tableblock">teilweise</p></td>
 </tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><a href="#br-720">BR-720</a></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><a href="#sz-8-7">SZ-8-7</a></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">„Das Symbol verdeckt weder …“ (<code>akku.test.js</code>), <code>testSchild</code> (<code>test_akku.cpp</code>)</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">teilweise</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><a href="#br-721">BR-721</a></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><a href="#sz-8-7">SZ-8-7</a></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">„Das Symbol zeigt …“ (<code>akku.test.js</code>), <code>testSchild</code> (<code>test_akku.cpp</code>)</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">ganz</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><a href="#br-722">BR-722</a></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><a href="#sz-8-7">SZ-8-7</a></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">„Die Kurve …“ (<code>akku.test.js</code>), <code>testKurve</code> (<code>test_akku.cpp</code>)</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">ganz</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><a href="#br-723">BR-723</a></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><a href="#sz-8-7">SZ-8-7</a></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">„Rauschen von 15 mV …“ (<code>akku.test.js</code>), <code>testMessreihe</code> (<code>test_akku.cpp</code>)</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">teilweise</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><a href="#br-724">BR-724</a></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><a href="#sz-8-8">SZ-8-8</a></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">„Anstecken …“, „Start am Kabel …“ (<code>ladung.test.js</code>), <code>testMessreihe</code> (<code>test_akku.cpp</code>)</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">ganz</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><a href="#br-725">BR-725</a></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><a href="#sz-8-11">SZ-8-11</a></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">„Abziehen …“ (<code>ladung.test.js</code>), <code>testMessreihe</code> (<code>test_akku.cpp</code>)</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">ganz</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><a href="#br-726">BR-726</a></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><a href="#sz-8-10">SZ-8-10</a></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">„Fast voll …“ (<code>ladung.test.js</code>), <code>testMessreihe</code> (<code>test_akku.cpp</code>)</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">teilweise</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><a href="#br-727">BR-727</a></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><a href="#sz-8-12">SZ-8-12</a></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">„Im Akkubetrieb lädt nie etwas …“ (<code>ladung.test.js</code>), <code>testMessreihe</code> (<code>test_akku.cpp</code>)</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">ganz</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><a href="#br-728">BR-728</a></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><a href="#sz-8-8">SZ-8-8</a></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">„Anstecken …“ (<code>ladung.test.js</code>), <code>testMessreihe</code> (<code>test_akku.cpp</code>)</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">ganz</p></td>
+</tr>
 </tbody>
 </table>
 </div>
 <div class="sect2">
-<h3 id="_simulation_im_browser_2">12.8. Simulation im Browser</h3>
+<h3 id="_simulation_im_browser_2">12.9. Simulation im Browser</h3>
 <table class="tableblock frame-all grid-all stretch">
 <colgroup>
 <col style="width: 13.3333%;">
@@ -7243,7 +8525,7 @@ Belegt <a href="#br-810">BR-810</a>. Ablauf von <a href="#uc-10">UC-10</a>.</p>
 <tr>
 <td class="tableblock halign-left valign-top"><p class="tableblock"><a href="#br-801">BR-801</a></p></td>
 <td class="tableblock halign-left valign-top"><p class="tableblock"><a href="#sz-10-5">SZ-10-5</a></p></td>
-<td class="tableblock halign-left valign-top"><p class="tableblock"><code>testReferenz</code> (<code>test_uhr.cpp</code>), <code>testReferenz</code> (<code>test_schwaeche.cpp</code>), <code>testReferenz</code> (<code>test_wechsel.cpp</code>), <code>testMenue</code> (<code>test_wecker.cpp</code>), <code>testKlingelbild</code> (<code>test_wecker.cpp</code>), <code>testSchild</code> (<code>test_wecker.cpp</code>), <code>testBautrupp</code> (<code>test_wechsel.cpp</code>)</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>testReferenz</code> (<code>test_uhr.cpp</code>), <code>testReferenz</code> (<code>test_altern.cpp</code>), <code>testReferenz</code> (<code>test_wechsel.cpp</code>), <code>testMenue</code> (<code>test_wecker.cpp</code>), <code>testKlingelbild</code> (<code>test_wecker.cpp</code>), <code>testSchild</code> (<code>test_wecker.cpp</code>), <code>testBautrupp</code> (<code>test_wechsel.cpp</code>)</p></td>
 <td class="tableblock halign-left valign-top"><p class="tableblock">ganz</p></td>
 </tr>
 <tr>
@@ -7375,6 +8657,18 @@ Belegt <a href="#br-810">BR-810</a>. Ablauf von <a href="#uc-10">UC-10</a>.</p>
 <td class="tableblock halign-left valign-top"><p class="tableblock"><strong>Zeitzone.</strong> Die Netzzeit rechnet fest mit Berlin (<code>netzzeit.cpp:14</code>).</p></td>
 <td class="tableblock halign-left valign-top"><p class="tableblock">Nachbauer in anderen Zeitzonen müssen den Code ändern.</p></td>
 <td class="tableblock halign-left valign-top"><p class="tableblock">So lassen und in der Bauanleitung nennen, bis jemand danach fragt.</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><a id="of-15"></a>OF-15</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><strong>Pomodoro im Pointer.</strong> Dort blättern BOOT und Tippen, die nächste Runde startet nur in der Uhr oder auf der Konsole.</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Wer lange vorträgt, sieht „TIPPEN“ und muss erst zurück zur Uhr.</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">So lassen: Im Vortrag stört eine zweite Bedeutung der Tasten mehr.</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><a id="of-16"></a>OF-16</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><strong>Schwellen der Ladeerkennung.</strong> Sie stammen aus einem gerechneten Zellmodell mit angenommenen Werten.</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Am Gerät können Sprung und Rauschen anders ausfallen. Siehe <a href="../arc42/arc42.html#r-022">R-022</a>.</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Mit <code>AKKU LAUF</code> einmal Anstecken und Abziehen mitschreiben und die Werte in <code>ladung.cpp</code> und <code>ladung.js</code> anpassen.</p></td>
 </tr>
 </tbody>
 </table>

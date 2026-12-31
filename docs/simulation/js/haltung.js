@@ -14,7 +14,7 @@
   const ZEICHEN = {
     RUHE: 0, FALTEN: 1, KETTE: 2, SECHSECK: 3, KLATSCHEN: 4, SCHIEBEN: 5, SAMMELN: 6,
     HEBEN: 7, LENKEN: 8, RUFEN: 9, WISCHEN: 10, SETZEN: 11, GESTE: 12,
-    MERKEN: 13, BUERSTEN: 14, FUNKEN: 15, EINWEISEN: 16, SPRITZEN: 17,
+    MERKEN: 13, FUNKEN: 14, EINWEISEN: 15,
   };
   /** Ende der Abschnitte des Klon-Zaubers: falten, Bitkette spannen, Sechseck zeichnen; dann klatscht er, und es knallt. */
   const FALTEN_MS = 300, KETTE_MS = 750, SECHSECK_MS = 1350, KNALL_MS = 1540;
@@ -127,14 +127,13 @@
 
   /**
    * Je Figurensatz: Welche Haltung sieht bei ihm anders aus? links, rechts = Hände, winkt = Ausschlag der rechten Hand.
-   * Der Zauberer (0) nimmt alles, wie es kommt; der Bauarbeiter (1) funkt, weist ein und spritzt, statt zu zaubern.
+   * Der Zauberer (0) nimmt alles, wie es kommt; der Bauarbeiter (1) funkt und weist ein, statt zu zaubern.
    */
   const FUNKT = { zeichen: ZEICHEN.FUNKEN, links: [-10, 40], rechts: [9, 26], formen: [FORM.FAUST, FORM.FAUST], winkt: 0 };
   const WEIST_EIN = { zeichen: ZEICHEN.EINWEISEN, links: [-5, 37], rechts: [12, 22], formen: [FORM.FAUST, FORM.OFFEN], winkt: 6 };
   const UMDEUTUNG = [{}, {
     [ZEICHEN.FALTEN]: FUNKT, [ZEICHEN.KETTE]: FUNKT, [ZEICHEN.SECHSECK]: FUNKT, [ZEICHEN.KLATSCHEN]: FUNKT,
     [ZEICHEN.SCHIEBEN]: WEIST_EIN, [ZEICHEN.SAMMELN]: WEIST_EIN,
-    [ZEICHEN.BUERSTEN]: { zeichen: ZEICHEN.SPRITZEN, links: [2, 38], rechts: [12, 32], formen: [FORM.FAUST, FORM.FAUST], winkt: 1 },
   }];
 
   /** Haltung der Figur i im laufenden Takt, wie sie der Figurensatz satz einnimmt. */
@@ -156,10 +155,6 @@
     }
     if (u.phase === PH.TAUSCH && Z.flugOrt(f.flug, u.ms).da) return tausch(u, f, Z.figurOrt(u, i, 0).y - G.FIGUR_H);
     if (u.phase === PH.MERKEN) return haltung(ZEICHEN.MERKEN, -1, [13, u.ms < 250 ? 34 : 22], [-7, 26], F.FINGER, F.OFFEN);
-    if (u.phase === PH.SCHRUBBEN) { // beide Hände scheuern mit der Bürste
-      const w = teile(welle(u.ms, 500), 64);
-      return beide(ZEICHEN.BUERSTEN, [5 + w, 33], [11 + teile(w, 2), 29], F.FAUST, F.FLACH);
-    }
     if (u.phase === PH.HEIMFLUG && i === 0 && u.anzahl > 1) return einsammeln(u);
     if (u.phase === PH.ABHEBEN) return beide(ZEICHEN.RUHE, [-11, 36], [11, 36], F.FLACH, F.FLACH);
     if (Z.fliegt(u)) return haltung(ZEICHEN.RUHE, f.richtung, [12, 35], [-11, 41], F.OFFEN, F.FAUST);

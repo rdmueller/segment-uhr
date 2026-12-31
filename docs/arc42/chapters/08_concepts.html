@@ -460,8 +460,8 @@
 <td class="tableblock halign-left valign-top"><p class="tableblock"><code>zustand.h</code></p></td>
 </tr>
 <tr>
-<td class="tableblock halign-left valign-top"><p class="tableblock">Uhr, dunkle Segmente</p></td>
-<td class="tableblock halign-left valign-top"><p class="tableblock">bei Bedarf <code>SCHRUBBEN</code>, <code>MERKEN</code>, <code>TAUSCH</code>, <code>HEIMFLUG</code>, <code>LANDEN</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Uhr, altes Segment</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">bei Bedarf <code>MERKEN</code>, <code>TAUSCH</code>, <code>HEIMFLUG</code>, <code>LANDEN</code></p></td>
 <td class="tableblock halign-left valign-top"><p class="tableblock"><code>zustand.h</code></p></td>
 </tr>
 <tr>
@@ -508,7 +508,7 @@
 </tr>
 <tr>
 <td class="tableblock halign-left valign-top"><p class="tableblock">Ein Tausch beginnt nur, wenn er vor dem nächsten Umbau fertig wird.</p></td>
-<td class="tableblock halign-left valign-top"><p class="tableblock"><code>automat.cpp</code>, <code>schwaeche.h</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>automat.cpp</code> (<code>bereiteTausch</code>)</p></td>
 </tr>
 <tr>
 <td class="tableblock halign-left valign-top"><p class="tableblock">Der Figurensatz ändert das Aussehen, nie den Ablauf.</p></td>
@@ -776,7 +776,12 @@
 <tr>
 <td class="tableblock halign-left valign-top"><p class="tableblock">Bildvergleich</p></td>
 <td class="tableblock halign-left valign-top"><p class="tableblock">Prüfsummen ganzer Bilder aus Simulation und Firmware (<a href="06_runtime_view.html#ls-7">LS-7</a>)</p></td>
-<td class="tableblock halign-left valign-top"><p class="tableblock"><code>referenz.js</code>, <code>test_uhr.cpp</code>, <code>test_schwaeche.cpp</code>, <code>test_wechsel.cpp</code>, <code>test_wecker.cpp</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>referenz.js</code>, <code>test_uhr.cpp</code>, <code>test_altern.cpp</code>, <code>test_wechsel.cpp</code>, <code>test_wecker.cpp</code>, <code>test_akku.cpp</code>, <code>test_pomodoro.cpp</code>, <code>test_silvester.cpp</code></p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Verläufe</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Akkuspannung über Stunden aus einem Zellmodell: anstecken, abziehen, WLAN, Rauschen, fast voll</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>ladung.test.js</code>, <code>test_akku.cpp</code></p></td>
 </tr>
 <tr>
 <td class="tableblock halign-left valign-top"><p class="tableblock">Am Gerät</p></td>
@@ -805,7 +810,7 @@
 <tbody>
 <tr>
 <td class="tableblock halign-left valign-top"><p class="tableblock"><a href="01_introduction_and_goals.html#uc-1">UC-1</a>, <a href="01_introduction_and_goals.html#qz-1">QZ-1</a></p></td>
-<td class="tableblock halign-left valign-top"><p class="tableblock"><code>testWechsel</code>, <code>testTageslauf</code>, <code>testMitte</code>, Licht- und Schwäche-Tests</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>testWechsel</code>, <code>testTageslauf</code>, <code>testMitte</code>, Licht-Tests, <code>test_altern.cpp</code></p></td>
 <td class="tableblock halign-left valign-top"><p class="tableblock">ja, bis 0.13.0</p></td>
 </tr>
 <tr>
@@ -845,13 +850,23 @@
 </tr>
 <tr>
 <td class="tableblock halign-left valign-top"><p class="tableblock"><a href="01_introduction_and_goals.html#uc-8">UC-8</a></p></td>
-<td class="tableblock halign-left valign-top"><p class="tableblock"><code>testAusschalttaste</code> (nur die Taste)</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>testAusschalttaste</code>, <code>akku.test.js</code>, <code>ladung.test.js</code>, <code>test_akku.cpp</code> (ohne Messung am Akku)</p></td>
 <td class="tableblock halign-left valign-top"><p class="tableblock"><strong>nein</strong></p></td>
 </tr>
 <tr>
 <td class="tableblock halign-left valign-top"><p class="tableblock"><a href="01_introduction_and_goals.html#uc-9">UC-9</a></p></td>
 <td class="tableblock halign-left valign-top"><p class="tableblock"><code>test_wecker.cpp</code>, <code>wecker.test.js</code>, <code>stellen.test.js</code> (ohne Codec, Verstärker und Lautsprecher)</p></td>
 <td class="tableblock halign-left valign-top"><p class="tableblock">ja, 0.12.0: stellen, Ton, schlummern. 0.13.0: Ton mit <code>WECKER TEST 20</code> und <code>100</code>, Weckzeit übersteht das Aufspielen. Ob er laut genug ist, ist nicht beurteilt</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><a href="01_introduction_and_goals.html#uc-11">UC-11</a></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>pomodoro.test.js</code>, <code>baubild.test.js</code>, <code>test_pomodoro.cpp</code>, <code>testMenue</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><strong>nein</strong></p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><a href="01_introduction_and_goals.html#uc-12">UC-12</a></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>silvester.test.js</code>, <code>test_silvester.cpp</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><strong>nein</strong></p></td>
 </tr>
 <tr>
 <td class="tableblock halign-left valign-top"><p class="tableblock"><a href="01_introduction_and_goals.html#qz-4">QZ-4</a></p></td>
@@ -907,6 +922,11 @@
 <td class="tableblock halign-left valign-top"><p class="tableblock">Wecker</p></td>
 <td class="tableblock halign-left valign-top"><p class="tableblock">Klingeln, Schlummern, Abstellen mit Auslöser, Lautstärke, Zustand des Tons</p></td>
 <td class="tableblock halign-left valign-top"><p class="tableblock"><code>weckruf.cpp</code></p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Akku</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>AKKU</code> ein Messwert, <code>AKKU LAUF</code> alle 2 s Rohwert, geglätteter Wert, Aufschlag, Trend, Prozent, Zustand</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>akkustand.cpp</code></p></td>
 </tr>
 <tr>
 <td class="tableblock halign-left valign-top"><p class="tableblock">Prüfspur</p></td>
@@ -977,6 +997,11 @@
 <td class="tableblock halign-left valign-top"><p class="tableblock">Ersatz</p></td>
 <td class="tableblock halign-left valign-top"><p class="tableblock">Codec oder Verstärker antwortet nicht</p></td>
 <td class="tableblock halign-left valign-top"><p class="tableblock">es klingelt nur im Bild, Meldung auf der Konsole; neuer Versuch beim nächsten Klingeln</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Ersatz</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Laden nicht eindeutig zu erkennen</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">kein Blitz, die Batterie bleibt (<code>ladung.cpp</code>)</p></td>
 </tr>
 <tr>
 <td class="tableblock halign-left valign-top"><p class="tableblock">Ersatz</p></td>
@@ -1059,6 +1084,16 @@
 <td class="tableblock halign-left valign-top"><p class="tableblock"><code>tageslicht.cpp</code></p></td>
 </tr>
 <tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>pomodoro</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>arbeit</code>, <code>pause</code> in Minuten, <code>bau</code> = nächstes Bauwerk (0 Brücke, 1 Bahnstrecke)</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>pomolauf.cpp</code></p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>silvester</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>an</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>silvesterlauf.cpp</code></p></td>
+</tr>
+<tr>
 <td class="tableblock halign-left valign-top"><p class="tableblock"><code>s35_wifi</code></p></td>
 <td class="tableblock halign-left valign-top"><p class="tableblock">Zugang des Werksprogramms, wird nur gelesen</p></td>
 <td class="tableblock halign-left valign-top"><p class="tableblock"><code>netzspeicher.cpp</code></p></td>
@@ -1066,7 +1101,7 @@
 </tbody>
 </table>
 <div class="paragraph">
-<p>Kopplungsschlüssel verwaltet der Bluetooth-Stack selbst. Nicht gespeichert werden ein laufendes Schlummern, Zeitraffer, Lichtprobe und die Einstellungen zum Abdunkeln. Schreiben hält das Bild kurz an, deshalb speichert die Figurwahl erst nach dem Wechsel (<code>figurwahl.cpp</code>).</p>
+<p>Kopplungsschlüssel verwaltet der Bluetooth-Stack selbst. Nicht gespeichert werden ein laufendes Schlummern, ein laufender Pomodoro-Timer, Zeitraffer, Lichtprobe und die der Schalter fürs Flackern und das alte Segment. Schreiben hält das Bild kurz an, deshalb speichert die Figurwahl erst nach dem Wechsel (<code>figurwahl.cpp</code>).</p>
 </div>
 </div>
 <div class="sect2">
@@ -1142,6 +1177,26 @@
 <td class="tableblock halign-left valign-top"><p class="tableblock">nicht gemessen</p></td>
 <td class="tableblock halign-left valign-top"><p class="tableblock">Sonne und Mond entstehen einmal je Tag neu, der Himmel weiter einmal je Minute</p></td>
 </tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">0.15.0</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">55</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">dazu je Bild zwei kleine Zeichen aus gefüllten Rechtecken, nur mit ganzen Zahlen; längstes Bild nicht mitgeteilt</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">0.16.0</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">nicht gemessen</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">ein Tausch wird wieder in einem Bild geplant (<a href="09_architecture_decisions.html#adr-014">ADR-014</a>)</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">0.16.1</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">nicht gemessen</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">am PC malt der Countdown schneller als das schwerste Bild der Uhr (<code>testMaldauer</code>)</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">0.17.0</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">nicht gemessen</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">die Baustelle malt am PC etwa so lange wie das schwerste Bild der Uhr (<code>testMaldauer</code>); ihre Hügel liegen schon im vorbereiteten Hintergrund</p></td>
+</tr>
 </tbody>
 </table>
 <div class="paragraph">
@@ -1159,7 +1214,7 @@
 <p>Federn, Höhen und Schwingungen in 1/256 (<code>zustand.h</code>, <code>bahn.h</code>)</p>
 </li>
 <li>
-<p>Helligkeit, Farbanteile und Lichtstärke in Promille (<code>schwaeche.h</code>, <code>licht.h</code>)</p>
+<p>Helligkeit, Farbanteile und Lichtstärke in Promille (<code>altern.h</code>, <code>licht.h</code>)</p>
 </li>
 <li>
 <p>Zeiten in Millisekunden, der Takt des Automaten beträgt 20 ms</p>
@@ -1177,6 +1232,12 @@
 </div>
 <div class="paragraph">
 <p>Die RTC speichert Stunde, Minute und Sekunde in Ortszeit. Ist das Datum bekannt, durch einen Abruf oder von Hand gestellt, steht es auch dort, und ein Merker im freien Byte <code>0x03</code> sagt, dass es stimmt (<code>platine.cpp</code>). Die Uhr liest es nur beim Start und zählt dann selbst weiter (<code>datumslauf.h</code>): Die laufende Zeit läuft über Mitternacht hinaus, jeder volle Tag ist ein Datum weiter. Wecker, Sonne und Mond fragen <code>heute()</code>. So stimmt das Datum auch, wenn jemand die Uhr über Mitternacht stellt oder die RTC fehlt. Die Umstellung auf Sommer- oder Winterzeit rechnet die Firmware daraus nicht, sie kennt nur der Abruf. Deshalb holt die gestellte Uhr ihn seit 0.13.0 einmal je Nacht von selbst nach, zwischen 3 und 4 Uhr (<a href="06_runtime_view.html#ls-9">LS-9</a>). Ohne bekanntes Netz bleibt <a href="11_technical_risks.html#r-004">R-004</a>.</p>
+</div>
+<div class="paragraph">
+<p>Der Countdown zu Silvester merkt sich keinen Ablauf: Was zu sehen ist, folgt in jedem Bild aus Datum und Uhrzeit desselben Augenblicks (<code>datumUndZeit</code>). Darum schaden ihm weder Zeitsprünge noch ein Neustart. Gemerkt sind nur die schon gespielten Töne und ob jemand das Feuerwerk weggetippt hat (<code>silvester.cpp</code>).</p>
+</div>
+<div class="paragraph">
+<p>Der Pomodoro-Timer zählt nur die Laufzeit des Chips. Wer die Uhr stellt oder die Netzzeit holt, ändert seine Restzeit nicht (<code>pomodoro.cpp</code>).</p>
 </div>
 </div>
 <div class="sect2">

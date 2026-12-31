@@ -336,6 +336,8 @@
 <li><a href="#wlan">WLAN einrichten</a></li>
 <li><a href="#wecker">Wecker stellen</a></li>
 <li><a href="#_wenn_der_wecker_klingelt">Wenn der Wecker klingelt</a></li>
+<li><a href="#pomodoro">Pomodoro: arbeiten und Pause machen</a></li>
+<li><a href="#silvester">Silvester: Countdown ins neue Jahr</a></li>
 <li><a href="#_figur_und_bild">Figur und Bild</a></li>
 <li><a href="#pointer">Pointer für Vorträge</a></li>
 <li><a href="#akku">Akku und Laden</a></li>
@@ -371,7 +373,7 @@
 <h2 id="_handbuch_segment_uhr_und_pointer">Handbuch: Segment-Uhr und Pointer</h2>
 <div class="sectionbody">
 <div class="paragraph">
-<p>Für das Waveshare ESP32-S3-Touch-LCD-3.49 (Fassung V2) mit der Firmware 0.14.0. Die Seite lässt sich drucken, sie passt auf zwei Blätter A4.</p>
+<p>Für das Waveshare ESP32-S3-Touch-LCD-3.49 (Fassung V2) mit der Firmware 0.17.0. Die Seite lässt sich drucken.</p>
 </div>
 <div class="sect2">
 <h3 id="tasten">Tasten auf einen Blick</h3>
@@ -399,7 +401,7 @@
 <tbody>
 <tr>
 <td class="tableblock halign-left valign-top"><p class="tableblock">Finger 1 Sekunde ruhig auflegen</p></td>
-<td class="tableblock halign-left valign-top"><p class="tableblock">Uhr, Datum, Wecker und Ort stellen</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Uhr, Datum, Wecker, Ort und Pomodoro stellen</p></td>
 <td class="tableblock halign-left valign-top"><p class="tableblock">–</p></td>
 </tr>
 <tr>
@@ -409,7 +411,7 @@
 </tr>
 <tr>
 <td class="tableblock halign-left valign-top"><p class="tableblock">Kurz tippen</p></td>
-<td class="tableblock halign-left valign-top"><p class="tableblock">–</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">nach einer Pomodoro-Pause: nächste Runde</p></td>
 <td class="tableblock halign-left valign-top"><p class="tableblock">Mausklick</p></td>
 </tr>
 <tr>
@@ -419,7 +421,7 @@
 </tr>
 <tr>
 <td class="tableblock halign-left valign-top"><p class="tableblock">BOOT kurz</p></td>
-<td class="tableblock halign-left valign-top"><p class="tableblock">–</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">nach einer Pomodoro-Pause: nächste Runde</p></td>
 <td class="tableblock halign-left valign-top"><p class="tableblock">nächste Folie</p></td>
 </tr>
 <tr>
@@ -606,6 +608,92 @@
 </div>
 </div>
 <div class="sect2">
+<h3 id="pomodoro">Pomodoro: arbeiten und Pause machen</h3>
+<div class="paragraph">
+<p>Der Pomodoro-Timer teilt die Zeit in 25 Minuten Arbeit und 5 Minuten Pause. Nach vier Runden dauert die Pause 15 Minuten.</p>
+</div>
+<div class="olist arabic">
+<ol class="arabic">
+<li>
+<p>Legen Sie einen Finger 1 Sekunde ruhig auf die Uhr und tippen Sie auf „Pomodoro“.</p>
+</li>
+<li>
+<p>Ändern Sie bei Bedarf die Minuten mit − und +. Die Uhr merkt sie sich.</p>
+</li>
+<li>
+<p>Tippen Sie auf „Starten“.</p>
+</li>
+</ol>
+</div>
+<div class="imageblock schirm">
+<div class="content">
+<img src="../images/pomodoro-arbeit.png" alt="Baustelle in Runde 2: Die Pfeiler der Brücke stehen, die Fahrbahn wächst von links nach rechts, oben steht ARBEIT, RUNDE 2/4 und die Restzeit">
+</div>
+</div>
+<div class="paragraph">
+<p>Solange der Timer läuft, zeigt die Uhr eine Baustelle. In jeder Runde wächst eine Lage von links nach rechts. Der weiße Strich steht genau dort, wo Sie in der Runde sind: in der Bildmitte ist die Hälfte um. Oben stehen Phase, Runde und Restzeit, klein daneben Akku und Uhrzeit. Ist eine Phase um, ertönt ein kurzer, leiser Ton, und der Rand des Bildes blinkt vier Sekunden.</p>
+</div>
+<div class="ulist">
+<ul>
+<li>
+<p><strong>Die Pause beginnt von selbst.</strong> Die Figur fährt mit einem Tee über das Gebaute.</p>
+</li>
+<li>
+<p><strong>Die nächste Runde beginnt erst, wenn Sie wollen:</strong> Steht oben „TIPPEN“, tippen Sie kurz auf die Uhr oder drücken BOOT.</p>
+</li>
+<li>
+<p><strong>Nach vier Runden ist das Bauwerk fertig.</strong> Die Figur feiert in einem Zug. Danach ist das andere dran: erst eine Brücke, dann eine Bahnstrecke.</p>
+</li>
+<li>
+<p><strong>Anhalten, weiter, beenden:</strong> im selben Menü unter „Pomodoro“. Angehalten ist das Bild grau. Nach dem Beenden kommt die gewöhnliche Uhr zurück, und der nächste Start beginnt dasselbe Bauwerk von vorn.</p>
+</li>
+</ul>
+</div>
+<div class="imageblock schirm">
+<div class="content">
+<img src="../images/pomodoro-pause.png" alt="Pause: Der Zauberer fährt mit einer Tasse Tee in einem kleinen Wagen über die Baustelle, oben steht PAUSE und die Restzeit">
+</div>
+</div>
+<div class="paragraph">
+<p>Der Timer läuft auch im Pointer weiter und zeigt sich dort unter dem Akku. Die nächste Runde starten Sie in der Uhr. Klingelt der Wecker, geht er vor. Ein Neustart beendet den Timer.</p>
+</div>
+</div>
+<div class="sect2">
+<h3 id="silvester">Silvester: Countdown ins neue Jahr</h3>
+<div class="paragraph">
+<p>Am 31. Dezember zählt die Uhr von selbst herunter, jedes Jahr. Uhrzeit und Datum müssen dafür gestellt sein.</p>
+</div>
+<div class="ulist">
+<ul>
+<li>
+<p><strong>Ab 18 Uhr</strong> steht über den Ziffern ein kleines Schild mit der Zeit bis Mitternacht.</p>
+</li>
+<li>
+<p><strong>Ab 23:50 Uhr</strong> zeigen die großen Ziffern Minuten und Sekunden. Die Uhrzeit steht klein oben rechts.</p>
+</li>
+<li>
+<p><strong>Die letzten zehn Sekunden</strong> zählt eine große Zahl in der Mitte, mit einem leisen Ton je Sekunde.</p>
+</li>
+<li>
+<p><strong>Um Mitternacht</strong> gibt es fünf Minuten Feuerwerk und eine kurze Melodie. Tippen oder BOOT beendet es, ab zwei Sekunden nach Mitternacht.</p>
+</li>
+</ul>
+</div>
+<div class="imageblock schirm">
+<div class="content">
+<img src="../images/silvester-countdown.png" alt="Die Uhr zeigt groß 10:00 in Gold, oben rechts steht klein 23:50:00 und GLEICH IST 2027, daneben wartet der Zauberer">
+</div>
+</div>
+<div class="imageblock schirm">
+<div class="content">
+<img src="../images/silvester-feuerwerk.png" alt="Feuerwerk, in der Mitte groß 2027 und FROHES NEUES JAHR, links und rechts reißen Zauberer und Bauarbeiter die Arme hoch">
+</div>
+</div>
+<div class="paragraph">
+<p>Klingelt der Wecker, geht er vor. Der Pointer, das Menü und die WLAN-Einrichtung bleiben ungestört, dort ist auch nichts zu hören. Zur Probe schicken Sie über die serielle Konsole <code>SILVESTER</code>, das dauert 40 Sekunden. <code>SILVESTER AUS</code> schaltet den Countdown ab, <code>SILVESTER AN</code> wieder ein.</p>
+</div>
+</div>
+<div class="sect2">
 <h3 id="_figur_und_bild">Figur und Bild</h3>
 <div class="ulist">
 <ul>
@@ -614,6 +702,9 @@
 </li>
 <li>
 <p><strong>Bild drehen:</strong> Stellen Sie das Gerät auf die andere lange Seite. Nach etwa einer halben Sekunde dreht sich das Bild mit. Im Pointer dreht es sich nicht.</p>
+</li>
+<li>
+<p><strong>Ein Segment flackert:</strong> Das ist kein Defekt. Alle ein bis zwei Stunden altert ein Segment wie eine Leuchtröhre. Nach einer Weile bemerkt die Figur es und tauscht es aus. Berühren Sie die Uhr, geht es schneller.</p>
 </li>
 </ul>
 </div>
@@ -696,7 +787,51 @@
 </table>
 </div>
 <div class="paragraph">
-<p>Steht in der Uhr „AKKU“ mit einer Spannung und Ausrufezeichen, ist der Akku fast leer (unter 3,4 V). Der Pointer zeigt die Spannung immer an.</p>
+<p>Oben links zeigt die Uhr, wie voll der Akku ist. Unter 15 % wird das Zeichen rot und blinkt. Ohne messbaren Akku fehlt es. Steht zusätzlich „AKKU“ mit einer Spannung und Ausrufezeichen da, ist er fast leer (unter 3,4 V). Der Pointer nennt dieselbe Prozentzahl.</p>
+</div>
+<table class="tableblock frame-all grid-all stretch">
+<colgroup>
+<col style="width: 20%;">
+<col style="width: 80%;">
+</colgroup>
+<thead>
+<tr>
+<th class="tableblock halign-left valign-top">Zeichen</th>
+<th class="tableblock halign-left valign-top">Bedeutung</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Batterie</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Läuft am Akku, oder das Gerät hat das Laden nicht erkannt.</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Blitz</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Der Akku lädt.</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Stecker</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Das Kabel steckt, der Akku ist fast voll oder voll. Oder ein Computer hängt am USB-Anschluss.</p></td>
+</tr>
+</tbody>
+</table>
+<div class="imageblock schirm">
+<div class="content">
+<img src="../images/akku-laedt.png" alt="Oben links in der Uhr stehen ein gelber Blitz und der Akkustand in Prozent">
+</div>
+</div>
+<div class="ulist">
+<ul>
+<li>
+<p><strong>Die Prozentzahl ist eine Schätzung</strong> aus der Spannung. Zwei Akkus mit derselben Spannung können verschieden voll sein.</p>
+</li>
+<li>
+<p><strong>Am Kabel kann die Zahl zu hoch sein</strong>, denn Laden hebt die Spannung. Hat die Uhr das Laden erkannt, zieht sie das ab. Nach dem Abziehen kann die Zahl noch einige Minuten sinken.</p>
+</li>
+<li>
+<p><strong>Das Laden erkennt die Uhr nur am Verlauf der Spannung</strong>, denn die Platine meldet es nicht. Nach dem Anstecken dauert das etwa 10 Sekunden. War das Kabel schon beim Einschalten dran, dauert es gut 12 Minuten. Bei fast vollem Akku bleibt der Blitz oft aus. Fehlt er, heißt das also nicht, dass der Akku nicht lädt.</p>
+</li>
+</ul>
 </div>
 </div>
 <div class="sect2">

@@ -18,7 +18,7 @@
     for (const s of [-10, 10]) {
       rechteck(x + s - 3, GESTELL_Y + 1, 6, 3, f.D);
       rechteck(x + s - 2, GESTELL_Y, 4, 5, f.D);
-      const [dx, dy] = SPEICHE[teile(x, 2) % 4]; // dreht sich mit dem Weg
+      const [dx, dy] = SPEICHE[teile(x, 2) & 3]; // dreht sich mit dem Weg
       rechteck(x + s + dx - 1, GESTELL_Y + 2 + dy, 2, 1, f.P);
     }
   }
